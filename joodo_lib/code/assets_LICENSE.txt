@@ -1,0 +1,3 @@
+3dassets.dev models, CC0 1.0 Universal: car_city(32487) car_small(15105) car_family(35645) cone(35974) umbrella(22070) door(26695)
+plane 18699 treadmill 33568 phone 38848 bed 38771 bricks 35681 taskchair 16980 — 3dassets.dev CC0 1.0
+Natural Earth 50m admin0 (public domain) -> geo/countries.json; school_cut(30098) office_floor(17066) 3dassets.dev CC0 1.0
