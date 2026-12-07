@@ -17,7 +17,13 @@ T = int((W2 - 2 * M) / maxc * float(__import__('os').environ.get('TK','.175'))) 
 G = int(T * .42)                              # gap between jamo and between syllables
 col = fg
 def R(x, y, w, h): d.rectangle([x, y, x + max(w, 1) - 1, y + max(h, 1) - 1], fill=col)
-def ring(x, y, w, h):   # rounded ㅇ
+def ring(x, y, w, h):   # ㅇ: rounded, or square with SQ=1
+    if __import__('os').environ.get('SQ') == '1':          # octagon ring: angular but still reads as ㅇ, not ㅁ
+        c = min(w, h) * .32
+        oct_ = lambda x0, y0, x1, y1, c: [(x0 + c, y0), (x1 - c, y0), (x1, y0 + c), (x1, y1 - c), (x1 - c, y1), (x0 + c, y1), (x0, y1 - c), (x0, y0 + c)]
+        d.polygon(oct_(x, y, x + w, y + h, c), fill=col)
+        if w > 2 * T + 2 and h > 2 * T + 2: d.polygon(oct_(x + T, y + T, x + w - T, y + h - T, max(0, c - T * .414)), fill=bg)
+        return
     r = min(w, h) / 2; d.rounded_rectangle([x, y, x + w, y + h], radius=r, fill=col)
     if w <= 2 * T + 2 or h <= 2 * T + 2: return
     ri = max(0, r - T); d.rounded_rectangle([x + T, y + T, x + w - T, y + h - T], radius=ri, fill=bg)
