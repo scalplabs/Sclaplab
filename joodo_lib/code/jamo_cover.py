@@ -12,7 +12,10 @@ lines = text.split('|'); wts = [float(x) for x in sys.argv[9].split(',')] if len
 SS = 3; W2, H2 = W * SS, H * SS
 im = Image.new('RGB', (W2, H2), bg); d = ImageDraw.Draw(im)
 maxc = max(len([c for c in l if c != ' ']) for l in lines)
-M = int(W2 * .03)
+import os
+M = int(float(os.environ.get('MX', W * .03)) * SS)                 # side margin
+BY = int(float(os.environ.get('BY', 0)) * SS); BH = int(float(os.environ.get('BH', H)) * SS)   # text band (feed-safe area)
+MY = int(float(os.environ.get('MY', W * .03)) * SS)
 T = int((W2 - 2 * M) / maxc * float(__import__('os').environ.get('TK','.175')))          # one stroke weight for the whole poster
 G = int(T * .42)                              # gap between jamo and between syllables
 col = fg
@@ -81,7 +84,7 @@ def cwt(ch):                     # cell width weight: syllables with more vertic
     if ci in 'ㄲㄸㅃㅆㅉ': k += .25
     if mi in 'ㅡㅗㅜ': k -= .12
     return k
-avail = H2 - 2 * M - G * (len(lines) - 1); y = M
+avail = BH - 2 * MY - G * (len(lines) - 1); y = BY + MY
 for li, ln in enumerate(lines):
     lh = int(avail * wts[li] / sum(wts)); chars = [c for c in ln if c != ' ']
     ww = [cwt(c) for c in chars]; unit = (W2 - 2 * M - G * (len(chars) - 1)) / sum(ww)
