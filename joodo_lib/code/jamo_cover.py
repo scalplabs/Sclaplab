@@ -74,7 +74,7 @@ def v_o(x, y, w, h): R(x + (w - T) / 2, y, T, h - T); R(x, y + h - T, w, T)     
 def v_ae(x, y, w, h):                                                                # ㅐ = | + stub + gap + |
     g2 = int(G * .8); R(x, y, T, h); R(x + T, y + h * .42, w - 2 * T - g2, T); R(x + w - T, y, T, h)
 def v_yeo(x, y, w, h): R(x, y + h * .28, w - T, T); R(x, y + h * .58, w - T, T); R(x + w - T, y, T, h)   # ㅕ
-V = {'ㅣ': (v_i, 'V', 1), 'ㅏ': (v_a, 'V', 2.0), 'ㅓ': (v_eo, 'V', 2.0), 'ㅔ': (v_e, 'V', 2.55), 'ㅡ': (v_eu, 'H', 1), 'ㅗ': (v_o, 'H', 2.2), 'ㅐ': (v_ae, 'V', 3.4), 'ㅕ': (v_yeo, 'V', 2.0)}
+V = {'ㅣ': (v_i, 'V', 1), 'ㅏ': (v_a, 'V', 2.0), 'ㅓ': (v_eo, 'V', 2.0), 'ㅔ': (v_e, 'V', 2.55), 'ㅡ': (v_eu, 'H', 1), 'ㅗ': (v_o, 'H', 1.9), 'ㅐ': (v_ae, 'V', 3.4), 'ㅕ': (v_yeo, 'V', 2.0)}
 CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'; JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'; JONG = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'
 def syl(ch, x, y, w, h):
     if ch == '?':
@@ -85,6 +85,11 @@ def syl(ch, x, y, w, h):
     fh = 0
     if fi: fh = max(int(h * .36), 3 * T + 2 * G) if fi == 'ㄹ' else int(h * (.30 if ci == 'ㅎ' else .34))
     th = h - (fh + G if fi else 0)                          # top part height
+    if fi and V.get(mi, (0, 'V'))[1] == 'H':                # bottom vowel + final: keep the initial readable
+        need = 3 * T + 2 * G if ci in 'ㄷㅂㄹㅁㅎㅌ' else 2 * T + G
+        s_ = int(T * V[mi][2]); short = need - (th - s_ - G)
+        if short > 0:
+            fh = max(2 * T + G, fh - short); th = h - fh - G
     if mi == 'ㅢ':
         lw = w - T - G; J[ci](x, y, lw, th - T - G); v_eu(x, y + th - T, lw, T); R(x + w - T, y, T, th)
     elif mi == 'ㅚ':                                          # ㅈ over ㅗ, ㅣ on the right
