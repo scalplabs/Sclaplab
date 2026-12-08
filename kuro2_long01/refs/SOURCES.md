@@ -26,6 +26,7 @@
 | `S14_shopping_bags_pixabay_3040029.jpg` | https://pixabay.com/photos/happy-holidays-woman-shopping-3040029/ | gonghuimin468 | Pixabay Content License |
 | `S14_travel_pixabay_918473.jpg` | https://pixabay.com/photos/hiker-standing-woman-top-journey-918473/ | dreamypixel | Pixabay Content License |
 | `S15_athens_pixabay_1594689.jpg` | https://pixabay.com/photos/greece-parthenon-temple-ruins-1594689/ | nonbirinonko | Pixabay Content License |
+| `S15_epicurus_Epicurus_bust2.jpg` | https://commons.wikimedia.org/wiki/File:Epicurus_bust2.jpg | Interstate295revisited at English Wikipedia | Public domain |
 | `S15_epicurus_garden_Epikur_Statue.jpg` | https://commons.wikimedia.org/wiki/File:Epikur_Statue.jpg | Nobody60 | CC BY 3.0 |
 | `S15_garden_pixabay_4227937.jpg` | https://pixabay.com/photos/to-stroll-hike-crete-greece-4227937/ | fietzfotos | Pixabay Content License |
 | `S16_bread_water_pixabay_2032980.jpg` | https://pixabay.com/photos/bottle-mineral-water-glass-pour-2032980/ | congerdesign | Pixabay Content License |
