@@ -5,6 +5,7 @@ TL=json.load(open(os.path.join(H,'../vo/timeline.json')));SG={s['id']:s['start']
 def WT(i,w):
     s=[x for x in TL['segments'] if x['id']==i][0];m=[x['s'] for x in s['words'] if w in x['w']];return m[0] if m else s['start']
 TOT=TL['total']
+MUSK,FXK=.4,.7  # BGM -8dB, SFX -3dB (배경음 너무 크다 피드백)
 # music bed: (file, start, end, volume)
 MUS=[('M01_investigative_explainer_90bpm',0,SG['p024']-1.0,.075),('M03_eerie_drone_horror',SG['p024']-1.75,SG['p031']+.4,.085),
      ('M06_cold_electronic_tech',SG['p031']-.6,SG['p084']-1.0,.07),('M05_twist_build_45s',SG['p084']-1.6,SG['p099']-1.0,.08),
@@ -29,13 +30,13 @@ F.append(f'[0:a]{R},asplit=2[vo][sc]')
 q0,q1=SG['p008']-.45,SG['p008']+.6
 for k,(n,a,b,v) in enumerate(MUS):
     ins+=['LOOP',A+f'music/{n}.mp3'];d=b-a
-    F.append(f"[{k+1}:a]{R},atrim=0:{d:.2f},asetpts=N/SR/TB,volume={v},afade=t=in:d=1.0,afade=t=out:st={d-1.2:.2f}:d=1.2,adelay={int(a*1000)}|{int(a*1000)},volume='if(between(t,{q0:.2f},{q1:.2f}),0,1)':eval=frame[m{k}]")
+    F.append(f"[{k+1}:a]{R},atrim=0:{d:.2f},asetpts=N/SR/TB,volume={v*MUSK},afade=t=in:d=1.0,afade=t=out:st={d-1.2:.2f}:d=1.2,adelay={int(a*1000)}|{int(a*1000)},volume='if(between(t,{q0:.2f},{q1:.2f}),0,1)':eval=frame[m{k}]")
 nm=len(MUS)
 for i,(n,t,v) in enumerate(fx):
     ins.append(A+f'sfx/{n}.mp3');d=3.3
-    F.append(f'[{nm+1+i}:a]{R},atrim=0:{d},afade=t=out:st={d-.7}:d=0.7,volume={v},adelay={int(max(t,0)*1000)}|{int(max(t,0)*1000)}[s{i}]')
+    F.append(f'[{nm+1+i}:a]{R},atrim=0:{d},afade=t=out:st={d-.7}:d=0.7,volume={v*FXK},adelay={int(max(t,0)*1000)}|{int(max(t,0)*1000)}[s{i}]')
 F.append(''.join(f'[m{k}]' for k in range(nm))+''.join(f'[s{i}]' for i in range(len(fx)))+f'amix=inputs={nm+len(fx)}:normalize=0[bed]')
-F.append('[bed][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[duck]')
+F.append('[bed][sc]sidechaincompress=threshold=0.02:ratio=10:attack=20:release=300[duck]')
 F.append(f'[vo][duck]amix=inputs=2:normalize=0,apad,atrim=0:{TOT:.2f},loudnorm=I=-14:TP=-1.5:LRA=11[out]')
 args=[];it=iter(ins)
 for x in it:
