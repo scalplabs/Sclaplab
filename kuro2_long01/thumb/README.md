@@ -29,3 +29,10 @@ python3 -I kuro2_long01/thumb/compose_16x9_gold.py mask.png kuro2_long01/refs/S1
 - A: `compose_16x9_wash.py mask.png bg/deesis_mosaic_copy.jpg out.png '#0a0a0a' '#c4140c' .5 .3 2.0 .40`
 - B: `compose_16x9_wash.py mask.png bg/icon_virgin_hodegetria.jpg out.png '#0a0a0a' '#c4140c' .45 .3 1.15 .42`
 - jamo_cover.py에 ㅜ, ㅆ 추가.
+
+## 4차 (현재) "돈으로 / 행복을 / 살 수 있을까?" 세 줄
+- 윗부분: `jamo_cover.py m_top.png "돈으로|행복을" 640 450 '#000000' '#ffffff' '#ff0000' ''` (TK=.10 SQ=1 MY=0)
+- 아랫줄: `jamo_cover.py m_bot.png "살 수 있을까?" 1224 220 '#000000' '#ffffff' '#ff0000' 0`
+- 두 마스크를 16px 간격으로 위아래로 붙여 mask.png (1224×686)
+- A: `compose_16x9_wash.py mask.png bg/deesis_mosaic_copy.jpg out.png '#0a0a0a' '#c4140c' .4 .3 2.0 .38`
+- B: `compose_16x9_wash.py mask.png bg/icon_virgin_hodegetria.jpg out.png '#0a0a0a' '#c4140c' .3 .25 1.3 .40`
