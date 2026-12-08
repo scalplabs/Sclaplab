@@ -36,6 +36,17 @@
 | `S16_cheese_pixabay_10394798.jpg` | https://pixabay.com/photos/cheese-rind-cheese-aged-cheese-10394798/ | Couleur | Pixabay Content License | Pixabay: cheese wedge |
 | `S16_cheese_pixabay_3463368.jpg` | https://pixabay.com/photos/cheese-solid-food-nutrition-3463368/ | AlexKlen | Pixabay Content License | Pixabay: cheese wedge |
 
+## 인물 사진(프로필 페이지) (6개)
+
+| 파일 | 출처 페이지 | 작가 | 라이선스 | 메모 |
+|---|---|---|---|---|
+| `people/S05_easterlin_profile1.png` | https://dornsife.usc.edu/news/stories/richard-easterlin-obituary/ | USC Dornsife | 저작권 있음(대학·개인 사이트 사진, 사용 허락 확인 필요) | 리처드 이스털린 부고 기사 대표 사진(대학 홈페이지) |
+| `people/S05_easterlin_profile2.png` | https://dornsife.usc.edu/econ/?p=5845 | USC Dornsife 경제학과 | 저작권 있음(대학·개인 사이트 사진, 사용 허락 확인 필요) | 이스털린 추모 페이지 사진 |
+| `people/S12_killingsworth_profile2.jpg` | https://knowledge.wharton.upenn.edu/faculty/matthew-killingsworth/ | Knowledge at Wharton | 저작권 있음(대학·개인 사이트 사진, 사용 허락 확인 필요) | 매튜 킬링스워스 프로필 사진 |
+| `people/S12_killingsworth_profile5.webp` | https://greatergood.berkeley.edu/profile/matt_killingsworth | Greater Good Science Center | 저작권 있음(대학·개인 사이트 사진, 사용 허락 확인 필요) | 킬링스워스 프로필(예전 사진) |
+| `people/S12_killingsworth_profile6.jpg` | https://mattkillingsworth.pages.dev | 본인 홈페이지 | 저작권 있음(대학·개인 사이트 사진, 사용 허락 확인 필요) | 킬링스워스 흑백 프로필 |
+| `people/S13_dunn_profile2.jpg` | https://dunn.psych.ubc.ca/ | UBC Dunn 연구실 홈페이지 | 저작권 있음(대학·개인 사이트 사진, 사용 허락 확인 필요) | 엘리자베스 던 PopTech 강연 사진 |
+
 ## Pixabay 영상 (21개)
 
 | 파일 | 출처 페이지 | 작가 | 라이선스 | 메모 |
