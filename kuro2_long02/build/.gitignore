@@ -18,3 +18,5 @@ ep/vo/vo_fx.wav
 ep/mix/mix.wav
 enc.log
 post.log
+finish_make.log
+finish_done.flag
