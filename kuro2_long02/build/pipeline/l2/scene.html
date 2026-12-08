@@ -361,6 +361,18 @@ const brainTex=ctex(1200,800,(g,w,h,k1=0,k2=0,k3=0)=>{g.fillStyle='#0d1014';g.fi
 const brainScr=new THREE.Mesh(new THREE.PlaneGeometry(3.6,2.4),new THREE.MeshBasicMaterial({map:brainTex,toneMapped:false}));brainScr.position.set(-2.6,2.5,-4.07);GM.add(brainScr);
 box(3.8,2.6,.08,M(0x222428,.4),[-2.6,2.5,-4.13],GM);
 
+/* 30 supporters for the MRI study (15 Bush / 15 Kerry) */
+const sup=[];for(let i=0;i<30;i++){const k=FIGP(GM,i+3,'stand',.82);const row=i%2;k.team=row;k.position.set(1.2+Math.floor(i/2)*.36,0,row?3.6:2.4);k.rotation.y=-Math.PI/2;k.visible=false;sup.push(k)}
+/* ---------- BR. real brain model (CC0, Science Museum Group via Sketchfab) (x=-300) ---------- */
+const GBR=grp(-300);
+{ const fl=new THREE.Mesh(new THREE.PlaneGeometry(200,200),M(0x0c0d10,.9));fl.rotation.x=-Math.PI/2;GBR.add(fl)}
+const mBrain=await LX('brain');const brain=mBrain.scene;
+{ const b=new THREE.Box3().setFromObject(brain),c=b.getCenter(new THREE.Vector3()),z=b.getSize(new THREE.Vector3());const k=1.8/Math.max(z.x,z.y,z.z);
+  brain.position.copy(c).multiplyScalar(-k);brain.scale.setScalar(k);brain.position.y+=1.6;brain.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});GBR.add(brain)}
+const glowTex=ctex(256,256,(g,w,h)=>{const gr=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+const glow=(col,pos,s)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:col,transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));m.position.set(...pos);m.scale.setScalar(s);m.renderOrder=10;GBR.add(m);return m};
+const BPFC=[.235*1.8,1.6+.25*1.8,.25],BREW=[.03*1.8,1.6+.08*1.8,.25];
+const gPFC=glow(0x7fb2ff,BPFC,.7),gREW=glow(0xffc23a,BREW,.9);
 /* ---------- E. elephant and rider (x=780) ---------- */
 const GE=grp(780);
 { const fl=new THREE.Mesh(new THREE.PlaneGeometry(300,300),M(0xe4ddd0,.95));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;GE.add(fl)}
@@ -437,7 +449,7 @@ const proj=(cam,g,p)=>{const v=new THREE.Vector3(g.position.x+p[0],p[1],g.positi
 function camRaw(cam,g,pos,look,fov){cam.fov=fov;cam.position.set(g.position.x+pos[0],pos[1],g.position.z+pos[2]);cam.lookAt(g.position.x+look[0],look[1],g.position.z+look[2]);cam.updateProjectionMatrix();cam.updateMatrixWorld(true)}
 
 /* ======================= long02 shots ======================= */
-const ALL=[GT,GB,GS,GK,GW,GL,GM,GE,GR];
+const ALL=[GT,GB,GS,GK,GW,GL,GM,GE,GR,GBR];
 const show=(...gs)=>ALL.forEach(g=>g.visible=gs.includes(g));
 const roll=(cam,deg)=>{cam.rotateZ(deg*Math.PI/180)};
 const W2=W/2;
@@ -506,16 +518,16 @@ function WC(t,t0,lines,bg='#0b0c0f',fg='#f2f2f0'){wordCard(bg,fg,lines.map(([txt
 /* ---------- shot list: [lineId, shot] (title cards inserted automatically) ---------- */
 const PLAN=[['p001','K1'],['p002','K2'],['p003','K3'],['p004','CITY'],['p005','T6'],['p006','T3'],['p007','T2'],['p008','Q'],
  ['p009','BAR1'],['p013','BAR2'],['p017','TV1'],['p018','BAR3'],['p022','ROOM2'],['p023','ROOM3'],
- ['p024','W1'],['p027','W2'],['p029','W3'],['p030','WC30'],['p031','L1'],['p033','L2'],['p034','L3'],['p035','L4'],['p036','L5'],['p037','L6'],['p038','PM'],['p040','SC1'],['p043','L7'],['p044','WC44'],['p045','T45'],
- ['p049','M1'],['p051','M2'],['p055','M3'],['p060','M4'],
- ['p063','KH1'],['p067','KH2'],['p071','KH3'],['p073','WC73'],
+ ['p024','W1'],['p027','W2'],['p029','W3'],['p030','WC30'],['p031','L1'],['a01','L2'],['a02','L3'],['a03','L4'],['p036','L5'],['a04','L6'],['a05','PM'],['a08','SC1'],['a13','SC1'],['p043','L7'],['p044','WC44'],['p045','T45'],
+ ['p048','M1'],['b01','M2'],['b02','M3'],['b04','M4'],['b06','BR1'],['p060','MLIM'],
+ ['p062','KH1'],['c03','KH2'],['c06','KH4'],['c07','KH5'],['c10','KH6'],['p073','WC73'],
  ['p074','E1'],['p076','E2'],['p078','E3'],['p080','E4'],['p083','E5'],
  ['p084','R1'],['p085','MC1'],['p091','MC2'],['p092','WC92'],['p093','SIL'],['p097','WC97'],['p098','ROOM98'],
  ['p099','PH1'],['p101','SN1'],['p106','BAR5'],['p110','PH2'],['p113','CITY2'],
- ['p115','G1'],['p119','G2'],['p122','G2b'],['p125','G3'],['p127','G4'],['p130','WC130'],['p131','G5'],['p133','G6'],['p134','G7'],['p135','G8'],
+ ['p114','G1'],['p119','G2'],['p122','G2b'],['p125','G3'],['p127','G4'],['p130','WC130'],['p131','G5'],['p133','G6'],['p134','G7'],['p135','G8'],
  ['p139','X1'],['p147','X2'],['p149','WC149'],
  ['p150','K4'],['p151','CITY3'],['p152','G9'],['p153','K6']];
-const SH=[];for(const [id,sh] of PLAN){if(CHT[id])SH.push([SG[id]-1.75,'TT',id]);SH.push([SG[id]-.08,sh,id])}SH[0][0]=0;
+const SH=[];for(const [id,sh] of PLAN)SH.push([SG[id]-.08,sh,id]);SH[0][0]=0;
 const shotAt=t=>SH.filter(s=>s[0]<=t).pop();
 const NOSUB=new Set(['Q','TT','WC30','WC44','WC73','WC92','WC97','WC130','WC149']);
 
@@ -586,30 +598,48 @@ WC30(t,s0){S.visible=false;WC(t,SG.p030,[['그가 평생 물은 것',46,380,0,'#
 L1(t,s0){show(GL);env('studio',.5,0x1b1d22);sunAt(GL,[5,9,6],1.6,0xfff3e2);boardTex.draw('1967','브리스톨 대학교');boys.forEach(b=>{b.ring.scale.setScalar(.001)});numTags.forEach(n=>n.visible=false);
   const f=CMV(GL,s0,6.4,[5.6,3,6.4],[3.6,2.6,5.2],[0,1.5,-2],[0,1.7,-3],36);shoot(camA,f,.0006);flash(t,s0,'crt');return TOPL('1967 · 영국 브리스톨','사회심리학 교수 헨리 타지펠',c01((t-s0-.3)/.3))},
 L2(t,s0){show(GL);env('studio',.5,0x1b1d22);sunAt(GL,[5,9,6],1.6,0xfff3e2);boardTex.draw('1971','14~15세 소년들');boys.forEach(b=>b.ring.scale.setScalar(.001));numTags.forEach(n=>n.visible=false);
-  const f=CMV(GL,s0,5.8,[-5.5,1.8,5],[-3.5,1.6,4],[0,1.1,0],[0,1.2,-1],36);shoot(camA,f,.0006);return TOPL('1971 · 최소 집단 실험','14~15세 소년들 · 추상화 감상',A_(t,'1971년','p033'))},
-L3(t,s0){show(GL);env('studio',.5,0x1b1d22);sunAt(GL,[5,9,6],1.6,0xfff3e2);boardTex.draw('1971','14~15세 소년들');
-  const u=ease(c01((t-s0)/3));const f=CMV(GL,s0,3,[-3.6,2.2,.6],[3.6,2.2,.6],[-3.9,2.4,-4.8],[3.9,2.4,-4.8],34);shoot(camA,f,.0012);
-  return TOPL(u<.5?'파울 클레':'바실리 칸딘스키',u<.5?'Paul Klee · 화풍 예시 이미지':'Wassily Kandinsky · 화풍 예시 이미지',c01(1-Math.abs(u-.5)*0+1)*c01((t-s0-.2)/.3))},
-L4(t,s0){show(GL);env('studio',.5,0x1b1d22);sunAt(GL,[5,9,6],1.6,0xfff3e2);boardTex.draw('클레 vs 칸딘스키','어느 그림이 더 좋은가');numTags.forEach(n=>n.visible=false);
-  const t0=WT('p035','두');boys.forEach((b,i)=>ringOn(b,TEAMB[i]?MAG:TEAL,(t-t0-i*.08)/.3));const f=CMV(GL,s0,3.6,[0,3.4,7],[0,3.8,6.4],[0,.8,.8],[0,.8,.8],36);shoot(camA,f,.0005);
-  const [a,b]=[proj(camA,GL,[-3.9,3.4,-4.8]),proj(camA,GL,[3.9,3.4,-4.8])];return lab2(a[0],a[1],'클레 팀','',c01((t-t0)/.3))+lab2(b[0],b[1],'칸딘스키 팀','',c01((t-t0-.2)/.3))},
+  const f=CMV(GL,s0,SG.a02-s0,[-5.5,1.8,5],[-3.5,1.6,4],[0,1.1,0],[0,1.2,-1],36);shoot(camA,f,.0006);return TOPL('1971 · 최소 집단 실험','14~15세 소년들',A_(t,'1971년,','a01'))},
+L3(t,s0){show(GL);env('studio',.5,0x1b1d22);sunAt(GL,[5,9,6],1.6,0xfff3e2);boardTex.draw('1971','');boys.forEach(b=>b.ring.scale.setScalar(.001));numTags.forEach(n=>n.visible=false);
+  const d=SG.a03-s0,u=ease(c01((t-s0)/d));const f=CMV(GL,s0,d,[-3.6,2.2,.6],[3.6,2.2,.6],[-3.9,2.4,-4.8],[3.9,2.4,-4.8],34);shoot(camA,f,.0012);
+  if(t<SG.p034)return TOPL('추상화 여러 점','어느 화가의 그림이 더 마음에 드는가',c01((t-s0-.2)/.3));
+  return TOPL(u<.5?'파울 클레':'바실리 칸딘스키',u<.5?'Paul Klee · 화풍 예시 이미지':'Wassily Kandinsky · 화풍 예시 이미지',A_(t,'화가는','p034'))},
+L4(t,s0){show(GL);env('studio',.5,0x1b1d22);sunAt(GL,[5,9,6],1.6,0xfff3e2);boardTex.draw('두 팀','');numTags.forEach(n=>n.visible=false);
+  const t0=WT('a03','클레');boys.forEach((b,i)=>ringOn(b,TEAMB[i]?MAG:TEAL,(t-t0-i*.08)/.3));const f=CMV(GL,s0,SG.p036-s0,[0,3.4,7],[0,3.8,6.4],[0,.8,.8],[0,.8,.8],36);shoot(camA,f,.0005);
+  const [a,b]=[proj(camA,GL,[-3.9,3.4,-4.8]),proj(camA,GL,[3.9,3.4,-4.8])];return lab2(a[0],a[1],'클레 팀','',c01((t-t0)/.3))+lab2(b[0],b[1],'칸딘스키 팀','',A_(t,'칸딘스키','a03'))},
 L5(t,s0){show(GL);env('studio',.5,0x1b1d22);sunAt(GL,[5,9,6],1.6,0xfff3e2);boardTex.draw('무작위','RANDOM');numTags.forEach(n=>n.visible=false);
   const r=rnd0(Math.floor(t*8));boys.forEach((b,i)=>ringOn(b,(t<SG.p036+.6?r()>.5:TEAMB[i])?MAG:TEAL,1));const f=CMV(GL,s0,2,[0,1.9,6],[0,1.9,5.6],[0,1.6,-4],[0,1.8,-4.6],34);shoot(camA,f,.0008);flash(t,s0,'whip');
-  return TOPL('사실은 무작위','',A_(t,'무작위였습니다.','p036'))},
-L6(t,s0){show(GL);env('studio',.5,0x1b1d22);sunAt(GL,[5,9,6],1.6,0xfff3e2);boardTex.draw('무작위','RANDOM');boys.forEach((b,i)=>ringOn(b,TEAMB[i]?MAG:TEAL,1));
-  const t0=WT('p037','번호만');numTags.forEach((n,i)=>n.visible=t>t0+i*.06);const f=CMV(GL,s0,3.6,[2.5,1.5,-2.2],[1,1.4,-2.4],[-1,1.2,1],[-1.5,1.2,1.2],34);shoot(camA,f,.0009);
-  return TOPL(t<t0?'누가 같은 팀인지 모른다':'이름 대신 번호','',t<t0?c01((t-s0-.2)/.3):c01((t-t0)/.3))},
-PM(t,s0){show(GL);env('studio',.3,0x111214);sunAt(GL,[5,9,6],.9,0xfff3e2);boys.forEach((b,i)=>ringOn(b,TEAMB[i]?MAG:TEAL,1));numTags.forEach(n=>n.visible=true);
-  const f=CMV(GL,s0,8,[0,4,8],[1,4.2,7.4],[0,.9,0],[0,.9,0],36);shoot(camA,f,.004);
-  const k=c01((t-s0-.2)/.35);paperCard(W2,470,1240,440,-.012,k,(g,w,h)=>{g.textAlign='left';g.fillStyle='#888';kfont(g,600,24);g.fillText('점수 배분표 (예시)',-w/2+40,-h/2+56);
-    const A=[7,8,9,10,11,12,13,14,15,16,17,18,19],B=[1,3,5,7,9,11,13,15,17,19,21,23,25];kfont(g,700,30);g.fillStyle='#555';g.fillText('같은 팀 41번',-w/2+40,-h/2+150);g.fillText('다른 팀 55번',-w/2+40,-h/2+230);
-    g.textAlign='center';A.forEach((v,i)=>{g.fillStyle='#1d1d1d';kfont(g,800,40);g.fillText(v,-w/2+300+i*70,-h/2+150);g.fillText(B[i],-w/2+300+i*70,-h/2+230)});
-    g.textAlign='left';const k2=A_(t,'돈으로','p038');g.globalAlpha=k2;g.fillStyle='#1f5fd6';kfont(g,900,40);g.fillText('→ 나중에 진짜 돈으로',-w/2+40,-h/2+330);g.globalAlpha=A_(t,'자기','p039');g.fillStyle='#d23a3a';g.fillText('자기 자신에겐 줄 수 없음',-w/2+620,-h/2+330);g.globalAlpha=1});return ''},
-SC1(t,s0){show(GS);env('studio',.15,0x0a0b0d);sunAt(GS,[2,10,4],.6,0xffffff);const k=ease(c01((t-WT('p040','자기')+.2)/1.2));setScale(-.16*k);
-  const f=CMV(GS,s0,12,[0,2.4,6],[-1.5,2,5],[0,1.3,0],[0,1.2,0],36);shoot(camA,f,.0006);flash(t,s0,'crt');
-  const [a,b]=[proj(camA,GS,[-1.25,.9,0]),proj(camA,GS,[1.25,.9,0])];let h=lab2(a[0],a[1]+140,'우리 팀','',c01((t-s0-.3)/.3)).replace('#fff',TEALH)+lab2(b[0],b[1]+140,'저쪽 팀','',c01((t-s0-.3)/.3)).replace('#fff',MAGH);
-  note(1480,420,600,A_(t,'게다가','p041'),'선택지',[['A  우리 19 · 저쪽 25',46,800],['B  우리 7 · 저쪽 1',46,800],['→ 자주 B를 골랐다',34,700,'#666']],.025,[1,A_(t,'벌리는','p041',.5)]);
-  if(t>SG.p042)h+=TOPL('많이보다, 저쪽보다','',A_(t,'저쪽보다','p042'));return h},
+  return TOPL('사실은 무작위','그림 취향과 상관없음',A_(t,'무작위였습니다.','p036'))},
+L6(t,s0){show(GL);env('studio',.5,0x1b1d22);sunAt(GL,[5,9,6],1.6,0xfff3e2);boardTex.draw('무작위','RANDOM');boys.forEach((b,i)=>ringOn(b,TEAMB[i]?MAG:TEAL,1));numTags.forEach(n=>n.visible=false);
+  const f=CMV(GL,s0,SG.a05-s0,[2.5,1.5,-2.2],[1,1.4,-2.4],[-1,1.2,1],[-1.5,1.2,1.2],34);shoot(camA,f,.0009);
+  return TOPL('각자 따로 앉아서','누가 같은 팀인지 모른다',c01((t-s0-.2)/.3))},
+PM(t,s0){show(GL);env('studio',.3,0x111214);sunAt(GL,[5,9,6],.9,0xfff3e2);boys.forEach((b,i)=>ringOn(b,TEAMB[i]?MAG:TEAL,1));numTags.forEach(n=>n.visible=t>WT('a06','번호만'));
+  const f=CMV(GL,s0,SG.a08-s0,[0,4,8],[1,4.2,7.4],[0,.9,0],[0,.9,0],36);shoot(camA,f,.004);
+  const k=A_(t,'종이','a05',.35);paperCard(W2,500,1180,620,-.012,k,(g,w,h)=>{const L=-w/2+60,T=-h/2;g.textAlign='left';g.fillStyle='#888';kfont(g,600,26);g.fillText('상금 배분 종이',L,T+60);
+    g.fillStyle='#1d1d1d';kfont(g,900,52);g.fillText('두 아이가 받을 상금을 정하세요',L,T+140);
+    const r1=A_(t,'그','a06'),r2=A_(t,'우리','a06'),r3=A_(t,'저쪽','a06');
+    g.globalAlpha=r1;kfont(g,800,46);g.fillStyle='#1d1d1d';g.fillText('41번',L,T+250);g.fillText('56번',L,T+340);
+    g.globalAlpha=r2;g.fillStyle=TEALH;kfont(g,900,46);g.fillText('우리 팀',L+180,T+250);g.globalAlpha=r3;g.fillStyle=MAGH;g.fillText('저쪽 팀',L+180,T+340);
+    g.globalAlpha=r1;g.fillStyle='#999';kfont(g,600,30);g.fillText('(이름 없음 · 번호만)',L+420,T+250);
+    g.globalAlpha=A_(t,'실제','a07');g.fillStyle='#1f5fd6';kfont(g,900,42);g.fillText('점수 = 실험 끝나면 실제 돈',L,T+450);
+    g.globalAlpha=A_(t,'자기','p039');g.fillStyle='#d23a3a';kfont(g,900,42);g.fillText('자기 자신에겐 줄 수 없음',L,T+530);g.globalAlpha=1});
+  return ''},
+SC1(t,s0,id){show(GS);env('studio',.15,0x0a0b0d);sunAt(GS,[2,10,4],.6,0xffffff);const k=ease(c01((t-WT('a14','B')+.1)/1.2));setScale(-.16*k);
+  const f=id==='a08'?CMV(GS,s0,SG.a13-s0,[0,2.4,6.5],[-.8,2.2,5.6],[0,1.3,0],[0,1.25,0],36):CMV(GS,s0,SG.p043-s0,[-.8,2.2,5.6],[-1.6,2,5],[0,1.25,0],[0,1.2,0],36);shoot(camA,f,.003);
+  if(id==='a08')flash(t,s0,'crt');
+  const opt=(x,lab,a,b,ka,kb,ra,kc)=>{paperCard(x,500,560,620,lab==='A'?-.02:.02,c01((t-SG.a08-.1)/.35),(g,w,h)=>{const T=-h/2,base=T+500,sc=13;
+    g.textAlign='left';g.fillStyle='#1d1d1d';kfont(g,900,80);g.fillText(lab,-w/2+40,T+100);
+    [[a,ka,TEALH,'우리 팀',-110],[b,kb,MAGH,'저쪽',110]].forEach(([v,kk,col,nm,x0])=>{const hh=v*sc*ease(c01(kk));g.fillStyle=col;g.fillRect(x0-60,base-hh,120,hh);
+      g.textAlign='center';g.globalAlpha=c01(kk*2);g.fillStyle='#1d1d1d';kfont(g,900,60);g.fillText(v+'점',x0,base-hh-20);g.globalAlpha=1;g.fillStyle='#555';kfont(g,800,34);g.fillText(nm,x0,base+50)});
+    g.fillStyle='#ccc';g.fillRect(-w/2+40,base,w-80,4);
+    if(ra>0){g.strokeStyle='#2f7bff';g.lineWidth=7;g.beginPath();g.ellipse(-110,base-a*sc/2-30,95,a*sc/2+70,0,.3,.3+ra*Math.PI*2.05);g.stroke()}
+    if(kc>0){g.strokeStyle='#2f7bff';g.lineWidth=9;g.beginPath();g.ellipse(0,0,w/2+10,h/2+12,0,.3,.3+kc*Math.PI*2.05);g.stroke()}})};
+  opt(W2-400,'A',19,25,A_(t,'19점,','a09',.5),A_(t,'25점.','a09',.5),A_(t,'19점을','a11',.5),0);
+  opt(W2+400,'B',7,1,A_(t,'7점,','a10',.5),A_(t,'1점.','a10',.5),A_(t,'7점밖에','a12',.5),A_(t,'B','a14',.6));
+  let h='';
+  if(t>WT('a12','대신')&&t<SG.a13)h=TOPL('대신 저쪽보다는 많다','7점 > 1점',A_(t,'대신','a12'));
+  if(t>SG.a13&&t<SG.a14)h=TOPL('우리 팀만 생각하면 → A','',A_(t,'당연히','a13'));
+  if(t>SG.a14)h=TOPL(t<SG.a15?'그런데 B를 더 자주 골랐다':'많이 받기보다, 저쪽을 이기기','',t<SG.a15?A_(t,'B','a14'):A_(t,'이기는','a15'));
+  return h},
 L7(t,s0){show(GL);env('studio',.5,0x1b1d22);sunAt(GL,[5,9,6],1.6,0xfff3e2);boardTex.draw('1971','');boys.forEach((b,i)=>ringOn(b,TEAMB[i]?MAG:TEAL,1));numTags.forEach(n=>n.visible=false);
   const f=CMV(GL,s0,3,[6,5,7],[5,5.6,6],[0,.6,0],[0,.6,0],36);shoot(camA,f,.0004);let h='';
   [['다툰 적','다툰'],['이해관계','이해관계도,'],['역사','역사도']].forEach(([x,w],i)=>{const a=A_(t,w,'p043');h+=lab2(560+i*400,220,x+' ✕','',a)});return h},
@@ -619,28 +649,57 @@ T45(t,s0){setupB(GB4);DK=true;ten.forEach((p,i)=>tenRing(i,i%2?MAG:TEAL,(t-s0-i*
   note(W2,260,780,A_(t,'1979년,','p045')*c01((SG.p047-t)/.3),'Tajfel & Turner · 1979',[['사회 정체성 이론',70,900],['“집단에서 자존감을 얻는다”',38,700,'#555']],-.015,[0,A_(t,'사회','p046',.5)]);
   return TOPL('우리 편이 이기면 내가 이긴 것','',A_(t,'우리','p047'))},
 /* ---- ch3 ---- */
-M1(t,s0){show(GM);env('studio',.55,0xdfe3e6);sunAt(GM,[3,9,6],1.4,0xf4f8ff);DK=true;brainTex.draw(0,0,0);
-  const f=CMV(GM,s0,9.5,[5.5,2.4,6.5],[3.5,2,4.8],[0,1,0],[0,.9,0],36);shoot(camA,f,.0005);flash(t,s0,'crt');
+M1(t,s0){show(GM);brainScr.visible=true;env('studio',.55,0xdfe3e6);sunAt(GM,[3,9,6],1.4,0xf4f8ff);DK=true;brainTex.draw(0,0,0);patient.visible=false;
+  sup.forEach((p,i)=>{p.visible=true;ringOn(p,p.team?TEAL:MAG,A_(t,p.team?'케리를':'부시를','p050')-.0)});
+  const f=CMV(GM,s0,SG.b01-s0,[7.5,2.6,9],[5.2,2.1,7],[2.5,.9,2.6],[1.5,1,1.6],36);shoot(camA,f,.0005);flash(t,s0,'crt');
+  if(t<SG.p049)return '';
   if(t<SG.p050)return TOPL('2004 · 미국 대선 직전','드루 웨스턴 (에머리대) · 열성 지지자 30명 · MRI',A_(t,'2004년','p049'));
-  return lab2(560,220,'부시 지지','공화당원',A_(t,'부시를','p050')).replace('#fff',MAGH)+lab2(1360,220,'케리 지지','민주당원',A_(t,'케리를','p050')).replace('#fff',TEALH)},
-M2(t,s0){show(GM);env('studio',.4,0x1c1f24);sunAt(GM,[3,9,6],1,0xf4f8ff);brainTex.draw(0,0,0);const f=CMV(GM,s0,15,[1.2,1.6,2.6],[.2,1.5,2.4],[0,1,0],[-.5,1,0],34);shoot(camA,f,.004);
-  const rows=[['상대 후보의 모순','바로 알아챔',A_(t,'상대','p052')],['자기 후보의 모순','“별문제 아님”',A_(t,'자기','p053')],['톰 행크스 (중립)','두 집단 같은 반응',A_(t,'톰','p054')]];
-  paperCard(W2,460,1000,440,-.015,c01((t-s0-.1)/.3),(g,w,h)=>{g.textAlign='left';g.fillStyle='#888';kfont(g,600,24);g.fillText('말과 행동이 어긋나는 장면을 보여줬을 때',-w/2+40,-h/2+56);
-    rows.forEach(([a,b,k],i)=>{g.globalAlpha=Math.max(.15,k);g.fillStyle='#1d1d1d';kfont(g,800,46);g.fillText(a,-w/2+40,-h/2+150+i*110);g.fillStyle=i===1?'#d23a3a':'#1f5fd6';kfont(g,900,46);g.fillText(b,-w/2+520,-h/2+150+i*110)});g.globalAlpha=1;
-    const kr=A_(t,'양쪽','p053',.5);if(kr>0){g.strokeStyle='#2f7bff';g.lineWidth=6;g.beginPath();g.ellipse(-w/2+520+150,-h/2+150+110-16,190,44,.03,.3,.3+kr*Math.PI*2.05);g.stroke()}});return ''},
-M3(t,s0){show(GM);env('studio',.25,0x0d0f12);sunAt(GM,[3,9,6],.5,0xf4f8ff);const k2=A_(t,'거의','p056',.5),k3=A_(t,'보상을','p057',.6);brainTex.draw(k3*.0+0,k2,k3);
-  const f=CMV(GM,s0,15,[-2.2,2.5,1.6],[-2.4,2.5,1.1],[-2.6,2.5,-4.07],[-2.6,2.5,-4.07],34);shoot(camA,f,.0004);
-  if(t>SG.p058)return TOPL('“의식적 추론 회로는 거의 쓰이지 않았다”','드루 웨스턴',A_(t,'웨스턴은,','p058'))+(t>SG.p059?lab2(W2,1000-180,'내 편 지키기 = 보상','',A_(t,'보상이었던','p059')):'');
-  return TOPL('뇌 사진에는','',c01((t-s0-.2)/.3))},
-M4(t,s0){show(GM);env('studio',.55,0xdfe3e6);sunAt(GM,[3,9,6],1.4,0xf4f8ff);DK=true;brainTex.draw(0,0,0);const f=CMV(GM,s0,8,[-4,4,7],[-5,5,8.5],[0,1,0],[0,1,0],36);shoot(camA,f,.0004);
+  return lab2(620,220,'부시 지지 15명','공화당원',A_(t,'부시를','p050')).replace('#fff',MAGH)+lab2(1300,220,'케리 지지 15명','민주당원',A_(t,'케리를','p050')).replace('#fff',TEALH)},
+M2(t,s0){show(GM);brainScr.visible=false;env('studio',.45,0x1c1f24);DK=true;sunAt(GM,[3,9,6],1.1,0xf4f8ff);brainTex.draw(0,0,0);patient.visible=true;sup.forEach(p=>p.visible=false);
+  const f=CMV(GM,s0,SG.b02-s0,[3.4,2.2,4.2],[2.2,1.8,3],[0,1,0],[-.4,1,0],34);shoot(camA,f,.002);
+  return TOPL('왜 MRI에 눕혔나','판단하는 동안 뇌의 어느 부분이 일하는지 보려고',c01((t-s0-.2)/.3))},
+M3(t,s0){show(GM);brainScr.visible=false;env('studio',.3,0x111316);DK=true;sunAt(GM,[3,9,6],.7,0xf4f8ff);brainTex.draw(0,0,0);patient.visible=true;sup.forEach(p=>p.visible=false);
+  const f=CMV(GM,s0,SG.b04-s0,[1.6,1.5,1.9],[1.1,1.45,1.6],[-.2,1.1,0],[-.4,1.1,0],32);shoot(camA,f,.004);
+  const k=c01((t-s0-.1)/.3);if(k>0){ov.save();ov.globalAlpha=k;ov.fillStyle='rgba(8,10,14,.94)';ov.strokeStyle='#5a6472';ov.lineWidth=6;const x=W2-560,y=250,w=1120,h=520;
+    ov.beginPath();ov.roundRect(x,y,w,h,26);ov.fill();ov.stroke();ov.textAlign='left';ov.textBaseline='alphabetic';
+    ov.fillStyle='#8a94a3';kfont(ov,600,28);ov.fillText('MRI 기계 안 화면 · 후보 발언',x+50,y+66);
+    const a1=A_(t,'예전에','b03'),a2=A_(t,'나중에','b03'),a3=A_(t,'말','b03',.4)*(t>WT('b03','쉽게')?1:0);
+    ov.globalAlpha=k*Math.max(.25,a1);ov.fillStyle='#e8ecf2';kfont(ov,700,40);ov.fillText('예전에 한 말',x+50,y+180);kfont(ov,900,60);ov.fillText('“A를 하겠습니다”',x+380,y+186);
+    ov.globalAlpha=k*Math.max(.25,a2);ov.fillStyle='#e8ecf2';kfont(ov,700,40);ov.fillText('나중에 한 행동',x+50,y+310);ov.fillStyle='#ff6a5a';kfont(ov,900,60);ov.fillText('A에 반대',x+380,y+316);
+    const kr=A_(t,'바꾸기입니다.','b03',.5);ov.globalAlpha=k;if(kr>0){ov.fillStyle='#ffd24a';kfont(ov,900,64);ov.textAlign='center';ov.fillText('= 말 바꾸기',x+w/2,y+450)}
+    ov.restore()}
+  return ''},
+M4(t,s0){show(GM);brainScr.visible=false;env('studio',.4,0x1c1f24);DK=true;sunAt(GM,[3,9,6],1,0xf4f8ff);brainTex.draw(0,0,0);patient.visible=true;sup.forEach(p=>p.visible=false);const f=CMV(GM,s0,SG.b06-s0,[1.2,1.6,2.6],[.2,1.5,2.4],[0,1,0],[-.5,1,0],34);shoot(camA,f,.004);
+  const rows=[['상대 후보가 말을 바꾸면','“모순이네”',A_(t,'상대','b04'),'#1f5fd6'],['자기 후보가 똑같이 바꾸면','“별문제 아냐”',A_(t,'자기','b05'),'#d23a3a']];
+  paperCard(W2,440,1180,400,-.015,c01((t-s0-.1)/.3),(g,w,h)=>{g.textAlign='left';g.fillStyle='#888';kfont(g,600,26);g.fillText('같은 말 바꾸기를 봤을 때',-w/2+50,-h/2+60);
+    rows.forEach(([a,b,k,c],i)=>{g.globalAlpha=Math.max(.12,k);g.fillStyle='#1d1d1d';kfont(g,800,48);g.fillText(a,-w/2+50,-h/2+170+i*130);g.fillStyle=c;kfont(g,900,56);g.fillText(b,-w/2+700,-h/2+172+i*130)});g.globalAlpha=1;
+    const kr=A_(t,'양쪽','b05',.5);if(kr>0){g.strokeStyle='#2f7bff';g.lineWidth=7;g.beginPath();g.ellipse(-w/2+700+170,-h/2+172+130-18,210,52,.03,.3,.3+kr*Math.PI*2.05);g.stroke()}});
+  return t>WT('b05','양쪽')?TOPL('양쪽 모두','',A_(t,'양쪽','b05')):''},
+BR1(t,s0){show(GBR);env('night',.1,0x07080b);sunAt(GBR,[2,6,5],.42,0xf4f0ea);S.fog=null;
+  const d=SG.p060-s0;const f=CMV(GBR,s0,d,[.7,1.75,4.3],[-.5,1.7,4.0],[0,1.55,0],[0,1.55,0],32);shoot(camA,f,.0003);flash(t,s0,'crt');
+  const kq=A_(t,'조용했습니다.','b06',.6),kr=A_(t,'켜지는','b07',.5);
+  gPFC.material.opacity=.5*(1-.8*kq)*A_(t,'차분히','b06');gPFC.scale.setScalar(.32);
+  gREW.material.opacity=.8*kr*(.85+.15*Math.sin(t*6));gREW.scale.setScalar(.12+.26*ease(kr));
+  const [px,py]=proj(camA,GBR,BPFC),[rx,ry]=proj(camA,GBR,BREW);let h='';
+  if(t>SG.b06)h+=lab2(Math.min(px+330,1640),Math.max(py-60,330),'차분히 따지는 부분',kq>.5?'거의 조용':'추론 · 전전두엽',A_(t,'차분히','b06'));
+  if(t>WT('b07','켜지는'))h+=lab2(Math.max(rx-380,300),ry+150,'기분 좋을 때 켜지는 부분','보상 영역',kr).replace('#fff','#ffc23a');
+  if(t>SG.p059)h+=TOPL('내 편 지키기 = 보상','',A_(t,'보상이었던','p059'));
+  return h},
+MLIM(t,s0){show(GM);brainScr.visible=true;env('studio',.55,0xdfe3e6);sunAt(GM,[3,9,6],1.4,0xf4f8ff);DK=true;brainTex.draw(0,0,0);patient.visible=true;sup.forEach(p=>p.visible=false);const f=CMV(GM,s0,8,[-4,4,7],[-5,5,8.5],[0,1,0],[0,1,0],36);shoot(camA,f,.0004);
   note(1400,330,620,A_(t,'다만','p060'),'한계',[['참가자 전원 남성',52,900],['서른 명',52,900],['→ 조심해서 읽어야',38,700,'#d23a3a']],.02);return ''},
 /* ---- ch4 ---- */
-KH1(t,s0){setupB(GB4);DK=true;const f=CMV(GB4,s0,16,[-3,1.4,5],[3,1.5,5],[0,1,0],[0,1,0],36);shoot(camA,f,.006);flash(t,s0,'crt');return tableCard(t,'새 피부 크림',['증상 나아짐','증상 악화'],0)+TOPL('댄 카한 · 예일대 · 2013','미국인 약 1천 명',c01((t-s0-.2)/.3)*c01((SG.p064-t)/.3))},
-KH2(t,s0){setupB(GB4);DK=true;ten.forEach((p,i)=>tenRing(i,i%2?MAG:TEAL,A_(t,'정치','p069')));const f=CMV(GB4,s0,15,[3,1.5,5],[-2,1.6,5.2],[0,1,0],[0,1,0],36);shoot(camA,f,.006);
-  const sw=A_(t,'이름표만','p067',.6);let h=tableCard(t,sw<.5?'새 피부 크림':'총기 규제',sw<.5?['증상 나아짐','증상 악화']:['범죄 감소','범죄 증가'],sw);
-  if(t>SG.p069)h+=TOPL('성향과 안 맞으면 자주 틀렸다','숫자에 밝은 사람도',A_(t,'자주','p069'));if(t>SG.p070)h=TOPL('숫자에 밝을수록 더 크게 갈렸다','진보 vs 보수',A_(t,'오히려','p070'));return h},
-KH3(t,s0){setupB(GB4);DK=true;const f=CMV(GB4,s0,8,[0,2.2,8],[0,2.6,9],[0,1,0],[0,1,0],36);shoot(camA,f,.003);
-  note(W2,420,820,A_(t,'다만','p071'),'단서',[['이후 재현 실험: 결과 엇갈림',50,900],['그래도 — 정치적 동기는 판단을 흔든다',40,700,'#555']],-.015,[1,A_(t,'후속','p072',.5)]);return ''},
+KH1(t,s0){setupB(GB4);DK=true;const f=CMV(GB4,s0,SG.c03-s0,[-3,1.4,5],[3,1.5,5],[0,1,0],[0,1,0],36);shoot(camA,f,.006);flash(t,s0,'crt');
+  if(t<SG.c01)return '';if(t<SG.c02)return TOPL('댄 카한 · 예일대 · 2013','미국인 약 1천 명에게 낸 문제',A_(t,'2013년,','c01'));
+  return TOPL('새 피부 크림, 효과가 있을까?','',A_(t,'새','c02'))},
+KH2(t,s0,id){setupB(GB4);DK=true;const f=CMV(GB4,s0,SG.c06-s0,[3,1.5,5],[-2,1.6,5.2],[0,1,0],[0,1,0],36);shoot(camA,f,.006);
+  return kahanCard(t,0)},
+KH4(t,s0){setupB(GB4);DK=true;ten.forEach((p,i)=>tenRing(i,TEAL,A_(t,'숫자에','c06')));const f=CMV(GB4,s0,SG.c07-s0,[0,2.2,8],[0,2.4,7.4],[0,1,0],[0,1,0],36);shoot(camA,f,.003);
+  return TOPL('숫자에 밝을수록 → 정답','이 함정을 잘 피했다',A_(t,'숫자에','c06'))},
+KH5(t,s0){setupB(GB4);DK=true;ten.forEach((p,i)=>tenRing(i,i%2?MAG:TEAL,A_(t,'그러자','c08')));const f=CMV(GB4,s0,SG.c10-s0,[3,1.5,5],[-2,1.6,5.2],[0,1,0],[0,1,0],36);shoot(camA,f,.006);flash(t,s0,'whip');
+  let h=kahanCard(t,A_(t,'이름만','c07',.6));
+  if(t>SG.c08)h=TOPL('자기 편에 불리하면 자주 틀렸다','숫자에 밝은 사람도',A_(t,'그러자','c08'));if(t>SG.c09)h=TOPL('숫자에 밝을수록 더 크게 갈렸다','진보 vs 보수',A_(t,'오히려','c09'));return h},
+KH6(t,s0){setupB(GB4);DK=true;const f=CMV(GB4,s0,8,[0,2.2,8],[0,2.6,9],[0,1,0],[0,1,0],36);shoot(camA,f,.003);
+  note(W2,420,820,A_(t,'이','c10'),'단서',[['재현 실험: 결과 엇갈림',50,900],['그래도 큰 흐름은 대체로 확인',40,700,'#555']],-.015,[1,A_(t,'큰','c10',.5)]);return ''},
 WC73(t,s0){S.visible=false;WC(t,SG.p073,[['똑똑함은',80,430,0,'#9aa0a8'],['내 편을 위한',110,560,WT('p073','내')-SG.p073],['더 좋은 변호사',110,690,WT('p073','변호사가')-SG.p073,'#e8b04a']]);return ''},
 /* ---- ch5 ---- */
 E1(t,s0){show(GE);env('studio',.6,0xe4ddd0);sunAt(GE,[4,10,6],2,0xfff1dc);DK=true;eleG.rotation.y=-.5;const f=CMV(GE,s0,6,[6,2.6,8],[4,2.4,6],[0,1.8,0],[0,1.9,0],36);shoot(camA,f,.0004);flash(t,s0,'crt');
@@ -752,25 +811,36 @@ TT(t,s0,id){S.visible=false;titleCard(t,id);return ''}
 };
 let DK=false;
 window.renderAt=async t=>{
-  ov.clearRect(0,0,W,H);DK=false;S.fog=null;S.visible=true;camA.clearViewOffset();ov.filter='none';CMV.t=t;
+  ov.clearRect(0,0,W,H);ov.textBaseline='alphabetic';ov.textAlign='start';ov.globalAlpha=1;DK=false;S.fog=null;S.visible=true;camA.clearViewOffset();ov.filter='none';CMV.t=t;
   const [s0,sh,id]=shotAt(t);let html=await SHOT[sh](t,s0,id)||'';
   if(!S.visible){R.setClearColor(0x0b0c0f);R.clear()}
   applyTR();const dark=DK;
   if(dark)html=html.replace(/color:#fff/g,'color:#222').replace(/background:#fff/g,'background:#222').replace(/#e0e0e0/g,'#666').replace(/rgba\(0,0,0,\.85\)/g,'rgba(255,255,255,.9)');
   labs.innerHTML=html;
   const ph=PH.filter(p=>p[0].s-.05<=t).pop();const lineEnd=ph?ph[ph.length-1].e:0;const nextStart=(PH[PH.indexOf(ph)+1]||[{s:999}])[0].s;
-  if(ph&&t<Math.min(nextStart,lineEnd+1.0)&&!NOSUB.has(sh)){sub.innerHTML=ph.map(w=>{const a=c01((t-w.s+.02)/.12);
-      return `<span style="opacity:${a};filter:blur(${(1-a)*6}px);color:${dark?'#1a1a1a':'#fff'};-webkit-text-stroke:${dark?'7px rgba(255,255,255,.92)':'7px rgba(0,0,0,.72)'};text-shadow:${dark?'0 0 14px rgba(255,255,255,.9)':'0 3px 12px rgba(0,0,0,.7)'}">${w.w}</span>`}).join('')}else sub.innerHTML='';
+  if(ph&&t<Math.min(nextStart,lineEnd+1.0)&&!NOSUB.has(sh)){const a=c01((t-ph[0].s+.07)/.12);sub.innerHTML=ph.map(w=>{
+      return `<span style="opacity:${a};color:${dark?'#1a1a1a':'#fff'};-webkit-text-stroke:${dark?'7px rgba(255,255,255,.92)':'7px rgba(0,0,0,.72)'};text-shadow:${dark?'0 0 14px rgba(255,255,255,.9)':'0 3px 12px rgba(0,0,0,.7)'}">${w.w}</span>`}).join('')}else sub.innerHTML='';
   logo.style.filter=dark?'invert(1)':'none';
   const e=c01((t-VEND-.6)/.4);endc.style.opacity=e;endc.style.background=`rgba(0,0,0,${.6*e})`;
 };
-// table card for Kahan (illustrative layout; numbers from the published design)
-function tableCard(t,ttl,cols,sw){const k=c01((t-SG.p063-.3)/.35);let out='';paperCard(W2,450,1060,470,-.012,k,(g,w,h)=>{g.textAlign='left';g.fillStyle='#888';kfont(g,600,24);g.fillText('표 하나 (실험 구조 재구성)',-w/2+40,-h/2+56);
-  const fl=Math.abs(Math.cos(sw*Math.PI));g.save();g.scale(1,Math.max(.05,fl));g.fillStyle='#1d1d1d';kfont(g,900,60);g.fillText(ttl,-w/2+40,-h/2+140);g.restore();
-  g.textAlign='center';kfont(g,700,32);g.fillStyle='#555';g.fillText(cols[0],-w/2+560,-h/2+220);g.fillText(cols[1],-w/2+860,-h/2+220);
-  const rows=[['했다',223,75],['안 했다',107,21]];rows.forEach(([n,a,b],i)=>{g.textAlign='left';kfont(g,800,40);g.fillStyle='#1d1d1d';g.fillText(n,-w/2+40,-h/2+300+i*90);g.textAlign='center';kfont(g,900,52);g.fillText(a,-w/2+560,-h/2+300+i*90);g.fillText(b,-w/2+860,-h/2+300+i*90)});
-  const kr=A_(t,'비율을','p065',.5);if(kr>0){g.strokeStyle='#2f7bff';g.lineWidth=6;g.beginPath();g.ellipse(-w/2+710,-h/2+285,260,110,.02,.3,.3+kr*Math.PI*2.05);g.stroke()}
-  g.textAlign='left';const kk=A_(t,'숫자에','p066');g.globalAlpha=kk*c01((SG.p067-t)/.3);g.fillStyle='#1f5fd6';kfont(g,800,30);g.fillText('숫자에 밝을수록 정답률 ↑',-w/2+40,h/2-30);g.globalAlpha=1});return out}
+// Kahan card: raw counts look like the cream works, ratios say it doesn't (numbers from Kahan et al. 2013 design)
+function kahanCard(t,sw){const k=c01((t-SG.c03-.1)/.35);const fl=Math.abs(Math.cos(sw*Math.PI)),gun=sw>=.5;
+  paperCard(W2,575,1300,520,-.01,k,(g,w,h)=>{const L=-w/2+50,T=-h/2,cx=[-150,170];g.textAlign='left';g.fillStyle='#888';kfont(g,600,24);g.fillText('문제 (실험 구조 재구성)',L,T+50);
+    g.save();g.scale(1,Math.max(.05,fl));g.fillStyle='#1d1d1d';kfont(g,900,54);g.fillText(gun?'총기 규제, 효과가 있을까?':'새 피부 크림, 효과가 있을까?',L,T+118);g.restore();
+    g.textAlign='center';kfont(g,800,34);g.fillStyle='#555';const nm=gun?['규제한 도시','안 한 도시']:['크림 쓴 사람','안 쓴 사람'];g.fillText(nm[0],cx[0],T+180);g.fillText(nm[1],cx[1],T+180);
+    g.textAlign='left';kfont(g,700,32);g.fillStyle='#777';g.fillText(gun?'범죄 줄어든 곳':'나아진 사람',L,T+265);
+    const a1=A_(t,'223명,','c03',.4),a2=A_(t,'107명이거든요.','c03',.4);g.textAlign='center';kfont(g,900,72);
+    g.globalAlpha=a1;g.fillStyle='#1d1d1d';g.fillText('223',cx[0],T+275);g.globalAlpha=a2;g.fillText('107',cx[1],T+275);g.globalAlpha=1;
+    const r1=A_(t,'네','c04',.4),r2=A_(t,'여섯','c04',.4);
+    const dots=(x,n,m,a,lab,pct)=>{if(a<=0)return;g.globalAlpha=a;for(let i=0;i<n;i++){g.fillStyle=i<m?TEALH:'#cfcfcf';g.beginPath();g.arc(x-(n-1)*24+i*48,T+350,18,0,7);g.fill()}
+      kfont(g,800,34);g.fillStyle='#1d1d1d';g.fillText(lab,x,T+415);kfont(g,900,44);g.fillStyle=TEALH;g.fillText(pct,x,T+468);g.globalAlpha=1};
+    g.textAlign='center';dots(cx[0],4,3,r1,'4명 중 3명','75%');dots(cx[1],6,5,r2,'6명 중 5명','84%');
+    g.textAlign='left';kfont(g,700,32);g.fillStyle='#777';g.globalAlpha=Math.max(r1,0);g.fillText('비율',L,T+415);g.globalAlpha=1;
+    const kv=A_(t,'손해라는','c05',.5)*(1-c01(sw*3));if(kv>0){g.globalAlpha=kv;g.fillStyle='#d23a3a';kfont(g,900,48);g.textAlign='left';g.fillText('크림이',360,T+250);g.fillText('오히려 손해',360,T+310);g.globalAlpha=1;
+      g.strokeStyle='#2f7bff';g.lineWidth=6;g.beginPath();g.ellipse(470,T+265,150,95,.02,.3,.3+kv*Math.PI*2.05);g.stroke()}
+    if(t<SG.c04){const kl=A_(t,'언뜻','c03');g.globalAlpha=kl*(1-a2*.0);g.textAlign='left';g.fillStyle='#1f5fd6';kfont(g,900,40);g.fillText('언뜻 보면',360,T+250);if(a2>0)g.fillText('효과 있어 보인다?',360,T+310);g.globalAlpha=1}});
+  return ''}
+
 const PH=[];for(const l of TL.segments){let cur=[],n=0;l.words.forEach((w,i)=>{cur.push(w);n+=w.w.length;const last=i===l.words.length-1;
   if(last||(/[,.?]$/.test(w.w)&&n>=9&&l.words.slice(i+1).reduce((a,x)=>a+x.w.length,0)>=6)||n>=22){PH.push(cur);cur=[];n=0}})}
 window.ready=true;

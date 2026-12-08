@@ -5,7 +5,7 @@ V = 'tc_663c68c34652f4195ddea850'
 TEMPO = 1.07
 GAP = 0.16
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, '..', '..', '..', 'lines_v3.txt')
+SRC = os.path.join(HERE, '..', '..', '..', 'lines_v4.txt')
 D = '영일이삼사오육칠팔구'
 def sino(n):
     n = int(n)
@@ -20,7 +20,7 @@ def sino(n):
     if n: out += D[n]
     return out
 NATIVE = {'22명': '스물두명', '25개': '스물다섯개', '23개': '스물세개', '25가지': '스물다섯가지'}
-WORDS = {'MRI': '엠알아이', 'SNS': '에스엔에스', 'SNS가': '에스엔에스가'}
+WORDS = {'A.': '에이,', 'B.': '비,', 'A를': '에이를', 'A가': '에이가', 'B를': '비를', 'B': '비', 'MRI': '엠알아이', 'SNS': '에스엔에스', 'SNS가': '에스엔에스가'}
 def speak(s):
     toks = []
     for t in s.split():
@@ -37,10 +37,10 @@ for raw in open(SRC, encoding='utf-8'):
     raw = raw.strip()
     if not raw: continue
     if raw.startswith('#'): chap = raw[1:].strip(); continue
-    i = f'p{len(L)+1:03d}'
+    i, raw = raw.split('|', 1)
     sp = speak(raw)
     assert len(sp.split()) == len(raw.split()), (i, sp, raw)
-    if chap is not None: CH[i] = chap; chap = None; BEAT[i] = 1.8
+    if chap is not None: CH[i] = chap; chap = None; BEAT[i] = 1.0
     elif raw.endswith('까요?'): BEAT[i] = .45
     if sp != raw: SUB[i] = raw
     L.append([i, V, sp, 'normal', 1.0, 1.0])

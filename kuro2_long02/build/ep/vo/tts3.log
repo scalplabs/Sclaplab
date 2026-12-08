@@ -1,0 +1,45 @@
+a04 4.28 소년들은 각자 칸막이 자리에 따로 앉아서, 누가 같은 팀인지도 몰랐습니다.
+a02 4.96 먼저 추상화 여러 점을 보여주고, 어느 화가의 그림이 더 마음에 드는지 고르게 했습니다.
+a01 4.21 천구백칠십일년, 타지펠은 열다섯 살 안팎의 소년들을 모았습니다.
+a05 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a03 4.32 그리고 고른 결과에 따라, 클레 팀과 칸딘스키 팀으로 나눴다고 알려줬습니다.
+a09 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a08 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a10 2.51 비, 우리 팀 아이 칠점, 저쪽 아이 일점.
+a11 2.9 에이를 고르면, 우리 팀 아이는 십구점을 받습니다.
+a07 4.93 상금은 점수로 매겨졌고, 실험이 끝나면 그 점수만큼 실제 돈을 받았습니다.
+a13 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a14 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b01 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a06 6.64 그 두 아이는 같은 실험에 참가한 아이들로, 이름 없이 번호만 적혀 있었습니다. 한 명은 우리 팀, 한 명은 저쪽 팀이었습니다.
+a12 4.51 비를 고르면, 우리 팀 아이는 칠점밖에 못 받습니다. 대신 저쪽보다는 많이 받죠.
+a15 3.76 우리 팀이 많이 받는 것보다, 저쪽을 이기는 게 더 중요했던 겁니다.
+b05 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b06 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b02 4.43 기계 안에 누운 참가자들은, 작은 화면으로 후보들의 발언을 읽었습니다.
+b03 5.78 후보가 예전에 한 말과, 나중에 한 행동이 정반대인 내용이었죠. 쉽게 말해, 말 바꾸기입니다.
+b04 3.65 상대 후보가 말을 바꾸면, 다들 바로 모순이라고 판단했습니다.
+c02 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c03 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c05 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c06 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b07 5.15 대신 자기 후보를 감쌀 변명을 찾아낸 순간, 기분 좋을 때 켜지는 부분이 켜졌습니다.
+c01 5.23 이천십삼년, 예일대 법학자 댄 카한은 미국인 천여 명에게 문제 하나를 냈습니다.
+c09 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c07 4.52 그다음, 카한은 똑같은 숫자에 이름만 바꿨습니다. 피부 크림 대신, 총기 규제로요.
+c04 6.4 그런데 비율로 따지면 다릅니다. 크림 쓴 사람은 네 명 중 세 명, 안 쓴 사람은 여섯 명 중 다섯 명이 나았습니다.
+c08 4.14 그러자 숫자에 밝은 사람도, 답이 자기 편에 불리하면 자주 틀렸습니다.
+c10 4.58 이 결과는 재현 실험에서 엇갈리기도 했지만, 큰 흐름은 대체로 확인됐습니다.
+a05 5.03 이제 소년마다 종이 한 장씩을 줍니다. 다른 아이 두 명이 받을 상금을 정하는 종이였죠.
+a08 2.34 종이에는 이런 선택지가 있었습니다.
+a09 3.08 에이, 우리 팀 아이 십구점, 저쪽 아이 이십오점.
+a13 2.7 우리 팀을 생각하면, 당연히 에이가 낫습니다.
+a14 2.81 그런데 소년들은, 비 쪽을 더 자주 골랐습니다.
+b01 3.82 사람이 판단하는 동안, 뇌의 어느 부분이 일하는지 보려는 거였죠.
+b05 5.16 그런데 자기 후보가 똑같이 말을 바꾸면, 별문제 아니라고 넘어갔죠. 양쪽 모두요.
+b06 3.47 그동안 뇌를 보니, 차분히 따져보는 부분은 거의 조용했습니다.
+c02 2.62 새 피부 크림이, 효과가 있느냐는 문제였죠.
+c03 6.17 언뜻 보면 효과가 있어 보입니다. 크림 쓴 쪽에서 나은 사람이 이백이십삼명, 안 쓴 쪽은 백칠명이거든요.
+c05 2.73 그러니까 정답은, 크림이 오히려 손해라는 겁니다.
+c06 2.94 숫자에 밝은 사람일수록, 이 함정을 잘 피했죠.
+c09 4.49 오히려 숫자에 밝은 사람들 사이에서, 진보와 보수의 답이 더 크게 갈렸습니다.
