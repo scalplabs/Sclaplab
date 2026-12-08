@@ -315,7 +315,7 @@ TT(t,s0,id){S.visible=false;titleCard(t,id);return ''}
 };
 let DK=false;
 window.renderAt=async t=>{
-  ov.clearRect(0,0,W,H);DK=false;S.fog=null;S.visible=true;camA.clearViewOffset();ov.filter='none';CMV.t=t;
+  ov.clearRect(0,0,W,H);ov.textBaseline='alphabetic';ov.textAlign='start';ov.globalAlpha=1;DK=false;S.fog=null;S.visible=true;camA.clearViewOffset();ov.filter='none';CMV.t=t;
   const [s0,sh,id]=shotAt(t);let html=await SHOT[sh](t,s0,id)||'';
   if(!S.visible){R.setClearColor(0x0b0c0f);R.clear()}
   applyTR();const dark=DK;
