@@ -1,0 +1,6 @@
+3dassets.dev models, CC0 1.0 Universal: car_city(32487) car_small(15105) car_family(35645) cone(35974) umbrella(22070) door(26695)
+plane 18699 treadmill 33568 phone 38848 bed 38771 bricks 35681 taskchair 16980 — 3dassets.dev CC0 1.0
+Natural Earth 50m admin0 (public domain) -> geo/countries.json; school_cut(30098) office_floor(17066) 3dassets.dev CC0 1.0
+monastery(24961) sundial(37903) belfry(19778) vclock(24795) hammock(27236) — 3dassets.dev CC0 1.0; scan_*.glb = Artec Group body scan (artec3d.com) CC BY 3.0, reposed/decimated
+eric(a46bc9f67aaa415bb4f3241eef900e7f) nathan(143a2b1ea5eb4385ae90a73657aca3bc) — Renderpeople via Sketchfab, CC BY 4.0
+carla(acf520f4...) claudia(c659bd0a...) sophia(dc448c3b...) — Renderpeople via Sketchfab CC BY 4.0; outfit/ = recoloured textures

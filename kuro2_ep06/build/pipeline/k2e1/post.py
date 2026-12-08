@@ -1,0 +1,39 @@
+"""joodo-style screen treatment for the t10 test: barrel curve, RGB fringe, pixel grid, grain.
+usage: python3 post_t10.py frames_dir out_dir"""
+import sys, os, glob
+import numpy as np
+from PIL import Image
+
+src, dst = sys.argv[1], sys.argv[2]
+os.makedirs(dst, exist_ok=True)
+H, W = 1080, 1350
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+nx, ny = (xx - W / 2) / (W / 2), (yy - H / 2) / (H / 2)
+r2 = nx * nx + ny * ny
+
+
+def remap(k):  # barrel: sample further out toward edges; k differs per channel = chromatic fringe
+    f = 1 - k * r2
+    sx = np.clip(W / 2 + nx * f * (W / 2) * (1 + k * .55), 0, W - 1)
+    sy = np.clip(H / 2 + ny * f * (H / 2) * (1 + k * .55), 0, H - 1)
+    return sy.round().astype(np.int32), sx.round().astype(np.int32)
+
+
+MAPS = [remap(.040), remap(.036), remap(.032)]  # R, G, B
+# pixel grid (measured ~2.25 x 3 px at 720 wide -> ~4.5 x 6 px at 1080 height)
+grid = (1 - .055 * (0.5 + 0.5 * np.cos(2 * np.pi * xx / 4.5))) * (1 - .085 * (0.5 + 0.5 * np.cos(2 * np.pi * yy / 6)))
+vign = 1 - .18 * np.clip(r2 - .35, 0, None)
+rng = np.random.default_rng(7)
+
+files = sorted(glob.glob(os.path.join(src, "f_*.jpg")))[int(os.environ.get("PART", 0))::int(os.environ.get("NPART", 1))]
+for i, f in enumerate(files):
+    a = np.asarray(Image.open(f).convert("RGB")).astype(np.float32)
+    o = np.empty_like(a)
+    for c, (my, mx) in enumerate(MAPS):
+        o[..., c] = a[my, mx, c]
+    o *= (grid * vign)[..., None]
+    o += rng.normal(0, 3.2, (H, W, 1)).astype(np.float32)
+    Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)).save(os.path.join(dst, os.path.basename(f)), quality=94)
+    if i % 50 == 0:
+        print("post", i, "/", len(files), flush=True)
+print("done", len(files))

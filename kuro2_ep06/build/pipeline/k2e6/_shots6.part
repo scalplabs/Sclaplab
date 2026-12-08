@@ -1,0 +1,132 @@
+
+const ALL=[GT,GB,GC,GD,GS];
+const show=(...gs)=>ALL.forEach(g=>g.visible=gs.includes(g));
+const SH=[[0,'B1'],[SG.p02-.08,'A1'],[SG.p02+3.17,'Q'],[SG.p04-.1,'C1'],[SG.p05-.08,'C2'],[SG.p06-.06,'C3'],[SG.p07-.14,'W1'],[SG.p08-.13,'D1'],[SG.p09-.08,'D2'],[SG.p10-.08,'TV'],[SG.p11-.15,'W2'],[SG.p12-.1,'B2'],[SG.p13-.09,'B3'],[SG.p14-.08,'B4'],[SG.p15-.08,'B5'],[SG.p16-.1,'A2'],[SG.p17-.1,'A3']];
+const shotAt=t=>SH.filter(s=>s[0]<=t).pop();
+const roll=(cam,deg)=>{cam.rotateZ(deg*Math.PI/180)};
+/* ---- what the old TV shows (B: Lafargue / Russell) ---- */
+function tvDraw6(t,t0){const g=tvG2;g.save();g.fillStyle='#000';g.fillRect(0,0,TVW,TVH);g.translate(0,-43);g.filter='saturate(.85) contrast(1.1) brightness(.97)';
+  tvPaper(g,g=>{g.textAlign='center';
+    const col=(x,k,name,yr,book,hrs,kd)=>{g.globalAlpha=k;g.fillStyle='#1d1d1d';kfont(g,900,92);g.fillText(name,x,330);g.fillStyle='#777';kfont(g,600,38);g.fillText(`${yr} · ${book}`,x,395);
+      const cx=x,cy=640,r=150;g.fillStyle='#e2ded4';g.beginPath();g.arc(cx,cy,r,0,7);g.fill();g.strokeStyle='#1d1d1d';g.lineWidth=6;g.stroke();
+      const a=hrs/12*Math.PI*2*ease(kd);g.fillStyle='#2f7bff';g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,r-8,-Math.PI/2,-Math.PI/2+a);g.closePath();g.fill();
+      for(let i=0;i<12;i++){const aa=i*Math.PI/6;g.fillStyle='#1d1d1d';g.fillRect(cx+Math.sin(aa)*(r-22)-3,cy-Math.cos(aa)*(r-22)-3,6,6)}
+      g.fillStyle='#1d1d1d';kfont(g,900,80);g.fillText(`하루 ${hrs}시간`,x,890);g.globalAlpha=1};
+    col(370,c01((t-WT('p10','라파르그')+.1)/.3),'라파르그',1880,'『게으를 권리』',3,c01((t-WT('p10','세'))/.6));
+    col(980,c01((t-WT('p10','러셀은')+.1)/.3),'러셀',1932,'『게으름에 대한 찬양』',4,c01((t-WT('p10','네'))/.6))});
+  g.filter='none';g.restore();
+  g.fillStyle='rgba(0,0,0,.2)';for(let y=0;y<TVH;y+=4)g.fillRect(0,y,TVW,2);
+  const ry=((t*120)%(TVH+300))-150;const rb=g.createLinearGradient(0,ry-120,0,ry+120);rb.addColorStop(0,'rgba(255,255,255,0)');rb.addColorStop(.5,'rgba(255,255,255,.06)');rb.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rb;g.fillRect(0,ry-120,TVW,240);
+  const vg=g.createRadialGradient(TVW/2,TVH/2,TVH*.38,TVW/2,TVH/2,TVW*.74);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=vg;g.fillRect(0,0,TVW,TVH);
+  const nz=c01(1-(t-t0)/.12);if(nz>0){const r=rnd0(Math.floor(t*30)+7);for(let i=0;i<900;i++){g.fillStyle=`rgba(255,255,255,${(r()*.7*nz).toFixed(2)})`;g.fillRect(r()*TVW,r()*TVH,6+r()*30,2+r()*3)}}
+  tvTex.needsUpdate=true}
+function tvOff(){const g=tvG2;g.fillStyle='#050607';g.fillRect(0,0,TVW,TVH);const gl=g.createLinearGradient(0,0,TVW*.7,TVH*.7);gl.addColorStop(0,'rgba(255,255,255,.07)');gl.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gl;g.fillRect(0,0,TVW,TVH);tvTex.needsUpdate=true}
+/* ---- room ---- */
+function setupRoom(t,mode){show(GT);tvOff();camT.visible=mode==='tv';
+  if(mode==='night'){env('studio',.05,0x020203);sunAt(GT,[-3,8,5],.05,0x8fa4ff);S.fog=new THREE.Fog(0x020203,7,16);tvLight.intensity=0;winLight.intensity=0;GT.pane.material.color.setHex(0x0a0c12);
+    phoneA.visible=true;phTex.draw(t);phLA.intensity=.45+.05*Math.sin(t*5)}
+  else if(mode==='day'){env('studio',.55,0xe8eaec);sunAt(GT,[6,9,4],1.2,0xfff6ea);S.fog=null;tvLight.intensity=0;winLight.intensity=60;GT.pane.material.color.setHex(0xf4f7ff);
+    phoneA.visible=true;phLA.intensity=0;phoneA.scr.material.map=null;phoneA.scr.material.color.setHex(0x050505);phoneA.scr.material.needsUpdate=true}
+  else{env('studio',.12,0x030304);sunAt(GT,[-3,8,5],.15,0xc8d4ff);S.fog=new THREE.Fog(0x030304,8,18);tvLight.intensity=4.2+.8*Math.sin(t*23)*Math.sin(t*7.3);winLight.intensity=0;GT.pane.material.color.setHex(0x0a0c12);phoneA.visible=false;phLA.intensity=0}
+  if(mode!=='day'){phoneA.scr.material.map=phTex;phoneA.scr.material.color.setHex(0xffffff)}}
+/* ---- full-screen word cards ---- */
+function wordCard(bg,fg,lines){ov.fillStyle=bg;ov.fillRect(0,0,W,H);ov.textAlign='center';ov.textBaseline='middle';
+  for(const [txt,px,y,a,blur,col,wt] of lines){if(a<=0)continue;ov.save();ov.globalAlpha=a;ov.filter=blur?`blur(${blur}px)`:'none';ov.fillStyle=col||fg;ov.font=`${wt||900} ${px}px P`;ov.fillText(txt,W/2,y);ov.restore()}}
+const kineticTIM=(t,t0)=>{const ws=['TIME','IS','MONEY'];let html='';ws.forEach((w,i)=>{const k=c01((t-t0-i*.12)/.18);if(k<=0)return;const s=lerp(1.6,1,ease(k));
+  html+=`<div style="position:absolute;left:0;right:0;top:${330+i*130}px;text-align:center;font:900 ${120}px P;color:#fff;letter-spacing:4px;opacity:${k};transform:scale(${s});text-shadow:0 4px 18px rgba(0,0,0,.6)">${w}</div>`});
+  const kq=c01((t-t0-.5)/.3);if(kq>0)html+=`<div style="position:absolute;left:0;right:0;top:740px;text-align:center;font:600 30px P;color:#ddd;opacity:${kq};text-shadow:0 2px 6px #000">— 벤저민 프랭클린, 베버가 인용</div>`;return html};
+
+window.renderAt=async t=>{
+  ov.clearRect(0,0,W,H);let html='';let dark=false;S.fog=null;camA.clearViewOffset();camB.clearViewOffset();ov.filter='none';
+  const [s0,sh]=shotAt(t);GB3.visible=sh==='B3';GB4.visible=sh==='B4';GB5.visible=sh==='B5';
+  if(sh==='B1'){show(GB);env('studio',.7,0xf1f1ef);sunAt(GB,[4,10,6],2.2,0xffffff);S.fog=new THREE.Fog(0xf1f1ef,30,90);dark=true;
+    setTowers(t,-1);const topK=19*CUBE*(18.33/19)+.02;
+    diffBox.material.opacity=.85*c01((t-WT('p01','97시간')+.1)/.3);diffBox.position.set(TXK,OE/100*CUBE+(KR-OE)/200*CUBE,0);
+    const u=ease(c01((t-.2)/4.6));const f=camSet(camA,GB,lv([TXK+1.1,1.6,2.4],[3,4.6,12.5],u),lv([TXK,1.9,0],[0,3.2,0],u),lerp(30,36,u));roll(camA,lerp(-4,0,u));
+    shoot(camA,f,.0005);
+    // OECD average dashed line
+    if(t>WT('p01','OECD')-.1){const a=c01((t-WT('p01','OECD')+.1)/.3);const [x1,y1]=proj(camA,GB,[-1.4,OE/100*CUBE,0]),[x2,y2]=proj(camA,GB,[1.4,OE/100*CUBE,0]);
+      ov.save();ov.globalAlpha=a;ov.strokeStyle='#777';ov.setLineDash([16,12]);ov.lineWidth=4;ov.beginPath();ov.moveTo(x1,y1);ov.lineTo(x1+(x2-x1)*a,y1+(y2-y1)*a);ov.stroke();ov.restore()}
+    const [kx,ky]=proj(camA,GB,[TXK,topK+.15,0]),[ox,oy]=proj(camA,GB,[TXO,OE/100*CUBE+.15,0]);
+    html+=lab2(Math.max(kx-170,200),Math.max(ky-30,190),'1,833시간','한국 · 2025 · OECD 집계',c01((t-WT('p01','1,833시간'))/.3)).replace(/#fff/g,'#222').replace(/#e0e0e0/g,'#666').replace(/rgba\(0,0,0,\.85\)/g,'rgba(255,255,255,.9)');
+    html+=lab2(Math.min(ox+190,1150),Math.max(oy-30,190),'1,736시간','OECD 평균',c01((t-WT('p01','OECD'))/.3)).replace(/#fff/g,'#222').replace(/#e0e0e0/g,'#666').replace(/rgba\(0,0,0,\.85\)/g,'rgba(255,255,255,.9)');
+    if(t>WT('p01','97시간')){const [dx,dy]=proj(camA,GB,[TXK,OE/100*CUBE+(KR-OE)/200*CUBE,0]);ringAt(dx,dy,60,50,c01((t-WT('p01','97시간'))/.5));html+=`<div class="lab" style="left:${dx-110}px;top:${dy+20}px;opacity:${c01((t-WT('p01','97시간'))/.3)}"><div class="t" style="color:#d23a3a;text-shadow:0 0 8px #fff">+97시간</div></div>`}}
+  else if(sh==='A1'){setupRoom(t,'night');const u=ease(c01((t-s0)/3.4));
+    const f=camSet(camA,GT,lv([-3.3,2.5,-.5],[-1.9,1.35,.3],u),lv([-.25,.9,1.5],[-.25,.85,1.45],u),34);roll(camA,lerp(5,1.5,u));shoot(camA,f,.0012);flash(t,s0,'crt');
+    paperCard(1030,250,380,190,.05,c01((t-WT('p02','아무것도'))/.3),(g,w,h)=>{g.textAlign='left';g.fillStyle='#888';kfont(g,600,24);g.fillText('오늘 한 일',-w/2+32,-h/2+50);g.fillStyle='#1d1d1d';kfont(g,900,96);g.fillText('0',-w/2+32,-h/2+150);
+      const kr=c01((t-WT('p02','죄책감을'))/.45);if(kr>0){g.strokeStyle='#2f7bff';g.lineWidth=6;g.lineCap='round';g.beginPath();g.ellipse(-w/2+60,-h/2+118,54,58,.04,.3,.3+kr*Math.PI*2.05);g.stroke()}});
+    const [cx,cy]=proj(camA,GT,[-1.9,2.75,-2.47]);if(cx>0&&cx<W&&cy>0)html+=lab2(cx,cy-60,'12:00','',c01((t-s0-.6)/.3)*.9)}
+  else if(sh==='Q'){const q=WT('p03','죄일까요?');S.visible=false;
+    const k=c01((t-SG.p03+.05)/.5);const kq=c01((t-q+.05)/.35);
+    wordCard('#000','#fff',[['게으른 건, 정말',62,360,k,0,'#bbb',700],['죄',330,600,kq,(1-kq)*26,'#fff',900],['일까요?',62,830,kq,0,'#bbb',700]]);
+    html+='';R.render(S,camA);S.visible=true}
+  else if(sh==='C1'){show(GC);env('studio',.9,0xf3efe6);sunAt(GC,[2,20,3],3.0,0xfffdf7);S.fog=new THREE.Fog(0xf3efe6,30,110);dark=true;
+    const u=ease(c01((t-s0)/6.8));const ak=ease(c01((t-WT('p04',"'아케디아'를")+.1)/.5));
+    tablets.forEach((tb,i)=>{tb.m.position.y=.6+(i===AK?ak*.55:0)});
+    const f=camSet(camA,GC,lv([0,26,6],[-1.2,3.2,8.6],u),lv([0,0,-1],[-.3,1.1,1.5],u),36);roll(camA,lerp(0,-3,u));shoot(camA,f,.0004);flash(t,s0,'whip');
+    const [mx,my]=proj(camA,GC,[0,6,-8]);html+=lab2(Math.min(Math.max(mx,250),1100),Math.max(my,170),'에바그리우스','4세기 이집트 사막의 수도사',c01((t-WT('p04','에바그리우스는,'))/.3)*c01((WT('p04',"'아케디아'를")-t)/.25+1)*(u<.55?1:0));
+    if(ak>0){const [ax,ay]=proj(camA,GC,[tablets[AK].position.x,1.95,tablets[AK].position.z]);html+=lab2(ax,ay-10,'ἀκηδία · 아케디아',t<WT('p04','훗날')?'여덟 가지 악한 생각 중 하나':'→ 훗날 일곱 대죄의 「나태」',ak)}}
+  else if(sh==='C2'){show(GC);env('studio',.9,0xf3efe6);sunAt(GC,[2,20,6],2.6,0xfffdf7);S.fog=new THREE.Fog(0xf3efe6,30,110);dark=true;
+    const kx=c01((t-WT('p05','아니었습니다.')+.25)/.55);bigTabTex.draw(t,kx);
+    const kp=pop(c01((t-s0)/.35));const f=camSet(camA,GC,[30+.15,1.5,4.3-.4*kp],[30,1.37,0],34);shoot(camA,f,.0004)}
+  else if(sh==='C3'){show(GC);env('studio',.85,0xf3efe6);sunAt(GC3w,[.3,22,.4],3.2,0xfffdf5);S.fog=new THREE.Fog(0xf3efe6,24,90);dark=true;
+    const u=c01((t-s0)/5.8);const f=camSet(camA,GC3w,[lerp(3.6,2.6,u),lerp(1.5,1.3,u),lerp(4.8,4.0,u)],[.6,.85,.2],36);roll(camA,lerp(2,4,u));shoot(camA,f,.0006);flash(t,s0,'crt');
+    html+=lab2(675,170,t<WT('p06',"'한낮의")?'의미 없는 한낮':'한낮의 악마',t<WT('p06',"'한낮의")?'끝없이 길게 느껴지는 시간':'에바그리우스 『프락티코스』',t<WT('p06',"'한낮의")?c01((t-WT('p06','한낮이'))/.3):c01((t-WT('p06',"'한낮의"))/.3));
+    const [dx,dy]=proj(camA,GC3w,[1.9,1.4,1.1]);if(t>WT('p06','한낮이'))html+=lab2(dx,dy,'12:00','그림자가 거의 없는 정오',c01((t-WT('p06','한낮이')-.2)/.3)*.95).replace('font-size:54px','font-size:40px')}
+  else if(sh==='W1'){S.visible=false;R.render(S,camA);S.visible=true;dark=true;const k=c01((t-WT('p07','훨씬')+.08)/.3);
+    wordCard('#f4f4f2','#1d1d1d',[['쉬는 게 죄가 된 건',58,420,c01((t-s0-.05)/.25),0,'#666',700],['훨씬 뒤',190,620,k,(1-k)*18]]);
+    const a=c01(1-(t-s0)/.3);if(a>0){ov.fillStyle=`rgba(255,255,255,${a})`;ov.fillRect(0,0,W,H)}}
+  else if(sh==='D1'){show(GD);env('studio',.35,0x9ea4ac);sunAt(GD,[-6,12,8],1.4,0xdfe6f0);S.fog=new THREE.Fog(0x9ea4ac,14,48);
+    clockD.set(12,0,0);const u=ease(c01((t-s0)/4.8));
+    
+    const f=camSet(camA,GD,lv([0,2.2,16],[0,4.6,8.5],u),lv([0,4.5,-4],[0,5.6,-4],u),36);roll(camA,lerp(-3,0,u));shoot(camA,f,.0004);flash(t,s0,'whip');
+    html+=lab2(330,180,'막스 베버 · 1905','『프로테스탄트 윤리와 자본주의 정신』'.slice(0,20),c01((t-WT('p08','베버는,'))/.3)).replace('font-size:26px','font-size:22px');
+    if(t>WT('p08','"시간은')-.1)html+=kineticTIM(t,WT('p08','"시간은')-.1)}
+  else if(sh==='D2'){show(GS,GD);GD.visible=false;env('studio',.3,0x1a1c20);S.fog=null;sunAt(GS,[3,10,5],1.0,0xffffff);
+    const kt=ease(c01((t-WT('p09','노는')+.05)/.6));const wob=Math.sin((t-WT('p09','노는'))*9)*.04*Math.exp(-Math.max(0,t-WT('p09','노는'))*2.5)*(kt>0?1:0);
+    setScale(.32*kt+wob);const f=camSet(camA,GS,[.0,1.7,6.2],[0,1.25,0],36);shoot(camA,f,.0004);
+    const [lx,ly]=proj(camA,GS,[-1.25,2.3-.3*kt,0]),[rx,ry]=proj(camA,GS,[1.25,2.3+.3*kt,0]);
+    html+=lab2(lx,Math.max(ly-60,200),'일 = 성공','구원의 증거처럼',c01((t-WT('p09','구원의'))/.3));html+=lab2(rx,Math.max(ry-60,200),'노는 시간','= 낭비',c01((t-WT('p09','노는'))/.3))}
+  else if(sh==='TV'){setupRoom(t,'tv');tvDraw6(t,s0);const u=ease(c01((t-s0)/4.6));
+    const f=camSet(camA,GT,[lerp(-1.4,.9,u),.95,lerp(1.2,1.0,u)],[-.13,1.05,-1.5],30);roll(camA,lerp(-4,3,u));shoot(camA,f,.0009);flash(t,s0,'crt');
+    html+=lab2(675,140,'반대편','',c01((t-s0-.1)/.3)*c01((WT('p10','라파르그는')-t)/.2+1)*(t<WT('p10','라파르그는')+.3?1:0))}
+  else if(sh==='W2'){S.visible=false;R.render(S,camA);S.visible=true;dark=true;
+    const k1=c01((t-WT('p11',"'school'의")+.1)/.3),k2=c01((t-WT('p11',"'스콜레'의")+.05)/.3),k3=c01((t-WT('p11','여가였습니다.')+.05)/.3);
+    wordCard('#f4f4f2','#1d1d1d',[['school',150,330,k1*(1-k2*.55),0,'#1d1d1d',900],['←  σχολή',130,560,k2,(1-k2)*14,'#1d1d1d',700],['= 여가',170,800,k3,(1-k3)*18,'#1d1d1d',900]]);
+    if(k3>0)ringAt(W/2,790,260,105,c01((t-WT('p11','여가였습니다.')-.2)/.5))}
+  else if(sh==='B2'){show(GB);env('studio',.7,0xf1f1ef);sunAt(GB,[4,10,6],2.2,0xffffff);S.fog=new THREE.Fog(0xf1f1ef,30,90);dark=true;setTowers(99,0);diffBox.material.opacity=.85;
+    const u=c01((t-s0)/4.9);const f=camSet(camA,GB,[lerp(-3,-1.8,u),1.4,lerp(6,5.4,u)],[0,2.4,0],36);roll(camA,-2);shoot(camA,2,.004);flash(t,s0,'wipe');
+    html+=lab2(675,150,'다시 지금','',c01((t-s0-.05)/.25)*c01((WT('p12','정부는')-t)/.2+1)*(t<WT('p12','정부는')+.2?1:0));
+    paperCard(675,560,820,380,-.025,c01((t-WT('p12','정부는')+.05)/.35),(g,w,h)=>{g.textAlign='left';g.fillStyle='#888';kfont(g,600,24);g.fillText('2026 · 고용노동부 시범사업 (보도 내용 재구성)',-w/2+40,-h/2+56);
+      g.fillStyle='#1d1d1d';kfont(g,900,74);g.fillText('주 4.5일제',-w/2+40,-h/2+160);kfont(g,700,48);g.fillText('예산 324억 원',-w/2+40,-h/2+250);g.fillStyle='#666';kfont(g,600,26);g.fillText('자율 참여형 · 참여 기업 지원',-w/2+40,-h/2+320);
+      const kr=c01((t-WT('p12','324억'))/.5);if(kr>0){g.strokeStyle='#2f7bff';g.lineWidth=6;g.lineCap='round';g.beginPath();g.ellipse(-w/2+40+150,-h/2+233,175,52,.04,.3,.3+kr*Math.PI*2.05);g.stroke()}})}
+  else if(sh==='B3'){show(GB);env('studio',.7,0xf1f1ef);sunAt(GB3,[6,14,8],2.3,0xffffff);S.fog=new THREE.Fog(0xf1f1ef,26,80);dark=true;
+    const u=ease(c01((t-s0)/3.3));const f=camSet(camA,GB3,lv([0,2.2,5],[0,14,16],u),lv([0,1.2,-1],[0,0,-3],u),36);roll(camA,lerp(3,0,u));shoot(camA,f,.0004);
+    html+=lab2(675,170,'59만 9천 명','‘그냥 쉬었음’ 청년(19~34세) · 2025',c01((t-WT('p13','59만'))/.3)).replace('font-size:54px','font-size:64px').replace(/#fff/g,'#222').replace(/#e0e0e0/g,'#666').replace(/rgba\(0,0,0,\.85\)/g,'rgba(255,255,255,.9)')}
+  else if(sh==='B4'){show(GB);env('studio',.7,0xf1f1ef);sunAt(GB4,[4,10,7],2.2,0xffffff);S.fog=new THREE.Fog(0xf1f1ef,20,60);dark=true;
+    const t0=WT('p14','여덟은,');ten.forEach((p,i)=>{const on=i<8&&t>t0+i*.16;badges[i].visible=on;p.ring.scale.setScalar(on?Math.max(.001,pop(c01((t-t0-i*.16)/.3))):.001)});
+    const f=camSet(camA,GB4,[0,1.7,9.4],[0,.95,0],36);shoot(camA,f,.0004);
+    html+=lab2(675,170,'10명 중 8명','이미 일해 본 사람 · 80.3%',c01((t-t0)/.3)).replace(/#fff/g,'#222').replace(/#e0e0e0/g,'#666').replace(/rgba\(0,0,0,\.85\)/g,'rgba(255,255,255,.9)')}
+  else if(sh==='B5'){show(GB);env('studio',.7,0xf1f1ef);sunAt(GB5,[3,12,6],2.2,0xffffff);S.fog=new THREE.Fog(0xf1f1ef,20,60);dark=true;
+    const x=runX(t),stop=WT('p15','멈춘')+.15;runner.visible=t<stop;sitter.visible=t>=stop;runner.position.set(x,0,0);sitter.position.set(x,0,0);runAct.time=((x+6)/1.45)%RUNDUR;runMix.update(0);P.ground(runner,0);
+    const f=camSet(camA,GB5,[x-2.6,.75,4.6],[x+.5,.95,0],36);roll(camA,2);shoot(camA,f,.0008);flash(t,s0,'whip');
+    html+=lab2(675,170,t<stop?'게을러서라기보다':'한 번 달려 본 뒤','',t<stop?c01((t-s0-.1)/.3):c01((t-stop)/.3)).replace(/#fff/g,'#222').replace(/rgba\(0,0,0,\.85\)/g,'rgba(255,255,255,.9)')}
+  else if(sh==='A2'){setupRoom(t,'day');dark=false;const u=ease(c01((t-s0)/5.2));
+    const f=camSet(camA,GT,lv([-1.9,1.35,.3],[-3.3,2.4,-.5],u),lv([-.25,.85,1.45],[-.25,.9,1.5],u),34);roll(camA,lerp(1.5,4,u));shoot(camA,f,.0012);flash(t,s0,'crt');
+    html+=lab2(675,170,t<WT('p16','의미를')?'쉬어서가 아니라':'의미를 잃어서',t<WT('p16','의미를')?'1,833시간을 일하고도':'일지도 모른다',t<WT('p16','의미를')?c01((t-WT('p16','쉬어서가'))/.3):c01((t-WT('p16','의미를'))/.3))}
+  else if(sh==='A3'){setupRoom(t,'day');const tk=WT('p17','진짜');const sec=t<tk?0:Math.floor((t-tk)*1);clockA.set(12,sec/60,sec);
+    const u=ease(c01((t-tk-.2)/(VEND+1.2-tk)));const f=camSet(camA,GT,lv([-1.9,2.72,-1.2],[2.5,5.2,9.5],u),lv([-1.9,2.72,-2.47],[.3,1.6,0],u),lerp(30,38,u));roll(camA,lerp(0,-3,u));shoot(camA,f,u<.2?.0015:.0005);flash(t,s0,'crt');
+    html+=lab2(675,170,'진짜 나태','의미를 잃은 마음',c01((t-tk)/.3)*c01((VEND+.1-t)/.3))}
+  applyTR();
+  if(dark)html=html.replace(/color:#fff/g,'color:#222').replace(/background:#fff/g,'background:#222').replace(/#e0e0e0/g,'#666').replace(/rgba\(0,0,0,\.85\)/g,'rgba(255,255,255,.9)');
+  labs.innerHTML=html;
+  const ph=PH.filter(p=>p[0].s-.05<=t).pop();const lineEnd=ph?ph[ph.length-1].e:0;const nextStart=(PH[PH.indexOf(ph)+1]||[{s:99}])[0].s;
+  if(ph&&t<Math.min(nextStart,lineEnd+1.0)&&sh!=='Q'&&sh!=='W1'&&sh!=='W2'){sub.innerHTML=ph.map(w=>{const a=c01((t-w.s+.02)/.12);
+      return `<span style="opacity:${a};filter:blur(${(1-a)*6}px);color:${dark?'#1a1a1a':'#fff'};-webkit-text-stroke:${dark?'7px rgba(255,255,255,.92)':'7px rgba(0,0,0,.72)'};text-shadow:${dark?'0 0 14px rgba(255,255,255,.9)':'0 3px 12px rgba(0,0,0,.7)'}">${w.w}</span>`}).join('')}else sub.innerHTML='';
+  logo.style.filter=dark?'invert(1)':'none';
+  const e=c01((t-VEND-.3)/.3);endc.style.opacity=e;endc.style.background=`rgba(0,0,0,${.55*e})`;
+};
+const PH=[];for(const l of TL.segments){let cur=[],n=0;l.words.forEach((w,i)=>{cur.push(w);n+=w.w.length;const last=i===l.words.length-1;
+  if(last||(/[,.?]$/.test(w.w)&&n>=6&&l.words.slice(i+1).reduce((a,x)=>a+x.w.length,0)>=6)||n>=17){PH.push(cur);cur=[];n=0}})}
+window.ready=true;
+</script></body></html>

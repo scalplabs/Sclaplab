@@ -1,0 +1,11 @@
+pipeline/node/
+pipeline/k2e6/full/
+pipeline/k2e6/post/
+pipeline/k2e6/cvr/
+pipeline/k2e6/cv/A.jpg
+pipeline/k2e6/cv/B.jpg
+out/
+ep06/vo/vo_norm.wav
+ep06/vo/vo_fx.wav
+ep06/mix/mix.wav
+__pycache__/
