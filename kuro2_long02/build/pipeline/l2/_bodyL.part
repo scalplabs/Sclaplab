@@ -1,0 +1,155 @@
+
+/* ======================= long02 stages ======================= */
+const tint=(o,col,k=.6)=>o.traverse(n=>{if(n.isMesh){n.material=n.material.clone();n.material.color.lerp(new THREE.Color(col),k);n.material.roughness=.85}});
+const LX=async n=>{const g=await gl.loadAsync(`k2e1/a/x/l2_${n}.glb`);g.scene.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true}});return g};
+const bigText=(par,txt,pos,w,h,col='rgba(120,124,132,.5)',px=360)=>{const tx=ctex(1024,512,(g,ww,hh)=>{g.clearRect(0,0,ww,hh);g.fillStyle=col;g.font=`900 ${px}px P`;g.textAlign='center';g.textBaseline='middle';g.fillText(txt,ww/2,hh/2+10)});
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));m.position.set(...pos);par.add(m);return m};
+const ringG=new THREE.RingGeometry(.27,.36,40);ringG.rotateX(-Math.PI/2);
+const ringM=c=>new THREE.MeshBasicMaterial({color:c,toneMapped:false,transparent:true});
+const RED=0xe0322c,AMB=0xf0a020,GRN=0x2fb36b;
+// one standing (or other pose) scanned person as a static baked mesh, with a floor ring
+const VLIST=[['nathan','a'],['carla','a'],['eric','b'],['sophia','a'],['claudia','a'],['nathan','b'],['eric','c'],['carla','b'],['sophia','b'],['claudia','b'],['eric','d'],['nathan','c'],['carla','c'],['sophia','c'],['claudia','c'],['eric','e'],['nathan','d'],['eric','a']];
+function FIGP(par,i,pose='stand',s=1){const [n,v]=VLIST[i%VLIST.length];const m=new THREE.Mesh(baked(SRC[n],pose,n+pose),matOf(n,v));m.castShadow=m.receiveShadow=true;m.scale.setScalar(s);
+  const r=new THREE.Mesh(ringG,ringM(TEAL));r.position.y=.008;r.scale.setScalar(.001/s);m.add(r);m.ring=r;
+  const r2=new THREE.Mesh(new THREE.RingGeometry(.39,.45,40).rotateX(-Math.PI/2),ringM(AMB));r2.position.y=.009;r2.scale.setScalar(.001);m.add(r2);m.ring2=r2;par.add(m);return m}
+const ringOn=(p,col,k)=>{p.ring.material.color.setHex(col);p.ring.scale.setScalar(Math.max(.001,pop(c01(k)))/p.scale.x)};
+const ring2On=(p,k)=>p.ring2.scale.setScalar(Math.max(.001,pop(c01(k)))/p.scale.x);
+// silhouette material (for "the imagined other")
+const SILM=new THREE.MeshStandardMaterial({color:0x1a1b1f,roughness:.9});
+
+/* ---------- K. National Assembly plaza (x=300) ---------- */
+const GK=grp(300);
+{ const fl=new THREE.Mesh(new THREE.PlaneGeometry(300,300),M(0xe6e4df,.9));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;GK.add(fl);
+  const st=M(0xf2f1ec,.7),dm=M(0x8fa39a,.45,.15);
+  box(26,1.2,14,st,[0,.6,-16],GK);box(22,4.4,11,st,[0,3.4,-16.5],GK);box(23.4,.5,12.4,st,[0,5.85,-16.5],GK);
+  for(let i=0;i<24;i++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.28,.3,4.4,16),st);c.position.set(-11.05+i*.96,3.4,-10.75);c.castShadow=c.receiveShadow=true;GK.add(c)}
+  for(let i=0;i<6;i++)box(26-i*.0,.2,.8,st,[0,1.2-i*.2,-9.2+i*.8],GK);
+  const dr=new THREE.Mesh(new THREE.CylinderGeometry(6.2,6.2,1.4,48),st);dr.position.set(0,6.8,-16.5);dr.castShadow=true;GK.add(dr);
+  const d=new THREE.Mesh(new THREE.SphereGeometry(6.4,48,24,0,Math.PI*2,0,Math.PI/2),dm);d.scale.y=.55;d.position.set(0,7.5,-16.5);d.castShadow=true;GK.add(d)}
+// 260-page bill: a stack of sheets on a low plinth
+const stackG=new THREE.Group();stackG.position.set(0,0,1.2);GK.add(stackG);
+const BILLH=.9;
+{ box(1.6,.5,1.2,M(0x2b2b2e,.5),[0,.25,0],stackG);
+  const sh=new THREE.InstancedMesh(new THREE.BoxGeometry(.84,BILLH/65,.6),M(0xf6f5f0,.85),65);sh.castShadow=sh.receiveShadow=true;
+  const r=rnd0(12);for(let i=0;i<65;i++){_m4.compose(_p.set((r()-.5)*.03,.5+(i+.5)*BILLH/65,(r()-.5)*.03),_q.setFromEuler(_e.set(0,(r()-.5)*.05,0)),_s.set(1,1,1));sh.setMatrixAt(i,_m4)}stackG.add(sh);
+  const cov=ctex(840,600,(g,w,h)=>{g.fillStyle='#fbfaf6';g.fillRect(0,0,w,h);g.fillStyle='#222';g.textAlign='center';kfont(g,900,74);g.fillText('탄핵소추안',w/2,250);kfont(g,600,34);g.fillStyle='#666';g.fillText('대법원장 (조희대)',w/2,330);g.fillText('2026. 12.',w/2,390)});
+  const top=new THREE.Mesh(new THREE.PlaneGeometry(.84,.6),new THREE.MeshStandardMaterial({map:cov,roughness:.8}));top.rotation.x=-Math.PI/2;top.position.y=.5+BILLH+.002;stackG.add(top)}
+const KTOP=.5+BILLH;
+// two sides on the plaza
+const sideL=[],sideR=[];{const r=rnd0(21);for(let i=0;i<18;i++){const a=FIGP(GK,i);a.position.set(-2.4-(i%6)*.75-(r()*.2),0,-3.2+Math.floor(i/6)*1.0+r()*.2);a.rotation.y=Math.PI/2+(r()-.5)*.3;sideL.push(a);
+  const b=FIGP(GK,i+7);b.position.set(2.4+(i%6)*.75+(r()*.2),0,-3.2+Math.floor(i/6)*1.0+r()*.2);b.rotation.y=-Math.PI/2+(r()-.5)*.3;sideR.push(b)}}
+const wtK=await LX('watertower');const towerK2=put(GK,wtK,[0,0,0],0,1,'wtK',false);fit(towerK2,9);towerK2.position.set(7,0,-4);towerK2.visible=false;
+
+/* ---------- W. 1939-40 prisoner camp (x=420) ---------- */
+const GW=grp(420);
+{ const fl=new THREE.Mesh(new THREE.PlaneGeometry(300,300),M(0x3a3c40,.95));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;GW.add(fl);
+  const wd=M(0x4a4038,.9),wi=M(0x8a8d92,.4,.6);
+  for(const z of [0,-7])for(let x=-16;x<=16;x+=2.2){const p=new THREE.Mesh(new THREE.BoxGeometry(.14,2.8,.14),wd);p.position.set(x,1.4,z);p.castShadow=true;GW.add(p)}
+  for(const z of [0,-7])for(let k=0;k<6;k++){const w=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,32,4),wi);w.rotation.z=Math.PI/2;w.position.set(0,.4+k*.45,z);GW.add(w)}
+  for(let i=0;i<4;i++)box(10,2.6,4.4,M(0x2c2a28,.9),[-13+i*8.6,1.3,-13],GW);
+  const tw=new THREE.Group();tw.position.set(9,0,-3.5);GW.add(tw);for(const [x,z] of [[-.9,-.9],[.9,-.9],[-.9,.9],[.9,.9]]){const l=new THREE.Mesh(new THREE.BoxGeometry(.16,6,.16),wd);l.position.set(x,3,z);l.castShadow=true;tw.add(l)}
+  box(2.6,1.6,2.6,wd,[0,6.8,0],tw);const rf=new THREE.Mesh(new THREE.ConeGeometry(2.2,1,4),wd);rf.position.y=8.1;rf.rotation.y=Math.PI/4;tw.add(rf);
+  const sp=new THREE.SpotLight(0xe8eeff,120,40,.22,.5,1.2);sp.position.set(9,7,-3.5);sp.target.position.set(1,0,1);sp.castShadow=true;sp.shadow.mapSize.set(2048,2048);GW.add(sp,sp.target);GW.spot=sp}
+const pow=PERSON(GW,'standDown',ERIC,'pow','ericd');pow.position.set(1,0,-1.6);pow.rotation.y=.3;
+const y1939=bigText(GW,'1939',[0,6,-22],26,13,'rgba(190,196,206,.32)');
+
+/* ---------- L. Bristol classroom (x=540) ---------- */
+const GL=grp(540);
+const paintTex=(f,fb)=>{const t=TL_.load(f,undefined,undefined,()=>{});t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+const KLEE=ctex(800,640,(g,w,h)=>{const r=rnd0(77);const cs=['#c8553d','#e2a03f','#4f7c8a','#2d3047','#93b7be','#d9c59a','#7a4b3a','#b5a642'];for(let y=0;y<8;y++)for(let x=0;x<10;x++){g.fillStyle=cs[Math.floor(r()*cs.length)];g.globalAlpha=.75+r()*.25;g.fillRect(x*80+(r()-.5)*6,y*80+(r()-.5)*6,82,82)}
+  g.globalAlpha=1;g.strokeStyle='#1c1c1c';g.lineWidth=5;g.beginPath();g.moveTo(120,520);g.lineTo(400,180);g.lineTo(680,520);g.stroke();g.beginPath();g.arc(400,150,34,0,7);g.fillStyle='#e94f37';g.fill()});
+const KAND=ctex(800,640,(g,w,h)=>{g.fillStyle='#efe6d2';g.fillRect(0,0,w,h);const r=rnd0(91);const cs=['#d7263d','#1b998b','#2e294e','#f46036','#f2c14e','#3a86ff'];
+  for(let i=0;i<14;i++){g.fillStyle=cs[i%cs.length];g.globalAlpha=.55+r()*.4;g.beginPath();g.arc(r()*w,r()*h,14+r()*90,0,7);g.fill()}
+  g.globalAlpha=1;g.strokeStyle='#161616';for(let i=0;i<16;i++){g.lineWidth=2+r()*7;g.beginPath();g.moveTo(r()*w,r()*h);g.bezierCurveTo(r()*w,r()*h,r()*w,r()*h,r()*w,r()*h);g.stroke()}});
+const boardTex=ctex(1600,800,(g,w,h,txt='1971',sub2='')=>{g.fillStyle='#24302a';g.fillRect(0,0,w,h);const r=rnd0(4);for(let i=0;i<3000;i++){g.fillStyle=`rgba(255,255,255,${r()*.04})`;g.fillRect(r()*w,r()*h,6,2)}
+  g.fillStyle='rgba(240,240,232,.92)';g.textAlign='center';g.textBaseline='middle';g.font='900 330px P';g.fillText(txt,w/2,h/2-40);g.font='600 70px P';g.fillText(sub2,w/2,h-120)});
+{ slab(GL,14,10,TEX('brown_planks_09',4.6,3.4,0x9a9a9a),.4,0x1d1915);
+  const wall=TEX('beige_wall_001',4,1.6,0xb8bcc2);box(14,4.6,.24,wall,[0,2.3,-5],GL);box(.24,4.6,10,wall,[-7,2.3,0],GL);
+  const bd=new THREE.Mesh(new THREE.PlaneGeometry(3.6,1.8),new THREE.MeshStandardMaterial({map:boardTex,roughness:.9}));bd.position.set(0,2.35,-4.86);GL.add(bd);box(3.8,.08,.14,M(0x6b5a48,.7),[0,1.42,-4.82],GL)}
+const frames=[[KLEE,-3.9],[KAND,3.9]].map(([tx,x])=>{const g=new THREE.Group();g.position.set(x,2.4,-4.84);GL.add(g);box(1.9,1.55,.08,M(0x2a2420,.5),[0,0,0],g);
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.35),new THREE.MeshStandardMaterial({map:tx,roughness:.75}));p.position.z=.045;g.add(p);return g});
+const mDesk=await LX('desk');const desks=[];for(let r=0;r<2;r++)for(let c=0;c<4;c++){const d=put(GL,mDesk,[0,0,0],Math.PI,1,'desk',false);fit(d,.92);d.position.set(-3.3+c*2.2,0,-.6+r*2.4);desks.push(d)}
+const boys=[];for(let i=0;i<8;i++){const b=FIGP(GL,i,'stand',.9);b.position.set(-3.3+(i%4)*2.2+.55,0,.2+Math.floor(i/4)*2.4);b.rotation.y=Math.PI+(i%3-1)*.15;boys.push(b)}
+const TEAMB=[0,1,1,0,1,0,0,1];
+const numTags=boys.map((b,i)=>{const t=ctex(128,128,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.strokeStyle='#222';g.lineWidth=6;g.strokeRect(4,4,w-8,h-8);g.fillStyle='#222';g.font='900 70px P';g.textAlign='center';g.textBaseline='middle';g.fillText(String(41+i*7),w/2,h/2+4)});
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(.2,.2),new THREE.MeshBasicMaterial({map:t}));m.position.set(0,1.35,-.16);m.rotation.y=Math.PI;b.add(m);m.visible=false;return m});
+
+/* ---------- M. MRI room (x=660) ---------- */
+const GM=grp(660);
+{ const fl=new THREE.Mesh(new THREE.PlaneGeometry(300,300),M(0xdfe3e6,.55));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;GM.add(fl);
+  box(16,5,.24,M(0xcfd6dc,.8),[0,2.5,-4.2],GM);box(.24,5,10,M(0xcfd6dc,.8),[-6,2.5,.8],GM)}
+const mMri=await LX('mri');const mri=put(GM,mMri,[0,0,0],0,1,'mri',false);fit(mri,2.2);centerXZ(mri);mri.rotation.y=Math.PI/2;centerXZ(mri);
+const MRIB=new THREE.Box3().setFromObject(mri);
+const patient=PERSON(GM,'stand',NATH,'patient','nathanb');patient.rotation.set(-Math.PI/2,0,Math.PI/2,'YXZ');
+{ patient.rotation.set(0,0,0);patient.rotateY(Math.PI/2);patient.rotateX(-Math.PI/2);patient.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(patient);
+  patient.position.y+=(MRIB.max.y*.52)-b.min.y;patient.position.x+=MRIB.max.x-.2-b.max.x;patient.position.z-=(b.min.z+b.max.z)/2}
+const y2004=bigText(GM,'2004',[1,3.2,-4.05],9,4.5,'rgba(90,100,112,.35)');
+const brainTex=ctex(1200,800,(g,w,h,k1=0,k2=0,k3=0)=>{g.fillStyle='#0d1014';g.fillRect(0,0,w,h);g.strokeStyle='rgba(120,190,255,.9)';g.lineWidth=5;
+  g.beginPath();g.ellipse(w/2,h/2+10,380,290,0,0,Math.PI*2);g.stroke();g.beginPath();g.moveTo(w/2-300,h/2+120);g.quadraticCurveTo(w/2,h/2+60,w/2+330,h/2+90);g.stroke();
+  for(let i=0;i<7;i++){g.beginPath();g.arc(w/2-200+i*70,h/2-60+Math.sin(i)*40,60,3.6,5.9);g.stroke()}
+  const blob=(x,y,r,col,a)=>{if(a<=0)return;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,col.replace('A',a));gr.addColorStop(1,col.replace('A',0));g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+  blob(w/2-250,h/2-110,120,'rgba(120,170,255,A)',.25*(1-k2));blob(w/2+40,h/2+70,110,'rgba(255,90,60,A)',k1*.9);blob(w/2-40,h/2+130,90,'rgba(255,200,60,A)',k3);
+  g.font='600 40px P';g.textAlign='left';g.fillStyle='rgba(200,220,255,.9)';g.fillText('추론 영역 (배외측 전전두엽)',60,80);if(k2>0){g.fillStyle=`rgba(255,120,100,${k2})`;g.fillText('거의 반응 없음',60,135)}
+  if(k3>0){g.fillStyle=`rgba(255,210,90,${k3})`;g.fillText('보상 영역 ↑',w-380,h-60)}});
+const brainScr=new THREE.Mesh(new THREE.PlaneGeometry(3.6,2.4),new THREE.MeshBasicMaterial({map:brainTex,toneMapped:false}));brainScr.position.set(-2.6,2.5,-4.07);GM.add(brainScr);
+box(3.8,2.6,.08,M(0x222428,.4),[-2.6,2.5,-4.13],GM);
+
+/* ---------- E. elephant and rider (x=780) ---------- */
+const GE=grp(780);
+{ const fl=new THREE.Mesh(new THREE.PlaneGeometry(300,300),M(0xe4ddd0,.95));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;GE.add(fl)}
+const mEle=await LX('elephant');const eleG=new THREE.Group();GE.add(eleG);S.updateMatrixWorld(true);const ele=put(eleG,mEle,[0,0,0],0,1,'elephant',false);fit(ele,3.6);centerXZ(ele);
+tint(ele,0x9a9590,.25);
+S.updateMatrixWorld(true);const EB=new THREE.Box3().setFromObject(ele);EB.min.x-=GE.position.x;EB.max.x-=GE.position.x;
+const rider=PERSON(eleG,'sit',NATH,'rider','nathanc');rider.scale.setScalar(.85);P.seat(rider,EB.max.y-.1);rider.position.z=(EB.min.z+EB.max.z)/2+.3;
+const y2012=bigText(GE,'2012',[0,6,-16],24,12,'rgba(150,140,124,.35)');
+// moral-foundation pillars
+const MF=['돌봄','공정','충성','권위','신성함'];
+const mfG=new THREE.Group();mfG.position.set(30,0,0);GE.add(mfG);
+const pillars=MF.map((nm,i)=>{const t=ctex(256,640,(g,w,h)=>{g.fillStyle='#f3f1ec';g.fillRect(0,0,w,h);g.fillStyle='#222';g.font='800 64px P';g.textAlign='center';[...nm].forEach((c,j)=>g.fillText(c,w/2,140+j*90))});
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(.42,.46,3.2,32),[new THREE.MeshStandardMaterial({map:t,roughness:.7}),M(0xf3f1ec,.7),M(0xf3f1ec,.7)]);m.position.set((i-2)*1.4,1.6,0);m.castShadow=m.receiveShadow=true;mfG.add(m);m.rotation.y=-Math.PI/2;
+  const gl0=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.06,32),ringM(TEAL));gl0.position.set((i-2)*1.4,.04,0);mfG.add(gl0);m.base=gl0;return m});
+
+/* ---------- R. Robbers Cave camp (x=1100) ---------- */
+const GR=grp(1100);
+{ const fl=new THREE.Mesh(new THREE.PlaneGeometry(400,400),M(0x7f8a68,.95));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;GR.add(fl);
+  const hill=new THREE.Mesh(new THREE.SphereGeometry(10,32,16,0,Math.PI*2,0,Math.PI/2),M(0x7a8462,.95));hill.scale.y=.32;hill.position.set(0,0,-22);hill.receiveShadow=true;GR.add(hill)}
+const mPine=await LX('pine');{const r=rnd0(33);for(let i=0;i<46;i++){const a=Math.PI*(1.02+r()*.96),d=17+r()*16;const p=put(GR,mPine,[Math.cos(a)*d,0,Math.sin(a)*d-4],r()*6,1,'pine',false);fit(p,5+r()*4);p.position.set(Math.cos(a)*d,0,Math.sin(a)*d-4)}}
+function cabin(x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;GR.add(g);const lg=M(0x6b4a30,.85);
+  for(let i=0;i<9;i++){const l=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,5.4,10),lg);l.rotation.z=Math.PI/2;l.position.set(0,.14+i*.27,1.6);l.castShadow=true;g.add(l);const l2=l.clone();l2.position.z=-1.6;g.add(l2);
+    const s=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,3.5,10),lg);s.rotation.x=Math.PI/2;s.position.set(2.6,.14+i*.27,0);s.castShadow=true;g.add(s);const s2=s.clone();s2.position.x=-2.6;g.add(s2)}
+  const rf=new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.3,6,3,1),M(0x3c3a36,.8));rf.rotation.z=Math.PI/2;rf.rotation.x=Math.PI;rf.scale.set(1,1,.9);rf.position.y=3.4;rf.castShadow=true;g.add(rf);
+  box(1,1.8,.1,M(0x3a2a1e,.8),[0,.9,1.72],g);return g}
+const cabA=cabin(-9,-4,.35),cabB=cabin(9,-4,-.35);
+const mFlag=await LX('flagpole');const flags=[[-5.2,-3.4,TEAL],[5.2,-3.4,MAG]].map(([x,z,c])=>{const f=put(GR,mFlag,[0,0,0],0,1,'flag',false);fit(f,4.5);f.position.set(x,0,z);
+  f.traverse(o=>{if(o.isMesh){o.material=o.material.clone();const cc=o.material.color;if(cc.r+cc.g+cc.b>2.2){o.material.color.setHex(c);o.isFlag=true}}});return f});
+const fire=new THREE.PointLight(0xff7a2a,0,8,2);GR.add(fire);
+const mPic=await LX('picnic');const pics=[-3,0,3].map(x=>{const p=put(GR,mPic,[0,0,0],0,1,'picnic',false);fit(p,.9);p.position.set(x,0,3);return p});
+const wtR=put(GR,wtK,[0,0,0],0,1,'wt',false);fit(wtR,8);wtR.position.set(0,3.1,-22);
+const mTruck=await LX('pickup');const truck=put(GR,mTruck,[0,0,0],0,1,'truck',false);fit(truck,1.9);truck.rotation.y=Math.PI/2;truck.position.set(-2,0,9);
+const mBus=await LX('bus');const bus=put(GR,mBus,[0,0,0],0,1,'bus',false);fit(bus,3);bus.rotation.y=Math.PI/2;bus.position.set(0,0,15);
+const rope=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1,8),M(0xc8b080,.8));rope.castShadow=true;GR.add(rope);
+const y1954=bigText(GR,'1954',[0,9,-34],30,15,'rgba(235,238,230,.45)');
+const kids=[];for(let i=0;i<22;i++){const k=FIGP(GR,i,'stand',.78);k.team=i%2;kids.push(k)}
+const staff=[0,1].map(i=>{const p=PERSON(GR,'stand',i?SRC.claudia:ERIC,null,i?'claudiaa':'erica');return p});
+// kid layout per state; returns [x,z,ry]
+function kidAt(i,st){const k=kids[i],tm=k.team,j=Math.floor(i/2),r=rnd0(100+i);r();const jx=(r()-.5)*.5,jz=(r()-.5)*.5;
+  if(st==='split'){const cx=tm?4.3:-4.3;return [cx+(j%4-1.5)*.9+jx,-1.2+Math.floor(j/4)*.9+jz,tm?-.4:.4]}
+  if(st==='face'){return [(tm?1.6:-1.6)+(tm?1:-1)*(Math.floor(j/4))*.8+jx,-1+(j%4)*1.0+jz,tm?-Math.PI/2:Math.PI/2]}
+  if(st==='eat'){const tb=j%3,side=(i%4<2)?-1:1;return [(tb-1)*3+((i%4)%2?.5:-.5),3+side*.85,side>0?Math.PI:0]}
+  if(st==='hill'){return [-3.5+j*.65+jx,-14.5+Math.sin(j)*.6+jz,Math.PI]}
+  if(st==='rope'){return [-3.9+(i)*.68,9+(i%2?.18:-.18),-Math.PI/2]}
+  if(st==='bus'){return [-4.5+i*.42,13.2+(i%2)*.35,0]}
+  return [ (i-11)*.8,0,0]}
+const hillY=(x,z)=>.32*Math.sqrt(Math.max(0,100-(x*x+(z+22)*(z+22))));
+function placeKids(st,st2,k=1){kids.forEach((p,i)=>{const a=kidAt(i,st),b=st2?kidAt(i,st2):a;const kk=ease(c01(k));const x=lerp(a[0],b[0],kk),z=lerp(a[1],b[1],kk);p.position.set(x,hillY(x,z),z);p.rotation.y=lerp(a[2],b[2],kk)})}
+
+/* ---------- B6. 25 treatments grid on the white desk (x=0,z=40) ---------- */
+const GB6=new THREE.Group();GB6.position.set(0,0,40);GB.add(GB6);
+const trt=[];for(let i=0;i<25;i++){const m=new THREE.Mesh(new RoundedBoxGeometry(.5,.5,.5,3,.04),M(0xdedfe2,.5));m.position.set((i%5-2)*.75,.25,Math.floor(i/5)*.75-1.5);m.castShadow=m.receiveShadow=true;GB6.add(m);trt.push(m)}
+const TRTOFF=[7,18];
+// generic 3D bar chart on the white desk (x=0,z=-80)
+const GBB=new THREE.Group();GBB.position.set(0,0,-80);GB.add(GBB);
+const barCols=[0,1,2,3,4,5].map(i=>{const m=new THREE.Mesh(new RoundedBoxGeometry(1,1,1,3,.03),M(0xe9e9e6,.55));m.castShadow=m.receiveShadow=true;GBB.add(m);return m});
+function setBars(vals,cols,t0,t,sp=1.6,scale=.045){barCols.forEach((m,i)=>{if(i>=vals.length){m.visible=false;return}m.visible=true;const k=ease(c01((t-t0-i*.25)/.7));const h=Math.max(.001,vals[i]*scale*k);
+  m.scale.set(1,h,1);m.position.set((i-(vals.length-1)/2)*sp,h/2,0);m.material.color.setHex(cols[i]??0xe9e9e6)})}
+const barTop=(i,n,v,sp=1.6,scale=.045)=>[(i-(n-1)/2)*sp,v*scale+.15,0];

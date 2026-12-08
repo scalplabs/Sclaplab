@@ -1,0 +1,25 @@
+
+/* ======================= T. old TV being filmed (x=960) ======================= */
+const GT=grp(960);
+const TVW=1350,TVH=994;const tvCan=document.createElement('canvas');tvCan.width=TVW;tvCan.height=TVH;const tvG2=tvCan.getContext('2d');
+const tvTex=new THREE.CanvasTexture(tvCan);tvTex.colorSpace=THREE.SRGBColorSpace;tvTex.anisotropy=8;
+{ slab(GT,9,9,TEX('brown_planks_09',3.4,3.4,0x8a8a8a),.4,0x1d1915);
+  box(9,5,.22,TEX('beige_wall_001',2.9,1.7,0x6c7076),[.5,2.5,-2.6],GT);box(.22,5,9,TEX('beige_wall_001',2.9,1.7,0x6c7076),[-3.4,2.5,1],GT);box(.22,5,9,TEX('beige_wall_001',2.9,1.7,0x6c7076),[4.5,2.5,1],GT);
+  box(1.5,.58,.52,TEX('brown_planks_05',1,.4,0x9a9a9a),[0,.29,-1.75],GT,'cabinet');
+  for(const x of[-.35,.35])box(.6,.22,.012,M(0x2a2420,.5),[x,.3,-1.485],GT);
+}
+const mTV=await L('Television_01'),mCam=await L('x/camtripod'),mSofa=await L('sofa_02');
+const tvG=new THREE.Group();tvG.position.set(0,.58,-1.85);tvG.scale.setScalar(1.9);GT.add(tvG);put(tvG,mTV,[0,0,0],0,1,'tv',false);
+reg(tvG,'tv',GT);
+{ // screen: slightly bulged glass
+  const geo=new THREE.PlaneGeometry(.392,.288,24,18);const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)/.196,y=p.getY(i)/.144;p.setZ(i,.016*(1-x*x*.8)*(1-y*y*.8))}geo.computeVertexNormals();
+  const scr=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tvTex,toneMapped:false,color:0xdadada}));scr.position.set(-.0675,.2625,.19);tvG.add(scr);
+  const gl2=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:0x000000,roughness:.08,metalness:0,transparent:true,opacity:.18,clearcoat:1}));gl2.position.set(-.0675,.2625,.1915);
+  box(.135,.04,.004,M(0x1c1714,.7),[.21,.412,.214],tvG); // cover printed badge
+}
+const tvLight=ptLight(GT,[-.13,1.1,-.9],0xdfe8ff,5,6,false);
+const camT=put(GT,mCam,[1.05,0,.55],-Math.PI/2-.42,1,'camtripod');camT.traverse(o=>{if(o.isMesh){o.material=o.material.clone();const c=o.material.color;const l=(c.r+c.g+c.b)/3;o.material.color.setRGB(.05+l*.12,.05+l*.12,.055+l*.13);o.material.roughness=.45;o.material.metalness=.3}});
+const sofaT=put(GT,mSofa,[-.25,0,1.9],Math.PI,1,'sofa');
+const tally=new THREE.PointLight(0xff2020,.12,.6,2);GT.add(tally);
+tally.position.set(0,1.62,0);camT.add(tally);
+
