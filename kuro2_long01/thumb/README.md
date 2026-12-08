@@ -14,3 +14,12 @@ python3 -I kuro2_long01/thumb/compose_16x9_gold.py mask.png kuro2_long01/refs/S1
 python3 -I kuro2_long01/thumb/compose_16x9_gold.py mask.png kuro2_long01/refs/S15_epicurus_Epicurus_bust2.jpg B.png '#0a0a0a' '#c4140c' '#d9b45a' '#6b4a14' '#fff0c2' 1.6
 ```
 `jamo_cover.py`에 ㄷ ㅂ ㅅ ㅎ ㅐ ㅕ ㅢ를 추가했다.
+
+## 2차 (ep06 쇼츠 표지 느낌: 고대 그림 전면 + 하얗게 바램)
+- `KURO2_long01_thumb_A.png`: 비잔틴 모자이크(데이시스, 그리스도) 배경
+  - 그림: `bg/deesis_mosaic_copy.jpg` — The Met, "Painted Copy of Deesis Mosaic" (원본 1261–1300, 1930년대 사본), 퍼블릭 도메인(CC0)
+  - 명령: `python3 -I compose_16x9_wash.py mask.png bg/deesis_mosaic_copy.jpg out.png '#0a0a0a' '#c4140c' .38 .33 2.3 .38`
+- `KURO2_long01_thumb_B.png`: 금박 이콘(성모자) 배경
+  - 그림: `bg/icon_virgin_hodegetria.jpg` — The Met, "Icon of the Virgin and Child, Hodegetria variant" (13세기), 퍼블릭 도메인(CC0)
+  - 명령: `python3 -I compose_16x9_wash.py mask.png bg/icon_virgin_hodegetria.jpg out.png '#0a0a0a' '#c4140c' .3 .3 1.3 .40`
+- 이전 금색 버전은 `old_gold_A.png`, `old_gold_B.png`로 보관.
