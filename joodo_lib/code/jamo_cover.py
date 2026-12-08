@@ -38,6 +38,19 @@ J['ㄲ'] = lambda x, y, w, h: (J['ㄱ'](x, y, (w - G) // 2, h), J['ㄱ'](x + (w 
 J['ㄴ'] = lambda x, y, w, h: (R(x, y, T, h), R(x, y + h - T, w, T))
 J['ㅁ'] = lambda x, y, w, h: (R(x, y, w, h), d.rectangle([x + T, y + T, x + w - T - 1, y + h - T - 1], fill=bg))
 J['ㅇ'] = ring
+J['ㄷ'] = lambda x, y, w, h: (R(x, y, w, T), R(x, y, T, h), R(x, y + h - T, w, T))
+J['ㅂ'] = lambda x, y, w, h: (R(x, y, T, h), R(x + w - T, y, T, h), R(x, y + (h - T) * .45, w, T), R(x, y + h - T, w, T))
+def siot(x, y, w, h):
+    import math
+    cx = x + w / 2
+    for ex in (x, x + w):
+        dx, dy = ex - cx, h; k = T / math.cos(math.atan2(abs(dx), dy)); sgn = 1 if dx > 0 else -1
+        d.polygon([(cx - k / 2, y), (cx + k / 2, y), (ex if sgn > 0 else ex + k, y + h), (ex - k if sgn > 0 else ex, y + h)], fill=col)
+J['ㅅ'] = siot
+def hieut(x, y, w, h):
+    t2 = int(T * .75); bw = w * .42; R(x + (w - bw) / 2, y, bw, t2); R(x, y + t2 + G * .4, w, t2)
+    top = y + 2 * t2 + G * .8; ring(x + w * .1, top, w * .8, y + h - top)
+J['ㅎ'] = hieut
 def rieul(x, y, w, h):
     y1 = y + (h - T) // 2; y2 = y + h - T
     R(x, y, w, T); R(x + w - T, y, T, y1 - y + T); R(x, y1, w, T); R(x, y1, T, y2 - y1 + T); R(x, y2, w, T)
@@ -58,7 +71,10 @@ def v_e(x, y, w, h):                                                            
     g2 = int(G * .8); s = w - 2 * T - g2; R(x, y + h * .42, s, T); R(x + s, y, T, h); R(x + w - T, y, T, h)
 def v_eu(x, y, w, h): R(x, y + h - T, w, T)                                         # ㅡ
 def v_o(x, y, w, h): R(x + (w - T) / 2, y, T, h - T); R(x, y + h - T, w, T)          # ㅗ
-V = {'ㅣ': (v_i, 'V', 1), 'ㅏ': (v_a, 'V', 2.0), 'ㅓ': (v_eo, 'V', 2.0), 'ㅔ': (v_e, 'V', 2.55), 'ㅡ': (v_eu, 'H', 1), 'ㅗ': (v_o, 'H', 2.2)}
+def v_ae(x, y, w, h):                                                                # ㅐ = | + stub + gap + |
+    g2 = int(G * .8); R(x, y, T, h); R(x + T, y + h * .42, w - 2 * T - g2, T); R(x + w - T, y, T, h)
+def v_yeo(x, y, w, h): R(x, y + h * .28, w - T, T); R(x, y + h * .58, w - T, T); R(x + w - T, y, T, h)   # ㅕ
+V = {'ㅣ': (v_i, 'V', 1), 'ㅏ': (v_a, 'V', 2.0), 'ㅓ': (v_eo, 'V', 2.0), 'ㅔ': (v_e, 'V', 2.55), 'ㅡ': (v_eu, 'H', 1), 'ㅗ': (v_o, 'H', 2.2), 'ㅐ': (v_ae, 'V', 3.4), 'ㅕ': (v_yeo, 'V', 2.0)}
 CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'; JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'; JONG = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'
 def syl(ch, x, y, w, h):
     if ch == '?':
@@ -67,9 +83,11 @@ def syl(ch, x, y, w, h):
     c = ord(ch) - 0xAC00; i, m, f = c // 588, (c % 588) // 28, c % 28
     ci, mi, fi = CHO[i], JUNG[m], JONG[f].strip()
     fh = 0
-    if fi: fh = max(int(h * .36), 3 * T + 2 * G) if fi == 'ㄹ' else int(h * .34)
+    if fi: fh = max(int(h * .36), 3 * T + 2 * G) if fi == 'ㄹ' else int(h * (.30 if ci == 'ㅎ' else .34))
     th = h - (fh + G if fi else 0)                          # top part height
-    if mi == 'ㅚ':                                          # ㅈ over ㅗ, ㅣ on the right
+    if mi == 'ㅢ':
+        lw = w - T - G; J[ci](x, y, lw, th - T - G); v_eu(x, y + th - T, lw, T); R(x + w - T, y, T, th)
+    elif mi == 'ㅚ':                                          # ㅈ over ㅗ, ㅣ on the right
         lw = w - T - G; oh = int(max(T * 2.6, th * .3)); J[ci](x, y, lw, th - oh - G); v_o(x, y + th - oh, lw, oh); R(x + w - T, y, T, th)
     else:
         fn, kind, sz = V[mi]; s = int(T * sz) + (G if mi == 'ㅔ' else 0)
@@ -81,6 +99,7 @@ def cwt(ch):                     # cell width weight: syllables with more vertic
     c = ord(ch) - 0xAC00; ci, mi = CHO[c // 588], JUNG[(c % 588) // 28]
     k = 1.0
     if mi in 'ㅔㅐ': k += .3
+    if mi in 'ㅢ': k += .05
     if ci in 'ㄲㄸㅃㅆㅉ': k += .25
     if mi in 'ㅡㅗㅜ': k -= .12
     return k
