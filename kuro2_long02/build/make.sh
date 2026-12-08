@@ -18,7 +18,7 @@ render) bash "$P/l2/build.sh"
         cd "$P" && SCENE=l2/scene.html VW=1920 VH=1080 RANGES=0-600 WORKERS=${WORKERS:-4} node render5.js full l2/full ;;
 post)   cd "$P/l2" && mkdir -p post
         for i in 0 1 2 3; do PW=1920 PH=1080 PART=$i NPART=4 python3 ../k2e1/post.py full post & done; wait ;;
-encode) ffmpeg -loglevel error -y -framerate 30 -i "$P/l2/post/f_%05d.jpg" -i "$E/mix/mix.wav" -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart "$O/kuro2_long02_16x9.mp4"
+encode) ffmpeg -loglevel error -y -framerate 30 -i "$P/l2/post/f_%05d.jpg" -i "$E/mix/mix.wav" -c:v libx264 -crf 21 -preset medium -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart "$O/kuro2_long02_16x9.mp4"
         cd "$O" && ffmpeg -loglevel error -y -i kuro2_long02_16x9.mp4 -c:v libx264 -b:v 1150k -preset slow -pass 1 -an -f null /dev/null
         ffmpeg -loglevel error -y -i kuro2_long02_16x9.mp4 -c:v libx264 -b:v 1150k -preset slow -pass 2 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart kuro2_long02_16x9_share.mp4
         rm -f ffmpeg2pass-0.log* ;;
