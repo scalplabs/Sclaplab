@@ -47,6 +47,20 @@
 | `people/S12_killingsworth_profile6.jpg` | https://mattkillingsworth.pages.dev | 본인 홈페이지 | 저작권 있음(대학·개인 사이트 사진, 사용 허락 확인 필요) | 킬링스워스 흑백 프로필 |
 | `people/S13_dunn_profile2.jpg` | https://dunn.psych.ubc.ca/ | UBC Dunn 연구실 홈페이지 | 저작권 있음(대학·개인 사이트 사진, 사용 허락 확인 필요) | 엘리자베스 던 PopTech 강연 사진 |
 
+## 웹 사진(Openverse: 플리커·위키미디어 CC) (9개)
+
+| 파일 | 출처 페이지 | 작가 | 라이선스 | 메모 |
+|---|---|---|---|---|
+| `web/S02_seoul_office_workers_ov1.jpg` | https://www.flickr.com/photos/12102588@N08/6626483719 | ejorpin | CC BY-NC 2.0 | Openverse(flickr): Seoul office workers / 제목: Cheonggye stream - picnic |
+| `web/S09_salary_compare_ov1.jpg` | https://www.flickr.com/photos/97299052@N00/677386754 | orphanjones | CC BY 2.0 | Openverse(flickr): paycheck / 제목: 1/365 - My first paycheck |
+| `web/S11_kahneman_ov1.jpg` | https://www.flickr.com/photos/55329392@N00/6352121909 | evalottchen | CC BY-NC-ND 2.0 | Openverse(flickr): Daniel Kahneman / 제목: Daniel Kahneman: Thinking fast and slow @RIGB |
+| `web/S11_kahneman_ov2.jpg` | https://www.flickr.com/photos/35034346886@N01/9585678357 | Buster Benson | CC BY-SA 2.0 | Openverse(flickr): Daniel Kahneman / 제목: 8:36pm Watching the awesome Daniel Kahneman talk about the t |
+| `web/S14_concert_ov1.jpg` | https://www.flickr.com/photos/44093058@N06/14758170370 | blondinrikard | CC BY 2.0 | Openverse(flickr): concert audience / 제목: Concert audience |
+| `web/S15_epicurus_bust_ov1.jpg` | https://commons.wikimedia.org/w/index.php?curid=296065 | - | CC BY-SA 2.5 | Openverse(wikimedia): Epicurus bust / 제목: File:Epicurus Louvre.jpg |
+| `web/S15_epicurus_bust_ov2.jpg` | https://commons.wikimedia.org/w/index.php?curid=1465818 | Keith Schengili-Roberts | CC BY-SA 3.0 | Openverse(wikimedia): Epicurus bust / 제목: File:Epicurus-PergamonMuseum.png |
+| `web/S16_cheese_ov1.jpg` | https://www.flickr.com/photos/37290448@N04/9184343859 | K.G.Hawes | CC BY-NC-SA 2.0 | Openverse(flickr): cheese wheel market / 제목: Fromages |
+| `web/S17_korea_subway_ov1.jpg` | https://www.flickr.com/photos/8136604@N05/8274017250 | UweBKK (α 77 on ) | CC BY-NC-SA 2.0 | Openverse(flickr): Seoul subway commuters / 제목: Sunrise over Guro-gu, Seoul, seen from Gallerya hotel |
+
 ## Pixabay 영상 (21개)
 
 | 파일 | 출처 페이지 | 작가 | 라이선스 | 메모 |
