@@ -23,3 +23,9 @@ python3 -I kuro2_long01/thumb/compose_16x9_gold.py mask.png kuro2_long01/refs/S1
   - 그림: `bg/icon_virgin_hodegetria.jpg` — The Met, "Icon of the Virgin and Child, Hodegetria variant" (13세기), 퍼블릭 도메인(CC0)
   - 명령: `python3 -I compose_16x9_wash.py mask.png bg/icon_virgin_hodegetria.jpg out.png '#0a0a0a' '#c4140c' .3 .3 1.3 .40`
 - 이전 금색 버전은 `old_gold_A.png`, `old_gold_B.png`로 보관.
+
+## 3차 (문구 "돈으로 행복을 / 살 수 있을까?", 두 줄 화면 가득)
+- 마스크: `TK=.10 SQ=1 MY=8 python3 -I joodo_lib/code/jamo_cover.py mask.png "돈으로 행복을|살 수 있을까?" 1224 660 '#000000' '#ffffff' '#ff0000' 1`
+- A: `compose_16x9_wash.py mask.png bg/deesis_mosaic_copy.jpg out.png '#0a0a0a' '#c4140c' .5 .3 2.0 .40`
+- B: `compose_16x9_wash.py mask.png bg/icon_virgin_hodegetria.jpg out.png '#0a0a0a' '#c4140c' .45 .3 1.15 .42`
+- jamo_cover.py에 ㅜ, ㅆ 추가.

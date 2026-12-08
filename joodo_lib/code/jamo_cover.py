@@ -47,6 +47,7 @@ def siot(x, y, w, h):
         dx, dy = ex - cx, h; k = T / math.cos(math.atan2(abs(dx), dy)); sgn = 1 if dx > 0 else -1
         d.polygon([(cx - k / 2, y), (cx + k / 2, y), (ex if sgn > 0 else ex + k, y + h), (ex - k if sgn > 0 else ex, y + h)], fill=col)
 J['ㅅ'] = siot
+J['ㅆ'] = lambda x, y, w, h: (siot(x, y, (w - G) // 2, h), siot(x + (w + G) // 2, y, (w - G) // 2, h))
 def hieut(x, y, w, h):
     t2 = int(T * .75); bw = w * .42; R(x + (w - bw) / 2, y, bw, t2); R(x, y + t2 + G * .4, w, t2)
     top = y + 2 * t2 + G * .8; ring(x + w * .1, top, w * .8, y + h - top)
@@ -71,10 +72,11 @@ def v_e(x, y, w, h):                                                            
     g2 = int(G * .8); s = w - 2 * T - g2; R(x, y + h * .42, s, T); R(x + s, y, T, h); R(x + w - T, y, T, h)
 def v_eu(x, y, w, h): R(x, y + h - T, w, T)                                         # ㅡ
 def v_o(x, y, w, h): R(x + (w - T) / 2, y, T, h - T); R(x, y + h - T, w, T)          # ㅗ
+def v_u(x, y, w, h): R(x, y, w, T); R(x + (w - T) / 2, y + T, T, h - T)                # ㅜ
 def v_ae(x, y, w, h):                                                                # ㅐ = | + stub + gap + |
     g2 = int(G * .8); R(x, y, T, h); R(x + T, y + h * .42, w - 2 * T - g2, T); R(x + w - T, y, T, h)
 def v_yeo(x, y, w, h): R(x, y + h * .28, w - T, T); R(x, y + h * .58, w - T, T); R(x + w - T, y, T, h)   # ㅕ
-V = {'ㅣ': (v_i, 'V', 1), 'ㅏ': (v_a, 'V', 2.0), 'ㅓ': (v_eo, 'V', 2.0), 'ㅔ': (v_e, 'V', 2.55), 'ㅡ': (v_eu, 'H', 1), 'ㅗ': (v_o, 'H', 1.9), 'ㅐ': (v_ae, 'V', 3.4), 'ㅕ': (v_yeo, 'V', 2.0)}
+V = {'ㅣ': (v_i, 'V', 1), 'ㅏ': (v_a, 'V', 2.0), 'ㅓ': (v_eo, 'V', 2.0), 'ㅔ': (v_e, 'V', 2.55), 'ㅡ': (v_eu, 'H', 1), 'ㅗ': (v_o, 'H', 1.9), 'ㅜ': (v_u, 'H', 1.9), 'ㅐ': (v_ae, 'V', 3.4), 'ㅕ': (v_yeo, 'V', 2.0)}
 CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'; JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'; JONG = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'
 def syl(ch, x, y, w, h):
     if ch == '?':
