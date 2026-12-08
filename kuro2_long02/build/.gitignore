@@ -16,3 +16,5 @@ pipeline/l2/render.log
 ep/vo/vo_norm.wav
 ep/vo/vo_fx.wav
 ep/mix/mix.wav
+enc.log
+post.log
