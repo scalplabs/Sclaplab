@@ -263,7 +263,7 @@ KH5(t,s0){setupB(GB4);DK=true;ten.forEach((p,i)=>tenRing(i,i<5?TEAL:MAG,c01((t-s
   if(t<SG.k24){note(W2,330,900,A_(t,'크림','k23'),'틀린 방식',[['223 > 107 만 보고',58,900],['→ 자기 편이 듣고 싶은 답',42,800,'#d23a3a']],-.015);return h}
   return h+TOPL('계산을 못 해서가 아니라','답이 마음에 안 들어서',A_(t,'계산을','k24'))},
 KH6(t,s0){setupB(GB4);DK=true;const f=CMV(GB4,s0,8,[0,2.2,8],[0,2.6,9],[0,1,0],[0,1,0],36);shoot(camA,f,.003);
-  note(W2,420,820,A_(t,'이','c10'),'단서',[['재현 실험: 결과 엇갈림',50,900],['그래도 큰 흐름은 대체로 확인',40,700,'#555']],-.015,[1,A_(t,'큰','c10',.5)]);return ''},
+  note(W2,420,820,A_(t,'이','c10'),'단서',[['재현 실험: 결과 엇갈림',50,900],['그래도 큰 흐름은 대체로 확인',40,700,'#555']],-.015);return ''},
 WC73(t,s0){S.visible=false;WC(t,SG.p073,[['똑똑함은',80,430,0,'#9aa0a8'],['내 편을 위한',110,560,WT('p073','내')-SG.p073],['더 좋은 변호사',110,690,WT('p073','변호사가')-SG.p073,'#e8b04a']]);return ''},
 /* ---- ch5 ---- */
 E1(t,s0){show(GE);env('studio',.6,0xe4ddd0);sunAt(GE,[4,10,6],2,0xfff1dc);DK=true;eleG.rotation.y=-.5;const f=CMV(GE,s0,6,[6,2.6,8],[4,2.4,6],[0,1.8,0],[0,1.9,0],36);shoot(camA,f,.0004);flash(t,s0,'crt');
@@ -407,15 +407,15 @@ function tableCard(t,gunShot){const k=gunShot?1:c01((t-SG.k02-.1)/.35);
     const at=gunShot?1:A_(t,'자체가,','k09',.4);
     if(at>0){g.globalAlpha=at;g.textAlign='left';kfont(g,700,30);g.fillStyle='#999';g.fillText('전체',L,T+460);g.globalAlpha=1}
     n('298명',cx[0],T+466,at,46,'#999');n('128명',cx[1],T+466,at,46,'#999');
-    const ring=(x,y,rx,ry,a,col='#2f7bff')=>{if(a<=0)return;g.strokeStyle=col;g.lineWidth=6;g.beginPath();g.ellipse(x,y,rx,ry,.02,.3,.3+a*Math.PI*2.05);g.stroke()};
+    const hl=(x,y,w0,h0,a,col='rgba(255,208,40,.55)')=>{if(a<=0)return;g.save();g.globalCompositeOperation='multiply';g.fillStyle=col;g.fillRect(x-w0/2,y-h0/2,w0*ease(c01(a)),h0);g.restore()};
     if(!gunShot){
       // k04-k05 side note
       const an=A_(t,'발진은,','k04',.4)*(1-c01((t-SG.k06)/.3));if(an>0){g.globalAlpha=an;g.textAlign='left';g.fillStyle='#1f5fd6';kfont(g,900,36);g.fillText('놔둬도',AX,T+270);g.fillText('저절로 낫기도',AX,T+318);
         const a2=A_(t,'나눠서','k05',.4);if(a2>0){g.globalAlpha=an*a2;kfont(g,800,30);g.fillStyle='#1d1d1d';g.fillText('→ 바른 쪽 vs',AX,T+390);g.fillText('   안 바른 쪽 비교',AX,T+430)}g.globalAlpha=1}
       // k08 "두 배?"
-      const ad=A_(t,'두','k08',.4)*(1-c01((t-SG.k09)/.3));if(ad>0){g.globalAlpha=ad;g.textAlign='left';g.fillStyle='#1f5fd6';kfont(g,900,52);g.fillText('두 배?',AX,T+290);kfont(g,800,32);g.fillText('효과 있어 보인다',AX,T+340);g.globalAlpha=1;ring(cx[0],T+275,100,52,ad)}
+      const ad=A_(t,'두','k08',.4)*(1-c01((t-SG.k09)/.3));if(ad>0){g.globalAlpha=ad;g.textAlign='left';g.fillStyle='#1f5fd6';kfont(g,900,52);g.fillText('두 배?',AX,T+290);kfont(g,800,32);g.fillText('효과 있어 보인다',AX,T+340);g.globalAlpha=1;hl(cx[0],T+275,170,74,ad)}
       // k09-k10 totals ring
-      const ab=A_(t,'많았거든요.','k09',.5)*(1-c01((t-SG.k11)/.3));if(ab>0){ring(cx[0],T+450,110,40,ab,'#d23a3a');g.globalAlpha=ab;g.textAlign='left';g.fillStyle='#d23a3a';kfont(g,900,40);g.fillText('바른 사람이',AX,T+430);g.fillText('두 배 넘게 많음',AX,T+480);g.globalAlpha=1}
+      const ab=A_(t,'많았거든요.','k09',.5)*(1-c01((t-SG.k11)/.3));if(ab>0){hl(cx[0],T+452,190,58,ab,'rgba(255,150,140,.55)');g.globalAlpha=ab;g.textAlign='left';g.fillStyle='#d23a3a';kfont(g,900,40);g.fillText('바른 사람이',AX,T+430);g.fillText('두 배 넘게 많음',AX,T+480);g.globalAlpha=1}
       // k11-k12 dots
       const dots=(x,nn,a,lab)=>{if(a<=0)return;g.globalAlpha=a;for(let i=0;i<nn;i++){g.fillStyle=i===nn-1?'#d23a3a':'#cfcfcf';g.beginPath();g.arc(x-(nn-1)*22+i*44,T+530,17,0,7);g.fill()}
         g.textAlign='center';kfont(g,800,32);g.fillStyle='#d23a3a';g.fillText(lab,x,T+585);g.globalAlpha=1};
@@ -424,7 +424,7 @@ function tableCard(t,gunShot){const k=gunShot?1:c01((t-SG.k02-.1)/.35);
       const as=A_(t,'정답은,','k13',.35);if(as>0){g.save();g.translate(AX+130,T+330);g.rotate(-.12);g.scale(lerp(1.6,1,ease(as)),lerp(1.6,1,ease(as)));g.globalAlpha=as;g.strokeStyle='#d23a3a';g.lineWidth=7;g.strokeRect(-140,-56,280,112);g.fillStyle='#d23a3a';kfont(g,900,52);g.textAlign='center';g.fillText('효과 없음',0,18);g.restore();g.globalAlpha=1}
       if(t>SG.k13&&t<SG.k13+.01)0;
     } else {
-      const aa=c01((t-tw-.2-5*.55)/.4);if(aa>0){g.globalAlpha=aa;g.textAlign='left';g.fillStyle='#1f5fd6';kfont(g,900,44);g.fillText('숫자는',AX,T+300);g.fillText('그대로',AX,T+352);g.globalAlpha=1;ring(-0,T+345,300,110,c01((t-tw-3.2)/.5))}
+      const aa=c01((t-tw-.2-5*.55)/.4);if(aa>0){g.globalAlpha=aa;g.textAlign='left';g.fillStyle='#1f5fd6';kfont(g,900,44);g.fillText('숫자는',AX,T+300);g.fillText('그대로',AX,T+352);g.globalAlpha=1;hl(20,T+275,440,74,c01((t-tw-3.2)/.5),'rgba(120,180,255,.45)');hl(20,T+365,440,74,c01((t-tw-3.4)/.5),'rgba(120,180,255,.45)')}
       const ap=A_(t,'진보는','k18',.4);if(ap>0){g.globalAlpha=ap*(1-c01((t-SG.k19)/.3));g.textAlign='left';kfont(g,900,36);g.fillStyle=TEALH;g.fillText('진보: 금지하자',AX,T+440);g.globalAlpha=A_(t,'보수는','k18',.4)*(1-c01((t-SG.k19)/.3));g.fillStyle=MAGH;g.fillText('보수: 금지 말자',AX,T+490);g.globalAlpha=1}
       const aq=A_(t,'숫자도','k19',.4);if(aq>0){g.globalAlpha=aq;g.textAlign='left';kfont(g,800,32);g.fillStyle='#1d1d1d';g.fillText('푸는 법도',AX,T+440);g.fillText('크림 문제와 같음',AX,T+480);g.globalAlpha=1}
     }});
