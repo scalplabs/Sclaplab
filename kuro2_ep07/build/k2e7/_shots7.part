@@ -1,0 +1,97 @@
+/* ================= shots ================= */
+const ALL=[GM,GN,GW];
+const show=(...gs)=>ALL.forEach(g=>g.visible=gs.includes(g));
+const T_RW=SG.p04-.1,T_PAST=SG.p05-.05,T_NIGHT=WT('p05','어느')-.1,T_KN=SG.p06-.1,T_MAN=SG.p07-.1,T_CARD=SG.p08-.1,T_MR2=SG.p09-.1;
+const SH=[[0,'MR1'],[T_RW,'RW'],[T_PAST,'PAST'],[T_NIGHT,'NIGHT'],[T_KN,'KNIFE'],[T_MAN,'MAN'],[T_CARD,'CARD'],[T_MR2,'MR2']];
+const shotAt=t=>SH.filter(s=>s[0]<=t).pop();
+const roll=(cam,deg)=>{cam.rotateZ(deg*Math.PI/180)};
+const LITE=s=>s.replace(/#fff/g,'#222').replace(/#e0e0e0/g,'#666').replace(/rgba\(0,0,0,\.85\)/g,'rgba(255,255,255,.9)');
+// the meeting-room composition (identical at start, rewind and end)
+const MRPOS=[2.75,2.45,3.7],MRLOOK=[.15,.85,-.45];
+function mrLight(f=1){env('studio',.6*f+.04,0xe9eaec);sunAt(GM,[4,9,6],1.3*f,0xfff8ee);winL.intensity=22*f;paneM.material.color.setRGB(.08+.85*f,.09+.86*f,.12+.88*f)}
+function mrPeople(t,kHand,headDown,kTag=0,tagOn=true){
+  people.forEach((w,i)=>{if(w===NATH){P.reset(w);P.POSES.sit(w);
+      if(headDown)P.aim(w,'neck','head',[0,1,headDown]);
+      if(kTag>0){const k=ease(kTag);P.aim(w,'upperarm_l','lowerarm_l',lv([.1,-1,.25],[.05,-.55,.75],k));P.aim(w,'lowerarm_l','hand_l',lv([-.05,-.35,1],[-.95,.25,.2],k))}
+      w.updateMatrixWorld(true)}
+    else poseSitHand(w,kHand)});
+  tagNow.visible=tagOn;if(tagOn)placeTag(NATH,NOW,tagNow)}
+let lastSheet='';const sheetDraw=(mode,n)=>{const k=mode+':'+n;if(k!==lastSheet){lastSheet=k;sheetTex.draw(mode,n)}};
+let lastTag=-1;const tagDrawN=n=>{if(n!==lastTag){lastTag=n;tagTexN.draw(n)}};
+let lastWB=-1;const wbDraw=m=>{if(m!==lastWB){lastWB=m;wbTex.draw(m)}};
+const bubble=(x,y,k,txt)=>paperCard(x,y,560,130,-.03,k,(g,w,h)=>{g.fillStyle='#1b1b1b';g.textAlign='center';g.textBaseline='middle';kfont(g,900,54);g.fillText(txt,0,4);
+  g.fillStyle='#f6f4ee';g.beginPath();g.moveTo(-30,h/2-2);g.lineTo(10,h/2-2);g.lineTo(-40,h/2+44);g.closePath();g.fill()});
+
+window.renderAt=async t=>{
+  ov.clearRect(0,0,W,H);let html='';let dark=false;S.fog=null;camA.clearViewOffset();ov.filter='none';let post=null;
+  const [s0,sh]=shotAt(t);
+  if(sh==='MR1'||sh==='MR2'||sh==='RW'||sh==='CARD'){show(GM);GM.visible=true;}
+  if(sh==='MR1'){NOW.visible=true;PAST.visible=false;wbDraw(0);mrLight(1);dark=true;
+    const up=c01(.6+t/.3)*(1-ease(c01((t-SG.p02+.05)/.45)));mrPeople(t,up,.8);
+    clockM.set(10,9,Math.floor(t)+12);
+    const u=ease(c01((t-SG.p02)/1.6));const tp=bonePos(NATH,'spine_03',GM);
+    const pos=lv(MRPOS,lv(MRPOS,[tp.x,tp.y+.1,tp.z],.42),u),look=lv(MRLOOK,[tp.x,tp.y+.05,tp.z],u*.6);
+    const f=camSet(camA,GM,pos,look,36);shoot(camA,f,.0006);
+    const [hx,hy]=proj(camA,GM,[NATH.position.x,1.55,NATH.position.z]);
+    bubble(Math.min(Math.max(hx,330),1020),Math.max(hy-90,150),c01((t-WT('p02','난')+.05)/.3),'난 원래 이런 거 못 해');
+    if(t>WT('p02','원래')){const [tx,ty]=proj(camA,GM,[tagNow.position.x,tagNow.position.y,tagNow.position.z]);ringAt(tx,ty,95,48,c01((t-WT('p02','원래'))/.5))}}
+  else if(sh==='RW'){const u=c01((t-s0)/(T_PAST-s0));wbDraw(0);
+    // clock spins backwards, daylight cycles backwards, the tag flies off
+    const cyc=.5+.5*Math.cos(u*Math.PI*4);mrLight(.25+.75*cyc);dark=cyc>.45;
+    const hrs=10+9/60-ease(u)*26;clockM.set(((hrs%12)+12)%12,((hrs*60)%60+60)%60,((hrs*3600)%60+60)%60);
+    NOW.visible=u<.86;PAST.visible=u>=.86;
+    if(NOW.visible){mrPeople(t,0,.8);const fk=ease(c01((u-.15)/.6));tagNow.position.y+=fk*1.8;tagNow.position.x+=fk*.4;tagNow.rotation.z+=fk*4;tagNow.scale.setScalar(Math.max(.001,1-fk*.85))}
+    else{poseSpeaker(t);poseAud(t,0)}
+    if(u>=.86)flash(t,s0+(T_PAST-s0)*.86,'crt');
+    const f=camSet(camA,GM,MRPOS,MRLOOK,36);shoot(camA,f,.0006);
+    const yrs=['오늘','1년 전','2년 전','3년 전'][Math.min(3,Math.floor(ease(u)*4))];
+    html+=`<div class="lab" style="left:1010px;top:120px;opacity:1"><div class="t" style="font-size:58px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.85)">⏪ ${yrs}</div></div>`;
+    if(u>.02&&u<.5){ov.save();ov.fillStyle=`rgba(255,255,255,${.06*Math.sin(t*60)**2})`;ov.fillRect(0,0,W,H);ov.restore()}}
+  else if(sh==='PAST'){show(GM);NOW.visible=false;PAST.visible=true;wbDraw(1);mrLight(1);dark=true;clockM.set(9,58,Math.floor(t*1)%60);
+    poseSpeaker(t);poseAud(t,c01((t-s0-.25)/.35));
+    const f=camSet(camA,GM,MRPOS,MRLOOK,36);shoot(camA,f,.0006);
+    html+=LITE(lab2(330,150,'3년 전','신입 첫 발표',c01((t-s0)/.2)))}
+  else if(sh==='NIGHT'){show(GN);env('studio',.015,0x040506);sunAt(GN,[-3,8,5],.03,0x8fa4ff);lampL.intensity=1.0;S.fog=new THREE.Fog(0x040506,7,16);
+    const t0=WT('p05','내가')-.05,t1=WT('p05','거라면요?')+.35;const k=c01((t-t0)/(t1-t0));tagDrawN(Math.round(k*[...TAGTXT].length));poseWriter(t,k);
+    const u=ease(c01((t-s0)/(T_KN-s0)));
+    const f=camSet(camA,GN,lv([.9,2.2,2.6],[-1.72,1.45,.95],u),lv([-1.6,.85,-.25],[-1.86,.77,-.15],u),36);roll(camA,lerp(2,0,u));shoot(camA,f,.0012);flash(t,s0,'crt');
+    html+=lab2(330,150,'그날 밤','',c01((t-s0-.1)/.25))}
+  else if(sh==='KNIFE'||sh==='MAN'){show(GW);env('studio',.5,0xf1f1ef);sunAt(GW,[3,10,6],1.7,0xffffff);S.fog=new THREE.Fog(0xf1f1ef,20,60);dark=true;
+    if(sh==='KNIFE'){flash(t,s0,'whip');sheetDraw(0,0);knife.visible=true;man.visible=false;
+      const r=ease(c01((t-WT('p06','종이칼은,')+.1)/(WT('p06','정해져')-WT('p06','종이칼은,')+.1)));knifeClip.constant=GW.position.x+lerp(-1.42,1.5,r);
+      html+=lab2(330,150,'사르트르','『실존주의는 휴머니즘이다』 1946',c01((t-WT('p06','사르트르는'))/.3));
+      if(r>0&&r<1){const [px,py]=proj(camA,GW,[lerp(-1.42,1.5,r),.05,.38]);ov.save();ov.strokeStyle='rgba(47,123,255,.8)';ov.lineWidth=4;ov.beginPath();ov.moveTo(px,py-90);ov.lineTo(px,py+90);ov.stroke();ov.restore()}}
+    else{sheetDraw(1,Math.round(c01((t-WT('p07','그다음에')+.05)/1.3)*[...'나는  _______  사람'].length));knife.visible=false;man.visible=true;
+      manClip.constant=lerp(-.01,1.95,ease(c01((t-WT('p07','먼저')+.1)/1.0)));
+      const a=c01((t-WT('p07','먼저'))/.3);html+=lab2(675,150,'실존은 본질에 앞선다','— 사르트르',a);
+      if(t<WT('p07','먼저'))html+=lab2(330,150,'사람은','반대',c01((t-WT('p07','반대라고'))/.3))}
+    const f=camSet(camA,GW,[2.1,4.3,4.2],[.05,0,.05],36);shoot(camA,f,.0004)}
+  else if(sh==='CARD'){show(GM);NOW.visible=true;PAST.visible=false;wbDraw(0);mrLight(1);mrPeople(t,0,.8);clockM.set(10,10,0);
+    const f=camSet(camA,GM,MRPOS,MRLOOK,36);shoot(camA,f,.0006);post='blur(9px) brightness(.5)';
+    const k=c01((t-s0)/.3),ks=c01((t-WT('p08','어쩌면')+.05)/.4),kw=c01((t-WT('p08',"'그날")+.02)/.7);
+    paperCard(675,540,980,400,-.02,k,(g,w,h)=>{g.fillStyle='#d23a3a';g.fillRect(-w/2,-h/2,w,56);g.fillStyle='#fff';kfont(g,700,30);g.textAlign='left';g.textBaseline='middle';g.fillText('HELLO, I AM',-w/2+26,-h/2+29);
+      kfont(g,900,88);const A='난 ',B='원래',C=' 이런 거 못 해';const wa=g.measureText(A).width,wb=g.measureText(B).width,wc=g.measureText(C).width;const x0=-(wa+wb+wc)/2,y=70;
+      g.fillStyle='#161616';g.fillText(A,x0,y);g.fillStyle=ks>0?'#8a8a8a':'#161616';g.fillText(B,x0+wa,y);g.fillStyle='#161616';g.fillText(C,x0+wa+wb,y);
+      if(ks>0){g.strokeStyle='#2f7bff';g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(x0+wa-10,y+4);g.lineTo(x0+wa-10+(wb+20)*ks,y-6);g.stroke()}
+      if(kw>0){g.save();g.beginPath();g.rect(x0+wa-140,-h/2+60,(wb+280)*kw,120);g.clip();g.fillStyle='#2f7bff';kfont(g,900,62);g.textAlign='center';g.save();g.translate(x0+wa+wb/2,-40);g.rotate(-.05);g.fillText('그날 이후로',0,0);g.restore();
+        g.strokeStyle='#2f7bff';g.lineWidth=5;g.beginPath();g.moveTo(x0+wa+wb/2-12,-2);g.lineTo(x0+wa+wb/2,22);g.lineTo(x0+wa+wb/2+12,-2);g.stroke();g.restore()}})}
+  else if(sh==='MR2'){NOW.visible=true;PAST.visible=false;wbDraw(0);mrLight(1);dark=true;
+    const up=ease(c01((t-s0-.05)/.45));const hd=lerp(.8,0,ease(c01((t-WT('p09','이름표,'))/.5)));const kt=c01((t-WT('p09','처음부터')+.1)/.7);
+    mrPeople(t,up,hd,kt);clockM.set(10,9,Math.floor(t)+12);
+    const tp=tagNow.position;const u=ease(c01((t-(VEND-1.0))/1.3));
+    const d=[tp.x-MRPOS[0],tp.y-MRPOS[1],tp.z-MRPOS[2]],L_=Math.hypot(...d);const pos=MRPOS.map((v,i)=>v+d[i]/L_*.3*u);
+    const f=camSet(camA,GM,pos,lv(MRLOOK,[tp.x,tp.y,tp.z],u*.15),36);shoot(camA,f,.0006);flash(t,s0,'crt')}
+  applyTR();if(post)R.domElement.style.filter=post;
+  if(dark)html=html.replace(/color:#fff/g,'color:#222').replace(/background:#fff/g,'background:#222').replace(/#e0e0e0/g,'#666').replace(/rgba\(0,0,0,\.85\)/g,'rgba(255,255,255,.9)');
+  labs.innerHTML=html;
+  const ph=PH.filter(p=>p[0].s-.05<=t).pop();const lineEnd=ph?ph[ph.length-1].e:0;const nextStart=(PH[PH.indexOf(ph)+1]||[{s:99}])[0].s;
+  const subDark=dark&&sh!=='CARD';
+  if(ph&&t<Math.min(nextStart,lineEnd+1.0)){sub.innerHTML=ph.map(w=>{const a=c01((t-w.s+.02)/.12);
+      return `<span style="opacity:${a};filter:blur(${(1-a)*6}px);color:${subDark?'#1a1a1a':'#fff'};-webkit-text-stroke:${subDark?'7px rgba(255,255,255,.92)':'7px rgba(0,0,0,.72)'};text-shadow:${subDark?'0 0 14px rgba(255,255,255,.9)':'0 3px 12px rgba(0,0,0,.7)'}">${w.w}</span>`}).join('')}else sub.innerHTML='';
+  logo.style.filter=subDark?'invert(1)':'none';
+  const e=c01((t-VEND-.3)/.3);endc.style.opacity=e;endc.style.background=`rgba(0,0,0,${.55*e})`;
+};
+const PH=[];for(const l of TL.segments){let cur=[],n=0;l.words.forEach((w,i)=>{cur.push(w);n+=w.w.length;const last=i===l.words.length-1;
+  if(last||(/[,.?]$/.test(w.w)&&n>=6&&l.words.slice(i+1).reduce((a,x)=>a+x.w.length,0)>=6)||n>=17){PH.push(cur);cur=[];n=0}})}
+window.ready=true;
+</script></body></html>
