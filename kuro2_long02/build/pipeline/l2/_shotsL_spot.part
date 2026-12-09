@@ -389,11 +389,9 @@ window.renderAt=async t=>{
 };
 // stage-spotlight: darken frame except soft pools of light on targets (screen coords)
 const spotC=document.createElement('canvas');spotC.width=W;spotC.height=H;const spotG=spotC.getContext('2d');
-function spotlight(list,dark=.62){const a=Math.max(0,...list.map(s=>s.a));if(a<=0)return;const g=spotG;g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.fillStyle=`rgba(4,6,12,${dark*a})`;g.fillRect(0,0,W,H);
-  g.globalCompositeOperation='destination-out';for(const s of list){if(s.a<=0)continue;g.save();g.translate(s.x,s.y);g.scale(s.rx/s.ry,1);const r=g.createRadialGradient(0,0,s.ry*.55,0,0,s.ry*1.15);r.addColorStop(0,`rgba(0,0,0,${s.a})`);r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(-s.ry*2,-s.ry*2,s.ry*4,s.ry*4);g.restore()}
-  ov.save();ov.globalAlpha=1;ov.drawImage(spotC,0,0);
-  ov.globalCompositeOperation='lighter';for(const s of list){if(s.a<=0)continue;ov.save();ov.translate(s.x,s.y);ov.scale(s.rx/s.ry,1);const r=ov.createRadialGradient(0,-s.ry*.2,0,0,0,s.ry);r.addColorStop(0,`rgba(255,236,200,${.10*s.a})`);r.addColorStop(1,'rgba(255,236,200,0)');ov.fillStyle=r;ov.fillRect(-s.ry,-s.ry,s.ry*2,s.ry*2);ov.restore()}
-  ov.restore()}
+function spotlight(list){for(const s of list){if(s.a<=0)continue;ov.save();ov.translate(s.x,s.y);ov.scale(s.rx/s.ry,1);
+  ov.globalCompositeOperation='multiply';let r=ov.createRadialGradient(0,0,0,0,0,s.ry);r.addColorStop(0,`rgba(255,205,90,${.75*s.a})`);r.addColorStop(.55,`rgba(255,215,120,${.5*s.a})`);r.addColorStop(1,'rgba(255,230,160,0)');ov.fillStyle=r;ov.fillRect(-s.ry,-s.ry,s.ry*2,s.ry*2);
+  ov.globalCompositeOperation='lighter';r=ov.createRadialGradient(0,-s.ry*.15,0,0,0,s.ry);r.addColorStop(0,`rgba(255,200,80,${.10*s.a})`);r.addColorStop(1,'rgba(255,200,80,0)');ov.fillStyle=r;ov.fillRect(-s.ry,-s.ry,s.ry*2,s.ry*2);ov.restore()}}
 // Kahan et al. 2013 design (made-up table shown to subjects): 223/75 vs 107/21; gun version = same numbers, relabelled
 function tableCard(t,gunShot){const SP=[];const CX=W2,CY=520;const k=gunShot?1:c01((t-SG.k02-.1)/.35);
   const tw=gunShot?WT('k17','글씨만'):1e9;const sw=i=>c01((t-tw-.2-i*.55)/.35);
@@ -414,15 +412,15 @@ function tableCard(t,gunShot){const SP=[];const CX=W2,CY=520;const k=gunShot?1:c
     const at=gunShot?1:A_(t,'자체가,','k09',.4);
     if(at>0){g.globalAlpha=at;g.textAlign='left';kfont(g,700,30);g.fillStyle='#999';g.fillText('전체',L,T+460);g.globalAlpha=1}
     n('298명',cx[0],T+466,at,46,'#999');n('128명',cx[1],T+466,at,46,'#999');
-    const hl=(x,y,w0,h0,a)=>{if(a<=0)return;SP.push({x:CX+x,y:CY+y,rx:w0*.75,ry:h0*1.1,a:ease(c01(a))})};
+    const hl=(x,y,w0,h0,a)=>{if(a<=0)return;SP.push({x:CX+x,y:CY+y,rx:w0*.62,ry:h0*.95,a:ease(c01(a))})};
     if(!gunShot){
       // k04-k05 side note
       const an=A_(t,'발진은,','k04',.4)*(1-c01((t-SG.k06)/.3));if(an>0){g.globalAlpha=an;g.textAlign='left';g.fillStyle='#1f5fd6';kfont(g,900,36);g.fillText('놔둬도',AX,T+270);g.fillText('저절로 낫기도',AX,T+318);
         const a2=A_(t,'나눠서','k05',.4);if(a2>0){g.globalAlpha=an*a2;kfont(g,800,30);g.fillStyle='#1d1d1d';g.fillText('→ 바른 쪽 vs',AX,T+390);g.fillText('   안 바른 쪽 비교',AX,T+430)}g.globalAlpha=1}
       // k08 "두 배?"
-      const ad=A_(t,'두','k08',.4)*(1-c01((t-SG.k09)/.3));if(ad>0){g.globalAlpha=ad;g.textAlign='left';g.fillStyle='#1f5fd6';kfont(g,900,52);g.fillText('두 배?',AX,T+290);kfont(g,800,32);g.fillText('효과 있어 보인다',AX,T+340);g.globalAlpha=1;hl(cx[0],T+262,170,74,ad);hl(AX+110,T+275,240,70,ad)}
+      const ad=A_(t,'두','k08',.4)*(1-c01((t-SG.k09)/.3));if(ad>0){g.globalAlpha=ad;g.textAlign='left';g.fillStyle='#1f5fd6';kfont(g,900,52);g.fillText('두 배?',AX,T+290);kfont(g,800,32);g.fillText('효과 있어 보인다',AX,T+340);g.globalAlpha=1;hl((cx[0]+AX+120)/2,T+262,AX+170-cx[0]+120,110,ad)}
       // k09-k10 totals ring
-      const ab=A_(t,'많았거든요.','k09',.5)*(1-c01((t-SG.k11)/.3));if(ab>0){hl(cx[0],T+445,190,58,ab);hl(AX+120,T+445,260,70,ab);g.globalAlpha=ab;g.textAlign='left';g.fillStyle='#d23a3a';kfont(g,900,40);g.fillText('바른 사람이',AX,T+430);g.fillText('두 배 넘게 많음',AX,T+480);g.globalAlpha=1}
+      const ab=A_(t,'많았거든요.','k09',.5)*(1-c01((t-SG.k11)/.3));if(ab>0){hl((cx[0]+AX+130)/2,T+440,AX+180-cx[0]+130,110,ab);g.globalAlpha=ab;g.textAlign='left';g.fillStyle='#d23a3a';kfont(g,900,40);g.fillText('바른 사람이',AX,T+430);g.fillText('두 배 넘게 많음',AX,T+480);g.globalAlpha=1}
       // k11-k12 dots
       const dots=(x,nn,a,lab)=>{if(a<=0)return;g.globalAlpha=a;for(let i=0;i<nn;i++){g.fillStyle=i===nn-1?'#d23a3a':'#cfcfcf';g.beginPath();g.arc(x-(nn-1)*22+i*44,T+530,17,0,7);g.fill()}
         g.textAlign='center';kfont(g,800,32);g.fillStyle='#d23a3a';g.fillText(lab,x,T+585);g.globalAlpha=1};
@@ -431,7 +429,7 @@ function tableCard(t,gunShot){const SP=[];const CX=W2,CY=520;const k=gunShot?1:c
       const as=A_(t,'정답은,','k13',.35);if(as>0){g.save();g.translate(AX+130,T+330);g.rotate(-.12);g.scale(lerp(1.6,1,ease(as)),lerp(1.6,1,ease(as)));g.globalAlpha=as;g.strokeStyle='#d23a3a';g.lineWidth=7;g.strokeRect(-140,-56,280,112);g.fillStyle='#d23a3a';kfont(g,900,52);g.textAlign='center';g.fillText('효과 없음',0,18);g.restore();g.globalAlpha=1}
       if(t>SG.k13&&t<SG.k13+.01)0;
     } else {
-      const aa=c01((t-tw-.2-5*.55)/.4);if(aa>0){g.globalAlpha=aa;g.textAlign='left';g.fillStyle='#1f5fd6';kfont(g,900,44);g.fillText('숫자는',AX,T+300);g.fillText('그대로',AX,T+352);g.globalAlpha=1;hl(20,T+310,460,120,c01((t-tw-3.2)/.5));hl(AX+70,T+310,170,90,c01((t-tw-3.2)/.5))}
+      const aa=c01((t-tw-.2-5*.55)/.4);if(aa>0){g.globalAlpha=aa;g.textAlign='left';g.fillStyle='#1f5fd6';kfont(g,900,44);g.fillText('숫자는',AX,T+300);g.fillText('그대로',AX,T+352);g.globalAlpha=1;hl(110,T+315,720,190,c01((t-tw-3.2)/.5))}
       const ap=A_(t,'진보는','k18',.4);if(ap>0){g.globalAlpha=ap*(1-c01((t-SG.k19)/.3));g.textAlign='left';kfont(g,900,36);g.fillStyle=TEALH;g.fillText('진보: 금지하자',AX,T+440);g.globalAlpha=A_(t,'보수는','k18',.4)*(1-c01((t-SG.k19)/.3));g.fillStyle=MAGH;g.fillText('보수: 금지 말자',AX,T+490);g.globalAlpha=1}
       const aq=A_(t,'숫자도','k19',.4);if(aq>0){g.globalAlpha=aq;g.textAlign='left';kfont(g,800,32);g.fillStyle='#1d1d1d';g.fillText('푸는 법도',AX,T+440);g.fillText('크림 문제와 같음',AX,T+480);g.globalAlpha=1}
     }});
