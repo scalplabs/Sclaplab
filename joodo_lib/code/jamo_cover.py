@@ -64,6 +64,7 @@ def jieut(x, y, w, h):
         sgn = 1 if dx > 0 else -1
         d.polygon([(cx - k / 2, top), (cx + k / 2, top), (ex if sgn > 0 else ex + k, y + h), (ex - k if sgn > 0 else ex, y + h)], fill=col)
 J['ㅈ'] = jieut
+J['ㅌ'] = lambda x, y, w, h: (J['ㄷ'](x, y, w, h), R(x, y + (h - T) // 2, w, T))
 # vowels: (draw, kind, size) kind V = right column of width size(T); H = bottom band of height size(T)
 def v_i(x, y, w, h): R(x + w - T, y, T, h)
 def v_a(x, y, w, h): R(x, y, T, h); R(x + T, y + h * .42, w - T, T)                 # ㅏ
@@ -94,6 +95,8 @@ def syl(ch, x, y, w, h):
             fh = max(2 * T + G, fh - short); th = h - fh - G
     if mi == 'ㅢ':
         lw = w - T - G; J[ci](x, y, lw, th - T - G); v_eu(x, y + th - T, lw, T); R(x + w - T, y, T, th)
+    elif mi == 'ㅝ':                                          # ㅜ under the initial, ㅓ on the right
+        s = int(T * 2.0); lw = w - s - G; uh = int(max(T * 2.4, th * .32)); J[ci](x, y, lw, th - uh - G); v_u(x, y + th - uh, lw, uh); v_eo(x + w - s, y, s, th)
     elif mi == 'ㅚ':                                          # ㅈ over ㅗ, ㅣ on the right
         lw = w - T - G; oh = int(max(T * 2.6, th * .3)); J[ci](x, y, lw, th - oh - G); v_o(x, y + th - oh, lw, oh); R(x + w - T, y, T, th)
     else:
@@ -107,6 +110,7 @@ def cwt(ch):                     # cell width weight: syllables with more vertic
     k = 1.0
     if mi in 'ㅔㅐ': k += .3
     if mi in 'ㅢ': k += .05
+    if mi in 'ㅝ': k += .35
     if ci in 'ㄲㄸㅃㅆㅉ': k += .25
     if mi in 'ㅡㅗㅜ': k -= .12
     return k
