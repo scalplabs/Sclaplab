@@ -16,3 +16,10 @@ TK=.10 SQ=1 MY=0 python3 -I $J m_bot.png "미워했을까?" 1224 220 '#000000' '
 python3 -I $W mask.png bg/pollaiuolo_battle_nude_men.jpg A.png '#0a0a0a' '#c4140c' .62 .28 1.9 .32
 python3 -I $W mask.png bg/rembrandt_cavalry_fight.jpg B.png '#0a0a0a' '#c4140c' .6 .55 1.0 .22
 ```
+
+## 2차 (현재, 자극적인 진보/보수 버전) — compose_vs.py, 배경은 폴라이우올로 판화
+- A: `진보는|보수를` / `혐오한다` (진보 파랑, 보수 빨강)
+- B: `진보도|보수도` / `서로를 혐오한다`
+- C: `보수는|진보를` / `혐오한다`
+- 명령: `python3 -I compose_vs.py bg/pollaiuolo_battle_nude_men.jpg A.png "진보는" "보수를" "혐오한다" '#1746c8' '#d0141a' '#0a0a0a' .62 .28 1.9 .32`
+- 1차 "언제부터 사람을 미워했을까?" 버전은 이 파일들로 덮어씀(위 명령으로 다시 만들 수 있음).
