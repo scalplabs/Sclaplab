@@ -10,11 +10,11 @@ const LITE=s=>s.replace(/#fff/g,'#222').replace(/#e0e0e0/g,'#666').replace(/rgba
 const MRPOS=[2.75,2.45,3.7],MRLOOK=[.15,.85,-.45];
 function mrLight(f=1){env('studio',.6*f+.04,0xe9eaec);sunAt(GM,[4,9,6],1.3*f,0xfff8ee);winL.intensity=22*f;paneM.material.color.setRGB(.08+.85*f,.09+.86*f,.12+.88*f)}
 function mrPeople(t,kHand,headDown,kTag=0,tagOn=true){
-  people.forEach((w,i)=>{if(w===NATH){P.reset(w);P.POSES.sit(w);
+  people.forEach((w,i)=>{if(w===NATH){P.reset(w);P.POSES.sit(w);idle(w,t,9,false);
       if(headDown)P.aim(w,'neck','head',[0,1,headDown]);
       if(kTag>0){const k=ease(kTag);P.aim(w,'upperarm_l','lowerarm_l',lv([.1,-1,.25],[.05,-.55,.75],k));P.aim(w,'lowerarm_l','hand_l',lv([-.05,-.35,1],[-.95,.25,.2],k))}
       w.updateMatrixWorld(true)}
-    else poseSitHand(w,kHand)});
+    else{poseSitHand(w,kHand);idle(w,t,i,kHand<.05)}});
   tagNow.visible=tagOn;if(tagOn)placeTag(NATH,NOW,tagNow)}
 let lastSheet='';const sheetDraw=(mode,n)=>{const k=mode+':'+n;if(k!==lastSheet){lastSheet=k;sheetTex.draw(mode,n)}};
 let lastTag=-1;const tagDrawN=n=>{if(n!==lastTag){lastTag=n;tagTexN.draw(n)}};
@@ -54,7 +54,7 @@ window.renderAt=async t=>{
   else if(sh==='NIGHT'){show(GN);env('studio',.015,0x040506);sunAt(GN,[-3,8,5],.03,0x8fa4ff);lampL.intensity=1.0;S.fog=new THREE.Fog(0x040506,7,16);
     const t0=WT('p05','내가')-.05,t1=WT('p05','거라면요?')+.35;const k=c01((t-t0)/(t1-t0));tagDrawN(Math.round(k*[...TAGTXT].length));poseWriter(t,k);
     const u=ease(c01((t-s0)/(T_KN-s0)));
-    const f=camSet(camA,GN,lv([.9,2.2,2.6],[-1.72,1.45,.95],u),lv([-1.6,.85,-.25],[-1.86,.77,-.15],u),36);roll(camA,lerp(2,0,u));shoot(camA,f,.0012);flash(t,s0,'crt');
+    const f=camSet(camA,GN,lv([.9,2.2,2.6],[-1.62,1.42,.85],u),lv([-1.6,.85,-.25],[-1.70,.77,-.22],u),36);roll(camA,lerp(2,0,u));shoot(camA,f,.0012);flash(t,s0,'crt');
     html+=lab2(330,150,'그날 밤','',c01((t-s0-.1)/.25))}
   else if(sh==='KNIFE'||sh==='MAN'){show(GW);env('studio',.5,0xf1f1ef);sunAt(GW,[3,10,6],1.7,0xffffff);S.fog=new THREE.Fog(0xf1f1ef,20,60);dark=true;
     if(sh==='KNIFE'){flash(t,s0,'whip');sheetDraw(0,0);knife.visible=true;man.visible=false;
