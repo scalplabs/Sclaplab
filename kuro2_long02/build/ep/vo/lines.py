@@ -45,6 +45,7 @@ for raw in open(SRC, encoding='utf-8'):
     if sp != raw: SUB[i] = raw
     L.append([i, V, sp, 'normal', 1.0, 1.0])
 BEAT.pop('p001', None)
+BEAT['k18'] = 3.422  # silent beat while the table relabels
 for x in L[-2:]: x[3] = 'tonedown'
 L = [tuple(x) for x in L]
 if __name__ == '__main__':
