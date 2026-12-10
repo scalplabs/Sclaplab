@@ -16,7 +16,7 @@ vo)     cd "$E/vo"
 mix)    python3 "$E/mix/mix.py" ;;
 render) bash "$P/l3/build.sh"
         cd "$P" && SCENE=l3/scene.html VW=1920 VH=1080 RANGES=0-514.43 WORKERS=${WORKERS:-4} node render5.js full l3/full ;;
-post)   cd "$P/l2" && mkdir -p post
+post)   cd "$P/l3" && mkdir -p post
         for i in 0 1 2 3; do PW=1920 PH=1080 PART=$i NPART=4 python3 ../k2e1/post.py full post & done; wait ;;
 encode) ffmpeg -loglevel error -y -framerate 30 -i "$P/l3/post/f_%05d.jpg" -i "$E/mix/mix.wav" -c:v libx264 -crf 21 -preset medium -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart "$O/kuro2_long03_16x9.mp4"
         cd "$O" && ffmpeg -loglevel error -y -i kuro2_long03_16x9.mp4 -c:v libx264 -b:v 1250k -preset slow -pass 1 -an -f null /dev/null
