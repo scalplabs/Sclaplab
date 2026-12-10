@@ -29,9 +29,9 @@ encode) ffmpeg -loglevel error -y -framerate 30 -i "$P/k2e9/post/f_%05d.jpg" -i 
         rm -f ffmpeg2pass-0.log* ;;
 cover)  cd "$P" && mkdir -p k2e9/cv
         # background: subtitle-free frame (see COVER_T)
-        SCENE=k2e9/scene_nosub.html VW=1350 VH=1080 TIMES=${COVER_T:-10.5} node render5.js test k2e9/cvr >/dev/null 2>&1
+        SCENE=k2e9/scene_nosub.html VW=1350 VH=1080 TIMES=${COVER_T:-33.5} node render5.js test k2e9/cvr >/dev/null 2>&1
         cp k2e9/cvr/f_00000.jpg k2e9/cv/bg.jpg
-        BY=240 BH=1440 MX=30 MY=40 SQ=1 python3 -I "$B/tools/jamo_cover.py" "$O/_mask.png" "노력|하면|다될까?" 1080 1920 '#000000' '#ffffff' '#ff0000' 2
+        BY=240 BH=1440 MX=30 MY=40 SQ=1 python3 -I "$B/tools/jamo_cover.py" "$O/_mask.png" "전애인|인스타|왜볼까?" 1080 1920 '#000000' '#ffffff' '#ff0000' 2
         python3 -I "$B/tools/photo_jamo.py" k2e9/cv/bg.jpg "$O/_mask.png" "$O/KURO2_ep09_cover_jamo_feed_A.png" '#ffffff' '#ff3b30' '#000000' .5 3 .3
         python3 -I "$B/tools/photo_jamo.py" k2e9/cv/bg.jpg "$O/_mask.png" "$O/KURO2_ep09_cover_jamo_feed_B.png" '#0a0a0a' '#c8140c' '#ffffff' .4 3 .3
         rm -f "$O/_mask.png" ;;
