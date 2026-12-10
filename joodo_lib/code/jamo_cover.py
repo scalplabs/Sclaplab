@@ -40,6 +40,7 @@ J['ㅁ'] = lambda x, y, w, h: (R(x, y, w, h), d.rectangle([x + T, y + T, x + w -
 J['ㅇ'] = ring
 J['ㄷ'] = lambda x, y, w, h: (R(x, y, w, T), R(x, y, T, h), R(x, y + h - T, w, T))
 J['ㅂ'] = lambda x, y, w, h: (R(x, y, T, h), R(x + w - T, y, T, h), R(x, y + (h - T) * .45, w, T), R(x, y + h - T, w, T))
+J['ㅃ'] = lambda x, y, w, h: (J['ㅂ'](x, y, (w - G) // 2, h), J['ㅂ'](x + (w + G) // 2, y, (w - G) // 2, h))
 def siot(x, y, w, h):
     import math
     cx = x + w / 2
