@@ -1,0 +1,14 @@
+<!doctype html><html><head><base href="/"><style>body{margin:0;background:#222}</style></head><body>
+<script type="importmap">{"imports":{"three":"./node/node_modules/three/build/three.module.js","three/addons/":"./node/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
+const N=(new URLSearchParams(location.search).get('m')||'').split(',');
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(1600,1000);R.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(R.domElement);
+const pm=new THREE.PMREMGenerator(R);const env=pm.fromEquirectangular(await new RGBELoader().loadAsync('t10/a/studio_small_09_2k.hdr')).texture;
+const gl=new GLTFLoader();const cols=5,rows=Math.ceil(N.length/cols),cw=1600/cols,ch=1000/rows;R.setScissorTest(true);
+for(let i=0;i<N.length;i++){const S=new THREE.Scene();S.environment=env;S.background=new THREE.Color(0xdddddd);S.add(new THREE.DirectionalLight(0xffffff,2).translateX(3).translateY(5).translateZ(4));
+ const g=(await gl.loadAsync(`a3/${N[i]}.glb`)).scene;S.add(g);const b=new THREE.Box3().setFromObject(g),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3()).length();
+ const cam=new THREE.PerspectiveCamera(35,cw/ch,.01,1000);cam.position.copy(c).add(new THREE.Vector3(.7,.45,.9).multiplyScalar(s*1.05));cam.lookAt(c);
+ const x=(i%cols)*cw,y=1000-(Math.floor(i/cols)+1)*ch;R.setViewport(x,y,cw,ch);R.setScissor(x,y,cw,ch);R.render(S,cam)}
+window.ready=true;window.renderAt=()=>{};
+</script></body></html>

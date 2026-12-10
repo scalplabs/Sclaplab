@@ -1,0 +1,22 @@
+const mHam=null;
+// scale
+const GS=grp(180);
+{ const gnd=new THREE.Mesh(new THREE.CircleGeometry(20,64),M(0x3d4148,.9));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;GS.add(gnd);
+  const sp=new THREE.SpotLight(0xeef3ff,70,16,.55,.6,1.2);sp.position.set(0,8,3.5);sp.target.position.set(0,1.2,0);sp.castShadow=true;sp.shadow.mapSize.set(2048,2048);GS.add(sp,sp.target)}
+const brass=new THREE.MeshStandardMaterial({color:0xb89a5a,metalness:.85,roughness:.3});
+const SC={piv:[0,2.05,0],half:1.25,drop:.95};
+{ const b=new THREE.Mesh(new THREE.CylinderGeometry(.5,.62,.16,48),M(0x2b2420,.5));b.position.y=.08;b.castShadow=b.receiveShadow=true;GS.add(b);
+  const p=new THREE.Mesh(new THREE.CylinderGeometry(.05,.07,2.0,24),brass);p.position.y=1.08;p.castShadow=true;GS.add(p);
+  const k=new THREE.Mesh(new THREE.SphereGeometry(.09,24,16),brass);k.position.set(...SC.piv);GS.add(k)}
+const beam=new THREE.Group();beam.position.set(...SC.piv);GS.add(beam);
+{ const bm=new THREE.Mesh(new THREE.BoxGeometry(SC.half*2,.06,.08),brass);bm.castShadow=true;beam.add(bm);
+  const nd=new THREE.Mesh(new THREE.ConeGeometry(.04,.42,12),brass);nd.position.y=.24;beam.add(nd)}
+const pans=[-1,1].map(s=>{const g=new THREE.Group();GS.add(g);const pan=new THREE.Mesh(new THREE.CylinderGeometry(.5,.36,.07,48,1,true),brass);pan.material=brass.clone();pan.material.side=THREE.DoubleSide;pan.castShadow=pan.receiveShadow=true;g.add(pan);
+  const bt=new THREE.Mesh(new THREE.CircleGeometry(.36,48),brass);bt.rotation.x=-Math.PI/2;bt.position.y=-.034;bt.receiveShadow=true;g.add(bt);
+  g.rods=[0,1,2].map(()=>mkRod(GS,.008,brass));g.side=s;return g});
+{ const gold=new THREE.MeshStandardMaterial({color:0xd9b44a,metalness:.9,roughness:.25});const cg=new THREE.CylinderGeometry(.07,.07,.022,28);const r=rnd0(8);
+  for(let i=0;i<26;i++){const c=new THREE.Mesh(cg,gold);const st=i%5,lay=Math.floor(i/5);const a=st*1.26;c.position.set(Math.cos(a)*.17*(st?1:0),-.02+lay*.024,Math.sin(a)*.17*(st?1:0));c.rotation.y=r();c.castShadow=true;pans[0].add(c)}}
+function setScale(tilt){beam.rotation.z=tilt;S.updateMatrixWorld(true);
+  pans.forEach(g=>{const e=new THREE.Vector3(g.side*SC.half,0,0).applyEuler(beam.rotation).add(new THREE.Vector3(...SC.piv));g.position.set(e.x,e.y-SC.drop,e.z);
+    g.rods.forEach((r,i)=>{const a=i*Math.PI*2/3+.5;setRod(r,[e.x,e.y,e.z],[e.x+Math.cos(a)*.46,e.y-SC.drop+.03,e.z+Math.sin(a)*.46])})})}
+setScale(0);

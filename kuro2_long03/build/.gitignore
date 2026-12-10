@@ -1,0 +1,12 @@
+out/
+__pycache__/
+pipeline/l3/full/
+pipeline/l3/post/
+pipeline/l3/test*/
+pipeline/l3/*.log
+pipeline/l3/dbg.html
+ep/vo/vo_norm.wav
+ep/vo/vo_fx.wav
+ep/mix/mix.wav
+*.log
+*.flag
