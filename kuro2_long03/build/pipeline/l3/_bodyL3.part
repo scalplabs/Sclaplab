@@ -84,7 +84,7 @@ function cardOnPan(c,i,k,lean=0){c.visible=k>.01;const p=pans[i].position;c.posi
 
 /* ======================= N. Nottingham 1811 (x=420) ======================= */
 const GN=grp(420);
-{ const fl=new THREE.Mesh(new THREE.PlaneGeometry(300,300),TEX3('cobblestone_floor_04',60,60,0x6a6e76));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;GN.add(fl)}
+{ const fl=new THREE.Mesh(new THREE.PlaneGeometry(300,300),TEX3('cobblestone_floor_04',60,60,0x6a6e76));fl.rotation.x=-Math.PI/2;fl.position.y=-.015;fl.receiveShadow=true;GN.add(fl)}
 const brick=TEX3('red_brick_03',2,1.4,0x8a7a72),plaster=TEX3('plastered_wall_02',2,1.4,0xb7aea0),dwood=TEX3('dark_wooden_planks',1,1,0x9a8a7a);
 function cottage(par,x,z,w,d,h,ry,glow=true){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;par.add(g);
   const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),brick);b.position.y=h/2;b.castShadow=b.receiveShadow=true;g.add(b);
