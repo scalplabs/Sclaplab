@@ -35,7 +35,7 @@ cover)  cd "$P" && mkdir -p k2e10/cv
         python3 -I "$B/tools/photo_jamo.py" k2e10/cv/bg.jpg "$O/_mask.png" "$O/KURO2_ep10_cover_jamo_feed_A.png" '#ffffff' '#ff3b30' '#000000' .5 3 .3
         python3 -I "$B/tools/photo_jamo.py" k2e10/cv/bg.jpg "$O/_mask.png" "$O/KURO2_ep10_cover_jamo_feed_B.png" '#0a0a0a' '#c8140c' '#ffffff' .4 3 .3
         rm -f "$O/_mask.png" ;;
-shorts) python3 "$B/tools/shorts_pov.py" "$O/_pov.png" "친구가 잘되면|왜 배가 아플까?" 600
+shorts) python3 "$B/tools/shorts_pov.py" "$O/_pov.png" "친구가 잘되면 왜 배가 아플까?" 600
         ffmpeg -loglevel error -y -i "$O/kuro2_ep10_5x4.mp4" -i "$O/_pov.png" -filter_complex "[0:v]scale=1080:864:flags=lanczos,pad=1080:1920:0:600:black,setsar=1[b];[b][1:v]overlay=0:0" -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -profile:v high -r 30 -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$O/kuro2_ep10_shorts_9x16.mp4"; rm -f "$O/_pov.png" ;;
 *) echo "unknown step $s"; exit 1 ;;
 esac; done
