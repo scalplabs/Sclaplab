@@ -11,3 +11,4 @@ ep/mix/mix.wav
 *.log
 *.flag
 pipeline/l3/scene_thumb.html
+pipeline/l3/render2.log

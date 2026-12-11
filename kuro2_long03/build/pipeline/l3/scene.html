@@ -477,9 +477,23 @@ const GA=grp(660);
 { const fl=new THREE.Mesh(new THREE.PlaneGeometry(200,200),TEX3('marble_01',30,30,0xe8e4dc));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;GA.add(fl);
   box(18,4.5,.3,TEX3('plastered_wall_02',4,1,0xd8d2c4),[0,2.25,-4],GA);box(.3,4.5,14,TEX3('plastered_wall_02',4,1,0xd8d2c4),[-9,2.25,3],GA)}
 const mBankC=await LA3('bankctr'),mTeller=await LA3('teller'),mATM=await LA3('atm'),mCash=await LA3('cash');
-const counters=[-3.2,0,3.2].map(x=>{const c=put(GA,mTeller,[0,0,0],0,1,'teller',false);fit(c,2.4);c.position.set(x,0,-1.6);return c});
-const tellers=[-3.2,0,3.2].map((x,i)=>{const p=PERSON(GA,'work',[SRC.claudia,ERIC,SRC.sophia][i],null,['claudiaa','erica','sophiab'][i]);p.position.set(x,0,-2.5);return p});
-const cashes=[-3.2,0,3.2].map(x=>{const c=put(GA,mCash,[0,0,0],0,1,'cash',false);fit(c,.32);c.position.set(x+.3,1.12,-1.5);return c});
+// hand-built teller counter: wood body, marble top, glass screen with a pass-through window, cash tray, number plate
+function tellerDesk(par,x,z,no){const g=new THREE.Group();g.position.set(x,0,z);par.add(g);const bx=(w,h,d,m,px,py,pz)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(px,py,pz);o.castShadow=o.receiveShadow=true;g.add(o);return o};
+  const wood=M(0x7a4b2e,.55),wood2=M(0x936040,.5),dark=M(0x2a2420,.6),marb=M(0xefeae2,.25),metal=M(0xb8b8b8,.3);metal.metalness=.8;
+  bx(2.6,1.0,.7,wood,0,.5,0);bx(2.62,.12,.72,dark,0,.06,0);
+  for(const px of [-.86,0,.86]){bx(.7,.6,.03,wood2,px,.52,.36);bx(.6,.5,.02,wood,px,.52,.38)}
+  bx(2.75,.06,.9,marb,0,1.03,.04);
+  const glass=new THREE.MeshPhysicalMaterial({color:0xdfeef2,roughness:.05,transparent:true,opacity:.22,metalness:0});
+  const gl_=(w,h,px,py)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,.02),glass);o.position.set(px,py,-.12);g.add(o)};
+  gl_(.95,.95,-.82,1.535);gl_(.95,.95,.82,1.535);gl_(.7,.6,0,1.71);
+  for(const px of [-1.3,-.35,.35,1.3])bx(.035,.97,.05,metal,px,1.545,-.12);bx(2.64,.04,.06,metal,0,2.03,-.12);bx(.7,.035,.05,metal,0,1.41,-.12);
+  bx(.5,.03,.32,dark,0,1.075,.02);
+  const nt=ctex(256,128,(c,w,h)=>{c.fillStyle='#1d2a3a';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font='700 64px P';c.textAlign='center';c.fillText(no+'번 창구',w/2,86)});
+  const pl=new THREE.Mesh(new THREE.PlaneGeometry(.5,.25),new THREE.MeshBasicMaterial({map:nt,toneMapped:false}));pl.position.set(0,2.2,-.12);g.add(pl);
+  return g}
+const counters=[-3.2,0,3.2].map((x,i)=>tellerDesk(GA,x,-1.6,i+1));
+const tellers=[-3.2,0,3.2].map((x,i)=>{const p=PERSON(GA,'work',[SRC.claudia,ERIC,SRC.sophia][i],null,['claudiaa','erica','sophiab'][i]);p.position.set(x,0,-2.25);return p});
+const cashes=[-3.2,0,3.2].map(x=>{const c=put(GA,mCash,[0,0,0],0,1,'cash',false);fit(c,.26);c.position.set(x+.08,1.1,-1.55);return c});
 const custQ=[...Array(12)].map((_,i)=>{const p=FIGP(GA,i+4,'stand',1);p.position.set(-3.2+(i%3)*3.2,0,-.4+Math.floor(i/3)*.85);p.rotation.y=Math.PI;return p});
 const atms=[0,1,2].map(i=>{const a=put(GA,mATM,[0,0,0],0,1,'atm',false);fit(a,1.9);a.position.set(6.4+i*1.1,0,-3.4);a.visible=false;return a});
 const atmQ=[...Array(9)].map((_,i)=>{const p=FIGP(GA,i+1,'stand',1);p.position.set(6.4+(i%3)*1.1,0,-2.4+Math.floor(i/3)*.8);p.rotation.y=Math.PI;p.visible=false;return p});
@@ -570,6 +584,93 @@ const soldiers=[...Array(12)].map((_,i)=>{const p=FIGP(GN,i,'stand',1);p.materia
 // extra young workers (b13)
 const fWorkers2=[...Array(10)].map((_,i)=>{const p=FIGP(GNf,i+5,'work',.86);p.position.set(-6+(i%5)*3,0,1.6+Math.floor(i/5)*1.4);p.rotation.y=Math.PI;p.visible=false;return p});
 
+/* ======================= long03 early-part dressing (office · city · job line · door) ======================= */
+async function P3(par,name,size,x,z,ry=0,y0=0){const m=await LA3(name);const o=put(par,m,[0,0,0],ry,1,name+'_r',false);fit(o,size);centerXZ(o);o.position.x+=x;o.position.z+=z;o.position.y+=y0;return o}
+const BX=(par,w,h,d,mat,x,y,z,ry=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);o.position.set(x,y,z);o.rotation.y=ry;o.castShadow=o.receiveShadow=true;par.add(o);return o};
+const CY=(par,rt,rb,h,mat,x,y,z,seg=20)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;par.add(o);return o};
+
+/* ---- O. office: neighbours working late, partitions, pendants, plants, cooler, racks behind the records ---- */
+{const fl=new THREE.Mesh(new THREE.PlaneGeometry(14,9),TEX3('wood_floor_deck',5,3,0x8f8274));fl.rotation.x=-Math.PI/2;fl.position.set(0,.004,8.6);fl.receiveShadow=true;GO.add(fl)}
+const codeTex=seed=>ctex(512,300,(g,w,h)=>{g.fillStyle='#0f1622';g.fillRect(0,0,w,h);const r=rnd0(seed);for(let i=0;i<11;i++){let x=24+Math.floor(r()*3)*28;const n=2+Math.floor(r()*4);for(let k=0;k<n;k++){const ww=30+r()*90;g.fillStyle=['#7fb7ff','#e9eef7','#f0a020','#5fd0a0'][Math.floor(r()*4)];g.fillRect(x,22+i*24,ww,10);x+=ww+12}}});
+const offTex=ctex(64,64,(g,w,h)=>{g.fillStyle='#07090c';g.fillRect(0,0,w,h)});
+const fabric=M(0x5d6672,.95),penM=M(0x23262b,.5);
+const NB=[[-3.2,9,1],[-1.6,9,0],[1.6,9,1],[3.2,9,0],[-3.2,6.6,0],[-1.6,6.6,1],[0,6.6,0],[1.6,6.6,0],[3.2,6.6,1]];
+const nbDesks=NB.map(([x,z,on],i)=>{const g=new THREE.Group();g.position.set(x,0,z);GO.add(g);const d=put(g,mODesk,[0,0,0],0,1,'nbd',false);fit(d,1.4);centerXZ(d);
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(.5,.3),new THREE.MeshBasicMaterial({map:on?codeTex(i*5+2):offTex,toneMapped:false}));g.add(scr);fitScr(g,d,scr);
+  BX(g,1.42,.5,.04,fabric,0,1.0,-.44);
+  const ch=put(g,mChair,[0,0,0],Math.PI+(i%3-1)*.25,1,'nbc',false);fit(ch,1.0);ch.position.set(.05+(i%2)*.08,0,.78);
+  if(on){const p=PERSON(g,'sitType',[ERIC,SRC.carla,NATH,SRC.sophia,SRC.claudia][i%5],null,['ericc','carlab','nathanb','sophiac','claudiac'][i%5]);p.position.set(.05,0,.62);p.rotation.y=Math.PI;P.seat(p,.47);
+    CY(g,.0,.22,.16,penM,0,2.45,.1);const b=new THREE.Mesh(new THREE.SphereGeometry(.07,12,8),glowM(0xffd9a0));b.position.set(0,2.36,.1);g.add(b);CY(g,.005,.005,.9,penM,0,2.95,.1,6)}
+  return g});
+for(const [x,y,z] of [[-2.4,2.2,9.4],[2.4,2.2,6.9]])ptLight(GO,[x,y,z],0xffc890,.9,6);
+const plantsO=[];for(const [n,s,x,z] of [['plantT',1.7,-4.4,9.2],['plantT',1.6,4.4,6.4],['plant',.9,-4.3,6.4],['plant',.85,4.3,9.4]])plantsO.push(await P3(GO,n,s,x,z));
+await P3(GO,'cooler',1.5,-4.4,7.8,Math.PI/2);
+// hero desk dressing: mug, books, small plant, papers
+{const mug=CY(heroG,.045,.04,.1,M(0xd8442f,.4),-.52,.81,.12);const hd=new THREE.Mesh(new THREE.TorusGeometry(.03,.01,8,16),mug.material);hd.position.set(-.57,.81,.12);hd.rotation.y=Math.PI/2;heroG.add(hd);
+ const bk=await P3(heroG,'books',.24,.55,.12,.4,.77);for(let i=0;i<5;i++)BX(heroG,.21,.004,.29,M(0xf4f2ec,.9),-.3,.775+i*.005,.18,(i-2)*.04)}
+// records room behind the cabinets (a09): server racks + payslip stacks
+const racks=[];for(let i=0;i<5;i++)racks.push(await P3(GO,'rack',2.0,-3.3+i*.75,14.6,Math.PI));
+const slips=[];for(let i=0;i<3;i++)for(let k=0;k<6;k++)slips.push(BX(GO,.32,.018,.24,M(0xf3f1ea,.85),-1.6+i*.62+(k%2)*.01,1.4+k*.02,12.5,(k%3-1)*.06));
+
+/* ---- city diorama for the ten companies (white desk z=60) ---- */
+const cityG=new THREE.Group();GCo.add(cityG);
+BX(cityG,12.4,.03,7.6,M(0xdcdcd8,.8),0,.015,.4);
+const roadM=M(0x4a4e56,.85),dashM=M(0xf4f4f0,.6);
+for(const z of [0,2.35])BX(cityG,12.4,.034,.92,roadM,0,.02,z);
+for(const x of [-3.8,-.95,.95,3.8])BX(cityG,.46,.033,3.3,roadM,x,.019,0.6);
+for(const z of [0,2.35])for(let k=0;k<14;k++)BX(cityG,.32,.036,.04,dashM,-6+k*.9,.022,z);
+// zebra crossings
+for(const x of [-.95,.95])for(let k=0;k<5;k++)BX(cityG,.06,.037,.3,dashM,x-.16+k*.08,.023,1.75);
+const cityTrees=[];for(const [x,z] of [[-4.75,-2.3],[-2.85,-2.3],[-.95,-2.3],[.95,-2.3],[2.85,-2.3],[4.75,-2.3],[-5.6,1.2],[5.6,1.2],[-2.85,3.2],[2.85,3.2],[-4.75,3.2],[4.75,3.2]])cityTrees.push(await P3(cityG,'tree',1.05+((x*7+z*3)%3+3)%3*.08,x,z,x));
+const slamps=[];for(let k=0;k<6;k++)slamps.push(await P3(cityG,'slamp',1.2,-5+k*2,2.92,Math.PI));
+const cars=[];const CARC=[0xd23a2e,0x2f6fd0,0xf2f2f0,0x2b2d31,0xe8b020,0x3a9a6a];
+for(let k=0;k<7;k++){const c=await P3(cityG,'car',.62,0,0,0);if(k%2)tint(c,CARC[k%6],.35);c.userData={lane:k%2?[.2,1]:[2.15,-1],ph:k*1.73,sp:.55+(k%3)*.12};cars.push(c)}
+const bus=await P3(cityG,'bus',1.35,0,0,0);bus.userData={lane:[2.55,1],ph:3.1,sp:.4};cars.push(bus);
+const walkers=[...Array(10)].map((_,i)=>{const p=FIGP(cityG,i+3,'stand',.26);p.ring.visible=false;p.userData={z:i%2?.58:1.86,ph:i*1.21,sp:(i%3?.18:-.16)};return p});
+function cityTick(t){cars.forEach(c=>{const u=c.userData;const x=((u.ph+t*u.sp)%12.4+12.4)%12.4-6.2;c.position.x=u.lane[1]>0?x:-x;c.position.z=u.lane[0];c.rotation.y=u.lane[1]>0?Math.PI/2:-Math.PI/2});
+  walkers.forEach(p=>{const u=p.userData;const x=((u.ph+t*u.sp)%11+11)%11-5.5;p.position.set(x,0,u.z);p.rotation.y=u.sp>0?Math.PI/2:-Math.PI/2})}
+cityTick(0);
+
+/* ---- job line props (a14): a thing for every job ---- */
+const jobProps=new THREE.Group();GB4.add(jobProps);
+const plinthM=M(0xe7e7e3,.6),woodT=M(0xb48a5e,.6);
+const JX=i=>ten[i].position.x;
+function stand_(x,h=.34){BX(jobProps,.5,h,.38,plinthM,x,h/2,.62);return h}
+function table_(x,z){BX(jobProps,.66,.04,.44,woodT,x,.74,z);for(const [a,b] of [[-.29,-.18],[.29,-.18],[-.29,.18],[.29,.18]])BX(jobProps,.04,.72,.04,woodT,x+a,.36,z+b)}
+// front: small item on a plinth
+{const h=stand_(JX(0));await P3(jobProps,'headset',.3,JX(0),.62,.4,h)}
+{const h=stand_(JX(1));await P3(jobProps,'laptop',.42,JX(1),.62,0,h)}
+{const h=stand_(JX(2));const c=BX(jobProps,.2,.035,.28,M(0x2b2e34,.5),JX(2),h+.02,.62,.2);const k=ctex(128,180,(g,w,hh)=>{g.fillStyle='#2b2e34';g.fillRect(0,0,w,hh);g.fillStyle='#b8d8b0';g.fillRect(12,10,104,40);for(let r=0;r<4;r++)for(let q=0;q<4;q++){g.fillStyle=q==3?'#e0882a':'#d9dbe0';g.fillRect(12+q*27,62+r*28,20,20)}});
+ const kf=new THREE.Mesh(new THREE.PlaneGeometry(.18,.26),new THREE.MeshBasicMaterial({map:k}));kf.rotation.x=-Math.PI/2;kf.rotation.z=-.2;kf.position.set(JX(2),h+.04,.62);jobProps.add(kf)}
+{const h=stand_(JX(3));await P3(jobProps,'books',.3,JX(3),.62,.3,h)}
+{const h=stand_(JX(4));for(let k=0;k<9;k++)BX(jobProps,.3,.012,.22,M(0xf6f4ee,.9),JX(4)+(k%2)*.01,h+.008+k*.013,.62,(k%3-1)*.05)}
+{const h=stand_(JX(5));BX(jobProps,.3,.18,.2,M(0xf4f4f2,.5),JX(5),h+.09,.62);BX(jobProps,.12,.035,.205,M(0xd8302a,.5),JX(5),h+.09,.62);BX(jobProps,.035,.12,.205,M(0xd8302a,.5),JX(5),h+.09,.62)}
+{const h=stand_(JX(6));const pm=M(0xb8bcc2,.35,.7);const a=CY(jobProps,.04,.04,.36,pm,JX(6)-.06,h+.18,.62,14);const b=CY(jobProps,.04,.04,.22,pm,JX(6)+.05,h+.32,.62,14);b.rotation.z=Math.PI/2;
+ const v=new THREE.Mesh(new THREE.TorusGeometry(.07,.014,8,20),M(0xd8302a,.5));v.position.set(JX(6)+.08,h+.42,.62);v.rotation.x=Math.PI/2;jobProps.add(v);BX(jobProps,.04,.3,.02,M(0x8a2c24,.5),JX(6)+.14,h+.15,.66,.0)}
+{const h=stand_(JX(7));const pot=CY(jobProps,.13,.12,.14,M(0xb9bcc0,.3,.8),JX(7),h+.07,.62,24);CY(jobProps,.135,.135,.012,M(0x2a2c30,.5),JX(7),h+.145,.62,24);BX(jobProps,.2,.02,.03,M(0x2a2c30,.5),JX(7)+.22,h+.11,.62)}
+{const h=stand_(JX(8));const sm=M(0xc8ccd2,.25,.9);for(const s of [-1,1]){const bl=BX(jobProps,.24,.012,.03,sm,JX(8)+.04,h+.012,.62+s*.02,s*.25);const ring=new THREE.Mesh(new THREE.TorusGeometry(.04,.01,8,16),M(0xd03a6a,.4));ring.rotation.x=Math.PI/2;ring.position.set(JX(8)-.12,h+.012,.62+s*.06);jobProps.add(ring)}}
+{const h=stand_(JX(9));await P3(jobProps,'hardhat',.34,JX(9),.62,.5,h)}
+// behind: the workplaces
+table_(JX(0),-.75);table_(JX(1),-.75);table_(JX(2),-.75);table_(JX(3),-.75);table_(JX(4),-.75);
+for(const i of [0,1,2,4]){const m=await P3(jobProps,'monitor',.42,JX(i),-.82,0,.76)}
+for(let k=0;k<3;k++)await P3(jobProps,'books',.22,JX(3)-.15+k*.15,-.75,k*.5,.76);
+await P3(jobProps,'bed',1.25,JX(5),-1.05,0);
+{const pm=M(0x9aa0a6,.35,.7);for(let k=0;k<3;k++){const p=CY(jobProps,.05,.05,1.1,pm,JX(6)-.25+k*.25,.55,-.9,14)}const top=CY(jobProps,.05,.05,.8,pm,JX(6),1.1,-.9,14);top.rotation.z=Math.PI/2;
+ const wh=new THREE.Mesh(new THREE.TorusGeometry(.12,.022,8,24),M(0xd8302a,.5));wh.position.set(JX(6),.75,-.82);jobProps.add(wh)}
+await P3(jobProps,'range',.9,JX(7),-.9,0);
+await P3(jobProps,'barber',1.2,JX(8),-.95,Math.PI*.1);
+{const bm=M(0xb4563a,.85);for(let r=0;r<4;r++)for(let q=0;q<3-(r>1?1:0);q++)BX(jobProps,.22,.1,.11,bm,JX(9)-.24+q*.235+(r%2)*.11,.05+r*.1,-.8);
+ const cone=CY(jobProps,.02,.12,.42,M(0xf07020,.6),JX(9)+.3,.21,-.55,16);CY(jobProps,.075,.09,.06,M(0xf4f4f0,.6),JX(9)+.3,.2,-.55,16)}
+jobProps.visible=false;
+
+/* ---- the door: windows, sconces, plants, bench, card reader ---- */
+{const fr=M(0x2a2d33,.5),gls=new THREE.MeshStandardMaterial({color:0x9fb6c8,roughness:.08,metalness:.3,emissive:0x405060,emissiveIntensity:.25});
+ for(const x of [-3.2,-1.9,1.9,3.2]){BX(GD,.95,1.25,.05,gls,x,2.15,.16);BX(GD,1.05,.06,.1,fr,x,2.8,.18);BX(GD,1.05,.06,.1,fr,x,1.5,.18);BX(GD,.05,1.3,.1,fr,x,2.15,.18);BX(GD,1.05,.05,.22,M(0xd8d6d0,.6),x,1.46,.25)}
+ for(const s of [-1,1]){BX(GD,.14,.22,.08,fr,s*.95,2.25,.2);const b=new THREE.Mesh(new THREE.SphereGeometry(.06,12,8),glowM(0xffe2b0));b.position.set(s*.95,2.12,.24);GD.add(b)}
+ BX(GD,.1,.16,.04,M(0x1d1f23,.4),.82,1.3,.18);const led=new THREE.Mesh(new THREE.PlaneGeometry(.03,.03),glowM(0x30e080));led.position.set(.82,1.36,.205);GD.add(led);
+ await P3(GD,'plantT',1.45,-1.35,.55);await P3(GD,'plantT',1.45,1.45,.55);
+ const bw=M(0x9a6b45,.6);BX(GD,1.4,.06,.4,bw,3.3,.45,.6);for(const x of [2.7,3.9])BX(GD,.06,.42,.36,fr,x,.21,.6)}
+
 /* ======================= long03 shots ======================= */
 const ALL=[GT,GB,GS,GO,GN,GC,GA,GF,GCC];
 const show=(...gs)=>ALL.forEach(g=>g.visible=gs.includes(g));
@@ -599,7 +700,7 @@ function WC(t,t0,lines,bg='#0b0c0f',fg='#f2f2f0'){ov.fillStyle=bg;ov.fillRect(0,
     if(hla!==undefined){const tw=ov.measureText(txt).width;ov.filter='none';ov.globalCompositeOperation='source-over';ov.fillStyle='rgba(255,212,30,.35)';const u=ease(c01((t-t0-hla)/.4));if(u>0){ov.save();ov.translate(W2-tw/2-14,y+px*.12);ov.rotate(-.02);ov.fillRect(0,-px*.32,(tw+28)*u,px*.5);ov.restore()}}
     ov.fillStyle=col||fg;ov.fillText(txt,W/2,y);ov.restore()}}
 /* ---------- setups ---------- */
-function setupB(sub,anchor){show(GB);for(const o of [GB3,GB4,GB5,GBB,GCo,GD,GZ,GLd,GHB])o.visible=o===sub;towerK.visible=towerO.visible=diffBox.visible=false;
+function setupB(sub,anchor){show(GB);for(const o of [GB3,GB4,GB5,GBB,GCo,GD,GZ,GLd,GHB])o.visible=o===sub;towerK.visible=towerO.visible=diffBox.visible=false;jobProps.visible=false;
   env('studio',.7,0xf1f1ef);sunAt(anchor||sub,[4,10,7],2.2,0xffffff);S.fog=new THREE.Fog(0xf1f1ef,24,80);
   ten.forEach((p,i)=>{p.ring.scale.setScalar(.001);p.ring.material.color.setHex(TEAL);p.rotation.y=(i%3-1)*.12;p.position.set((i-4.5)*.78,0,(i%2)*.25);p.scale.setScalar(1);p.visible=true});badges.forEach(b=>b.visible=false)}
 const tenRing=(i,col,k)=>{ten[i].ring.material.color.setHex(col);ten[i].ring.scale.setScalar(Math.max(.001,pop(c01(k))))};
@@ -638,7 +739,7 @@ const NOSUB=new Set(['TT','WC7','WC8','WC15','WC20','WC33','WC14']);
 const SHOT={
 /* ---- hook ---- */
 H1(t,s0){setupO(t);cursorTex.draw(t,'AI가 내 일자리를'.slice(0,Math.floor(c01((t-.3)/1.4)*10)));const f=CMV(GO,s0,2.3,[1.6,1.5,12.2],[.5,1.25,10.6],[0,.95,9],[0,1.0,9],34,-2);shoot(camA,f,.0014);flash(t,s0,'crt');return ''},
-H2(t,s0){setupB(GCo);DK=true;const t0=WT('h02','네');blocks.forEach((b,i)=>setDoor(b,CLOSED.includes(i)?ease(c01((t-t0-CLOSED.indexOf(i)*.18)/.5)):0));
+H2(t,s0){setupB(GCo);cityTick(t);DK=true;const t0=WT('h02','네');blocks.forEach((b,i)=>setDoor(b,CLOSED.includes(i)?ease(c01((t-t0-CLOSED.indexOf(i)*.18)/.5)):0));
   const f=CMV(GCo,s0,4.8,[0,4.6,9.5],[0,3.8,8],[0,1.1,0],[0,1.1,0],36);shoot(camA,f,.0004);flash(t,s0,'whip');
   return TOPL('10곳 중 4곳','“신입 덜 뽑겠다” · 경총 조사 2026.12',c01((t-t0)/.3))},
 H3(t,s0){setupScale();const k=A_(t,'내','h03',.5);cardOnPan(cardMy,0,k);setScale(.12*ease(k)*Math.cos((t-WT('h03','내'))*3)*Math.exp(-(t-WT('h03','내'))*.8)+.06*ease(k));
@@ -647,8 +748,8 @@ H4(t,s0){setupO(t);cursorTex.draw(t,'');const f=CMV(GO,s0,7.5,[-4,5,16],[4,5,16]
   const ts=[WT('h04','지금'),WT('h04','200년'),WT('h04','누가')];['① 지금','② 200년','③ 누가 위험한가'].forEach((s,i)=>{const subs=['무슨 일이 일어나나','기계는 일자리에 무엇을 했나','그래서 내 일은?'];
     paperCard(420+i*540,540,460,300,(i-1)*.03,c01((t-ts[i]+.1)/.4),(g,w,h)=>{g.textAlign='center';g.fillStyle='#1d1d1d';kfont(g,900,58);g.fillText(s,0,-10);g.fillStyle='#777';kfont(g,600,28);g.fillText(subs[i],0,60)})});return ''},
 /* ---- ch1 ---- */
-A1(t,s0){setupB(GCo);DK=true;blocks.forEach(b=>setDoor(b,0));const f=CMV(GCo,s0,3,[-6,6,8],[-3,4.5,7],[0,1,0],[0,1,0],36);shoot(camA,f,.0004);return TOPL('지금 실제로','',c01((t-s0-.2)/.3))},
-A2(t,s0){setupB(GCo);DK=true;blocks.forEach(b=>setDoor(b,0));const f=CMV(GCo,s0,10,[5,5.2,9],[2,3.2,7],[0,1.2,0],[0,1.2,0],36);shoot(camA,f,.0004);
+A1(t,s0){setupB(GCo);cityTick(t);DK=true;blocks.forEach(b=>setDoor(b,0));const f=CMV(GCo,s0,3,[-6,6,8],[-3,4.5,7],[0,1,0],[0,1,0],36);shoot(camA,f,.0004);return TOPL('지금 실제로','',c01((t-s0-.2)/.3))},
+A2(t,s0){setupB(GCo);cityTick(t);DK=true;blocks.forEach(b=>setDoor(b,0));const f=CMV(GCo,s0,10,[5,5.2,9],[2,3.2,7],[0,1.2,0],[0,1.2,0],36);shoot(camA,f,.0004);
   // survey sheets fly into each block
   const ta=WT('a02','물었습니다.')-.8;for(let i=0;i<10;i++){const u=ease(c01((t-ta-i*.08)/.9));if(u<=0||u>=1)continue;const b=blocks[i];const p0=[b.position.x*.2,6,4],p1=[b.position.x,1.2,b.position.z+.6];
     const [x,y]=proj(camA,GCo,lv(p0,p1,u));paperCard(x,y,46,60,u*3,1-c01((u-.85)/.15),()=>{})}
@@ -664,7 +765,7 @@ A6(t,s0){setupB(GD,GD);DK=true;doorPiv.rotation.y=0;inQ.forEach((p,i)=>{p.visibl
   const f=CMV(GD,s0,7,[2.5,1.7,7],[1.5,1.6,5.6],[0,1.3,2],[0,1.3,2],34);shoot(camA,f,.0008);
   note(1400,420,640,A_(t,'취업이','a06'),'청년 1,052명 · 경총 조사',[['취업, 왜 이렇게 어렵나?',38,700,'#555'],['“회사들이',58,900],['경력직만 뽑는다”',58,900],['1위 · 49.5%',40,800,'#d23a3a']],.02,[[2,A_(t,'경력직만','a06',.6)]]);return ''},
 WC7(t,s0){S.visible=false;WC(t,SG.a07,[['이건 느낌',96,430,0,'#9aa0a8'],['실제 숫자로도 그럴까?',110,600,WT('a07','실제')-SG.a07,undefined,WT('a07','그럴까요?')-SG.a07]]);return ''},
-A8(t,s0){setupB(GCo);DK=true;blocks.forEach(b=>setDoor(b,0));const f=CMV(GCo,s0,4,[0,9,7],[0,7.5,5.5],[0,0,0],[0,0,-.5],36);shoot(camA,f,.0003);
+A8(t,s0){setupB(GCo);cityTick(t);DK=true;blocks.forEach(b=>setDoor(b,0));const f=CMV(GCo,s0,4,[0,9,7],[0,7.5,5.5],[0,0,0],[0,0,-.5],36);shoot(camA,f,.0003);
   const ta=WT('a08','월급을')-.2;for(let i=0;i<10;i++){const u=ease(c01((t-ta-i*.12)/1.2));if(u<=0||u>=1)continue;const b=blocks[i];const [x,y]=proj(camA,GCo,lv([b.position.x,1.5,b.position.z],[0,3,-4],u));
     paperCard(x,y,70,46,u*2,1,(g,w,h)=>{g.fillStyle='#2f8f5a';g.fillRect(-w/2+8,-h/2+8,20,h-16);g.fillStyle='#999';g.fillRect(-w/2+34,-8,26,5);g.fillRect(-w/2+34,4,20,5)})}
   return TOPL('월급 계산을 대신 해 주는 회사','미국 최대 급여 대행사 ADP',A_(t,'회사가','a08'))},
@@ -680,7 +781,7 @@ A12(t,s0){setupO(t,false);const f=CMV(GO,s0,8,[-3,4.5,9],[3,4.5,9],[0,.6,1],[0,.
   tasks.forEach(([a,b],i)=>{const k=c01((t-ts-i*.15)/.4);if(k<=0)return;paperCard(lerp(W2,330+i*420,ease(k)),lerp(360,640,ease(k)),380,170,(i-1.5)*.02,k,(g)=>{g.textAlign='center';g.fillStyle='#1d1d1d';kfont(g,800,38);g.fillText(a,0,-6);
     const sc=A_(t,'점수를','a13',.4);if(sc>0){g.globalAlpha=sc;kfont(g,800,30);g.fillStyle=b.includes('높')?TEALH:'#888';g.fillText(b,0,48);g.globalAlpha=1}})});
   return ''},
-A14(t,s0){setupB(GB4);DK=true;const t0=WT('a14','고객'),t1=WT('a15','간호,');for(let i=0;i<10;i++)tenRing(i,i<5?TEAL:GRAY,i<5?(t-t0-i*.12)/.3:(t-t1-(i-5)*.12)/.3);
+A14(t,s0){setupB(GB4);DK=true;jobProps.visible=true;const t0=WT('a14','고객'),t1=WT('a15','간호,');for(let i=0;i<10;i++)tenRing(i,i<5?TEAL:GRAY,i<5?(t-t0-i*.12)/.3:(t-t1-(i-5)*.12)/.3);
   const f=CMV(GB4,s0,9,[-2.6,2.2,8.4],[2.6,2.2,8.4],[0,1,0],[0,1,0],36);shoot(camA,f,.0004);
   const jobs=['고객 상담','코딩','회계','번역','사무 보조','간호','배관','요리','미용','건설'];let h='';
   jobs.forEach((j,i)=>{const a=i<5?c01((t-t0-i*.12)/.3):c01((t-t1-(i-5)*.12)/.3);h+=LBL(camA,GB4,[ten[i].position.x,2.0,ten[i].position.z],j,'',a,0,30)});

@@ -1,0 +1,87 @@
+
+/* ======================= long03 early-part dressing (office · city · job line · door) ======================= */
+async function P3(par,name,size,x,z,ry=0,y0=0){const m=await LA3(name);const o=put(par,m,[0,0,0],ry,1,name+'_r',false);fit(o,size);centerXZ(o);o.position.x+=x;o.position.z+=z;o.position.y+=y0;return o}
+const BX=(par,w,h,d,mat,x,y,z,ry=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);o.position.set(x,y,z);o.rotation.y=ry;o.castShadow=o.receiveShadow=true;par.add(o);return o};
+const CY=(par,rt,rb,h,mat,x,y,z,seg=20)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;par.add(o);return o};
+
+/* ---- O. office: neighbours working late, partitions, pendants, plants, cooler, racks behind the records ---- */
+{const fl=new THREE.Mesh(new THREE.PlaneGeometry(14,9),TEX3('wood_floor_deck',5,3,0x8f8274));fl.rotation.x=-Math.PI/2;fl.position.set(0,.004,8.6);fl.receiveShadow=true;GO.add(fl)}
+const codeTex=seed=>ctex(512,300,(g,w,h)=>{g.fillStyle='#0f1622';g.fillRect(0,0,w,h);const r=rnd0(seed);for(let i=0;i<11;i++){let x=24+Math.floor(r()*3)*28;const n=2+Math.floor(r()*4);for(let k=0;k<n;k++){const ww=30+r()*90;g.fillStyle=['#7fb7ff','#e9eef7','#f0a020','#5fd0a0'][Math.floor(r()*4)];g.fillRect(x,22+i*24,ww,10);x+=ww+12}}});
+const offTex=ctex(64,64,(g,w,h)=>{g.fillStyle='#07090c';g.fillRect(0,0,w,h)});
+const fabric=M(0x5d6672,.95),penM=M(0x23262b,.5);
+const NB=[[-3.2,9,1],[-1.6,9,0],[1.6,9,1],[3.2,9,0],[-3.2,6.6,0],[-1.6,6.6,1],[0,6.6,0],[1.6,6.6,0],[3.2,6.6,1]];
+const nbDesks=NB.map(([x,z,on],i)=>{const g=new THREE.Group();g.position.set(x,0,z);GO.add(g);const d=put(g,mODesk,[0,0,0],0,1,'nbd',false);fit(d,1.4);centerXZ(d);
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(.5,.3),new THREE.MeshBasicMaterial({map:on?codeTex(i*5+2):offTex,toneMapped:false}));g.add(scr);fitScr(g,d,scr);
+  BX(g,1.42,.5,.04,fabric,0,1.0,-.44);
+  const ch=put(g,mChair,[0,0,0],Math.PI+(i%3-1)*.25,1,'nbc',false);fit(ch,1.0);ch.position.set(.05+(i%2)*.08,0,.78);
+  if(on){const p=PERSON(g,'sitType',[ERIC,SRC.carla,NATH,SRC.sophia,SRC.claudia][i%5],null,['ericc','carlab','nathanb','sophiac','claudiac'][i%5]);p.position.set(.05,0,.62);p.rotation.y=Math.PI;P.seat(p,.47);
+    CY(g,.0,.22,.16,penM,0,2.45,.1);const b=new THREE.Mesh(new THREE.SphereGeometry(.07,12,8),glowM(0xffd9a0));b.position.set(0,2.36,.1);g.add(b);CY(g,.005,.005,.9,penM,0,2.95,.1,6)}
+  return g});
+for(const [x,y,z] of [[-2.4,2.2,9.4],[2.4,2.2,6.9]])ptLight(GO,[x,y,z],0xffc890,.9,6);
+const plantsO=[];for(const [n,s,x,z] of [['plantT',1.7,-4.4,9.2],['plantT',1.6,4.4,6.4],['plant',.9,-4.3,6.4],['plant',.85,4.3,9.4]])plantsO.push(await P3(GO,n,s,x,z));
+await P3(GO,'cooler',1.5,-4.4,7.8,Math.PI/2);
+// hero desk dressing: mug, books, small plant, papers
+{const mug=CY(heroG,.045,.04,.1,M(0xd8442f,.4),-.52,.81,.12);const hd=new THREE.Mesh(new THREE.TorusGeometry(.03,.01,8,16),mug.material);hd.position.set(-.57,.81,.12);hd.rotation.y=Math.PI/2;heroG.add(hd);
+ const bk=await P3(heroG,'books',.24,.55,.12,.4,.77);for(let i=0;i<5;i++)BX(heroG,.21,.004,.29,M(0xf4f2ec,.9),-.3,.775+i*.005,.18,(i-2)*.04)}
+// records room behind the cabinets (a09): server racks + payslip stacks
+const racks=[];for(let i=0;i<5;i++)racks.push(await P3(GO,'rack',2.0,-3.3+i*.75,14.6,Math.PI));
+const slips=[];for(let i=0;i<3;i++)for(let k=0;k<6;k++)slips.push(BX(GO,.32,.018,.24,M(0xf3f1ea,.85),-1.6+i*.62+(k%2)*.01,1.4+k*.02,12.5,(k%3-1)*.06));
+
+/* ---- city diorama for the ten companies (white desk z=60) ---- */
+const cityG=new THREE.Group();GCo.add(cityG);
+BX(cityG,12.4,.03,7.6,M(0xdcdcd8,.8),0,.015,.4);
+const roadM=M(0x4a4e56,.85),dashM=M(0xf4f4f0,.6);
+for(const z of [0,2.35])BX(cityG,12.4,.034,.92,roadM,0,.02,z);
+for(const x of [-3.8,-.95,.95,3.8])BX(cityG,.46,.033,3.3,roadM,x,.019,0.6);
+for(const z of [0,2.35])for(let k=0;k<14;k++)BX(cityG,.32,.036,.04,dashM,-6+k*.9,.022,z);
+// zebra crossings
+for(const x of [-.95,.95])for(let k=0;k<5;k++)BX(cityG,.06,.037,.3,dashM,x-.16+k*.08,.023,1.75);
+const cityTrees=[];for(const [x,z] of [[-4.75,-2.3],[-2.85,-2.3],[-.95,-2.3],[.95,-2.3],[2.85,-2.3],[4.75,-2.3],[-5.6,1.2],[5.6,1.2],[-2.85,3.2],[2.85,3.2],[-4.75,3.2],[4.75,3.2]])cityTrees.push(await P3(cityG,'tree',1.05+((x*7+z*3)%3+3)%3*.08,x,z,x));
+const slamps=[];for(let k=0;k<6;k++)slamps.push(await P3(cityG,'slamp',1.2,-5+k*2,2.92,Math.PI));
+const cars=[];const CARC=[0xd23a2e,0x2f6fd0,0xf2f2f0,0x2b2d31,0xe8b020,0x3a9a6a];
+for(let k=0;k<7;k++){const c=await P3(cityG,'car',.62,0,0,0);if(k%2)tint(c,CARC[k%6],.35);c.userData={lane:k%2?[.2,1]:[2.15,-1],ph:k*1.73,sp:.55+(k%3)*.12};cars.push(c)}
+const bus=await P3(cityG,'bus',1.35,0,0,0);bus.userData={lane:[2.55,1],ph:3.1,sp:.4};cars.push(bus);
+const walkers=[...Array(10)].map((_,i)=>{const p=FIGP(cityG,i+3,'stand',.26);p.ring.visible=false;p.userData={z:i%2?.58:1.86,ph:i*1.21,sp:(i%3?.18:-.16)};return p});
+function cityTick(t){cars.forEach(c=>{const u=c.userData;const x=((u.ph+t*u.sp)%12.4+12.4)%12.4-6.2;c.position.x=u.lane[1]>0?x:-x;c.position.z=u.lane[0];c.rotation.y=u.lane[1]>0?Math.PI/2:-Math.PI/2});
+  walkers.forEach(p=>{const u=p.userData;const x=((u.ph+t*u.sp)%11+11)%11-5.5;p.position.set(x,0,u.z);p.rotation.y=u.sp>0?Math.PI/2:-Math.PI/2})}
+cityTick(0);
+
+/* ---- job line props (a14): a thing for every job ---- */
+const jobProps=new THREE.Group();GB4.add(jobProps);
+const plinthM=M(0xe7e7e3,.6),woodT=M(0xb48a5e,.6);
+const JX=i=>ten[i].position.x;
+function stand_(x,h=.34){BX(jobProps,.5,h,.38,plinthM,x,h/2,.62);return h}
+function table_(x,z){BX(jobProps,.66,.04,.44,woodT,x,.74,z);for(const [a,b] of [[-.29,-.18],[.29,-.18],[-.29,.18],[.29,.18]])BX(jobProps,.04,.72,.04,woodT,x+a,.36,z+b)}
+// front: small item on a plinth
+{const h=stand_(JX(0));await P3(jobProps,'headset',.3,JX(0),.62,.4,h)}
+{const h=stand_(JX(1));await P3(jobProps,'laptop',.42,JX(1),.62,0,h)}
+{const h=stand_(JX(2));const c=BX(jobProps,.2,.035,.28,M(0x2b2e34,.5),JX(2),h+.02,.62,.2);const k=ctex(128,180,(g,w,hh)=>{g.fillStyle='#2b2e34';g.fillRect(0,0,w,hh);g.fillStyle='#b8d8b0';g.fillRect(12,10,104,40);for(let r=0;r<4;r++)for(let q=0;q<4;q++){g.fillStyle=q==3?'#e0882a':'#d9dbe0';g.fillRect(12+q*27,62+r*28,20,20)}});
+ const kf=new THREE.Mesh(new THREE.PlaneGeometry(.18,.26),new THREE.MeshBasicMaterial({map:k}));kf.rotation.x=-Math.PI/2;kf.rotation.z=-.2;kf.position.set(JX(2),h+.04,.62);jobProps.add(kf)}
+{const h=stand_(JX(3));await P3(jobProps,'books',.3,JX(3),.62,.3,h)}
+{const h=stand_(JX(4));for(let k=0;k<9;k++)BX(jobProps,.3,.012,.22,M(0xf6f4ee,.9),JX(4)+(k%2)*.01,h+.008+k*.013,.62,(k%3-1)*.05)}
+{const h=stand_(JX(5));BX(jobProps,.3,.18,.2,M(0xf4f4f2,.5),JX(5),h+.09,.62);BX(jobProps,.12,.035,.205,M(0xd8302a,.5),JX(5),h+.09,.62);BX(jobProps,.035,.12,.205,M(0xd8302a,.5),JX(5),h+.09,.62)}
+{const h=stand_(JX(6));const pm=M(0xb8bcc2,.35,.7);const a=CY(jobProps,.04,.04,.36,pm,JX(6)-.06,h+.18,.62,14);const b=CY(jobProps,.04,.04,.22,pm,JX(6)+.05,h+.32,.62,14);b.rotation.z=Math.PI/2;
+ const v=new THREE.Mesh(new THREE.TorusGeometry(.07,.014,8,20),M(0xd8302a,.5));v.position.set(JX(6)+.08,h+.42,.62);v.rotation.x=Math.PI/2;jobProps.add(v);BX(jobProps,.04,.3,.02,M(0x8a2c24,.5),JX(6)+.14,h+.15,.66,.0)}
+{const h=stand_(JX(7));const pot=CY(jobProps,.13,.12,.14,M(0xb9bcc0,.3,.8),JX(7),h+.07,.62,24);CY(jobProps,.135,.135,.012,M(0x2a2c30,.5),JX(7),h+.145,.62,24);BX(jobProps,.2,.02,.03,M(0x2a2c30,.5),JX(7)+.22,h+.11,.62)}
+{const h=stand_(JX(8));const sm=M(0xc8ccd2,.25,.9);for(const s of [-1,1]){const bl=BX(jobProps,.24,.012,.03,sm,JX(8)+.04,h+.012,.62+s*.02,s*.25);const ring=new THREE.Mesh(new THREE.TorusGeometry(.04,.01,8,16),M(0xd03a6a,.4));ring.rotation.x=Math.PI/2;ring.position.set(JX(8)-.12,h+.012,.62+s*.06);jobProps.add(ring)}}
+{const h=stand_(JX(9));await P3(jobProps,'hardhat',.34,JX(9),.62,.5,h)}
+// behind: the workplaces
+table_(JX(0),-.75);table_(JX(1),-.75);table_(JX(2),-.75);table_(JX(3),-.75);table_(JX(4),-.75);
+for(const i of [0,1,2,4]){const m=await P3(jobProps,'monitor',.42,JX(i),-.82,0,.76)}
+for(let k=0;k<3;k++)await P3(jobProps,'books',.22,JX(3)-.15+k*.15,-.75,k*.5,.76);
+await P3(jobProps,'bed',1.25,JX(5),-1.05,0);
+{const pm=M(0x9aa0a6,.35,.7);for(let k=0;k<3;k++){const p=CY(jobProps,.05,.05,1.1,pm,JX(6)-.25+k*.25,.55,-.9,14)}const top=CY(jobProps,.05,.05,.8,pm,JX(6),1.1,-.9,14);top.rotation.z=Math.PI/2;
+ const wh=new THREE.Mesh(new THREE.TorusGeometry(.12,.022,8,24),M(0xd8302a,.5));wh.position.set(JX(6),.75,-.82);jobProps.add(wh)}
+await P3(jobProps,'range',.9,JX(7),-.9,0);
+await P3(jobProps,'barber',1.2,JX(8),-.95,Math.PI*.1);
+{const bm=M(0xb4563a,.85);for(let r=0;r<4;r++)for(let q=0;q<3-(r>1?1:0);q++)BX(jobProps,.22,.1,.11,bm,JX(9)-.24+q*.235+(r%2)*.11,.05+r*.1,-.8);
+ const cone=CY(jobProps,.02,.12,.42,M(0xf07020,.6),JX(9)+.3,.21,-.55,16);CY(jobProps,.075,.09,.06,M(0xf4f4f0,.6),JX(9)+.3,.2,-.55,16)}
+jobProps.visible=false;
+
+/* ---- the door: windows, sconces, plants, bench, card reader ---- */
+{const fr=M(0x2a2d33,.5),gls=new THREE.MeshStandardMaterial({color:0x9fb6c8,roughness:.08,metalness:.3,emissive:0x405060,emissiveIntensity:.25});
+ for(const x of [-3.2,-1.9,1.9,3.2]){BX(GD,.95,1.25,.05,gls,x,2.15,.16);BX(GD,1.05,.06,.1,fr,x,2.8,.18);BX(GD,1.05,.06,.1,fr,x,1.5,.18);BX(GD,.05,1.3,.1,fr,x,2.15,.18);BX(GD,1.05,.05,.22,M(0xd8d6d0,.6),x,1.46,.25)}
+ for(const s of [-1,1]){BX(GD,.14,.22,.08,fr,s*.95,2.25,.2);const b=new THREE.Mesh(new THREE.SphereGeometry(.06,12,8),glowM(0xffe2b0));b.position.set(s*.95,2.12,.24);GD.add(b)}
+ BX(GD,.1,.16,.04,M(0x1d1f23,.4),.82,1.3,.18);const led=new THREE.Mesh(new THREE.PlaneGeometry(.03,.03),glowM(0x30e080));led.position.set(.82,1.36,.205);GD.add(led);
+ await P3(GD,'plantT',1.45,-1.35,.55);await P3(GD,'plantT',1.45,1.45,.55);
+ const bw=M(0x9a6b45,.6);BX(GD,1.4,.06,.4,bw,3.3,.45,.6);for(const x of [2.7,3.9])BX(GD,.06,.42,.36,fr,x,.21,.6)}
