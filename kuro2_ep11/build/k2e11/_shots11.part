@@ -1,0 +1,115 @@
+
+/* ================= shots ================= */
+const ALL=[GT,GS,GF];
+const show=(...gs)=>ALL.forEach(g=>g.visible=gs.includes(g));
+const T_POV=SG.p02-.1,T_CAN=SG.p03-.1,T_HD=SG.p04-.1,T_PL=SG.p05-.1,T_BAR=SG.p06-.1,T_F1=SG.p07-.1,T_F2=SG.p08-.1,T_T2=SG.p09-.1,T_PEEL=SG.p11-.1;
+const SH=[[0,'TAG'],[T_POV,'POV'],[T_CAN,'CAN'],[T_HD,'HEAD'],[T_PL,'PLI'],[T_BAR,'BAR'],[T_F1,'F1'],[T_F2,'F2'],[T_T2,'T2'],[T_PEEL,'PEEL']];
+const shotAt=t=>SH.filter(s=>s[0]<=t).pop();
+
+/* ---------- chat: ten yeses, one no ---------- */
+const T_TYP=SG.p02+.05,T_SEND=WT('p02','거절하면')+.1,T_REP=WT('p02','착한')-.15;
+function typeOut(s,t0,t1,t){const n=Math.floor(c01((t-t0)/(t1-t0))*s.length+.0001);return s.slice(0,n)}
+function chatState(t){const M=[{date:'2026년 12월 12일 토요일'},{who:'민지',txt:'이번 주 어디서 볼까?',time:'오후 2:10'},{me:true,txt:'난 다 좋아 ㅎㅎ',time:'오후 2:11'},
+  {who:'수아',txt:'강남 어때',time:'오후 2:11'},{me:true,txt:'좋아 좋아',time:'오후 2:12'},{who:'민지',txt:'메뉴는 고기?',time:'오후 2:12'},{me:true,txt:'응 너네 편한 대로',time:'오후 2:12'},
+  {who:'수아',txt:'7시 ㄱㄱ',time:'오후 5:40'},{me:true,txt:'ㅇㅋ 맞출게',time:'오후 5:41'}];
+  const k=x=>c01((t-x)/.18);let typed='';
+  if(t>=T_TYP&&t<T_SEND)typed=typeOut('미안 오늘은 못 갈 것 같아',T_TYP,T_SEND-.2,t);
+  if(t>=T_SEND)M.push({me:true,txt:'미안 오늘은 못 갈 것 같아',time:'오후 6:02',k:k(T_SEND),unread:t<T_REP?'3':'1'});
+  if(t>=T_REP)M.push({who:'민지',txt:'그동안 착한 척한 거야?',time:'오후 6:02',k:k(T_REP)});
+  if(t>=T_REP+.6)M.push({who:'수아',txt:'헐',time:'오후 6:02',k:k(T_REP+.6)});
+  return {M,typed,kb:t>=T_TYP-.3&&t<T_SEND+.35}}
+scrDraw=(g,w,h,t)=>{const st=chatState(t);chatApp(g,w,h,st.M,st.typed,st.kb,t)};
+scrDrawA=(g,w,h,t)=>{const st=chatState(T_REP+1);chatApp(g,w,h,st.M.slice(-3),'',false,t)};
+const _EM=[];S.traverse(o=>{if(o.isMesh||o.isPoints){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&'envMapIntensity' in m&&!_EM.includes(m))_EM.push(m)})}});
+const envX=(k,i,bg)=>{env(k,i,bg);for(const m of _EM)m.envMapIntensity=i};
+
+/* ---------- poses ---------- */
+function armsOnTable(w){for(const [s,k] of [[1,'l'],[-1,'r']]){P.aim(w,'upperarm_'+k,'lowerarm_'+k,LS(s,[.1,-1,.45]));P.aim(w,'lowerarm_'+k,'hand_'+k,LS(s,[-.3,-.05,1]))}}
+function poseTable(t,look=null,phone=false){
+  for(const [w,i] of [[ME,0],[FR[0],1],[FR[1],2]]){P.reset(w);P.POSES[w===ME&&phone?'sitPhone':'sit'](w);idle(w,t,i,false);if(!(w===ME&&phone))armsOnTable(w);w.updateMatrixWorld(true);P.seat(w,w.sy);w.updateMatrixWorld(true);
+    const hp=w.B.head.getWorldPosition(new THREE.Vector3());const tgt=look?look.clone():new THREE.Vector3(GT.position.x+TC[0],1.05,TC[2]);const gz=tgt.sub(hp).normalize();
+    if(!(w===ME&&phone))aimW(w,'neck','head',new THREE.Vector3(gz.x*.6,1+gz.y*.5,gz.z*.6));w.updateMatrixWorld(true)}}
+function poseLate(t,reach){P.reset(LATE);P.POSES.stand(LATE);P.aim(LATE,'neck','head',[0,1,.25]);P.ground(LATE,0);LATE.updateMatrixWorld(true);
+  if(reach>0){const H0=LATE.B.hand_r.getWorldPosition(new THREE.Vector3());const T1=new THREE.Vector3(GT.position.x+TC[0]+.02,TOPY+.2,TC[2]-.22);
+    ik2(LATE,'r',H0.lerp(T1,ease(reach)),new THREE.Vector3(.6,-.6,-.2))}
+  LATE.updateMatrixWorld(true);const hw=LATE.B.hand_r.getWorldPosition(new THREE.Vector3()),ew=LATE.B.lowerarm_r.getWorldPosition(new THREE.Vector3());const hp=hw.clone().add(hw.clone().sub(ew).normalize().multiplyScalar(.1)).sub(GT.position);CANDY.scale.setScalar(.7);CANDY.position.set(hp.x,hp.y-.005,hp.z);CANDY.rotation.set(.2,.4+t*.05,0)}
+
+/* ---------- POV rig ---------- */
+function povAt(t){poseTable(t,null,true);const hp=bonePos(ME,'head',GT);const E=new THREE.Vector3(hp.x,hp.y+.02,hp.z+.06);
+  const hx=hh(t,.9,.012),hy=hh(t+3,.7,.01);const C=new THREE.Vector3(E.x-.03+hx,E.y-.2+hy,E.z+.34);HAND.position.copy(C);HAND.lookAt(GT.position.x+E.x,E.y+.1,GT.position.z+E.z);HAND.rotateZ(-.06+hh(t,.5,.03));
+  handL.position.set(C.x,C.y+.05,C.z-.15);camRaw(camA,GT,[E.x,E.y,E.z],[C.x+.004,C.y+.012,C.z],26);return C.distanceTo(E)}
+
+function arrow(x0,y0,x1,y1,col){ov.save();ov.strokeStyle=col;ov.fillStyle=col;ov.lineWidth=8;ov.lineCap='round';ov.shadowColor='rgba(0,0,0,.6)';ov.shadowBlur=8;ov.beginPath();ov.moveTo(x0,y0);ov.lineTo(x1,y1);ov.stroke();
+  const a=Math.atan2(y1-y0,x1-x0);ov.beginPath();ov.moveTo(x1+Math.cos(a)*14,y1+Math.sin(a)*14);ov.lineTo(x1+Math.cos(a+2.4)*22,y1+Math.sin(a+2.4)*22);ov.lineTo(x1+Math.cos(a-2.4)*22,y1+Math.sin(a-2.4)*22);ov.closePath();ov.fill();ov.restore()}
+
+/* ---------- frame ---------- */
+window.renderAt=async t=>{
+  ov.clearRect(0,0,W,H);let html='';S.fog=null;camA.clearViewOffset();
+  const [s0,sh]=shotAt(t);const tN=t-s0;let f=3,ap=.0006,tr='crt';
+  ME.visible=true;HAND.visible=false;CANDY.visible=false;TAG.visible=true;LATE.visible=false;
+  if(['TAG','POV','CAN','HEAD','T2','PEEL'].includes(sh)){show(GT);envX('studio',.35,0x0b0907);sunAt(GT,[3,7,5],.5,0xffe2c0);
+    const tp=TC;let pos,look;
+    if(sh==='POV'){poseTable(t,null,true);tagOnChest();ME.visible=false;TAG.visible=false;HAND.visible=true;scrTex.draw(t);f=povAt(t);ap=.0012;tr='whip';
+      html+=lab2(1090,300,t<T_REP?'열 번 OK':'한 번 NO','',c01((t-s0-.2)/.3)*(t<T_REP?1-c01((t-T_REP+.25)/.2):1));
+      if(t>T_REP)html+=lab2(1090,460,'= 착한 척?','',c01((t-T_REP-.3)/.3))}
+    else if(sh==='TAG'){poseTable(t);tagOnChest();tagCrack=c01((t-WT('p01','손해')+.1)/.6);tagTex.draw(0);
+      const u=ease(c01(tN/2.4));const c=bonePos(ME,'spine_03',GT);pos=lv([tp[0]+.9,1.45,tp[2]+1.6],[c.x+.12,c.y+.05,c.z+.62],u);look=lv([tp[0],1.1,tp[2]-.4],[c.x,c.y-.02,c.z],u);
+      f=camSet(camA,GT,pos,look,34);ap=.0009;tr='none';
+      html+=lab2(1060,260,'착한 사람 = 손해?','',c01((t-WT('p01','결국'))/.3))}
+    else if(sh==='CAN'||sh==='HEAD'){LATE.visible=true;CANDY.visible=true;
+      const reach=c01((t-WT('p03','사탕')+.6)/.9);poseLate(t,sh==='HEAD'?1:reach);
+      const lh=LATE.B.head.getWorldPosition(new THREE.Vector3());poseTable(t,sh==='HEAD'?lh:null);tagOnChest();tagCrack=1;tagTex.draw(0);
+      if(sh==='CAN'){const close=ease(c01((t-WT('p03','건네면')+.2)/.8));const cp=CANDY.position;
+        pos=lv([tp[0]-1.6,1.6,tp[2]+1.5],[cp.x-.34,cp.y+.1,cp.z+.22],close);look=lv([tp[0],1.25,tp[2]],[cp.x,cp.y,cp.z],close);f=camSet(camA,GT,pos,look,34);ap=close>.5?.0016:.0006;
+        html+=lab2(1050,220,'늘 지각 · 말 험함','',c01((t-WT('p03','늦고'))/.3)*(1-close));
+        if(close>.5)html+=lab2(1050,250,'사탕 하나','',c01((t-WT('p03','건네면')-.4)/.3))}
+      else{const u=ease(c01(tN/1.5));pos=lv([tp[0]+1.7,1.7,tp[2]+2.1],[tp[0]+1.4,1.6,tp[2]+1.7],u);look=[tp[0]-.1,1.15,tp[2]];f=camSet(camA,GT,pos,look,36);
+        html+=lab2(1040,220,'알고 보면 착해','',c01((t-SG.p04)/.25))}}
+    else if(sh==='T2'){poseTable(t);tagOnChest();tagCrack=1-ease(c01((t-WT('p09','본모습이')-.2)/1.2));tagTex.draw(0);
+      const u=ease(c01(tN/9));const c=bonePos(ME,'spine_03',GT);pos=lv([tp[0]+.3,1.55,tp[2]+1.75],[tp[0]+.15,1.45,tp[2]+1.2],u);look=[c.x,c.y-.05,c.z];f=camSet(camA,GT,pos,look,34);ap=.0007;
+      if(t<SG.p10-.1){html+=lab2(330,200,'거절 1번 ≠ 본모습','',c01((t-WT('p09','거절은'))/.3));html+=lab2(1030,200,'사탕 1개 ≠ 본모습','',c01((t-WT('p09','사탕'))/.3))}
+      else{html+=lab2(675,170,'다 맞춰주기 ≠ 착함','',c01((t-SG.p10)/.3));html+=lab2(675,330,'거절할 수 있는데도 고르는 친절','',c01((t-WT('p10','거절할'))/.3))}}
+    else{ // PEEL: reach the tag, pull it off, lay it on the table
+      poseTable(t);const tR=WT('p11','이름표')-.3;const r=c01((t-tR)/.6),pull=c01((t-tR-.6)/.7),lay=c01((t-tR-1.3)/.8);
+      tagOnChest();tagCrack=0;tagTex.draw(0);const T0=TAG.position.clone();const Tdesk=new THREE.Vector3(tp[0]-.1,TOPY+.006,tp[2]-.2);
+      if(r>0){const tgtW=T0.clone().add(GT.position);const tgt=pull<=0?tgtW:tgtW.clone().lerp(new THREE.Vector3(GT.position.x+tp[0]-.05,TOPY+.14,tp[2]-.3),ease(pull)).lerp(Tdesk.clone().add(GT.position),ease(lay));
+        ik2(ME,'r',ME.B.hand_r.getWorldPosition(new THREE.Vector3()).lerp(tgt,ease(r)),new THREE.Vector3(-.8,-.4,.2));
+        if(pull>0){const hp=ME.B.hand_r.getWorldPosition(new THREE.Vector3()).sub(GT.position);TAG.position.copy(hp);TAG.rotation.set(-.12-1.45*ease(lay),0,.3*ease(pull)*(1-lay),'YXZ');TAG.position.y=Math.max(TOPY+.006,hp.y-.02)}}
+      const c=bonePos(ME,'spine_03',GT);const u=ease(c01(tN/3.5));pos=lv([tp[0]+.2,1.45,tp[2]+1.2],[tp[0]+.12,1.38,tp[2]+.95],u);look=[c.x,c.y-.15,c.z+.15];f=camSet(camA,GT,pos,look,34);ap=.0008;
+      if(t>tR+1.2)html+=lab2(1060,240,'이름표 대신, 솔직한 거절','',c01((t-tR-1.3)/.3))}
+    if(sh==='HEAD'||sh==='T2')tr='whip';}
+  else if(sh==='PLI'||sh==='BAR'){show(GS);envX('studio',.5,0x0b0c0f);sunAt(GS,[2,6,5],.5);stKey.intensity=30;texA.draw(t);
+    BARS.forEach(b=>b.visible=sh==='BAR');PL.forEach(b=>b.visible=sh==='PLI');PH1W.visible=CANDY2.visible=sh==='PLI';
+    if(sh==='PLI'){CANDY2.rotation.y=t*.4;const u=ease(c01(tN/3.8));f=camSet(camA,GS,[0,1.38,lerp(3.4,3.05,u)],[0,1.1,0],34);tr='whip';
+      html+=lab2(380,190,'거절 1번','',c01((t-WT('p05','거절'))/.3));html+=lab2(970,190,'사탕 1개','',c01((t-WT('p05','사탕'))/.3));
+      if(t>WT('p05','판정은')-.1){html+=lab2(380,330,'→ 착한 척','',c01((t-WT('p05','판정은'))/.3));html+=lab2(970,330,'→ 알고 보면 착함','',c01((t-WT('p05','판정은'))/.3))}}
+    else{const rise=ease(c01((t-SG.p06-.2)/1.2));setBars(.88,.12,.5*rise);const u=ease(c01(tN/5.5));f=camSet(camA,GS,[0,1.35,lerp(2.9,2.6,u)],[0,1.05,-1.0],34);tr='crt';
+      const top=i=>proj(camA,GS,[BARS[i].position.x,.06+1.9*.5*rise,BARS[i].position.z]),ex=i=>proj(camA,GS,[BARS[i].position.x,.06+1.9*(i?.12:.88),BARS[i].position.z]);
+      const kL=c01((t-WT('p06','실수가'))/.5),kR=c01((t-WT('p06','친절이'))/.5);
+      if(kL>0){const [x0,y0]=ex(0),[x1,y1]=top(0);arrow(x0-110,y0,x0-110,lerp(y0,y1,kL),'#ff4a4a')}
+      if(kR>0){const [x0,y0]=ex(1),[x1,y1]=top(1);arrow(x0+110,y0,x0+110,lerp(y0,y1,kR),'#46d27a')}
+      html+=lab2(330,170,'기대 높음','작은 실수도 크게',c01((t-WT('p06','높으면'))/.3));html+=lab2(1020,170,'기대 낮음','작은 친절도 반전',c01((t-WT('p06','낮으면'))/.3));
+      html+=lab2(675,120,'기대 위반','',c01((t-WT('p06','위반이죠'))/.3))}}
+  else{show(GF);const k=sh==='F2'?ease(c01((t-SG.p08)/3.2)):0;season(k);
+    envX('studio',lerp(.7,1.0,k),0x9aa4ae);S.background=new THREE.Color(0x8e97a1).lerp(new THREE.Color(0xa9c7e6),k);S.fog=new THREE.Fog(S.background.getHex(),9,28);
+    sunAt(GF,[4,8,3],lerp(1.5,2.4,k),lerp(0,1,k)>.5?0xfff1d6:0xdfe6f0);
+    const nS=sh==='F2'?1+Math.floor(c01((t-SG.p08)/3.4)*(SWS.length-1)):1;SWS.forEach((o,i)=>o.visible=i<nS);
+    const sp=SWS[0].position;let pos,look;
+    const away=(d,y)=>[sp.x+SWDIR.x*d,sp.y+y+SWDIR.y*d,sp.z+SWDIR.z*d];
+    if(sh==='F1'){const u=ease(c01(tN/3.9));pos=lv(away(3.6,.35),away(.85,.1),u);look=[sp.x,sp.y+.08,sp.z];f=camSet(camA,GF,pos,look,32);ap=.0012;tr='crt';
+      html+=lab2(330,170,'아리스토텔레스','『니코마코스 윤리학』 1권',c01((t-WT('p07','아리스토텔레스는'))/.3));
+      if(t>WT('p07','제비')-.1){const [x,y]=proj(camA,GF,[sp.x,sp.y+.22,sp.z]);html+=lab2(x,y,t<WT('p07','않는다.')-.1?'제비 한 마리':'≠ 봄','',c01((t-WT('p07','제비'))/.3))}}
+    else{const u=ease(c01(tN/4));pos=lv(away(.85,.1),[5.5,3.2,6.5],u);look=lv([sp.x,sp.y+.08,sp.z],[0,2.0,-1.2],u);f=camSet(camA,GF,pos,look,36);ap=.0004;tr='none';
+      html+=lab2(675,150,'성품 = 오래 반복된 습관','헥시스(hexis)',c01((t-WT('p08','반복된'))/.3))}}
+  if(tr!=='none')flash(t,s0,tr);shoot(camA,f,ap);applyTR();
+  labs.innerHTML=html;
+  const ph=PH.filter(p=>p[0].s-.05<=t).pop();const lineEnd=ph?ph[ph.length-1].e:0;const nextStart=(PH[PH.indexOf(ph)+1]||[{s:99}])[0].s;
+  if(ph&&t<Math.min(nextStart,lineEnd+1.0)){const a=c01((t-ph[0].s+.05)/.08);
+    sub.innerHTML=`<span style="opacity:${a};transform:translateY(${((1-a)*10).toFixed(1)}px);color:#fff;-webkit-text-stroke:7px rgba(0,0,0,.72);text-shadow:0 3px 12px rgba(0,0,0,.7)">${ph.map(w=>w.w).join(' ')}</span>`}else sub.innerHTML='';
+  logo.style.filter='none';
+  const e=c01((t-VEND-.3)/.3);endc.style.opacity=e;endc.style.background=`rgba(0,0,0,${.55*e})`;
+};
+const PH=[];for(const l of TL.segments){let cur=[],n=0;l.words.forEach((w,i)=>{cur.push(w);n+=w.w.length;const last=i===l.words.length-1;
+  if(last||(/[,.?]$/.test(w.w)&&n>=6&&l.words.slice(i+1).reduce((a,x)=>a+x.w.length,0)>=5)||n>=17){PH.push(cur);cur=[];n=0}})}
+await new Promise(r=>{const chk=()=>{let pend=0;S.traverse(o=>{if(o.isMesh){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{["map","normalMap","roughnessMap"].forEach(k=>{if(m[k]&&m[k].isTexture&&!m[k].image)pend++})})}});if(pend===0)r();else setTimeout(chk,100)};chk()});await new Promise(r=>setTimeout(r,500));window.ready=true;
+</script></body></html>
