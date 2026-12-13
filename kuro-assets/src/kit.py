@@ -7,7 +7,7 @@ Conventions (match KURO three.js scenes):
   - one root empty named after the asset; moving parts are separate named children
   - screen surfaces use a material named 'Screen' with a 0..1 UV so a canvas texture can be swapped in
 """
-import bpy, bmesh, math, os, sys
+import bpy, bmesh, math, os, sys, random
 import numpy as np
 from mathutils import Vector, Matrix
 
@@ -420,7 +420,16 @@ def build(name, fn):
     rt = root(name)
     fn(rt)
     bpy.context.scene.frame_set(int(round(1 + REST[0] * 30)))
-    dims = ground(rt)
+    if getattr(fn, 'keep_origin', False):
+        bpy.context.view_layer.update()
+        mn = Vector((1e9,) * 3); mx = -mn
+        for o in rt.children_recursive:
+            if o.type != 'MESH': continue
+            for c in o.bound_box:
+                w = o.matrix_world @ Vector(c); mn = Vector(map(min, mn, w)); mx = Vector(map(max, mx, w))
+        dims = mx - mn
+    else:
+        dims = ground(rt)
     print(f'DIMS {name} w={dims.x:.3f} d={dims.y:.3f} h={dims.z:.3f}')
     return export(rt, name)
 
@@ -486,3 +495,70 @@ def crumple(name, r, loc, m, parent, seed=0, sub=3, amt=.35):
     ob = from_bm(name, bm, m, parent); ob.location = loc
     shade(ob, True, 25)
     return ob
+
+# ---------------------------------------------------------------- multi-part mesh builder (many boxes/cylinders -> one object, several materials)
+class MB:
+    """mb = MB(); mb.box((sx,sy,sz), (cx,cy,cz), mi); mb.cyl(r, h, (x,y,z), mi); ob = mb.done('name', [mat0, mat1], parent)"""
+    def __init__(self):
+        self.bm = bmesh.new()
+    def _tag(self, geom_verts, mi):
+        fs = set()
+        for v in geom_verts:
+            for f in v.link_faces: fs.add(f)
+        for f in fs: f.material_index = mi
+    def box(self, size, c, mi=0, rz=0.0, rx=0.0, ry=0.0):
+        r = bmesh.ops.create_cube(self.bm, size=1.0)
+        vs = r['verts']
+        bmesh.ops.scale(self.bm, vec=Vector(size), verts=vs)
+        if rx or ry or rz:
+            from mathutils import Euler
+            bmesh.ops.rotate(self.bm, cent=Vector((0, 0, 0)), matrix=Euler((rx, ry, rz)).to_matrix(), verts=vs)
+        bmesh.ops.translate(self.bm, vec=Vector(c), verts=vs)
+        self._tag(vs, mi); return vs
+    def cyl(self, r, h, c, mi=0, n=16, r2=None, axis='z'):
+        r2 = r if r2 is None else r2
+        res = bmesh.ops.create_cone(self.bm, cap_ends=True, cap_tris=False, segments=n, radius1=r, radius2=r2, depth=h)
+        vs = res['verts']
+        bmesh.ops.translate(self.bm, vec=Vector((0, 0, h / 2)), verts=vs)
+        if axis != 'z':
+            from mathutils import Euler
+            e = Euler((0, math.pi / 2, 0)) if axis == 'x' else Euler((-math.pi / 2, 0, 0))
+            bmesh.ops.rotate(self.bm, cent=Vector((0, 0, 0)), matrix=e.to_matrix(), verts=vs)
+        bmesh.ops.translate(self.bm, vec=Vector(c), verts=vs)
+        self._tag(vs, mi); return vs
+    def quad(self, pts, mi=0):
+        vs = [self.bm.verts.new(p) for p in pts]
+        f = self.bm.faces.new(vs); f.material_index = mi; return vs
+    def done(self, name, mats, parent=None, uv=1.0, bev=0.0):
+        ob = from_bm(name, self.bm, None, parent)
+        for m in mats: ob.data.materials.append(m)
+        if uv: uv_box(ob, uv)
+        if bev: bevel(ob, bev, 1)
+        return ob
+
+def window_grid(mb, face, W, D, z0, floors, fh, cols, ww, wh, mi_glass, mi_frame, mi_lit=None, lit=0.0, seed=0, margin=None, sill=True, skip=()):
+    """windows on one face of a W(x) x D(y) block. face in '-y','+y','-x','+x'. glass pane sits 1cm proud of the wall, with a frame."""
+    rnd = random.Random(seed)
+    L = W if face in ('-y', '+y') else D
+    margin = L / cols if margin is None else margin
+    for f in range(floors):
+        zc = z0 + f * fh + fh * .5
+        for c in range(cols):
+            if (f, c) in skip: continue
+            u = -L / 2 + (c + .5) * (L / cols)
+            mi = mi_lit if (mi_lit is not None and rnd.random() < lit) else mi_glass
+            t = .03; fr = .05
+            if face == '-y': P = lambda a, b, cc: ((u + a, -D / 2 + b, zc + cc))
+            elif face == '+y': P = lambda a, b, cc: ((-(u + a), D / 2 - b, zc + cc))
+            elif face == '-x': P = lambda a, b, cc: ((-W / 2 + b, -(u + a), zc + cc))
+            else: P = lambda a, b, cc: ((W / 2 - b, u + a, zc + cc))
+            sx = (ww, t, wh) if face in ('-y', '+y') else (t, ww, wh)
+            mb.box(sx, P(0, -.01, 0), mi)
+            hor = (ww + fr * 2, t * 2, fr) if face in ('-y', '+y') else (t * 2, ww + fr * 2, fr)
+            ver = (fr, t * 2, wh) if face in ('-y', '+y') else (t * 2, fr, wh)
+            mb.box(hor, P(0, -.02, wh / 2 + fr / 2), mi_frame); mb.box(hor, P(0, -.02, -wh / 2 - fr / 2), mi_frame)
+            mb.box(ver, P(-ww / 2 - fr / 2, -.02, 0), mi_frame); mb.box(ver, P(ww / 2 + fr / 2, -.02, 0), mi_frame)
+            mb.box(ver if True else None, P(0, -.025, 0), mi_frame) if ww > 1.2 else None
+            if sill:
+                s = (ww + .16, .12, .05) if face in ('-y', '+y') else (.12, ww + .16, .05)
+                mb.box(s, P(0, -.05, -wh / 2 - fr - .025), mi_frame)
