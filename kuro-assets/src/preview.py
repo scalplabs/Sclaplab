@@ -28,12 +28,18 @@ def render(name, out=None, res=900, samples=48, az=-35, el=18, show_ruler=True, 
     t = PREVIEW_T.get(name, 0.0) if t is None else t
     bpy.context.scene.render.fps = 30
     bpy.context.scene.frame_set(int(round(t * 30)))
+    [bpy.data.objects.remove(o) for o in list(bpy.context.scene.objects) if o.name.startswith('Icosphere')]
     obs = [o for o in bpy.context.scene.objects if o.type == 'MESH']
     mn = Vector((1e9,) * 3); mx = -mn
     bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
     for o in obs:
-        for c in o.bound_box:
-            w = o.matrix_world @ Vector(c); mn = Vector(map(min, mn, w)); mx = Vector(map(max, mx, w))
+        if any(m.type == 'ARMATURE' for m in o.modifiers):
+            me = o.evaluated_get(dg).to_mesh()
+            pts = [o.matrix_world @ v.co for v in me.vertices]; o.evaluated_get(dg).to_mesh_clear()
+        else:
+            pts = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        for w in pts: mn = Vector(map(min, mn, w)); mx = Vector(map(max, mx, w))
     ctr = (mn + mx) / 2; size = (mx - mn).length
     # floor
     bpy.ops.mesh.primitive_plane_add(size=max(size * 8, 4), location=(ctr.x, ctr.y, mn.z))
