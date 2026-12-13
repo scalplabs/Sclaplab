@@ -49,19 +49,19 @@ def colorize(t, stops):
 N = 1024
 yy, xx = np.mgrid[0:N, 0:N] / N
 
-def wood(name, stops, ring=28, seed=1, warp=.03, stretch=10):
+def wood(name, stops, ring=28, seed=1, warp=.012, stretch=16):
     """long grain along u (x). rings vary along v."""
     n1 = fbm(N, 6, seed, 4); n2 = fbm(N, 5, seed + 9, 8)
     # stretch noise along x by sampling rows with low x-frequency
     v = yy + warp * (n1 - .5) * 2
-    g = (np.sin((v * ring + 2 * n2) * np.pi * 2) * .5 + .5) ** 3
+    g = (np.sin((v * ring + .7 * n2) * np.pi * 2) * .5 + .5) ** 3
     streak = fbm(N, 6, seed + 3, 64)
     streak = np.asarray(Image.fromarray((streak[:, :N // stretch] * 255).astype(np.uint8)).resize((N, N), Image.BICUBIC)) / 255 if stretch > 1 else streak
-    t = np.clip(.28 * g + .5 * streak + .22 * n1, 0, 1)
+    t = np.clip(.16 * g + .62 * streak + .22 * n1, 0, 1)
     col = colorize(t, stops)
     save(name + '_col.jpg', col)
-    h = .6 * g + .4 * streak
-    save(name + '_nrm.jpg', normal_from_height(h, 2.0))
+    h = .2 * g + .8 * streak
+    save(name + '_nrm.jpg', normal_from_height(h, 1.2))
     rough = .55 + .3 * (t - .5)
     save(name + '_rgh.jpg', np.stack([rough] * 3, -1))
 

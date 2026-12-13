@@ -469,3 +469,20 @@ def set_origin(ob, z=None, co=None):
     c = Vector(co) if co is not None else Vector((0, 0, z))
     ob.data.transform(Matrix.Translation(-c))
     ob.location = ob.location + c
+
+def to_mesh(ob):
+    """convert a text/curve object to a mesh object in place"""
+    for o in bpy.context.view_layer.objects: o.select_set(False)
+    bpy.context.view_layer.objects.active = ob; ob.select_set(True)
+    bpy.ops.object.convert(target='MESH')
+    return bpy.context.view_layer.objects.active
+
+def crumple(name, r, loc, m, parent, seed=0, sub=3, amt=.35):
+    from mathutils import noise as _n
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r)
+    for v in bm.verts:
+        d = _n.noise(v.co * (6 / r) + Vector((seed, seed * 2, 0))) * .6 + _n.noise(v.co * (14 / r) + Vector((0, seed, 3))) * .4
+        v.co *= 1 + amt * d
+    ob = from_bm(name, bm, m, parent); ob.location = loc
+    shade(ob, True, 25)
+    return ob

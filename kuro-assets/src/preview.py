@@ -21,7 +21,7 @@ def light(name, loc, energy, size=1.5, color=(1, 1, 1)):
     d = Vector((0, 0, 0)) - Vector(loc); o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
     return o
 
-PREVIEW_T = {'ka_arrow_up': 1.2, 'ka_arrow_down': 1.2, 'ka_bar_chart': 2.0, 'ka_piggy_bank': .5}
+PREVIEW_T = {'ka_laptop': 1.0, 'ka_cardboard_box': 1.4, 'ka_arrow_up': 1.2, 'ka_arrow_down': 1.2, 'ka_bar_chart': 2.0, 'ka_piggy_bank': .5}
 def render(name, out=None, res=900, samples=48, az=-35, el=18, show_ruler=True, t=None):
     kit.reset()
     bpy.ops.import_scene.gltf(filepath=os.path.join(kit.GLB, name + '.glb'))
