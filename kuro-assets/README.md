@@ -23,6 +23,10 @@ Conventions, so assets drop in without fiddling:
 - Ground pieces have real thickness, so they will not z-fight with a floor plane.
 - Loaded without playing any clip, every asset shows its "rest" pose: icons are at full size, chests and boxes
   show their best state (e.g. `ka_treasure_chest` open, `ka_umbrella` open). Play a clip to animate from there.
+- POV kits (`ka_pov_*`, for 9:16 shorts) keep their modelled origin and contain an empty node `pov_eye`.
+  Put the camera at that node's world position looking along -Z in three.js (the kit's forward), tilted down ~18°,
+  e.g. `cam.position.copy(gltf.scene.getObjectByName('pov_eye').getWorldPosition(new THREE.Vector3()))`.
+  Clips: phone `scroll`/`tap`, car `steer`/`wipe`, desk `type`, bus `ride`, umbrella `walk`.
 - Cartoon FX (`ka_fx_*`) and `ka_room_subway_platform` keep their centre / platform-floor origin: put an FX at the spot it
   should burst from (next to a head, on a hit point) and scale it freely.
 

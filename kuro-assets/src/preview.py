@@ -65,10 +65,15 @@ def render(name, out=None, res=900, samples=48, az=-35, el=18, show_ruler=True, 
     cam.location = ctr + d * dist
     cam.rotation_euler = (ctr - cam.location).to_track_quat('-Z', 'Y').to_euler()
     cam.data.clip_start = .01; cam.data.clip_end = 1000
+    eye = bpy.data.objects.get('pov_eye')
+    pov = eye is not None
+    if pov:   # first-person kit: shoot from the eye node, 9:16, looking +Y and a little down
+        cam.location = eye.matrix_world.translation; cam.rotation_euler = (math.pi / 2 - .32, 0, 0); cam.data.lens = 20
+        fl.hide_render = True
     sc = bpy.context.scene; sc.camera = cam
     sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = samples
     sc.cycles.use_denoising = True
-    sc.render.resolution_x = res; sc.render.resolution_y = res
+    sc.render.resolution_x = int(res * .5625) if pov else res; sc.render.resolution_y = res
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
     sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 88
     sc.render.filepath = out or os.path.join(PV, name + '.jpg')
@@ -83,8 +88,8 @@ def sheet(names, out, cell=460):
     dr = ImageDraw.Draw(im)
     for i, n in enumerate(names):
         p = os.path.join(PV, n + '.jpg')
-        t = Image.open(p).resize((cell, cell))
-        im.paste(t, ((i % k) * cell, (i // k) * cell))
+        t = Image.open(p); t.thumbnail((cell, cell))
+        im.paste(t, ((i % k) * cell + (cell - t.width) // 2, (i // k) * cell + (cell - t.height) // 2))
         dr.text(((i % k) * cell + 8, (i // k) * cell + 6), n, fill=(255, 255, 255))
     im.save(out, quality=85)
 
