@@ -29,6 +29,10 @@ Conventions, so assets drop in without fiddling:
   Clips: phone `scroll`/`tap`, car `steer`/`wipe`, desk `type`, bus `ride`, umbrella `walk`.
 - 3D infographics (`ka_info_*`) stand upright facing the camera (-Z in three.js). Their default pose is the finished chart; play the clip (`build`, `draw`, `merge`, `advance`, `stack`, `pop`, `clash`, `sweep`, `tilt`, `flow`, `spin`) to animate it in. `ka_info_digits` has one node per glyph (`char_0`..`char_9`, `char_pct`, `char_plus`, `char_minus`, `char_eq`, `char_q`): clone the ones you need. Recolour any slice by material name (`Pie0`..`Pie4`, `Tier0`..`Tier4`).
 - Symbolic animals (`ka_lion`, `ka_camel`, `ka_horse`, `ka_sheep`, `ka_deer`, `ka_wolf`, `ka_rabbit`) share one quadruped skeleton (hips, chest, neck, head, jaw, front/back_upper/lower.L/R, tail1-3), so `idle` and `walk` play on any of them. Extra clips: lion `roar`, camel `chew`, horse `gallop`, sheep `graze`, deer `alert`, wolf `howl`, rabbit `hop`, eagle `glide`/`flap`/`fold`, snake `slither`/`flick`, butterfly `flutter`, frog_well `croak`/`jump` (the frog leaps out of the well), whale `swim`.
+- Scene transitions (`ka_tr_*`): place them between the camera and the set, fill the frame, and cut behind them. Clips:
+  stage_curtain `open`/`close` (halves scale from the side pivots), page_flip `flip`, iris `close`/`open` (keeps its centre origin,
+  hole radius 1.5 m), roller_shutter `down`/`up`, paper_tear `tear`, projector `spin`, countdown `count` (3 s, digits 3-2-1),
+  folding_screen `unfold`, blinds `tilt`/`raise`, card_flip `flip` (MAG `?` front, TEAL `!` back), hanji_doors `open`, crt_off `off`.
 - Cartoon FX (`ka_fx_*`) and `ka_room_subway_platform` keep their centre / platform-floor origin: put an FX at the spot it
   should burst from (next to a head, on a hit point) and scale it freely.
 
