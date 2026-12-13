@@ -306,7 +306,7 @@ def mirror(rt):
     sh = MB()
     pts = [(math.cos(a) * .3, math.sin(a) * .55) for a in [k / 48 * 2 * math.pi for k in range(48)]]
     bm = bmesh.new(); vv = [bm.verts.new((x, 0, z + .95)) for x, z in pts]; bm.faces.new(vv)
-    g = from_bm('glass', bm, mat('Mirror', 0xffffff, 1, .02), rt); solidify(g, .008, 1)
+    g = from_bm('glass', bm, mat('Mirror', 0xdfe8ee, 1, .06), rt); solidify(g, .008, 1)
     for f in g.data.polygons: f.use_smooth = False
     tube('frame', [Vector((x * 1.04, -.008, z * 1.03 + .95)) for (x, z) in pts] + [Vector((pts[0][0] * 1.04, -.008, pts[0][1] * 1.03 + .95))], .02, fr, rt, 12, caps=False)
     for s in (-1, 1): tube(f'leg{s}', [Vector((s * .3, .02, 1.0)), Vector((s * .32, .25, 0))], .012, fr, rt, 8)

@@ -22,9 +22,9 @@ def light(name, loc, energy, size=1.5, color=(1, 1, 1)):
     return o
 
 PREVIEW_VIEW = {'ka_room_oneroom': (28, 32), 'ka_room_meeting': (-30, 35), 'ka_room_classroom': (-25, 35), 'ka_room_living': (-30, 32),
-                'ka_cafe_interior': (-30, 32), 'ka_hallway_victorian': (-12, 30), 'ka_subway_car': (-30, 45), 'ka_stage': (-20, 12), 'ka_cyclorama': (-30, 22), 'ka_staircase': (-55, 25)}
+                'ka_cafe_interior': (-30, 32), 'ka_hallway_victorian': (-12, 30), 'ka_subway_car': (-30, 45), 'ka_stage': (-20, 12), 'ka_cyclorama': (-30, 22), 'ka_staircase': (-55, 25), 'ka_cave_plato': (-20, 25), 'ka_maze': (-30, 50), 'ka_chess_set': (-30, 40), 'ka_laurel_wreath': (-30, 60), 'ka_compass': (-30, 55)}
 PREVIEW_HIDE = {'ka_subway_car': ('roof', 'ceiling_lights')}
-PREVIEW_T = {'ka_laptop': 1.0, 'ka_cardboard_box': 1.4, 'ka_arrow_up': 1.2, 'ka_arrow_down': 1.2, 'ka_bar_chart': 2.0, 'ka_piggy_bank': .5, 'ka_window_curtains': 1.6}
+PREVIEW_T = {'ka_laptop': 1.0, 'ka_cardboard_box': 1.4, 'ka_arrow_up': 1.2, 'ka_arrow_down': 1.2, 'ka_bar_chart': 2.0, 'ka_piggy_bank': .5, 'ka_window_curtains': 1.6, 'ka_scroll': 1.5, 'ka_light_bulb': 1.0, 'ka_dice': 1.2}
 def render(name, out=None, res=900, samples=48, az=-35, el=18, show_ruler=True, t=None):
     kit.reset()
     bpy.ops.import_scene.gltf(filepath=os.path.join(kit.GLB, name + '.glb'))

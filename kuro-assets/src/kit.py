@@ -564,3 +564,15 @@ def window_grid(mb, face, W, D, z0, floors, fh, cols, ww, wh, mi_glass, mi_frame
             if sill:
                 s = (ww + .16, .12, .05) if face in ('-y', '+y') else (.12, ww + .16, .05)
                 mb.box(s, P(0, -.05, -wh / 2 - fr - .025), mi_frame)
+
+def boolean(ob, cutters, op='DIFFERENCE', self_=False):
+    """apply boolean(s) to ob and delete the cutter objects"""
+    if not isinstance(cutters, (list, tuple)): cutters = [cutters]
+    for c in cutters:
+        m = ob.modifiers.new('bool', 'BOOLEAN'); m.operation = op; m.object = c; m.solver = 'EXACT'
+        if self_: m.use_self = True
+        for o in bpy.context.view_layer.objects: o.select_set(False)
+        bpy.context.view_layer.objects.active = ob; ob.select_set(True)
+        bpy.ops.object.modifier_apply(modifier=m.name)
+    for c in cutters: bpy.data.objects.remove(c)
+    return ob
