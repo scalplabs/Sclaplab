@@ -33,6 +33,11 @@ Conventions, so assets drop in without fiddling:
   stage_curtain `open`/`close` (halves scale from the side pivots), page_flip `flip`, iris `close`/`open` (keeps its centre origin,
   hole radius 1.5 m), roller_shutter `down`/`up`, paper_tear `tear`, projector `spin`, countdown `count` (3 s, digits 3-2-1),
   folding_screen `unfold`, blinds `tilt`/`raise`, card_flip `flip` (MAG `?` front, TEAL `!` back), hanji_doors `open`, crt_off `off`.
+- Street shopfronts (`ka_shop_*`): 4.2 m wide 2-storey modules, origin at the front-left pavement corner, facing -y, so
+  `x += 4.2` lines them up into a street. Signs and interiors glow for night shots. Clips: chicken/pcbang/hof `blink`,
+  pharmacy `spin` (green cross), bunsik `steam`, bakery `breeze`, hair `spin` (barber pole), realestate/vacant `flutter`,
+  laundry `rotate` (garment rail), academy `sway`, every AC fan `run`. `ka_alley_set` is two rows facing a 2 m alley with a
+  utility pole, sagging wires and a street lamp (`flicker`).
 - Cartoon FX (`ka_fx_*`) and `ka_room_subway_platform` keep their centre / platform-floor origin: put an FX at the spot it
   should burst from (next to a head, on a hit point) and scale it freely.
 
