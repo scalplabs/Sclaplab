@@ -146,6 +146,7 @@ def hourglass(rt):
 # ------------------------------------------------------------ wristwatch (clip 'tick')
 def wristwatch(rt):
     St = mat('WatchSteel', 0xc8ccd0, 1, .18)
+    top = rt; rt = bpy.data.objects.new('watch_head', None); link(rt, top); rt.location = (0, 0, .0605)
     lathe('case', [(0, 0), (.019, 0), (.021, .003), (.021, .008), (.019, .011), (0, .011)], (0, 0, 0), St, rt, 64)
     lathe('bezel', [(.0165, .011), (.0195, .011), (.019, .0125), (.0165, .0128)], (0, 0, 0), St, rt, 64)
     cyl('dial', .0165, .0005, (0, 0, .0105), mat('Dial', 0x1d2b3a, .2, .35), rt, 64)
@@ -161,9 +162,22 @@ def wristwatch(rt):
     cyl('hub', .0011, .0008, (0, 0, .0112), St, rt, 16)
     lathe('crown', [(0, 0), (.0022, 0), (.0022, .0035), (0, .0035)], (.021, 0, .0055), St, rt, 16).rotation_euler = (0, math.pi / 2, 0)
     S = mat('Strap', 0x3a2418, 0, .6, ntex='leather_brown_nrm.jpg', nstr=.8)
-    for s in (-1, 1):
-        for k in range(10):
-            box(f'strap{s}_{k}', (.02, .009, .003), (0, s * (.024 + k * .0085), .004 - k * .0004 * k), S, rt, bev=.0008, rot=(-s * k * .06, 0, 0))
+    # strap: one closed loop under the case (watch displayed standing, as in a shop shot)
+    ry, rz, cz, T, Wd = .034, .031, .031, .003, .02
+    n = 72; bm = bmesh.new(); rings = []
+    for i in range(n):
+        th = 2 * math.pi * i / n
+        y, z = ry * math.cos(th), max(cz + rz * math.sin(th), .0012)
+        ny, nz = math.cos(th) / ry, math.sin(th) / rz; l = math.hypot(ny, nz); ny, nz = ny / l, nz / l
+        rings.append([bm.verts.new((x, y - ny * d, z - nz * d)) for x, d in ((-Wd / 2, 0), (Wd / 2, 0), (Wd / 2, T), (-Wd / 2, T))])
+    for i in range(n):
+        a, b = rings[i], rings[(i + 1) % n]
+        for k in range(4): bm.faces.new((a[k], a[(k + 1) % 4], b[(k + 1) % 4], b[k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    st = from_bm('strap', bm, S, top); shade(st, True, 40)
+    box('buckle', (.024, .012, .0025), (0, .008, .0015), St, top, bev=.0008)
+    box('keeper', (.022, .004, .0042), (0, -.01, .0021), S, top, bev=.0008)
+    for k in range(4): cyl(f'strap_hole{k}', .0011, .0006, (0, .02 + k * .006, .0011), mat('Hole', 0x120c08, 0, .8), top, 8)
     clip(hands['second_hand'], 'tick', 'rotation_euler', [(k, (0, 0, -k * 2 * math.pi / 60)) for k in range(61)])
     clip(hands['minute_hand'], 'tick', 'rotation_euler', [(0, (0, 0, -1.2)), (60, (0, 0, -1.2 - 2 * math.pi / 60))], linear=True)
     clip(hands['hour_hand'], 'tick', 'rotation_euler', [(0, (0, 0, -2.6)), (60, (0, 0, -2.6 - 2 * math.pi / 720))], linear=True)
@@ -199,16 +213,20 @@ def eyeglasses(rt):
 # ------------------------------------------------------------ headphones
 def headphones(rt):
     B = mat('HPBlack', 0x1c1d20, 0, .45); Pd = mat('HPPad', 0x2a2b2e, 0, .9, ntex='leather_black_nrm.jpg', nstr=.8); A = mat('HPMetal', 0xb8bcc2, 1, .25)
-    band = [Vector((math.sin(t) * .085, 0, .02 + math.cos(t) * .1)) for t in [(-1.25 + 2.5 * k / 30) for k in range(31)]]
+    R = .1
+    band = [Vector((math.sin(t) * R, 0, .03 + math.cos(t) * R)) for t in [(-1.45 + 2.9 * k / 36) for k in range(37)]]
     tube('headband', band, .011, B, rt, 16).scale = (1, 1.8, 1)
-    tube('band_pad', [p + Vector((0, 0, -.009)) for p in band[8:23]], .01, Pd, rt, 12)
+    tube('band_pad', [Vector((p.x * .93, p.y, p.z * .93 + .002)) for p in band[9:28]], .01, Pd, rt, 12).scale = (1, 1.6, 1)
+    zc = -.045
     for s in (-1, 1):
-        x = s * .088
-        tube(f'slider{s}', [Vector((x * .98, 0, .03)), Vector((x, 0, -.02))], .003, A, rt, 8)
-        cup = lathe(f'cup{s}', [(0, 0), (.038, 0), (.045, .01), (.046, .028), (.04, .036), (0, .036)], (x + s * .003, 0, -.055), B, rt, 48)
-        cup.rotation_euler = (0, -s * math.pi / 2, 0); cup.scale = (1, 1.25, 1)
-        pad = torus(f'pad{s}', .034, .011, (x - s * .002, 0, -.055), Pd, rt, 48, 12, rot=(0, math.pi / 2, 0)); pad.scale = (1, 1.25, 1)
-        cyl(f'logo{s}', .014, .001, (x + s * .04, 0, -.055), mat('HPLogo', TEAL, .5, .3), rt, 32, rot=(0, s * math.pi / 2, 0))
+        xe = s * math.sin(1.45) * R
+        tube(f'slider{s}', [Vector((xe, 0, .04)), Vector((xe, 0, zc + .03))], .0032, A, rt, 8)
+        # yoke: half ring around the cup from the slider down both sides
+        yk = torus(f'yoke{s}', .056, .004, (s * .093, 0, zc), A, rt, 48, 8, rot=(0, math.pi / 2, 0), arc=math.pi, a0=0)
+        cup = lathe(f'cup{s}', [(0, 0), (.038, 0), (.045, .008), (.046, .026), (.04, .034), (0, .034)], (s * .077, 0, zc), B, rt, 48)
+        cup.rotation_euler = (0, s * math.pi / 2, 0); cup.scale = (1.25, 1, 1)
+        pad = torus(f'pad{s}', .034, .011, (s * .074, 0, zc), Pd, rt, 48, 12, rot=(0, math.pi / 2, 0)); pad.scale = (1, 1, 1.25)
+        cyl(f'logo{s}', .014, .001, (s * .1112, 0, zc), mat('HPLogo', TEAL, .5, .3), rt, 32, rot=(0, s * math.pi / 2, 0))
 
 # ------------------------------------------------------------ notebook + pen
 def notebook_pen(rt):
@@ -224,7 +242,7 @@ def notebook_pen(rt):
     lathe('pen_tip', [(0, -.012), (.001, -.008), (.0035, .002), (0, .002)], (0, 0, 0), mat('PenTip', 0xd8dadc, 1, .2), pen, 16)
     box('pen_clip', (.0016, .0018, .045), (.0048, 0, .1), mat('PenTip', 0xd8dadc, 1, .2), pen, bev=.0005)
 
-ASSETS = {'ka_smartphone_hero': smartphone, 'ka_coffee_cup_hero': coffee_cup, 'ka_open_book': open_book, 'ka_hourglass': hourglass,
+ASSETS = {'ka_smartphone_hero': smartphone, 'ka_coffee_cup_hero': coffee_cup, 'ka_open_book': open_book, 'ka_hourglass_hero': hourglass,
           'ka_wristwatch': wristwatch, 'ka_envelope_letter': envelope, 'ka_eyeglasses': eyeglasses, 'ka_headphones': headphones,
           'ka_notebook_pen': notebook_pen}
 

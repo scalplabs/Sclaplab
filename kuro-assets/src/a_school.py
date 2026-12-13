@@ -160,10 +160,14 @@ def clapperboard(rt):
     text('label', 'KURO', .035, (-.06, -.009, .17), W, rt, depth=.0005)
     stripes = lambda o: None
     box('bottom_stick', (.28, .015, .03), (0, 0, .235), W, rt)
-    for k in range(6): box(f'stripe_b{k}', (.025, .016, .03), (-.12 + k * .05, 0, .235), B, rt, rot=(0, .5, 0))
+    for k in range(6):
+        x = -.135 + k * .05
+        o = extrude_shape(f'stripe_b{k}', [(x, -.015), (x + .022, -.015), (x + .037, .015), (x + .015, .015)], .016, B, rt); o.location.z = .235
     piv = bpy.data.objects.new('clapper', None); link(piv, rt); piv.location = (-.14, 0, .25)
     box('stick', (.28, .015, .03), (.14, 0, .015), W, piv)
-    for k in range(6): box(f'stripe_t{k}', (.025, .016, .03), (.02 + k * .05, 0, .015), B, piv, rot=(0, -.5, 0))
+    for k in range(6):
+        x = .005 + k * .05
+        o = extrude_shape(f'stripe_t{k}', [(x + .015, -.015), (x + .037, -.015), (x + .022, .015), (x, .015)], .016, B, piv); o.location.z = .015
     clip(piv, 'clap', 'rotation_euler', [(0, (0, .45, 0)), (.5, (0, .45, 0)), (.6, (0, 0, 0)), (1.0, (0, 0, 0))])
     rest(0)
 

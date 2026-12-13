@@ -395,8 +395,38 @@ def ground(rt):
     for o in rt.children: o.location -= d
     return mx - mn
 
+def _rest_pose(rt):
+    """local TRS (glTF Y-up) of every animated object at the current (rest) frame"""
+    out = {}
+    for o in [rt] + list(rt.children_recursive):
+        if o.type == 'ARMATURE' or o.parent_type == 'BONE' or (o.parent and o.parent.type == 'ARMATURE'): continue
+        if any(m.type == 'ARMATURE' for m in getattr(o, 'modifiers', [])): continue
+        t, q, sc = o.matrix_local.decompose()
+        out[o.name] = {'translation': [t.x, t.z, -t.y], 'rotation': [q.x, q.z, -q.y, q.w], 'scale': [sc.x, sc.z, sc.y]}
+    return out
+
+def _patch_glb(path, pose):
+    """write the rest pose into the GLB's node transforms (the exporter leaves frame-1 values there)"""
+    import json, struct
+    with open(path, 'rb') as f: data = f.read()
+    magic, ver, _ = struct.unpack('<III', data[:12]); jl, jt = struct.unpack('<II', data[12:20])
+    j = json.loads(data[20:20 + jl]); rest_bytes = data[20 + jl:]
+    hit = 0
+    for n in j.get('nodes', []):
+        p = pose.get(n.get('name'))
+        if not p or 'matrix' in n: continue
+        for k, v in p.items():
+            n[k] = [round(x, 6) for x in v]
+        hit += 1
+    js = json.dumps(j, separators=(',', ':')).encode()
+    js += b' ' * ((4 - len(js) % 4) % 4)
+    body = struct.pack('<II', len(js), jt) + js + rest_bytes
+    with open(path, 'wb') as f: f.write(struct.pack('<III', magic, ver, 12 + len(body)) + body)
+    return hit
+
 def export(rt, name):
     bpy.context.view_layer.update()
+    pose = _rest_pose(rt)
     for o in bpy.context.view_layer.objects: o.select_set(False)
     rt.select_set(True)
     for o in rt.children_recursive: o.select_set(True)
@@ -406,6 +436,7 @@ def export(rt, name):
                               export_jpeg_quality=88, export_extras=False, export_cameras=False,
                               export_lights=False, export_animations=True, export_animation_mode='NLA_TRACKS',
                               export_force_sampling=True, export_frame_range=False)
+    if pose: _patch_glb(path, pose)
     tris = 0
     dg = bpy.context.evaluated_depsgraph_get()
     for o in rt.children_recursive:

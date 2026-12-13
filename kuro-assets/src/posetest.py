@@ -31,7 +31,7 @@ def main(name, out, picks):
     preview.light('key', (ctr.x - s * 1.2, ctr.y - s * 1.6, ctr.z + s * 1.6), 120 * s * s, s * 1.2)
     preview.light('fill', (ctr.x + s * 1.8, ctr.y - s * 1.0, ctr.z + s * .6), 40 * s * s, s * 1.5)
     cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); cam.data.lens = 50
-    a = math.radians(-40); e = math.radians(12)
+    a = math.radians(float(os.environ.get('PT_AZ', -40))); e = math.radians(12)
     d = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
     fov = 2 * math.atan(18 / 50); dist = (size * .55) / math.tan(fov / 2)
     cam.location = ctr + d * dist; cam.rotation_euler = (ctr - cam.location).to_track_quat('-Z', 'Y').to_euler(); sc.camera = cam

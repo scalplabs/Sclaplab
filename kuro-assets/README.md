@@ -1,0 +1,103 @@
+# KURO assets (`kuro-assets/`)
+
+Hand-modelled 3D assets for the KURO episodes, built in code with Blender Python (no AI generation, no paid tools).
+Every asset is one self-contained `.glb` in `glb/` (textures embedded), with a preview render in `preview/`.
+The full list with sizes, clip names and swappable materials is in **[CATALOG.md](CATALOG.md)**.
+
+Branch: `claude/project-thread-tv17b9`. Nothing here touches the episode code; copy what you need.
+
+## Using an asset in an episode
+
+1. Copy the files you need into the episode's asset folder, e.g. `cp kuro-assets/glb/ka_*.glb $P/k2e1/a/x/`
+   (or add the copy to `make.sh` next to the other `a/x` models).
+2. Load it like any other model: `L('x/ka_tent')`.
+
+Conventions, so assets drop in without fiddling:
+
+- Units are metres. People are about 1.7 m tall.
+- The origin is on the floor, centred under the object (y = 0 is the ground). Exceptions: sky domes (`ka_sky_*`),
+  `ka_pond` and `ka_subway_entrance` keep their modelled origin, so put them at the scene origin.
+- The front of every asset faces **+Z** in three.js (the camera side in a default shot).
+- Materials are PBR (`MeshStandardMaterial` / `MeshPhysicalMaterial` after loading). Emissive parts (screens,
+  neon, lamps, fire) glow on their own; add a bloom pass for the best look.
+- Ground pieces have real thickness, so they will not z-fight with a floor plane.
+- Loaded without playing any clip, every asset shows its "rest" pose: icons are at full size, chests and boxes
+  show their best state (e.g. `ka_treasure_chest` open, `ka_umbrella` open). Play a clip to animate from there.
+- Cartoon FX (`ka_fx_*`) and `ka_room_subway_platform` keep their centre / platform-floor origin: put an FX at the spot it
+  should burst from (next to a head, on a hit point) and scale it freely.
+
+## Animation
+
+Each asset's clips are glTF animations named in CATALOG.md. They are all in place (no root motion), so move the object
+yourself for walks and runs.
+
+```js
+const gltf = await L('x/ka_person_student');            // or new GLTFLoader().loadAsync(url)
+const obj = gltf.scene; scene.add(obj);
+const mixer = new THREE.AnimationMixer(obj);
+const clip = n => THREE.AnimationClip.findByName(gltf.animations, n);
+const walk = mixer.clipAction(clip('walk')).play();
+
+// one-shot gestures: play once and hold the last pose
+const a = mixer.clipAction(clip('raise_hand'));
+a.setLoop(THREE.LoopOnce); a.clampWhenFinished = true; a.reset().play();
+
+// in the render loop
+mixer.update(dt);
+```
+
+- **Looping clips** (walk, idle, flicker, spin, drift, fall, twinkle, float...) loop seamlessly.
+- **Play once** with `LoopOnce` + `clampWhenFinished`: `raise_hand`, `point`, every icon's `pop`, FX `hit`/`burst`/`poof`/`blast`, `open` clips
+  (doors, gift box, envelope, keyhole door), `turn` (book), `strike` (lightning), `clap` (clapperboard).
+- Blend between clips with `action.crossFadeTo(other, 0.3)`.
+- To scrub a clip to an exact frame for a shot: `action.play(); action.paused = true; action.time = t;`.
+
+### People
+
+All rigged people (every human in "Characters (rigged)" and "More people" in CATALOG.md; animals have their own rigs) share one 17-bone skeleton:
+`hips, spine, chest, neck, head, upper_arm.L/R, forearm.L/R, hand.L/R, thigh.L/R, shin.L/R, foot.L/R`.
+Because the bone names match, a clip from one person plays on any other
+(`mixer.clipAction(otherGltf.animations[i], obj)`), and you can pose bones by hand:
+`obj.getObjectByName('head').rotation.x = 0.3` (positive X bends forward / nods down).
+
+Every rigged person has these 27 clips:
+
+- loops: `idle, walk, run, wave, cheer, stand_phone, sit, sit_phone, clap, think, laugh, cry, look_around, dance,
+  sit_type, sit_sleep, sit_think`
+- hold the last pose (play with `LoopOnce` + `clampWhenFinished`): `raise_hand, point, slump, facepalm, surprised`
+- one-shot that ends back at rest: `nod, shrug, bow` (Korean polite bow), `jump, head_shake`
+
+The `sit_*` clips assume a seat about 0.45 m high under the hips (desk about 0.75 m for `sit_type` / `sit_sleep`).
+Crowds (`ka_crowd_*`) are low-poly and unrigged, with one `sway` clip for background life.
+
+### Mechanisms
+
+Moving parts are separate named nodes with their pivot at the hinge, so you can also drive them directly
+(`obj.getObjectByName('lid').rotation.x = ...`). Cutaway rooms name each door clip separately (e.g. `open_l0`,
+`open_r1`, `open_end` in the hallway). The subway car's `roof` node can be hidden for top-down shots.
+
+## Swappable materials (screens, boards, pages)
+
+Materials listed under "swappable materials" in CATALOG.md have clean 0–1 UVs across their face, so you can put
+your own image, canvas or video on them:
+
+```js
+obj.traverse(o => { if (o.material?.name === 'Screen') {
+  o.material.map = new THREE.VideoTexture(videoEl);       // or CanvasTexture / TextureLoader
+  o.material.map.colorSpace = THREE.SRGBColorSpace; o.material.map.flipY = false;
+  o.material.emissiveMap = o.material.map; o.material.emissive.set(0xffffff); o.material.needsUpdate = true;
+}});
+```
+
+Names used: `Screen, Whiteboard, Chalkboard, ProjScreen, Signboard, AdPanel, Menu, NameTag, PageL, PageR,
+LetterPaper, ScrollPage, Sign0-2, Wallpaper`.
+
+## Rebuilding or changing an asset
+
+Sources are in `src/` (Blender 5.x `bpy` module, Python 3.13).
+
+- `python3 src/a_ground.py` builds every asset in that file; `python3 src/a_ground.py ka_pond` builds one.
+- `python3 src/preview.py ka_pond` renders `preview/ka_pond.jpg`.
+- `python3 src/gen_catalog.py` regenerates CATALOG.md.
+- Shared helpers: `kit.py` (materials, meshes, clips, export), `rig.py` (skeletons), `furn.py` (furniture parts),
+  `textures*.py` (procedural textures written to `tex/`).

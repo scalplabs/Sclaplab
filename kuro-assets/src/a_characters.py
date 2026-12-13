@@ -155,6 +155,96 @@ def human_clips(arm):
     bone_clip(arm, 'sit', r, SL, dur=2)
     r = sit_legs(3); r.update(phone_arms(3)); r['chest'] = [(0, (.3, 0, 0)), (3, (.3, 0, 0))]; r['spine'] = [(0, (.12, 0, 0)), (3, (.12, 0, 0))]
     bone_clip(arm, 'sit_phone', r, {'hips': [(0, (0, -.43, 0)), (3, (0, -.43, 0))]}, dur=3)
+    # ---- batch 26: more acting clips ----
+    def hold(d, v): return [(0, v), (d, v)]
+    def arc(d, v, a=.3, b=None):   # ease in to v, hold, ease out (one-shot gesture)
+        b = d - a if b is None else b
+        return [(0, Z), (a, v), (b, v), (d, Z)]
+    # clap (1s loop): two claps a second
+    r = {'upper_arm.L': cyc(.5, [(1.0, 0, -.8), (1.0, 0, -.4)]), 'upper_arm.R': cyc(.5, [(1.0, 0, .8), (1.0, 0, .4)]),
+         'forearm.L': hold(1, (.7, 0, -.45)), 'forearm.R': hold(1, (.7, 0, .45)), 'head': cyc(1, [(-.05, 0, 0), (-.1, 0, 0)])}
+    r['upper_arm.L'] += [(t + .5, v) for t, v in r['upper_arm.L'][1:]]; r['upper_arm.R'] += [(t + .5, v) for t, v in r['upper_arm.R'][1:]]
+    bone_clip(arm, 'clap', r, dur=1)
+    # think (3s loop): hand on chin, other arm across the waist, head tilted
+    r = {'upper_arm.R': hold(3, (.75, 0, .3)), 'forearm.R': hold(3, (2.15, 0, 0)), 'hand.R': hold(3, (-.4, 0, 0)),
+         'upper_arm.L': hold(3, (.35, 0, -.25)), 'forearm.L': hold(3, (1.5, 0, .5)),
+         'head': cyc(3, [(.08, .12, .1), (.08, .16, .14)]), 'neck': hold(3, (.05, 0, 0))}
+    bone_clip(arm, 'think', r, dur=3)
+    # shrug (1.4s one-shot)
+    r = {'upper_arm.L': arc(1.4, (.25, 0, .45)), 'upper_arm.R': arc(1.4, (.25, 0, -.45)),
+         'forearm.L': arc(1.4, (1.3, 0, -.5)), 'forearm.R': arc(1.4, (1.3, 0, .5)),
+         'chest': arc(1.4, (-.05, 0, 0)), 'head': arc(1.4, (0, .22, 0)), 'neck': arc(1.4, (-.08, 0, 0))}
+    bone_clip(arm, 'shrug', r, dur=1.4)
+    # facepalm (2s, holds)
+    r = arms_rest(2); r.update({'upper_arm.R': [(0, (0, 0, -.07)), (.5, (.95, 0, .35)), (2, (.95, 0, .35))],
+                                'forearm.R': [(0, Z), (.5, (2.3, 0, 0)), (2, (2.3, 0, 0))], 'hand.R': hold(2, (-.3, 0, 0)),
+                                'head': [(0, Z), (.5, (.35, 0, 0)), (2, (.4, 0, 0))], 'chest': [(0, Z), (.5, (.12, 0, 0)), (2, (.12, 0, 0))]})
+    bone_clip(arm, 'facepalm', r, dur=2)
+    # bow (2.4s one-shot): Korean polite bow, hands together in front
+    r = {'spine': arc(2.4, (.55, 0, 0), .7, 1.6), 'chest': arc(2.4, (.25, 0, 0), .7, 1.6), 'head': arc(2.4, (.15, 0, 0), .7, 1.6),
+         'upper_arm.L': arc(2.4, (.3, 0, -.22), .5, 1.8), 'upper_arm.R': arc(2.4, (.3, 0, .22), .5, 1.8),
+         'forearm.L': arc(2.4, (.5, 0, 0), .5, 1.8), 'forearm.R': arc(2.4, (.5, 0, 0), .5, 1.8)}
+    bone_clip(arm, 'bow', r, dur=2.4)
+    # jump (1.1s one-shot)
+    r = {'thigh.L': [(0, Z), (.25, (.8, 0, 0)), (.45, (-.05, 0, 0)), (.7, (.3, 0, 0)), (.85, (.8, 0, 0)), (1.1, Z)],
+         'thigh.R': [(0, Z), (.25, (.8, 0, 0)), (.45, (-.05, 0, 0)), (.7, (.3, 0, 0)), (.85, (.8, 0, 0)), (1.1, Z)],
+         'shin.L': [(0, Z), (.25, (-1.4, 0, 0)), (.45, (-.1, 0, 0)), (.7, (-.6, 0, 0)), (.85, (-1.4, 0, 0)), (1.1, Z)],
+         'shin.R': [(0, Z), (.25, (-1.4, 0, 0)), (.45, (-.1, 0, 0)), (.7, (-.6, 0, 0)), (.85, (-1.4, 0, 0)), (1.1, Z)],
+         'foot.L': [(0, Z), (.25, (.6, 0, 0)), (.45, (-.4, 0, 0)), (.85, (.6, 0, 0)), (1.1, Z)],
+         'foot.R': [(0, Z), (.25, (.6, 0, 0)), (.45, (-.4, 0, 0)), (.85, (.6, 0, 0)), (1.1, Z)],
+         'upper_arm.L': [(0, (0, 0, .07)), (.25, (-.5, 0, .1)), (.5, (2.8, 0, -.3)), (.8, (1.0, 0, .2)), (1.1, (0, 0, .07))],
+         'upper_arm.R': [(0, (0, 0, -.07)), (.25, (-.5, 0, -.1)), (.5, (2.8, 0, .3)), (.8, (1.0, 0, -.2)), (1.1, (0, 0, -.07))],
+         'spine': [(0, Z), (.25, (.3, 0, 0)), (.5, (-.1, 0, 0)), (.85, (.3, 0, 0)), (1.1, Z)]}
+    bone_clip(arm, 'jump', r, {'hips': [(0, Z), (.25, (0, -.2, 0)), (.55, (0, .38, 0)), (.75, (0, .2, 0)), (.85, (0, -.2, 0)), (1.1, Z)]}, dur=1.1)
+    # laugh (1.2s loop): leaning back, hands on belly, shaking
+    r = {'upper_arm.L': hold(1.2, (.35, 0, -.05)), 'upper_arm.R': hold(1.2, (.35, 0, .05)),
+         'forearm.L': hold(1.2, (1.45, 0, .35)), 'forearm.R': hold(1.2, (1.45, 0, -.35)),
+         'chest': cyc(1.2, [(-.12, 0, 0), (-.2, 0, 0), (-.12, 0, 0), (-.2, 0, 0)]), 'head': cyc(1.2, [(-.3, 0, 0), (-.38, 0, .05), (-.3, 0, 0), (-.38, 0, -.05)]),
+         'spine': hold(1.2, (-.05, 0, 0))}
+    bone_clip(arm, 'laugh', r, dur=1.2)
+    # cry (2s loop): both hands to the face, shoulders shaking
+    r = {'upper_arm.L': hold(2, (.95, 0, -.35)), 'upper_arm.R': hold(2, (.95, 0, .35)),
+         'forearm.L': cyc(2, [(2.4, 0, .4), (2.45, 0, .4)]), 'forearm.R': cyc(2, [(2.4, 0, -.4), (2.45, 0, -.4)]),
+         'head': hold(2, (.38, 0, 0)), 'chest': cyc(.5, [(.15, 0, 0), (.2, 0, 0)])}
+    r['chest'] = [(t, v) for t, v in r['chest']] + [(t + .5, v) for t, v in r['chest'][1:]] + [(t + 1, v) for t, v in r['chest'][1:]] + [(t + 1.5, v) for t, v in r['chest'][1:]]
+    bone_clip(arm, 'cry', r, dur=2)
+    # surprised (1.2s, holds): hop back, hands up beside the head
+    r = {'upper_arm.L': [(0, (0, 0, .07)), (.2, (1.6, 0, -.6)), (1.2, (1.5, 0, -.5))], 'upper_arm.R': [(0, (0, 0, -.07)), (.2, (1.6, 0, .6)), (1.2, (1.5, 0, .5))],
+         'forearm.L': [(0, Z), (.2, (1.2, 0, 0)), (1.2, (1.1, 0, 0))], 'forearm.R': [(0, Z), (.2, (1.2, 0, 0)), (1.2, (1.1, 0, 0))],
+         'head': [(0, Z), (.2, (-.25, 0, 0)), (1.2, (-.15, 0, 0))], 'chest': [(0, Z), (.2, (-.15, 0, 0)), (1.2, (-.1, 0, 0))]}
+    bone_clip(arm, 'surprised', r, {'hips': [(0, Z), (.15, (0, .06, .04)), (.3, (0, 0, .08)), (1.2, (0, 0, .08))]}, dur=1.2)
+    # head_shake (1.5s): "no"
+    r = arms_rest(1.5); r['head'] = [(0, Z), (.25, (0, 0, .35)), (.5, (0, 0, -.35)), (.75, (0, 0, .35)), (1.0, (0, 0, -.35)), (1.25, (0, 0, 0)), (1.5, Z)]
+    bone_clip(arm, 'head_shake', r, dur=1.5)
+    # look_around (4s loop)
+    r = arms_rest(4); r.update({'head': cyc(4, [(0, 0, 0), (-.05, 0, .65), (0, 0, 0), (-.05, 0, -.65)]), 'chest': cyc(4, [(0, 0, 0), (0, 0, .2), (0, 0, 0), (0, 0, -.2)])})
+    bone_clip(arm, 'look_around', r, dur=4)
+    # dance (1s loop): bounce, hip sway, arms pumping
+    r = {'hips': cyc(1, [(0, 0, .2), (0, 0, -.2)]), 'chest': cyc(1, [(0, 0, -.25), (0, 0, .25)]), 'head': cyc(.5, [(.1, 0, 0), (-.05, 0, 0)]),
+         'upper_arm.L': cyc(1, [(2.4, 0, -.3), (.6, 0, .4)]), 'upper_arm.R': cyc(1, [(.6, 0, -.4), (2.4, 0, .3)]),
+         'forearm.L': cyc(1, [(.3, 0, 0), (1.5, 0, 0)]), 'forearm.R': cyc(1, [(1.5, 0, 0), (.3, 0, 0)]),
+         'thigh.L': cyc(.5, [(.25, 0, 0), (0, 0, 0)]), 'thigh.R': cyc(.5, [(0, 0, 0), (.25, 0, 0)]),
+         'shin.L': cyc(.5, [(-.45, 0, 0), (0, 0, 0)]), 'shin.R': cyc(.5, [(0, 0, 0), (-.45, 0, 0)])}
+    r['head'] = r['head'] + [(t + .5, v) for t, v in r['head'][1:]]
+    for b in ('thigh.L', 'thigh.R', 'shin.L', 'shin.R'): r[b] = r[b] + [(t + .5, v) for t, v in r[b][1:]]
+    bone_clip(arm, 'dance', r, {'hips': cyc(.5, [(0, 0, 0), (0, -.05, 0)]) + [(t + .5, v) for t, v in cyc(.5, [(0, 0, 0), (0, -.05, 0)])[1:]]}, dur=1)
+    # sit_type (2s loop): sitting, typing on a keyboard in front (desk ~0.75 m)
+    r = sit_legs(2); r.update({'upper_arm.L': hold(2, (.55, 0, -.05)), 'upper_arm.R': hold(2, (.55, 0, .05)),
+                               'forearm.L': hold(2, (1.0, 0, -.15)), 'forearm.R': hold(2, (1.0, 0, .15)),
+                               'hand.L': cyc(.25, [(.1, 0, 0), (-.1, 0, 0)]) , 'hand.R': cyc(.25, [(-.1, 0, 0), (.1, 0, 0)]),
+                               'head': cyc(2, [(.15, 0, 0), (.18, 0, .04)]), 'chest': hold(2, (.1, 0, 0))})
+    for b in ('hand.L', 'hand.R'): r[b] = [(t + k * .25, v) for k in range(8) for t, v in (r[b] if k == 0 else r[b][1:])]
+    bone_clip(arm, 'sit_type', r, SL, dur=2)
+    # sit_sleep (3s loop): asleep on the desk, head on folded arms
+    r = sit_legs(3); r.update({'spine': hold(3, (.35, 0, 0)), 'chest': cyc(3, [(.45, 0, 0), (.5, 0, 0)]), 'neck': hold(3, (.2, 0, 0)), 'head': hold(3, (.3, 0, .5)),
+                               'upper_arm.L': hold(3, (1.25, 0, -.35)), 'upper_arm.R': hold(3, (1.25, 0, .35)),
+                               'forearm.L': hold(3, (1.6, 0, 0)), 'forearm.R': hold(3, (1.6, 0, 0))})
+    bone_clip(arm, 'sit_sleep', r, {'hips': hold(3, (0, -.43, 0))}, dur=3)
+    # sit_think (3s loop): sitting, chin on hand, elbow on the desk
+    r = sit_legs(3); r.update({'upper_arm.R': hold(3, (1.0, 0, .2)), 'forearm.R': hold(3, (2.0, 0, 0)), 'hand.R': hold(3, (-.5, 0, 0)),
+                               'upper_arm.L': hold(3, (.7, 0, -.1)), 'forearm.L': hold(3, (1.3, 0, .2)),
+                               'chest': hold(3, (.2, 0, 0)), 'head': cyc(3, [(.05, .15, .05), (.05, .2, .1)])})
+    bone_clip(arm, 'sit_think', r, SL, dur=3)
 
 def make_human(rt, mats, style, s=1.0):
     arm = armature('rig', rt, human_bones(s))
