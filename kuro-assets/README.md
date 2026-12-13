@@ -27,6 +27,7 @@ Conventions, so assets drop in without fiddling:
   Put the camera at that node's world position looking along -Z in three.js (the kit's forward), tilted down ~18°,
   e.g. `cam.position.copy(gltf.scene.getObjectByName('pov_eye').getWorldPosition(new THREE.Vector3()))`.
   Clips: phone `scroll`/`tap`, car `steer`/`wipe`, desk `type`, bus `ride`, umbrella `walk`.
+- 3D infographics (`ka_info_*`) stand upright facing the camera (-Z in three.js). Their default pose is the finished chart; play the clip (`build`, `draw`, `merge`, `advance`, `stack`, `pop`, `clash`, `sweep`, `tilt`, `flow`, `spin`) to animate it in. `ka_info_digits` has one node per glyph (`char_0`..`char_9`, `char_pct`, `char_plus`, `char_minus`, `char_eq`, `char_q`): clone the ones you need. Recolour any slice by material name (`Pie0`..`Pie4`, `Tier0`..`Tier4`).
 - Cartoon FX (`ka_fx_*`) and `ka_room_subway_platform` keep their centre / platform-floor origin: put an FX at the spot it
   should burst from (next to a head, on a hit point) and scale it freely.
 
