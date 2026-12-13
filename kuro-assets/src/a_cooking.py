@@ -137,7 +137,7 @@ def chopping_board(rt):
     kn = node('knife', rt, (.05, -.02, .2))
     bm_blade = [(0, 0), (.24, 0), (.26, .01), (.24, .05), (0, .05)]
     from_bm_blade = extrude_shape('blade', [(x - .26, z) for x, z in bm_blade], .003, M_steel(), kn)
-    from_bm_blade.rotation_euler = (math.pi / 2, 0, 0); from_bm_blade.location = (0, .0015, -.03)
+    from_bm_blade.location = (0, 0, -.03)
     box('knife_handle', (.12, .02, .028), (.06, 0, -.005), mat('KnifeHandle', 0x1a1a1a, 0, .4), kn, bev=.006)
     for k in range(3): cyl(f'rivet{k}', .004, .022, (.02 + k * .04, -.011, -.005), M_steel(), kn, 8, rot=(-math.pi / 2, 0, 0))
     keys_l, keys_r = [(0, (.05, -.02, .2))], [(0, (0, 0, 0))]

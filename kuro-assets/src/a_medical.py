@@ -59,7 +59,6 @@ def iv_drip(rt):
     bag = node('bag', rt, (.13, 0, 1.6))
     bm_pts = [(-.08, 0), (.08, 0), (.09, .22), (0, .26), (-.09, .22)]
     o = extrude_shape('bag_body', [(x, z) for x, z in bm_pts], .04, mat('IVBag', 0xe8f6ff, 0, .1, transm=.8, alpha=.55, coat=1), bag)
-    o.rotation_euler = (math.pi / 2, 0, 0); o.location = (0, .02, 0)
     box('bag_label', (.1, .003, .07), (0, -.022, .12), mat('Label', 0xffffff, 0, .5), bag)
     lq = node('liquid', bag, (0, 0, .01))
     box('fluid', (.15, .03, .16), (0, 0, .08), mat('Saline', 0xbfe6ff, 0, .05, alpha=.55, transm=.5), lq)
