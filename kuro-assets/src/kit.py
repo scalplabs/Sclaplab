@@ -410,10 +410,16 @@ def export(rt, name):
     print(f'EXPORT {name} tris={tris} size={os.path.getsize(path) // 1024}KB')
     return path
 
+REST = [0.0]
+def rest(t):
+    """the pose (in seconds on the clip timeline) that the GLB's default node transforms will have"""
+    REST[0] = t
+
 def build(name, fn):
-    reset()
+    reset(); REST[0] = 0.0
     rt = root(name)
     fn(rt)
+    bpy.context.scene.frame_set(int(round(1 + REST[0] * 30)))
     dims = ground(rt)
     print(f'DIMS {name} w={dims.x:.3f} d={dims.y:.3f} h={dims.z:.3f}')
     return export(rt, name)
