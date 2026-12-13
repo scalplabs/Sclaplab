@@ -58,7 +58,7 @@ mixer.update(dt);
 
 ### People
 
-All rigged people (every human in "Characters (rigged)" and "More people" in CATALOG.md; animals have their own rigs) share one 17-bone skeleton:
+All rigged people (every human in "Characters (rigged)", "More people" and "Rigged thinkers" in CATALOG.md; animals have their own rigs) share one 17-bone skeleton:
 `hips, spine, chest, neck, head, upper_arm.L/R, forearm.L/R, hand.L/R, thigh.L/R, shin.L/R, foot.L/R`.
 Because the bone names match, a clip from one person plays on any other
 (`mixer.clipAction(otherGltf.animations[i], obj)`), and you can pose bones by hand:
