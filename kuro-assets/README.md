@@ -40,6 +40,7 @@ Conventions, so assets drop in without fiddling:
   utility pole, sagging wires and a street lamp (`flicker`).
 - Hands (`ka_hand_*`, `ka_glove_r`, `ka_hands_clap`, `ka_handshake`): real scale (palm+fingers ~0.18 m), bones forearm, hand,
 - Space (`ka_space_earth`, `ka_galaxy`, `ka_black_hole`, `ka_orrery`, ...): clips `spin`/`orbit`/`swirl`/`float`/`wave`/`fall`/`twinkle`/`rotate`/`pan`. `ka_star_dome` is an 8 m inside-out night hemisphere (put the camera inside); `ka_meteor_shower` is empty at t=0, play `fall` (3 s loop).
+- Water & landscape (`ka_ocean_tile`, `ka_waterfall`, `ka_fountain`, `ka_rowboat`, `ka_sailboat`, `ka_pier`, `ka_desert_island`, `ka_iceberg`, `ka_volcano`, `ka_whirlpool`, `ka_beach`, `ka_cliff_edge`): water surface sits at z=0 (keep_origin). Clips `swell` (ocean scrolls one 2 m wavelength per 4 s loop, seamless), `flow`, `spray`, `bob`/`row`/`sail`, `lap`, `sway`, `erupt`, `swirl`, `crumble`. `ka_iceberg` shows the small tip above and the big mass below through clear water, for 'what you see vs what is hidden'.
   thumb1-3, index1-3, middle1-3, ring1-3, pinky1-3. Free hands (`ka_hand_r`, `ka_hand_l`, `ka_glove_r`) have gesture clips
   `fist`, `point`, `peace`, `thumbs_up`, `ok`, `grab` (0.3 s in, hold to 1.2 s), `wave` (loop) and `count` (fist, then 1..5 fingers
   over 3 s). Prop hands are built already gripping: `ka_hand_phone` `scroll` (thumb swipes, feed scrolls), `ka_hand_pen` `write`,
