@@ -1,0 +1,83 @@
+"""Render a preview of an exported GLB (re-imported, so this is exactly what three.js gets).
+usage: python3 preview.py name [name ...]      -> kuro-assets/preview/<name>.jpg
+       python3 preview.py --sheet a b c d       -> one contact sheet image (2x2 / 3x3)
+"""
+import bpy, sys, os, math
+from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kit
+
+PV = os.path.join(kit.ROOT, 'preview'); os.makedirs(PV, exist_ok=True)
+
+def setup_world(strength=.6):
+    w = bpy.data.worlds.new('w'); bpy.context.scene.world = w; w.use_nodes = True
+    bg = w.node_tree.nodes['Background']
+    sky = w.node_tree.nodes.new('ShaderNodeTexSky') if False else None
+    bg.inputs['Color'].default_value = (.55, .58, .62, 1); bg.inputs['Strength'].default_value = strength
+
+def light(name, loc, energy, size=1.5, color=(1, 1, 1)):
+    l = bpy.data.lights.new(name, 'AREA'); l.energy = energy; l.size = size; l.color = color
+    o = bpy.data.objects.new(name, l); bpy.context.scene.collection.objects.link(o); o.location = loc
+    d = Vector((0, 0, 0)) - Vector(loc); o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    return o
+
+def render(name, out=None, res=900, samples=48, az=-35, el=18, show_ruler=True):
+    kit.reset()
+    bpy.ops.import_scene.gltf(filepath=os.path.join(kit.GLB, name + '.glb'))
+    obs = [o for o in bpy.context.scene.objects if o.type == 'MESH']
+    mn = Vector((1e9,) * 3); mx = -mn
+    bpy.context.view_layer.update()
+    for o in obs:
+        for c in o.bound_box:
+            w = o.matrix_world @ Vector(c); mn = Vector(map(min, mn, w)); mx = Vector(map(max, mx, w))
+    ctr = (mn + mx) / 2; size = (mx - mn).length
+    # floor
+    bpy.ops.mesh.primitive_plane_add(size=max(size * 8, 4), location=(ctr.x, ctr.y, mn.z))
+    fl = bpy.context.object; fm = bpy.data.materials.new('floor'); fm.use_nodes = True
+    fm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.36, .37, .39, 1)
+    fm.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .6
+    fl.data.materials.append(fm)
+    setup_world(.5)
+    s = size
+    light('key', (ctr.x - s * 1.2, ctr.y - s * 1.6, ctr.z + s * 1.6), 120 * s * s, s * 1.2, (1, .95, .88))
+    light('fill', (ctr.x + s * 1.8, ctr.y - s * 1.0, ctr.z + s * .6), 40 * s * s, s * 1.5, (.85, .9, 1))
+    light('rim', (ctr.x + s * .5, ctr.y + s * 2.0, ctr.z + s * 1.4), 90 * s * s, s * 1.0)
+    cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); bpy.context.scene.collection.objects.link(cam)
+    cam.data.lens = 70
+    a = math.radians(az); e = math.radians(el)
+    d = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
+    fov = 2 * math.atan(18 / cam.data.lens)
+    dist = (size * .55) / math.tan(fov / 2) * 1.05
+    cam.location = ctr + d * dist
+    cam.rotation_euler = (ctr - cam.location).to_track_quat('-Z', 'Y').to_euler()
+    cam.data.clip_start = .01; cam.data.clip_end = 1000
+    sc = bpy.context.scene; sc.camera = cam
+    sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = samples
+    sc.cycles.use_denoising = True
+    sc.render.resolution_x = res; sc.render.resolution_y = res
+    sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
+    sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 88
+    sc.render.filepath = out or os.path.join(PV, name + '.jpg')
+    bpy.ops.render.render(write_still=True)
+    return sc.render.filepath
+
+def sheet(names, out, cell=460):
+    from PIL import Image, ImageDraw
+    k = math.ceil(math.sqrt(len(names)))
+    rows = math.ceil(len(names) / k)
+    im = Image.new('RGB', (k * cell, rows * cell), (20, 20, 22))
+    dr = ImageDraw.Draw(im)
+    for i, n in enumerate(names):
+        p = os.path.join(PV, n + '.jpg')
+        t = Image.open(p).resize((cell, cell))
+        im.paste(t, ((i % k) * cell, (i // k) * cell))
+        dr.text(((i % k) * cell + 8, (i // k) * cell + 6), n, fill=(255, 255, 255))
+    im.save(out, quality=85)
+
+if __name__ == '__main__':
+    args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+    if args and args[0] == '--sheet':
+        sheet(args[2:], args[1])
+    else:
+        for n in args:
+            render(n)
