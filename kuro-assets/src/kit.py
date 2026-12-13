@@ -46,7 +46,7 @@ def lin(h):
 
 _MATS = {}
 def mat(name, color=0xcccccc, metal=0.0, rough=0.5, emit=None, emit_s=0.0, transm=0.0,
-        alpha=1.0, ior=1.45, coat=0.0, tex=None, rtex=None, ntex=None, nstr=1.0, double=False):
+        alpha=1.0, ior=1.45, coat=0.0, tex=None, rtex=None, ntex=None, nstr=1.0, double=False, tex_alpha=False, emit_tex=False):
     """Principled material that exports cleanly to glTF.
     tex/rtex/ntex: file names in kuro-assets/tex (base color / roughness(grayscale) / normal map)"""
     if name in _MATS: return _MATS[name]
@@ -80,6 +80,10 @@ def mat(name, color=0xcccccc, metal=0.0, rough=0.5, emit=None, emit_s=0.0, trans
             nt.links.new(mix.outputs['Result'], b.inputs['Base Color'])
         else:
             nt.links.new(n.outputs['Color'], b.inputs['Base Color'])
+        if tex_alpha:
+            nt.links.new(n.outputs['Alpha'], b.inputs['Alpha']); m.surface_render_method = 'BLENDED'
+        if emit_tex:
+            nt.links.new(n.outputs['Color'], b.inputs['Emission Color'])
     if rtex:
         n = img(rtex, True)
         # glTF wants roughness in G (and metal in B) of one image; the exporter packs this for us
