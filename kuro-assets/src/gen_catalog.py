@@ -19,7 +19,8 @@ GROUPS = [('a_study', 'Study / desk'), ('a_money', 'Money'), ('a_office', 'Offic
     ('a_events', 'Seasonal events & mystery props'),
     ('a_animals2', 'More rigged animals'),
     ('a_sports', 'Sports & fitness set pieces'),
-    ('a_music', 'Music instruments & performance gear')]
+    ('a_music', 'Music instruments & performance gear'),
+    ('a_cooking', 'Cooking action set')]
 SWAP = {'Screen', 'Chalkboard', 'Menu', 'NameTag', 'Signboard', 'Sign0', 'Sign1', 'Sign2', 'AdPanel', 'ScrollPage', 'Whiteboard', 'ProjScreen', 'PageL', 'PageR', 'LetterPaper', 'Wallpaper'}
 
 def glb_json(p):
