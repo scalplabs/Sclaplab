@@ -21,7 +21,7 @@ def light(name, loc, energy, size=1.5, color=(1, 1, 1)):
     d = Vector((0, 0, 0)) - Vector(loc); o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
     return o
 
-PREVIEW_VIEW = {'ka_room_oneroom': (28, 32), 'ka_room_meeting': (-30, 35), 'ka_room_classroom': (-25, 35), 'ka_room_living': (-30, 32),
+PREVIEW_VIEW = {'ka_skyline_day': (-15, 8), 'ka_skyline_night': (-15, 8), 'ka_backdrop_mountains': (-10, 14), 'ka_backdrop_hills': (-10, 14), 'ka_backdrop_mesas': (-10, 12), 'ka_forest_backdrop': (-15, 12), 'ka_tile_desert': (-30, 25), 'ka_room_oneroom': (28, 32), 'ka_room_meeting': (-30, 35), 'ka_room_classroom': (-25, 35), 'ka_room_living': (-30, 32),
                 'ka_cafe_interior': (-30, 32), 'ka_hallway_victorian': (-12, 30), 'ka_subway_car': (-30, 45), 'ka_stage': (-20, 12), 'ka_cyclorama': (-30, 22), 'ka_staircase': (-55, 25), 'ka_cave_plato': (-20, 25), 'ka_maze': (-30, 50), 'ka_chess_set': (-30, 40), 'ka_laurel_wreath': (-30, 60), 'ka_compass': (-30, 55)}
 PREVIEW_HIDE = {'ka_subway_car': ('roof', 'ceiling_lights')}
 PREVIEW_T = {'ka_lightning_bolt': .6, 'ka_laptop': 1.0, 'ka_cardboard_box': 1.4, 'ka_arrow_up': 1.2, 'ka_arrow_down': 1.2, 'ka_bar_chart': 2.0, 'ka_piggy_bank': .5, 'ka_window_curtains': 1.6, 'ka_scroll': 1.5, 'ka_light_bulb': 1.0, 'ka_dice': 1.2}
