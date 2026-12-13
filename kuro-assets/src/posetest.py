@@ -23,7 +23,7 @@ def main(name, out, picks):
     for o in obs:
         for c in o.bound_box:
             w = o.matrix_world @ Vector(c); mn = Vector(map(min, mn, w)); mx = Vector(map(max, mx, w))
-    ctr = (mn + mx) / 2; size = (mx - mn).length * .8
+    ctr = (mn + mx) / 2 + Vector((0, 0, .1)); size = (mx - mn).length * 1.05
     bpy.ops.mesh.primitive_plane_add(size=size * 8, location=(ctr.x, ctr.y, mn.z))
     fl = bpy.context.object; fm = bpy.data.materials.new('floor'); fm.use_nodes = True
     fm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.36, .37, .39, 1); fl.data.materials.append(fm)
