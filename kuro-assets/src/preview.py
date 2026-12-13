@@ -24,7 +24,7 @@ def light(name, loc, energy, size=1.5, color=(1, 1, 1)):
 PREVIEW_VIEW = {'ka_room_oneroom': (28, 32), 'ka_room_meeting': (-30, 35), 'ka_room_classroom': (-25, 35), 'ka_room_living': (-30, 32),
                 'ka_cafe_interior': (-30, 32), 'ka_hallway_victorian': (-12, 30), 'ka_subway_car': (-30, 45), 'ka_stage': (-20, 12), 'ka_cyclorama': (-30, 22), 'ka_staircase': (-55, 25)}
 PREVIEW_HIDE = {'ka_subway_car': ('roof', 'ceiling_lights')}
-PREVIEW_T = {'ka_laptop': 1.0, 'ka_cardboard_box': 1.4, 'ka_arrow_up': 1.2, 'ka_arrow_down': 1.2, 'ka_bar_chart': 2.0, 'ka_piggy_bank': .5}
+PREVIEW_T = {'ka_laptop': 1.0, 'ka_cardboard_box': 1.4, 'ka_arrow_up': 1.2, 'ka_arrow_down': 1.2, 'ka_bar_chart': 2.0, 'ka_piggy_bank': .5, 'ka_window_curtains': 1.6}
 def render(name, out=None, res=900, samples=48, az=-35, el=18, show_ruler=True, t=None):
     kit.reset()
     bpy.ops.import_scene.gltf(filepath=os.path.join(kit.GLB, name + '.glb'))

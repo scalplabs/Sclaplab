@@ -499,8 +499,8 @@ def crumple(name, r, loc, m, parent, seed=0, sub=3, amt=.35):
 # ---------------------------------------------------------------- multi-part mesh builder (many boxes/cylinders -> one object, several materials)
 class MB:
     """mb = MB(); mb.box((sx,sy,sz), (cx,cy,cz), mi); mb.cyl(r, h, (x,y,z), mi); ob = mb.done('name', [mat0, mat1], parent)"""
-    def __init__(self):
-        self.bm = bmesh.new()
+    def __init__(self, eps=0.0008):
+        self.bm = bmesh.new(); self.eps = eps
     def _tag(self, geom_verts, mi):
         fs = set()
         for v in geom_verts:
@@ -509,7 +509,9 @@ class MB:
     def box(self, size, c, mi=0, rz=0.0, rx=0.0, ry=0.0):
         r = bmesh.ops.create_cube(self.bm, size=1.0)
         vs = r['verts']
-        bmesh.ops.scale(self.bm, vec=Vector(size), verts=vs)
+        self.n = getattr(self, 'n', 0) + 1
+        e = self.eps * (1 + (self.n % 7) * .6)   # tiny, varying shrink so overlapping boxes never share a coplanar face
+        bmesh.ops.scale(self.bm, vec=Vector([max(1e-5, a - e) for a in size]), verts=vs)
         if rx or ry or rz:
             from mathutils import Euler
             bmesh.ops.rotate(self.bm, cent=Vector((0, 0, 0)), matrix=Euler((rx, ry, rz)).to_matrix(), verts=vs)
