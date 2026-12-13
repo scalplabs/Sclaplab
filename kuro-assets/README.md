@@ -38,6 +38,12 @@ Conventions, so assets drop in without fiddling:
   pharmacy `spin` (green cross), bunsik `steam`, bakery `breeze`, hair `spin` (barber pole), realestate/vacant `flutter`,
   laundry `rotate` (garment rail), academy `sway`, every AC fan `run`. `ka_alley_set` is two rows facing a 2 m alley with a
   utility pole, sagging wires and a street lamp (`flicker`).
+- Hands (`ka_hand_*`, `ka_glove_r`, `ka_hands_clap`, `ka_handshake`): real scale (palm+fingers ~0.18 m), bones forearm, hand,
+  thumb1-3, index1-3, middle1-3, ring1-3, pinky1-3. Free hands (`ka_hand_r`, `ka_hand_l`, `ka_glove_r`) have gesture clips
+  `fist`, `point`, `peace`, `thumbs_up`, `ok`, `grab` (0.3 s in, hold to 1.2 s), `wave` (loop) and `count` (fist, then 1..5 fingers
+  over 3 s). Prop hands are built already gripping: `ka_hand_phone` `scroll` (thumb swipes, feed scrolls), `ka_hand_pen` `write`,
+  `ka_hand_coin` `flip`, `ka_hands_clap` `clap`, `ka_handshake` `shake`, `ka_hand_mouse` `move`/`click`,
+  `ka_hand_pointer_sleeve` (4x size, pokes in from frame right) `poke`/`wag`. Scale the root up for close-ups.
 - Cartoon FX (`ka_fx_*`) and `ka_room_subway_platform` keep their centre / platform-floor origin: put an FX at the spot it
   should burst from (next to a head, on a hit point) and scale it freely.
 
