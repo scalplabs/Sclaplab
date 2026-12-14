@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Musinsa Stock Finder</title>
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+  :root{--bg:#f4f4f5;--card:#fff;--ink:#111;--sub:#6b6b70;--line:#e4e4e7;--acc:#111;--ok:#0a7d3b;--err:#c62828;--sel:#111}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",Roboto,sans-serif;font-size:16px}
+  main{max-width:520px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+  header{padding:8px 2px 14px}
+  h1{font-size:22px;margin:0;letter-spacing:-.3px}
+  header p{margin:4px 0 0;color:var(--sub);font-size:13px}
+  .card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  label.t{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+  textarea{width:100%;min-height:76px;resize:vertical;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px;outline:none}
+  textarea:focus{border-color:var(--ink)}
+  .row{display:flex;gap:8px;margin-top:8px}
+  .btn{appearance:none;border:0;border-radius:12px;padding:12px 14px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .btn.sm{padding:9px 12px;font-size:14px;border-radius:10px}
+  .btn.ghost{background:#f0f0f1;color:var(--ink)}
+  .btn.pri{background:var(--acc);color:#fff;width:100%;padding:15px;font-size:16px}
+  .btn.pri:disabled{background:#c9c9cc}
+  .btn.out{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+  .grow{flex:1}
+  .status{margin-top:10px;font-size:14px;min-height:20px;line-height:1.45}
+  .status.ok{color:var(--ok);font-weight:700}
+  .status.err{color:var(--err)}
+  .stores{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .chip small{color:var(--sub);font-weight:500;font-size:12px}
+  .chip[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
+  .chip[aria-pressed=true] small{color:#bbb}
+  .chip.add{border-style:dashed;color:var(--sub)}
+  .addform{display:none;margin-top:12px;gap:8px;flex-wrap:wrap}
+  .addform.show{display:flex}
+  .addform input{flex:1;min-width:110px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:15px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px;margin-bottom:12px}
+  .kv dt{color:var(--sub)}
+  .kv dd{margin:0;font-weight:700}
+  .url{word-break:break-all;background:#f6f6f7;border-radius:10px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.5;user-select:all}
+  .hidden{display:none!important}
+  .list{list-style:none;margin:0;padding:0}
+  .list li{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+  .list li:first-child{border-top:0}
+  .list .nm{flex:1;font-weight:600}
+  .list .nm small{color:var(--sub);font-weight:500;margin-left:4px}
+  .list li.cur .nm::after{content:"선택됨";font-size:11px;background:#111;color:#fff;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px}
+  .del{background:none;border:0;color:var(--sub);font-size:13px;text-decoration:underline;cursor:pointer;padding:4px}
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .foot{color:var(--sub);font-size:12px;text-align:center;line-height:1.6;margin-top:8px}
+  #installBtn{margin-top:4px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Musinsa Stock Finder</h1>
+    <p>온라인 상품의 오프라인 매장 재고조회 페이지 바로가기</p>
+  </header>
+
+  <!-- 1. 입력 -->
+  <section class="card">
+    <label class="t" for="input">상품 URL 또는 상품번호</label>
+    <textarea id="input" placeholder="무신사 상품 공유 URL을 붙여넣거나&#10;상품번호(숫자)를 입력하세요" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <div class="row">
+      <button class="btn ghost sm grow" id="pasteBtn" type="button">📋 붙여넣기</button>
+      <button class="btn ghost sm" id="clearBtn" type="button">지우기</button>
+    </div>
+    <div class="status" id="status" aria-live="polite"></div>
+  </section>
+
+  <!-- 2. 매장 선택 -->
+  <section class="card">
+    <label class="t">방문할 매장</label>
+    <div class="stores" id="stores" role="group" aria-label="매장 선택"></div>
+    <form class="addform" id="addForm" autocomplete="off">
+      <input id="addName" placeholder="매장 이름 (예: 홍대)" maxlength="20" required>
+      <input id="addNo" placeholder="shopNo (숫자)" inputmode="numeric" pattern="\d{1,6}" maxlength="6" required>
+      <button class="btn ghost sm" type="submit">추가</button>
+    </form>
+  </section>
+
+  <!-- 3. 생성 버튼 -->
+  <button class="btn pri" id="genBtn" type="button" disabled>재고조회 URL 생성</button>
+
+  <!-- 4. 결과 -->
+  <section class="card hidden" id="result" style="margin-top:12px">
+    <dl class="kv">
+      <dt>상품번호</dt><dd id="rGoods"></dd>
+      <dt>매장</dt><dd id="rStore"></dd>
+    </dl>
+    <div class="url" id="rUrl"></div>
+    <div class="row">
+      <button class="btn out grow" id="copyBtn" type="button">URL 복사</button>
+      <a class="btn pri grow" id="openBtn" href="#" target="_blank" rel="noopener" style="width:auto">바로가기 ↗</a>
+    </div>
+  </section>
+
+  <!-- 5. 다른 매장 -->
+  <section class="card hidden" id="others">
+    <label class="t">같은 상품, 다른 매장에서 보기</label>
+    <ul class="list" id="otherList"></ul>
+  </section>
+
+  <button class="btn ghost hidden" id="installBtn" type="button" style="width:100%">📲 홈 화면에 앱 설치</button>
+  <p class="foot">무신사 앱에서 상품 <b>공유 → Stock Finder</b>를 선택하면 자동 입력됩니다.<br>무신사와 무관한 개인용 도구입니다.</p>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var LS_LAST = 'msf.lastShopNo', LS_CUSTOM = 'msf.customStores';
+
+  var state = { goodsNo: null, shopNo: null };
+
+  // ---------- storage ----------
+  function load(key, def) { try { var v = localStorage.getItem(key); return v == null ? def : JSON.parse(v); } catch (e) { return def; } }
+  function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+
+  function customStores() { return load(LS_CUSTOM, []); }
+  function allStores() {
+    var seen = {}, out = [];
+    MSF.DEFAULT_STORES.concat(customStores()).forEach(function (s) {
+      if (!seen[s.shopNo]) { seen[s.shopNo] = 1; out.push(s); }
+    });
+    return out;
+  }
+  function storeBy(shopNo) { return allStores().filter(function (s) { return s.shopNo === shopNo; })[0]; }
+  function isCustom(shopNo) { return customStores().some(function (s) { return s.shopNo === shopNo; }); }
+
+  // ---------- UI helpers ----------
+  var toastT;
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 1800); }
+  function el(tag, attrs, text) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+
+  function copy(text) {
+    if (window.Android && Android.copy) { Android.copy(text); toast('복사되었습니다'); return; }
+    function fallback() {
+      var ta = el('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+      toast(ok ? '복사되었습니다' : '복사 실패 – URL을 길게 눌러 복사하세요');
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { toast('복사되었습니다'); }, fallback);
+    else fallback();
+  }
+
+  // ---------- render ----------
+  function renderStores() {
+    var box = $('stores'); box.innerHTML = '';
+    allStores().forEach(function (s) {
+      var b = el('button', { type: 'button', 'class': 'chip', 'aria-pressed': String(s.shopNo === state.shopNo), 'data-shop': s.shopNo });
+      b.appendChild(document.createTextNode(s.name));
+      b.appendChild(el('small', null, s.shopNo));
+      b.onclick = function () { selectStore(s.shopNo); };
+      box.appendChild(b);
+    });
+    var add = el('button', { type: 'button', 'class': 'chip add' }, '+ 매장 추가');
+    add.onclick = function () { $('addForm').classList.toggle('show'); $('addName').focus(); };
+    box.appendChild(add);
+  }
+
+  function renderStatus(r) {
+    var s = $('status');
+    if (!r) { s.className = 'status'; s.textContent = ''; return; }
+    if (r.pending) { s.className = 'status'; s.textContent = '⏳ ' + r.error; return; }
+    if (r.ok) { s.className = 'status ok'; s.textContent = '✓ 상품번호 ' + r.goodsNo + (r.source === 'url' ? ' (URL에서 추출)' : r.source === 'short' ? ' (공유 링크에서 확인)' : ''); }
+    else { s.className = 'status err'; s.textContent = '⚠ ' + r.error; }
+  }
+
+  function updateGenBtn() {
+    var b = $('genBtn');
+    b.disabled = !(state.goodsNo && state.shopNo);
+    b.textContent = !state.goodsNo ? '상품을 입력하세요' : !state.shopNo ? '매장을 선택하세요' : '재고조회 URL 생성';
+  }
+
+  function renderResult() {
+    if (!state.goodsNo || !state.shopNo) return;
+    var s = storeBy(state.shopNo);
+    var url = MSF.buildStockUrl(state.goodsNo, state.shopNo);
+    $('rGoods').textContent = state.goodsNo;
+    $('rStore').textContent = (s ? s.name : '') + ' (shopNo ' + state.shopNo + ')';
+    $('rUrl').textContent = url;
+    $('openBtn').href = url;
+    $('copyBtn').onclick = function () { copy(url); };
+    $('result').classList.remove('hidden');
+
+    var ul = $('otherList'); ul.innerHTML = '';
+    allStores().forEach(function (st) {
+      var u = MSF.buildStockUrl(state.goodsNo, st.shopNo);
+      var li = el('li', st.shopNo === state.shopNo ? { 'class': 'cur' } : null);
+      var nm = el('span', { 'class': 'nm' }, st.name); nm.appendChild(el('small', null, st.shopNo));
+      var c = el('button', { type: 'button', 'class': 'btn ghost sm' }, '복사'); c.onclick = function () { copy(u); };
+      var o = el('a', { 'class': 'btn out sm', href: u, target: '_blank', rel: 'noopener' }, '열기 ↗');
+      li.appendChild(nm); li.appendChild(c); li.appendChild(o);
+      if (isCustom(st.shopNo)) {
+        var d = el('button', { type: 'button', 'class': 'del' }, '삭제');
+        d.onclick = function () { removeStore(st.shopNo); };
+        li.appendChild(d);
+      }
+      ul.appendChild(li);
+    });
+    $('others').classList.remove('hidden');
+  }
+
+  function hideResult() { $('result').classList.add('hidden'); $('others').classList.add('hidden'); }
+
+  // ---------- actions ----------
+  var resolveSeq = 0;
+  function onInput(autoShow) {
+    var v = $('input').value;
+    resolveSeq++;
+    if (!v.trim()) { state.goodsNo = null; renderStatus(null); hideResult(); updateGenBtn(); return; }
+    var r = MSF.extractGoodsNo(v);
+    var prev = state.goodsNo;
+    state.goodsNo = r.ok ? r.goodsNo : null;
+    if (state.goodsNo !== prev) hideResult();
+    if (!r.ok && r.shortLink) { resolveShort(r.shortLink, autoShow === true); }
+    renderStatus(r.shortLink ? { ok: false, pending: true, error: r.error } : r);
+    updateGenBtn();
+    if (autoShow === true && state.goodsNo && state.shopNo) renderResult();
+  }
+
+  // 무신사 앱 공유 단축 링크 → /api/resolve 로 상품번호 확인
+  var pendingNative = {};
+  window.__resolved = function (seq, goodsNo) {
+    var cb = pendingNative[seq]; delete pendingNative[seq];
+    if (cb) cb(goodsNo);
+  };
+  function resolveShort(link, autoShow) {
+    var seq = resolveSeq;
+    if (window.Android && Android.resolve) {
+      pendingNative[seq] = function (goodsNo) {
+        if (seq !== resolveSeq) return;
+        if (!goodsNo) {
+          renderStatus({ ok: false, error: '공유 링크를 풀지 못했습니다. 인터넷 연결을 확인하거나, 링크를 브라우저에서 연 뒤 주소창의 전체 URL(…/products/숫자)을 붙여넣어 주세요.' });
+          return;
+        }
+        state.goodsNo = goodsNo;
+        renderStatus({ ok: true, goodsNo: goodsNo, source: 'short' });
+        updateGenBtn();
+        if (autoShow && state.shopNo) renderResult();
+      };
+      Android.resolve(link, seq);
+      return;
+    }
+    fetch('api/resolve?url=' + encodeURIComponent(link))
+      .then(function (res) { return res.json(); })
+      .then(function (j) {
+        if (seq !== resolveSeq) return;
+        if (!j.ok) throw new Error(j.error);
+        state.goodsNo = j.goodsNo;
+        renderStatus({ ok: true, goodsNo: j.goodsNo, source: 'short' });
+        updateGenBtn();
+        if (autoShow && state.shopNo) renderResult();
+      })
+      .catch(function () {
+        if (seq !== resolveSeq) return;
+        renderStatus({ ok: false, error: '공유 링크를 풀지 못했습니다. 인터넷 연결을 확인하거나, 링크를 브라우저에서 연 뒤 주소창의 전체 URL(…/products/숫자)을 붙여넣어 주세요.' });
+      });
+  }
+
+  function selectStore(shopNo) {
+    state.shopNo = shopNo; save(LS_LAST, shopNo);
+    renderStores(); updateGenBtn();
+    // 결과가 떠 있으면 매장 변경 즉시 반영
+    if (!$('result').classList.contains('hidden')) renderResult();
+  }
+
+  function removeStore(shopNo) {
+    save(LS_CUSTOM, customStores().filter(function (s) { return s.shopNo !== shopNo; }));
+    if (state.shopNo === shopNo) { state.shopNo = null; save(LS_LAST, null); hideResult(); }
+    renderStores(); updateGenBtn();
+    if (!$('result').classList.contains('hidden')) renderResult();
+    toast('매장을 삭제했습니다');
+  }
+
+  $('input').addEventListener('input', function () { onInput(false); });
+  $('clearBtn').onclick = function () { $('input').value = ''; onInput(false); $('input').focus(); };
+  $('pasteBtn').onclick = function () {
+    if (window.Android && Android.paste) { var t = Android.paste(); if (t) { $('input').value = t; onInput(true); } else toast('클립보드가 비어 있습니다'); return; }
+    if (!navigator.clipboard || !navigator.clipboard.readText) { $('input').focus(); toast('입력창을 길게 눌러 붙여넣기 하세요'); return; }
+    navigator.clipboard.readText().then(function (t) { $('input').value = t; onInput(true); },
+      function () { $('input').focus(); toast('입력창을 길게 눌러 붙여넣기 하세요'); });
+  };
+  function generate() {
+    if (!state.goodsNo) { $('input').focus(); return; }
+    if (!state.shopNo) { toast('매장을 선택하세요'); return; }
+    renderResult();
+    $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  $('genBtn').onclick = generate;
+
+  $('addForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('addName').value.trim(), no = $('addNo').value.trim();
+    if (!name) { toast('매장 이름을 입력하세요'); return; }
+    if (!MSF.isValidShopNo(no)) { toast('shopNo는 숫자만 입력하세요'); return; }
+    if (storeBy(no)) { toast('이미 있는 매장번호입니다 (' + storeBy(no).name + ')'); return; }
+    var list = customStores(); list.push({ name: name, shopNo: no }); save(LS_CUSTOM, list);
+    $('addName').value = ''; $('addNo').value = ''; $('addForm').classList.remove('show');
+    selectStore(no); toast(name + ' 매장을 추가했습니다');
+  });
+
+  // ---------- init ----------
+  var last = load(LS_LAST, null);
+  state.shopNo = last && storeBy(last) ? last : null;
+  renderStores();
+
+  // 안드로이드 앱이 공유받은 텍스트를 넘겨줄 때 호출
+  window.__receiveShare = function (text) {
+    $('input').value = text || '';
+    onInput(true);
+    window.scrollTo(0, 0);
+  };
+
+  // 공유하기(Share Target) 또는 ?q= 로 들어온 값 자동 입력
+  var qs = new URLSearchParams(location.search);
+  var shared = ['url', 'text', 'title', 'q'].map(function (k) { return qs.get(k) || ''; }).filter(Boolean).join(' ').trim();
+  if (shared) {
+    $('input').value = shared;
+    history.replaceState(null, '', location.pathname);
+    onInput(true);
+  }
+  updateGenBtn();
+
+  // ---------- PWA ----------
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
+  var deferred;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; $('installBtn').classList.remove('hidden'); });
+  $('installBtn').onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; $('installBtn').classList.add('hidden'); }); };
+})();
+</script>
+</body>
+</html>
