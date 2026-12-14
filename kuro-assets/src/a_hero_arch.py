@@ -1,7 +1,13 @@
 """Hero piece: grand domed rotunda (neoclassical, real scale in meters). Stepped podium & grand stair, 8-column portico with pediment,
 cella with arched windows & pilasters, drum peristyle of 24 columns, ribbed slate-blue dome with gilded ribs, lantern & finial,
 curved twin colonnades with statues embracing a long reflecting pool, lamp posts and cypress rows.
-Clip: 'illuminate' (windows, oculi, lamps and pool lights come on in a wave, 0-3 s; rest pose is lit).
+Walk-in interior: bronze doors open onto a marble hall (verde/rosso medallion floor, 16-column inner colonnade, coffered ceiling),
+an open well with a balcony up into the drum and a coffered inner dome with a sky oculus, furnished with the a_museum props
+(winged statue in a rope ring, crystal chandelier, display cases, benches, info desk, sconces, paintings, banners, palms).
+Clips: 'illuminate' (windows, oculi, lamps and pool lights come on in a wave, 0-3 s; rest pose is lit),
+'open' (doors swing open, 0-3 s), 'flythrough' (20 s: node cam_flythrough glides from the plaza up the stair, through the
+doors and tilts up into the dome; doors open on the way. Parent a camera to its child node cam_lens),
+plus the props' own clips (statue 'glint', chandelier 'sway'/'flicker', cases 'spin', sconces 'flicker', palms/banners/ropes 'sway').
 run: python3 a_hero_arch.py"""
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -41,7 +47,7 @@ def column(name, loc, H, R, parent, n=24, cap_gold=False):
 def glow_on(o, t0):
     GLOWS.append((o, t0))
 
-def arched_window(name, parent, loc, w, h, face='-y', frame=True):
+def arched_window(name, parent, loc, w, h, face='-y', frame=True, glowm=None):
     """window centered at loc on a wall facing `face`; recess, glass, warm glow panel, gold keystone"""
     x, y, z = loc
     rz = {'-y': 0, '+y': math.pi, '-x': -math.pi / 2, '+x': math.pi / 2}[face]
@@ -50,8 +56,9 @@ def arched_window(name, parent, loc, w, h, face='-y', frame=True):
     box(f'{name}_glass', (w, .1, h), (0, -.2, -w * .25), GLASS(), g)
     cyl(f'{name}_arch', w / 2, .1, (0, -.15, h / 2 - w * .25), GLASS(), g, 24, rot=(math.pi / 2, 0, 0))
     gl = node(f'{name}_glow', g, (0, -.26, 0))
-    box(f'{name}_glow_s', (w * .92, .02, h * .95), (0, 0, -w * .25), WARM(), gl)
-    cyl(f'{name}_glow_arch', w * .46, .02, (0, .01, h / 2 - w * .25), WARM(), gl, 24, rot=(math.pi / 2, 0, 0))
+    gm = glowm or WARM()
+    box(f'{name}_glow_s', (w * .92, .02, h * .95), (0, 0, -w * .25), gm, gl)
+    cyl(f'{name}_glow_arch', w * .46, .02, (0, .01, h / 2 - w * .25), gm, gl, 24, rot=(math.pi / 2, 0, 0))
     for k in range(1, 4): box(f'{name}_mullion{k}', (.06, .05, h), (-w / 2 + k * w / 4, -.29, -w * .25), BRONZE(), g)
     box(f'{name}_transom', (w, .05, .06), (0, -.29, h * .1), BRONZE(), g)
     if frame:
@@ -66,7 +73,38 @@ def dentil_band(name, parent, x0, x1, y, z, axis='x', step=.55):
         box(f'{name}{k}', (.25, .3, .35) if axis == 'x' else (.3, .25, .35), (v, y, z) if axis == 'x' else (y, v, z), MARBLE(), parent)
 
 def cornice_ring(name, parent, r_in, r_out, z, h, m, n=96):
-    lathe(name, [(r_in, z), (r_out, z), (r_out * 1.01, z + h * .3), (r_out * 1.03, z + h * .7), (r_out * 1.03, z + h), (r_in, z + h)], (0, 0, 0), m, parent, n, smooth=True, angle=40)
+    prof = [(r_in, z), (r_out, z), (r_out * 1.01, z + h * .3), (r_out * 1.03, z + h * .7), (r_out * 1.03, z + h), (r_in, z + h)]
+    if r_in > 0:   # open ring (hollow building): close the profile loop instead of capping the hole
+        return lathe(name, prof + [(r_in, z)], (0, 0, 0), m, parent, n, smooth=True, angle=40, close_top=False, close_bot=False)
+    return lathe(name, prof, (0, 0, 0), m, parent, n, smooth=True, angle=40)
+
+def annulus(name, parent, r0, r1, z0, z1, m, n=96):
+    return lathe(name, [(r0, z0), (r1, z0), (r1, z1), (r0, z1), (r0, z0)], (0, 0, 0), m, parent, n, smooth=True, angle=40, close_top=False, close_bot=False)
+
+def frame(name, parent, ho, hi, z0, z1, m, door=None, bev=0):
+    """square ring of 4 boxes (outer half ho, inner half hi); door=(half_w, z_top) cuts an opening in the -y side"""
+    t = ho - hi; zc, h = (z0 + z1) / 2, z1 - z0
+    for s in (-1, 1): box(f'{name}_x{s}', (t, 2 * ho, h), (s * (ho - t / 2), 0, zc), m, parent, bev=bev)
+    box(f'{name}_yp', (2 * hi, t, h), (0, ho - t / 2, zc), m, parent, bev=bev)
+    if door is None:
+        box(f'{name}_ym', (2 * hi, t, h), (0, -(ho - t / 2), zc), m, parent, bev=bev)
+    else:
+        w, ztop = door
+        for s in (-1, 1): box(f'{name}_ym{s}', (hi - w, t, h), (s * (w + (hi - w) / 2), -(ho - t / 2), zc), m, parent, bev=bev)
+        if ztop < z1: box(f'{name}_ym_lintel', (2 * w, t, z1 - ztop), (0, -(ho - t / 2), (ztop + z1) / 2), m, parent, bev=bev)
+
+def square_ring(name, parent, half, r, z0, z1, m, n=96):
+    """square slab (half size) with a round hole of radius r"""
+    import bmesh
+    bm = bmesh.new(); R = []
+    for i in range(n):
+        a = 2 * math.pi * i / n; c, s_ = math.cos(a), math.sin(a); k = half / max(abs(c), abs(s_))
+        R.append([bm.verts.new(v) for v in ((r * c, r * s_, z0), (k * c, k * s_, z0), (k * c, k * s_, z1), (r * c, r * s_, z1))])
+    for i in range(n):
+        A, B = R[i], R[(i + 1) % n]
+        for j in range(4): bm.faces.new((A[j], B[j], B[(j + 1) % 4], A[(j + 1) % 4]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = from_bm(name, bm, m, parent); shade(o, False); return o
 
 
 def arc_slab(name, cx, cy, r0, r1, a0, a1, z0, z1, m, parent, n=40):
@@ -82,6 +120,179 @@ def arc_slab(name, cx, cy, r0, r1, a0, a1, z0, z1, m, parent, n=40):
     bm.faces.new(rings[0][::-1]); bm.faces.new(rings[-1])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     o = from_bm(name, bm, m, parent); shade(o, True, 30); return o
+
+
+# ==================================================================== interior (walk-in: door, hall, colonnade, coffered dome)
+import a_museum as MU
+DAY = lambda: M_glow('HeroDaylight', 0xe4eeff, 3.5)
+FLOOR_A = lambda: mat('FloorMarbleA', 0xece4d4, 0, .18, coat=.6)
+FLOOR_B = lambda: mat('FloorMarbleB', 0x24453c, 0, .15, coat=.7)
+FLOOR_C = lambda: mat('FloorMarbleC', 0x8a2a2a, 0, .2, coat=.6)
+DADO = lambda: mat('DadoMarble', 0x6a5a48, 0, .25, coat=.5)
+DOME_IN = lambda: mat('DomeInterior', 0xf2ead8, 0, .5, double=True)
+COFFER = lambda: mat('CofferShade', 0xc9bea6, 0, .6)
+CEIL_BLUE = lambda: mat('CofferBlue', 0x2f4a66, 0, .5)
+RZD = {'-y': 0, '+y': math.pi, '-x': -math.pi / 2, '+x': math.pi / 2}
+
+def place(fn, parent, name, loc, rz=0, sc=1, **kw):
+    n = node(name, parent, loc, (0, 0, rz)); n.scale = (sc,) * 3
+    fn(n, **kw); return n
+
+def wall_pt(wall, v, z, d=8.5):
+    """wall in -x,+x,+y,-y; returns (location on inner face, inward direction)"""
+    sgn = -1 if wall[0] == '-' else 1
+    loc = (sgn * d, v, z) if wall[1] == 'x' else (v, sgn * d, z)
+    inward = ('+' if sgn < 0 else '-') + wall[1]
+    return loc, inward
+
+def interior(rt, CZ0, CZ1, DZ0, RZ, DB, DOORS):
+    DW = 2.2; FZ = CZ0 + .06
+    # ---------------- floor: marble with verde border, rosso/verde medallion and star
+    box('in_floor', (17, 17, .06), (0, 0, CZ0 + .03), FLOOR_A(), rt)
+    for k in range(-5, 6):
+        box(f'in_joint_x{k}', (.025, 15, .004), (k * 1.5, 0, FZ + .001), mat('FloorJoint', 0xc8bca6, 0, .4), rt)
+        box(f'in_joint_y{k}', (15, .025, .004), (0, k * 1.5, FZ + .001), mat('FloorJoint', 0xc8bca6, 0, .4), rt)
+    frame('in_border', rt, 8.5, 7.7, FZ, FZ + .006, FLOOR_B())
+    frame('in_border_gold', rt, 7.62, 7.5, FZ, FZ + .006, GOLD())
+    for i, (r0, r1, m) in enumerate(((0, 1.6, FLOOR_B()), (1.6, 1.75, GOLD()), (1.75, 3.4, FLOOR_C()), (3.4, 3.55, GOLD()), (3.55, 4.4, FLOOR_B()), (4.4, 4.52, GOLD()))):
+        if r0 == 0: cyl(f'in_medal{i}', r1, .006, (0, 0, FZ), m, rt, 96)
+        else: annulus(f'in_medal{i}', rt, r0, r1, FZ, FZ + .006, m)
+    for k in range(16):
+        a = k * 2 * math.pi / 16
+        st = extrude_shape(f'in_star{k}', [(-.42, 0), (.42, 0), (0, 1.62)], .004, FLOOR_A() if k % 2 else GOLD(), rt)
+        st.rotation_euler = (math.pi / 2, 0, a); st.location = (1.75 * math.sin(a), -1.75 * math.cos(a), FZ + .008)
+    # ---------------- walls: dado, rails, mid band, cornice, pilasters
+    frame('in_dado', rt, 8.5, 8.4, CZ0, CZ0 + 1.2, DADO(), (DW, CZ0 + 99))
+    frame('in_dado_rail', rt, 8.5, 8.34, CZ0 + 1.2, CZ0 + 1.32, GOLD(), (DW, CZ0 + 99))
+    frame('in_band', rt, 8.5, 8.38, CZ0 + 6.0, CZ0 + 6.35, MARBLE(), (DW, CZ0 + 99))
+    frame('in_cornice', rt, 8.5, 8.15, CZ1 - .45, CZ1, MARBLE())
+    frame('in_cornice_gold', rt, 8.16, 8.1, CZ1 - .5, CZ1 - .44, GOLD())
+    pil = [('-x', v) for v in (-3, 3)] + [('+x', v) for v in (-3, 3)] + [('-y', v) for v in (-4.2, 4.2)]
+    for i, (w, v) in enumerate(pil):
+        loc, inward = wall_pt(w, v, (CZ0 + 1.32 + CZ1 - .45) / 2, 8.35)
+        rz = RZD[inward]
+        g = node(f'in_pilaster{i}', rt, loc, (0, 0, rz))
+        box(f'in_pilaster_s{i}', (1.0, .3, CZ1 - .45 - CZ0 - 1.32), (0, 0, 0), STONE(), g, bev=.03)
+        for k in (-1, 1): box(f'in_pilaster_flute{i}{k}', (.08, .05, CZ1 - CZ0 - 2.6), (k * .25, -.16, 0), MARBLE(), g)
+        box(f'in_pilaster_cap{i}', (1.3, .45, .35), (0, -.05, (CZ1 - .45 - CZ0 - 1.32) / 2 - .17), GOLD(), g, bev=.03)
+        sloc, _ = wall_pt(w, v, CZ0 + 5.0, 8.2)
+        place(MU.wall_sconce, rt, f'in_sconce{i}', sloc, rz)
+    # ---------------- windows seen from inside (daylight), paintings, banners
+    wi = 0
+    for w in ('-x', '+x'):
+        for v in (-6, 0, 6):
+            for zc, h in ((CZ0 + 3.3, 3.6), (CZ0 + 9.0, 3.2)):
+                loc, inward = wall_pt(w, v, zc)
+                glow_on(arched_window(f'in_win{wi}', rt, loc, 2.0, h, inward, glowm=DAY()), .6 + .05 * wi); wi += 1
+    for w, vs in (('+y', (-6, 0, 6)), ('-y', (-6, 6))):
+        for v in vs:
+            loc, inward = wall_pt(w, v, CZ0 + 9.0)
+            glow_on(arched_window(f'in_win{wi}', rt, loc, 2.0, 3.2, inward, glowm=DAY()), .6 + .05 * wi); wi += 1
+    for i, v in enumerate((-6, 0, 6)):
+        place(MU.framed_painting, rt, f'in_painting{i}', (v, 8.5, CZ0 + 3.7), 0, W=2.6, H=1.75)
+    for i, (v, col) in enumerate(((-3, MU.TEAL), (3, MU.MAG))):
+        place(MU.hanging_banner, rt, f'in_banner{i}', (v, 8.3, CZ1 - .75), 0, col=col, label='KURO', L=5.6, W=1.5)
+    # ---------------- inner colonnade (16 Corinthian-ish columns) + ring entablature
+    for k in range(16):
+        a = k * 2 * math.pi / 16 + math.pi / 16
+        c = column(f'in_col{k}', (math.cos(a) * 6.4, math.sin(a) * 6.4, FZ), 14.3 - FZ, .4, rt, 24, cap_gold=True)
+        c.rotation_euler = (0, 0, a - math.pi / 2)
+    cornice_ring('in_entab', rt, 5.9, 7.0, 14.3, .7, MARBLE())
+    torus('in_entab_gold', 5.88, .05, (0, 0, 14.62), GOLD(), rt, 96, 6)
+    torus('in_entab_gold2', 5.88, .035, (0, 0, 14.4), GOLD(), rt, 96, 6)
+    # ---------------- coffered ceiling around the well
+    square_ring('in_ceiling', rt, 8.5, 7.0, CZ1, CZ1 + .3, CEIL_BLUE())
+    for i in range(11):
+        c = -8.5 + 1.7 * i
+        for axis in 'xy':
+            segs = [(-8.5, 8.5)] if abs(c) >= 7.25 else [(-8.5, -math.sqrt(7.25 ** 2 - c * c)), (math.sqrt(7.25 ** 2 - c * c), 8.5)]
+            for j, (u0, u1) in enumerate(segs):
+                if u1 - u0 < .05: continue
+                L, um = u1 - u0, (u0 + u1) / 2
+                box(f'in_beam{axis}{i}_{j}', (.24, L, .35) if axis == 'x' else (L, .24, .35), (c, um, CZ1 - .175) if axis == 'x' else (um, c, CZ1 - .175), COFFER(), rt)
+    for i in range(10):
+        for j in range(10):
+            x, y = -7.65 + 1.7 * i, -7.65 + 1.7 * j
+            if math.hypot(x, y) < 7.9: continue
+            sphere(f'in_rosette{i}_{j}', .16, (x, y, CZ1 - .02), GOLD(), rt, 10, 6, (1, 1, .45))
+    # ---------------- well up to the drum: shaft, balcony, drum interior with oculi
+    annulus('in_shaft', rt, 7.0, 7.3, CZ1, DZ0 + .8, MARBLE())
+    torus('in_shaft_gold', 6.99, .05, (0, 0, CZ1 + .32), GOLD(), rt, 96, 6)
+    annulus('in_balcony', rt, 6.1, 7.0, DZ0 + .62, DZ0 + .8, MARBLE())
+    torus('in_balcony_edge', 6.1, .06, (0, 0, DZ0 + .71), GOLD(), rt, 96, 6)
+    for k in range(24):
+        a = k * 2 * math.pi / 24
+        box(f'in_corbel{k}', (.35, .55, .45), (math.cos(a) * 6.75, math.sin(a) * 6.75, DZ0 + .4), STONE(), rt, bev=.04, rot=(0, 0, a + math.pi / 2))
+    for k in range(72):
+        a = k * 2 * math.pi / 72
+        lathe(f'in_baluster{k}', [(.08, 0), (.05, .1), (.11, .38), (.05, .7), (.08, .78), (0, .78)], (math.cos(a) * 6.22, math.sin(a) * 6.22, DZ0 + .8), STONE(), rt, 8)
+    annulus('in_balcony_rail', rt, 6.1, 6.34, DZ0 + 1.58, DZ0 + 1.7, MARBLE())
+    for k in range(24):
+        a = k * 2 * math.pi / 24 + math.pi / 24
+        if k % 2 == 0:
+            ow = node(f'in_oculus{k}', rt, (math.cos(a) * 6.98, math.sin(a) * 6.98, DZ0 + 3.4), (0, 0, a - math.pi / 2))
+            torus(f'in_oculus_ring{k}', .78, .12, (0, 0, 0), GOLD(), ow, 24, 8, rot=(math.pi / 2, 0, 0))
+            og = node(f'in_oculus_glow{k}', ow, (0, -.01, 0))
+            cyl(f'in_oculus_glow_s{k}', .68, .02, (0, 0, 0), DAY(), og, 24, rot=(math.pi / 2, 0, 0))
+            glow_on(og, 1.4 + k * .03)
+        else:
+            box(f'in_drum_pil{k}', (.5, .2, 4.4), (math.cos(a) * 6.92, math.sin(a) * 6.92, DZ0 + 3.3), STONE(), rt, rot=(0, 0, a + math.pi / 2))
+    torus('in_drum_gold', 6.98, .07, (0, 0, RZ + 1.0), GOLD(), rt, 96, 6)
+    torus('in_dome_base_gold', 6.98, .09, (0, 0, DB), GOLD(), rt, 96, 6)
+    # ---------------- inner coffered dome with sky oculus
+    RI, HI = 7.0, 7.6
+    t1 = math.acos(1.0 / RI)
+    prof = [(RI * math.cos(t), DB + HI * math.sin(t)) for t in [t1 * i / 32 for i in range(33)]]
+    lathe('in_dome', prof, (0, 0, 0), DOME_IN(), rt, 128, smooth=True, angle=60, close_top=False, close_bot=False)
+    ztop = prof[-1][1]
+    rows = [math.radians(d) for d in (7, 18, 29, 40, 51, 62)]
+    dt = math.radians(11)
+    for ri, t in enumerate(rows):
+        r = RI * math.cos(t); z = DB + HI * math.sin(t)
+        w = 2 * math.pi * r / 28 * .74; h = .74 * dt * math.hypot(RI * math.sin(t), HI * math.cos(t))
+        for k in range(28):
+            a = k * 2 * math.pi / 28
+            nrm = Vector((math.cos(t) * math.cos(a) / RI, math.cos(t) * math.sin(a) / RI, math.sin(t) / HI)).normalized()
+            pos = Vector((r * math.cos(a), r * math.sin(a), z)) - nrm * .02
+            cf = node(f'in_coffer{ri}_{k}', rt, tuple(pos)); cf.rotation_mode = 'QUATERNION'; cf.rotation_quaternion = nrm.to_track_quat('Y', 'Z')
+            box(f'in_coffer_f{ri}_{k}', (w, .1, h), (0, 0, 0), COFFER(), cf)
+            box(f'in_coffer_p{ri}_{k}', (w * .66, .08, h * .66), (0, -.06, 0), CEIL_BLUE(), cf)
+            sphere(f'in_coffer_r{ri}_{k}', min(w, h) * .14, (0, -.11, 0), GOLD(), cf, 8, 6, (1, .5, 1))
+    torus('in_oculus_top_ring', 1.0, .1, (0, 0, ztop), GOLD(), rt, 48, 8)
+    sk = node('in_sky', rt, (0, 0, ztop + .15))
+    cyl('in_sky_s', 1.02, .02, (0, 0, 0), M_glow('OculusSky', 0xfff6e0, 9), sk, 48)
+    glow_on(sk, 2.0)
+    # ---------------- furnishing
+    place(MU.winged_statue, rt, 'in_statue', (0, 0, FZ), 0, 1.35)
+    N = 10
+    for k in range(N):
+        a = k * 2 * math.pi / N + math.pi / N
+        MU.stanchion(f'in_stanchion{k}', rt, (math.cos(a) * 2.9, math.sin(a) * 2.9, FZ))
+    for k in range(N):
+        a0, a1 = k * 2 * math.pi / N + math.pi / N, (k + 1) * 2 * math.pi / N + math.pi / N
+        MU.velvet_rope(f'in_rope{k}', rt, (math.cos(a0) * 2.9, math.sin(a0) * 2.9, FZ + .9), (math.cos(a1) * 2.9, math.sin(a1) * 2.9, FZ + .9), .15)
+    for k in range(4):
+        a = math.pi / 4 + k * math.pi / 2
+        place(MU.display_case, rt, f'in_case{k}', (math.cos(a) * 4.3, math.sin(a) * 4.3, FZ), a + math.pi / 2)
+    for k, a in enumerate((0, math.pi, math.pi / 2)):
+        place(MU.museum_bench, rt, f'in_bench{k}', (math.cos(a) * 4.7, math.sin(a) * 4.7, FZ), a + math.pi / 2)
+    place(MU.reception_desk, rt, 'in_desk', (-6.3, -6.3, FZ), 3 * math.pi / 4)
+    for k, (x, y) in enumerate(((7.2, 7.2), (-7.2, 7.2), (7.2, -7.2), (-5.8, -7.6), (5.8, -7.6))):
+        place(MU.potted_palm, rt, f'in_palm{k}', (x, y, FZ), k * .7, 1.15)
+    cz = 17.4 - 2.4 * 1.6
+    place(MU.grand_chandelier, rt, 'in_chandelier', (0, 0, cz), 0, 1.6, drop=(ztop - cz) / 1.6 - 2.4)
+    # ---------------- doors: 'open' clip + camera fly-through
+    for dl, s in DOORS:
+        clip(dl, 'open', 'rotation_euler', [(0, (0, 0, 0)), (.5, (0, 0, 0)), (2.5, (0, 0, s * 1.4)), (3.0, (0, 0, s * 1.4))])
+        clip(dl, 'flythrough', 'rotation_euler', [(0, (0, 0, 0)), (5.0, (0, 0, 0)), (7.5, (0, 0, s * 1.4)), (20, (0, 0, s * 1.4))])
+    cam = node('cam_flythrough', rt, (0, -62, 4.5), (math.pi / 2, 0, 0))
+    node('cam_lens', cam, (0, 0, 0), (-math.pi / 2, 0, 0))   # attach a three.js camera here (looks along -Z after export)
+    keys = [(0, (0, -62, 4.6), (math.pi / 2 + .06, 0, 0)), (4.5, (0, -32, 4.8), (math.pi / 2 + .08, 0, 0)),
+            (7.5, (0, -19.5, 5.0), (math.pi / 2 + .05, 0, 0)), (10, (0, -12.5, 4.9), (math.pi / 2 + .02, 0, 0)),
+            (12.5, (0, -8.0, 5.0), (math.pi / 2 + .06, 0, 0)), (15.5, (0, -4.9, 5.2), (math.pi / 2 + .6, 0, 0)),
+            (18.5, (0, -4.5, 5.6), (math.pi / 2 + 1.22, 0, -.12)), (20, (0, -4.4, 5.8), (math.pi / 2 + 1.36, 0, -.18))]
+    clip(cam, 'flythrough', 'location', [(t, l) for t, l, _ in keys])
+    clip(cam, 'flythrough', 'rotation_euler', [(t, r) for t, _, r in keys])
 
 def grand_rotunda(rt):
     random.seed(2026)
@@ -115,16 +326,19 @@ def grand_rotunda(rt):
         box(f'stair_cheek_cap{s}', (1.6, 6.4, .3), (s * 9.2, -19.3, PZ + .0), MARBLE(), rt, bev=.05)
         lion = node(f'stair_urn{s}', rt, (s * 9.2, -21.8, PZ + .15))
         lathe(f'urn{s}', [(.35, 0), (.25, .15), (.5, .5), (.6, .9), (.45, 1.25), (.55, 1.35), (0, 1.4)], (0, 0, 0), BRONZE(), lion, 24)
-        sphere(f'urn_flame{s}', .3, (0, 0, 1.65), M_glow('UrnFlame', 0xffb04a, 6), lion, 12, 8, (1, 1, 1.4))
-        glow_on(bpy.data.objects[f'urn_flame{s}'], .1)
+        uf = node(f'urn_flame{s}', lion, (0, 0, 1.65))
+        sphere(f'urn_flame_s{s}', .3, (0, 0, 0), M_glow('UrnFlame', 0xffb04a, 6), uf, 12, 8, (1, 1, 1.4))
+        glow_on(uf, .1)
     # ---------------------------------------------------------------- cella (main block)
     CZ0, CZ1 = PZ, PZ + 12.0
-    box('cella', (19, 19, CZ1 - CZ0), (0, 0, (CZ0 + CZ1) / 2), MARBLE(), rt)
-    box('cella_base', (19.5, 19.5, .8), (0, 0, CZ0 + .4), STONE(), rt, bev=.05)
-    box('cella_band', (19.3, 19.3, .4), (0, 0, CZ0 + 6.2), STONE(), rt, bev=.03)
-    box('entab_frieze', (19.6, 19.6, 1.2), (0, 0, CZ1 + .6), MARBLE(), rt)
-    box('entab_cornice', (20.6, 20.6, .5), (0, 0, CZ1 + 1.45), MARBLE(), rt, bev=.1)
-    box('entab_attic', (19.2, 19.2, 1.4), (0, 0, CZ1 + 2.4), STONE(), rt, bev=.05)
+    DW, DZT = 2.2, CZ0 + 7.8           # door opening half-width / top
+    frame('cella', rt, 9.5, 8.5, CZ0, CZ1, MARBLE(), (DW, DZT))
+    frame('cella_base', rt, 9.75, 9.45, CZ0, CZ0 + .8, STONE(), (DW + .55, CZ0 + 99))
+    frame('cella_band', rt, 9.65, 9.45, CZ0 + 6.0, CZ0 + 6.4, STONE(), (DW + .55, CZ0 + 99))
+    frame('entab_frieze', rt, 9.8, 8.5, CZ1, CZ1 + 1.2, MARBLE())
+    frame('entab_cornice', rt, 10.3, 8.5, CZ1 + 1.2, CZ1 + 1.7, MARBLE())
+    frame('entab_attic', rt, 9.6, 8.5, CZ1 + 1.7, CZ1 + 3.1, STONE())
+    square_ring('cella_roof', rt, 9.6, 7.0, CZ1 + 2.95, CZ1 + 3.1, STONE())
     for s in (-1, 1):
         dentil_band(f'dentil_x{s}_', rt, -9.8, 9.8, s * 9.95, CZ1 + 1.05, 'x')
         dentil_band(f'dentil_y{s}_', rt, -9.8, 9.8, s * 9.95, CZ1 + 1.05, 'y')
@@ -142,17 +356,18 @@ def grand_rotunda(rt):
             box(f'pilaster_{face}{b}', (.5 if axis == 'x' else 1.1, 1.1 if axis == 'x' else .5, CZ1 - CZ0 - .4), loc, STONE(), rt, bev=.04)
             box(f'pilaster_cap_{face}{b}', (.8 if axis == 'x' else 1.4, 1.4 if axis == 'x' else .8, .35), (loc[0], loc[1], CZ1 - .2), GOLD(), rt, bev=.03)
     # front facade (behind portico): great bronze door + windows
-    box('door_frame', (5.2, .6, 8.4), (0, -9.6, CZ0 + 4.2), GOLD(), rt, bev=.06)
-    box('door_recess', (4.4, .5, 7.8), (0, -9.7, CZ0 + 3.9), mat('DoorShadow', 0x15100a, 0, .8), rt)
     for s in (-1, 1):
-        dl = node(f'door_leaf{s}', rt, (s * 2.15, -9.95, CZ0))
+        box(f'door_jamb{s}', (.55, 1.3, DZT - CZ0), (s * (DW + .27), -9.0, (CZ0 + DZT) / 2), GOLD(), rt, bev=.05)
+        box(f'door_reveal{s}', (.05, 1.0, DZT - CZ0), (s * (DW - .02), -9.0, (CZ0 + DZT) / 2), BRONZE(), rt)
+    box('door_lintel', (2 * DW + 1.1, 1.3, .6), (0, -9.0, DZT + .3), GOLD(), rt, bev=.05)
+    box('door_threshold', (2 * DW, 1.3, .06), (0, -9.0, CZ0 + .03), mat('Threshold', 0x2a2a2e, .4, .3), rt)
+    DOORS = []
+    for s in (-1, 1):
+        dl = node(f'door_leaf{s}', rt, (s * 2.15, -9.6, CZ0)); DOORS.append((dl, s))
         box(f'door_leaf_s{s}', (2.1, .15, 7.6), (-s * 1.05, 0, 3.8), BRONZE(), dl, bev=.03)
         for r in range(4):
             box(f'door_panel{s}{r}', (1.5, .05, 1.4), (-s * 1.05, -.09, 1.1 + r * 1.85), mat('DoorPanelGold', 0xb8903a, 1, .3), dl, bev=.05)
         sphere(f'door_knob{s}', .12, (-s * 1.9, -.15, 3.6), GOLD(), dl, 12, 8)
-    dg = node('door_glow', rt, (0, -9.6, CZ0 + 3.9))
-    box('door_glow_s', (4.2, .02, 7.6), (0, 0, 0), WARM(), dg)
-    glow_on(dg, .3)
     for s in (-1, 1):
         for fl, (zc, h) in enumerate(((CZ0 + 3.3, 3.6), (CZ0 + 9.0, 3.2))):
             gl = arched_window(f'win_front{s}{fl}', rt, (s * 6, -9.5, zc), 2.0, h, '-y')
@@ -191,8 +406,8 @@ def grand_rotunda(rt):
     box('portico_ceiling', (19.0, 6.4, .2), (0, (PY0 + PY1) / 2, EZ - .1), mat('CofferCeiling', 0xe6dcc8, 0, .6), rt)
     # ---------------------------------------------------------------- drum, peristyle, dome, lantern
     DZ0 = CZ1 + 3.1
-    cyl('drum_base', 9.6, .8, (0, 0, DZ0), STONE(), rt, 96)
-    cyl('drum', 7.6, 5.6, (0, 0, DZ0 + .8), MARBLE(), rt, 96)
+    annulus('drum_base', rt, 7.0, 9.6, DZ0, DZ0 + .8, STONE())
+    annulus('drum', rt, 7.0, 7.6, DZ0 + .8, DZ0 + 6.4, MARBLE())
     for k in range(24):
         a = k * 2 * math.pi / 24 + math.pi / 24
         column(f'drum_col{k}', (math.cos(a) * 8.7, math.sin(a) * 8.7, DZ0 + .8), 4.6, .3, rt, 16)
@@ -209,11 +424,11 @@ def grand_rotunda(rt):
         a = k * 2 * math.pi / 64
         lathe(f'baluster{k}', [(.12, 0), (.07, .12), (.16, .45), (.08, .75), (.12, .85), (0, .85)], (math.cos(a) * 9.0, math.sin(a) * 9.0, RZ + 1.0), STONE(), rt, 8)
     cornice_ring('balustrade_rail', rt, 8.7, 9.25, RZ + 1.85, .25, MARBLE())
-    cyl('dome_attic', 7.6, 1.2, (0, 0, RZ + 1.0), STONE(), rt, 96)
+    annulus('dome_attic', rt, 7.0, 7.6, RZ + 1.0, RZ + 2.2, STONE())
     DB, DRr, DH = RZ + 2.2, 7.8, 8.6
     prof = [(DRr * math.cos(t), DB + DH * math.sin(t)) for t in [i / 24 * math.pi / 2 * .94 for i in range(25)]]
     top_r = prof[-1][0]; top_z = prof[-1][1]
-    lathe('dome', prof + [(0, top_z)], (0, 0, 0), DOME(), rt, 128, smooth=True, angle=60)
+    lathe('dome', prof + [(0, top_z)], (0, 0, 0), DOME(), rt, 128, smooth=True, angle=60, close_bot=False)
     for k in range(16):
         a = k * 2 * math.pi / 16
         pts = [((r + .12) * math.cos(a), (r + .12) * math.sin(a), z) for r, z in prof]
@@ -285,6 +500,7 @@ def grand_rotunda(rt):
             cyl(f'cypress_trunk{k}{s}', .2, .8, (0, 0, 0), mat('Bark', 0x4a3424, 0, .9), t, 8)
             lathe(f'cypress_crown{k}{s}', [(0, .6), (.9, 1.2), (1.15, h * .35), (.95, h * .7), (.45, h * .92), (0, h)], (0, 0, 0), cyp, t, 14, smooth=True)
             box(f'planter{k}{s}', (2.2, 2.2, .5), (0, 0, .25), STONE(), t, bev=.05)
+    interior(rt, CZ0, CZ1, DZ0, RZ, DB, DOORS)
     # ---------------------------------------------------------------- lighting clip
     D = 3.0
     for o, t0 in GLOWS:
