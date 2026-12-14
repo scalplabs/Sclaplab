@@ -23,7 +23,7 @@ GROUPS = [('a_study', 'Study / desk'), ('a_money', 'Money'), ('a_office', 'Offic
     ('a_cooking', 'Cooking action set'),
     ('a_weather', 'Weather & nature FX'),
     ('a_medical', 'Hospital & medical props'),
-    ('a_gadgets', 'Gadgets & tech action set'), ('a_playground', 'Playground & public spaces'), ('a_office2', 'Office action set'), ('a_home2', 'Home chores & daily routine'), ('a_hero_arch', 'Hero architecture'), ('a_museum', 'Museum / grand-interior props'), ('a_lm_lighthouse', 'Landmark: lighthouse'), ('a_lm_clocktower', 'Landmark: clock tower'), ('a_lm_cathedral', 'Landmark: cathedral')]
+    ('a_gadgets', 'Gadgets & tech action set'), ('a_playground', 'Playground & public spaces'), ('a_office2', 'Office action set'), ('a_home2', 'Home chores & daily routine'), ('a_hero_arch', 'Hero architecture'), ('a_museum', 'Museum / grand-interior props'), ('a_lm_lighthouse', 'Landmark: lighthouse'), ('a_lm_clocktower', 'Landmark: clock tower'), ('a_lm_cathedral', 'Landmark: cathedral'), ('a_lm_operahouse', 'Landmark: opera house')]
 SWAP = {'Screen', 'Chalkboard', 'Menu', 'NameTag', 'Signboard', 'Sign0', 'Sign1', 'Sign2', 'AdPanel', 'ScrollPage', 'Whiteboard', 'ProjScreen', 'PageL', 'PageR', 'LetterPaper', 'Wallpaper'}
 
 def glb_json(p):
