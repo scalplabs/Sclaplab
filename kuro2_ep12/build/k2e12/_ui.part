@@ -1,0 +1,71 @@
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+
+/* ---------- shared phone bits (generic, no platform logos) ---------- */
+function statusBar(g,w,dark,clock='11:48'){g.fillStyle=dark?'#fff':'#111';kfont(g,700,26);g.textAlign='left';g.textBaseline='middle';g.fillText(clock,48,40);
+  for(let i=0;i<4;i++)g.fillRect(w-150+i*9,46-6-i*4,6,6+i*4);g.strokeStyle=g.fillStyle;g.lineWidth=2;rr(g,w-96,30,46,22,6);g.stroke();g.fillRect(w-93,33,30,16);g.fillRect(w-48,37,4,8)}
+// face-ish profile photo
+function faceP(g,x,y,s,seed){const PAL=[['#e9c7a6','#3b2f2a','#7fa6c9'],['#f0d0b4','#1f1a17','#c98f7e'],['#d9b08c','#4a3426','#8fb59a'],['#f3d5bd','#2a2120','#c4b0e0'],['#e5bfa0','#5a4030','#f0c27a'],['#efcfb5','#171313','#9ab7d8']][seed%6];
+  g.save();g.beginPath();g.rect(x,y,s,s);g.clip();g.fillStyle=PAL[2];g.fillRect(x,y,s,s);
+  g.fillStyle=PAL[1];g.beginPath();g.ellipse(x+s*.5,y+s*.46,s*.27,s*.3,0,0,7);g.fill();
+  g.fillStyle=PAL[0];g.beginPath();g.ellipse(x+s*.5,y+s*.5,s*.21,s*.25,0,0,7);g.fill();
+  g.fillStyle=PAL[1];g.beginPath();g.ellipse(x+s*.5,y+s*.33,s*.23,s*.1,0,0,7);g.fill();
+  g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.ellipse(x+s*.5,y+s*1.02,s*.42,s*.3,0,0,7);g.fill();g.restore()}
+function squircle(g,x,y,s,seed){g.save();rr(g,x,y,s,s,s*.38);g.clip();faceP(g,x,y,s,seed);g.restore()}
+// the photographed acceptance letter
+function letterPhoto(g,x,y,w,h,conf=0){g.save();rr(g,x,y,w,h,0);g.clip();
+  const gr=g.createLinearGradient(x,y,x+w,y+h);gr.addColorStop(0,'#8a6248');gr.addColorStop(1,'#5b3e2c');g.fillStyle=gr;g.fillRect(x,y,w,h);
+  g.strokeStyle='rgba(0,0,0,.12)';g.lineWidth=2;for(let i=0;i<12;i++){g.beginPath();g.moveTo(x,y+i*h/12+Math.sin(i)*6);g.bezierCurveTo(x+w*.3,y+i*h/12+8,x+w*.6,y+i*h/12-6,x+w,y+i*h/12+4);g.stroke()}
+  g.fillStyle='rgba(240,240,236,.85)';g.beginPath();g.arc(x+w*.85,y+h*.2,w*.1,0,7);g.fill();g.fillStyle='#4a2a18';g.beginPath();g.arc(x+w*.85,y+h*.2,w*.075,0,7);g.fill();
+  g.translate(x+w*.46,y+h*.55);g.rotate(-.08);const pw=w*.62,ph=h*.8;g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=w*.05;g.shadowOffsetY=w*.015;g.fillStyle='#fbfaf6';g.fillRect(-pw/2,-ph/2,pw,ph);g.shadowColor='transparent';
+  g.fillStyle='#24345a';g.fillRect(-pw/2,-ph/2,pw,ph*.09);g.fillStyle='#222';g.textAlign='center';g.textBaseline='middle';
+  kfont(g,800,pw*.085);g.fillText('최종 합격 안내',0,-ph*.25);kfont(g,500,pw*.045);g.fillStyle='#555';g.fillText('2027년 상반기 신입 공개채용',0,-ph*.13);
+  g.fillStyle='#bbb';for(let i=0;i<5;i++)g.fillRect(-pw*.36,-ph*.02+i*ph*.075,pw*(i===4?.4:.72),ph*.022);
+  g.strokeStyle='#c0392b';g.lineWidth=pw*.018;g.beginPath();g.arc(pw*.27,ph*.33,pw*.09,0,7);g.stroke();g.fillStyle='#c0392b';kfont(g,800,pw*.05);g.fillText('합격',pw*.27,ph*.33);
+  g.setTransform(1,0,0,1,0,0);g.restore();
+  if(conf>0){const r=rnd0(4);g.save();rr(g,x,y,w,h,0);g.clip();for(let i=0;i<40;i++){g.fillStyle=['#ffd166','#ef476f','#06d6a0','#118ab2','#fff'][i%5];g.globalAlpha=.85*conf;g.save();g.translate(x+r()*w,y+r()*h);g.rotate(r()*6);g.fillRect(-w*.012,-w*.005,w*.024,w*.01);g.restore()}g.restore();g.globalAlpha=1}}
+
+/* ---------- chat app (generic messenger look) ---------- */
+const CH_BG='#abc1d1';
+const PEOPLE={엄마:1,아빠:2};
+function wrapTxt(g,txt,maxW){const out=[];let cur='';for(const ch of txt){if(g.measureText(cur+ch).width>maxW&&cur){out.push(cur);cur=ch}else cur+=ch}if(cur)out.push(cur);return out}
+function bubble(g,w,m,y,k){ // returns height used; draws bottom-aligned at y
+  const a=k??1;g.globalAlpha=a;kfont(g,500,27);const maxW=330;
+  if(m.date){g.fillStyle='rgba(0,0,0,.13)';kfont(g,500,20);const tw=g.measureText(m.date).width+40;rr(g,w/2-tw/2,y-44,tw,36,18);g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(m.date,w/2,y-26);g.globalAlpha=1;return 64}
+  let bw,bh,lines=[];if(m.img){bw=300;bh=300}else{lines=wrapTxt(g,m.txt,maxW);bw=Math.max(...lines.map(l=>g.measureText(l).width))+36;bh=lines.length*38+24}
+  const sc=.85+.15*pop(c01(a*1.4));g.save();
+  if(m.me){const x=w-22-bw;g.translate(x+bw,y);g.scale(sc,sc);g.translate(-(x+bw),-y);
+    if(m.img)letterPhoto(g,x,y-bh,bw,bh,1);else{g.fillStyle='#fee500';rr(g,x,y-bh,bw,bh,14);g.fill();g.beginPath();g.moveTo(x+bw-6,y-bh+8);g.lineTo(x+bw+9,y-bh+12);g.lineTo(x+bw-4,y-bh+24);g.fill();
+      g.fillStyle='#191919';g.textAlign='left';g.textBaseline='middle';kfont(g,500,27);lines.forEach((l,i)=>g.fillText(l,x+18,y-bh+31+i*38))}
+    g.textAlign='right';g.textBaseline='alphabetic';g.fillStyle='#4d5b66';kfont(g,400,17);g.fillText(m.time,x-8,y-2);if(m.unread){g.fillStyle='#d4a800';kfont(g,800,18);g.fillText(m.unread,x-8,y-24)}}
+  else{const x=104;const top=y-bh;g.translate(x,top);g.scale(sc,sc);g.translate(-x,-top);
+    if(m.head!==false){squircle(g,22,top-34,68,PEOPLE[m.who]);g.fillStyle='#3e4a54';kfont(g,500,21);g.textAlign='left';g.textBaseline='alphabetic';g.fillText(m.who,x,top-12)}
+    if(m.img)letterPhoto(g,x,top,bw,bh,m.conf??0);else{g.fillStyle='#fff';rr(g,x,top,bw,bh,14);g.fill();if(m.head!==false){g.beginPath();g.moveTo(x+6,top+8);g.lineTo(x-9,top+12);g.lineTo(x+4,top+24);g.fill()}
+      g.fillStyle='#191919';g.textAlign='left';g.textBaseline='middle';kfont(g,500,27);lines.forEach((l,i)=>g.fillText(l,x+18,top+31+i*38))}
+    g.textAlign='left';g.textBaseline='alphabetic';g.fillStyle='#4d5b66';kfont(g,400,17);g.fillText(m.time,x+bw+8,y-2);if(m.unread){g.fillStyle='#d4a800';kfont(g,800,18);g.fillText(m.unread,x+bw+8,y-24)}}
+  g.restore();g.globalAlpha=1;return bh+(m.me?16:(m.head!==false?50:12))}
+const KROWS=[['ㅂ','ㅈ','ㄷ','ㄱ','ㅅ','ㅛ','ㅕ','ㅑ','ㅐ','ㅔ'],['ㅁ','ㄴ','ㅇ','ㄹ','ㅎ','ㅗ','ㅓ','ㅏ','ㅣ'],['⇧','ㅋ','ㅌ','ㅊ','ㅍ','ㅠ','ㅜ','ㅡ','⌫']];
+function keyboard(g,w,h,y0,t,typing){g.fillStyle='#d2d5db';g.fillRect(0,y0,w,h-y0);const kw=(w-12)/10,kh=78;const hot=typing?Math.floor(t*9)%29:-1;let n=0;
+  KROWS.forEach((row,ri)=>{const off=ri===1?kw/2:ri===2?0:0;row.forEach((k,ci)=>{let x=6+off+ci*kw,ww=kw-8;if(ri===2&&(ci===0||ci===8)){ww=kw*1.0}if(ri===2&&ci>0&&ci<8)x+=kw*.5;
+      const on=n++===hot;g.fillStyle=(ri===2&&(ci===0||ci===8))?'#abb0ba':on?'#9aa0aa':'#fff';rr(g,x+4,y0+14+ri*(kh+16),ww,kh,9);g.fill();g.fillStyle='#111';g.textAlign='center';g.textBaseline='middle';
+      if(k==='⇧'){g.beginPath();const cx=x+4+ww/2,cy=y0+14+ri*(kh+16)+kh/2;g.moveTo(cx,cy-16);g.lineTo(cx+15,cy);g.lineTo(cx+7,cy);g.lineTo(cx+7,cy+14);g.lineTo(cx-7,cy+14);g.lineTo(cx-7,cy);g.lineTo(cx-15,cy);g.closePath();g.fill()}
+      else if(k==='⌫'){const cx=x+4+ww/2,cy=y0+14+ri*(kh+16)+kh/2;g.beginPath();g.moveTo(cx-20,cy);g.lineTo(cx-8,cy-13);g.lineTo(cx+18,cy-13);g.lineTo(cx+18,cy+13);g.lineTo(cx-8,cy+13);g.closePath();g.lineWidth=3;g.strokeStyle='#111';g.stroke()}
+      else{kfont(g,500,34);g.fillText(k,x+4+ww/2,y0+14+ri*(kh+16)+kh/2+2)}})});
+  const ry=y0+14+3*(kh+16);g.fillStyle='#abb0ba';rr(g,10,ry,kw*1.4,kh,9);g.fill();rr(g,w-10-kw*2,ry,kw*2,kh,9);g.fill();g.fillStyle='#fff';rr(g,20+kw*1.4,ry,w-40-kw*3.4,kh,9);g.fill();
+  g.fillStyle='#111';kfont(g,600,24);g.fillText('123',10+kw*.7,ry+kh/2);g.fillText('줄바꿈',w-10-kw,ry+kh/2);g.fillStyle='#888';g.fillText('스페이스',w/2-kw*.5+10,ry+kh/2)}
+function chatApp(g,w,h,msgs,typed,kb,t,title='동창 모임 4'){g.fillStyle=CH_BG;g.fillRect(0,0,w,h);
+  const kbH=kb?h*.37:0,inY=h-kbH-96;
+  // messages, bottom-up
+  let y=inY-18;for(let i=msgs.length-1;i>=0&&y>150;i--){const m=msgs[i];y-=bubble(g,w,m,y,m.k)}
+  // header
+  g.fillStyle=CH_BG;g.fillRect(0,0,w,150);statusBar(g,w,false);g.fillStyle='#111';kfont(g,400,46);g.textAlign='left';g.textBaseline='middle';g.fillText('‹',28,110);
+  kfont(g,700,30);g.fillText(title.replace(/ \d$/,''),76,110);const tw=g.measureText(title.replace(/ \d$/,'')).width;g.fillStyle='#5f6d78';kfont(g,500,26);g.fillText(title.slice(-1),86+tw,111);
+  g.strokeStyle='#111';g.lineWidth=3.5;g.beginPath();g.arc(w-108,106,13,0,7);g.stroke();g.beginPath();g.moveTo(w-98,116);g.lineTo(w-88,126);g.stroke();for(let i=0;i<3;i++){g.beginPath();g.moveTo(w-58,98+i*10);g.lineTo(w-28,98+i*10);g.stroke()}
+  // input bar
+  g.fillStyle='#fff';g.fillRect(0,inY,w,96);g.strokeStyle='#999';g.lineWidth=3;rr(g,18,inY+26,44,44,8);g.stroke();g.beginPath();g.moveTo(40,inY+36);g.lineTo(40,inY+60);g.moveTo(28,inY+48);g.lineTo(52,inY+48);g.stroke();
+  g.fillStyle='#f2f2f2';rr(g,76,inY+18,w-170,60,30);g.fill();g.textAlign='left';g.textBaseline='middle';kfont(g,500,26);
+  if(typed===' '){g.fillStyle='#111';if(Math.floor(t*2.2)%2)g.fillRect(98,inY+31,3,36)}
+  else if(typed){g.fillStyle='#111';let tx=typed;while(g.measureText(tx).width>w-210)tx=tx.slice(1);g.fillText(tx+(Math.floor(t*2.4)%2?'|':''),98,inY+49);g.fillStyle='#fee500';rr(g,w-80,inY+22,58,52,10);g.fill();
+    g.strokeStyle='#191919';g.lineWidth=3.5;g.beginPath();g.moveTo(w-51,inY+62);g.lineTo(w-51,inY+36);g.moveTo(w-61,inY+46);g.lineTo(w-51,inY+36);g.lineTo(w-41,inY+46);g.stroke()}
+  else{g.fillStyle='#aaa';g.fillText('메시지 입력',98,inY+49);g.fillStyle='#888';kfont(g,600,34);g.textAlign='center';g.fillText('#',w-50,inY+49)}
+  if(kb)keyboard(g,w,h,h-kbH,t,!!typed)}
+// conversation state at time t
