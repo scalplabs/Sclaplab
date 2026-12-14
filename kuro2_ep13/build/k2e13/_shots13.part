@@ -1,0 +1,146 @@
+/* ================= shots ================= */
+const ALL=[GB,GR,GH,GL,GD];
+const show=(...gs)=>ALL.forEach(g=>g.visible=gs.includes(g));
+const SH=[[0,'ST1'],[SG.p02-.1,'ST2'],[SG.p03-.1,'RM1'],[WT('p03','단톡방엔')-.15,'POV'],[SG.p04-.1,'HM'],[SG.p05-.1,'ST3'],[SG.p06-.1,'RL'],[SG.p07-.1,'DM1'],[SG.p08-.1,'DM2'],
+  [SG.p09-.1,'ST4'],[WT('p09','그때,')-.12,'WR'],[SG.p10-.1,'ST5'],[SG.p11-.1,'END']];
+const shotAt=t=>SH.filter(s=>s[0]<=t).pop();
+const _EM=[];S.traverse(o=>{if(o.isMesh||o.isPoints){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&'envMapIntensity' in m&&!_EM.includes(m))_EM.push(m)})}});
+const envX=(k,i,bg)=>{env(k,i,bg);for(const m of _EM)m.envMapIntensity=i};
+const T_STOP=WT('p09','끝난다는');
+
+/* ---------- group chat ---------- */
+Object.assign(PEOPLE,{지훈:3,수연:4,'과대 형':5,민지:0});
+function invCard(g,x,y,w,h,inv){g.save();rr(g,x,y,w,h,14);g.clip();g.fillStyle='#fbf7f0';g.fillRect(x,y,w,h);
+  g.fillStyle='#e9dccb';g.fillRect(x,y,w,h*.52);g.fillStyle='#d4bfa3';g.beginPath();g.ellipse(x+w*.5,y+h*.52,w*.34,h*.28,0,Math.PI,0);g.fill();
+  g.fillStyle='#fff';g.beginPath();g.arc(x+w*.42,y+h*.33,w*.1,0,7);g.arc(x+w*.6,y+h*.33,w*.1,0,7);g.fill();
+  g.fillStyle='#8a6a4a';kfont(g,500,18);g.textAlign='center';g.textBaseline='middle';g.fillText('WEDDING INVITATION',x+w/2,y+h*.62);
+  g.fillStyle='#2b2b2b';kfont(g,800,30);g.fillText(inv[0],x+w/2,y+h*.74);g.fillStyle='#6b6b6b';kfont(g,500,20);g.fillText(inv[1],x+w/2,y+h*.86);g.restore()}
+const _bub=bubble;
+const T_I1=WT('p03','단톡방엔')+.15,T_I2=WT('p03','청첩장이')+.05,T_I3=WT('p03','올라옵니다.')+.25;
+function chatState(t){const k=x=>c01((t-x)/.18);const M=[{date:'2026년 12월 14일 일요일'},
+  {who:'과대 형',txt:'다들 잘 지내냐 ㅋㅋ',time:'오후 8:02'},{who:'민지',txt:'연말 모임 언제 해?',time:'오후 8:10'}];
+  if(t>=T_I1-.5)M.push({who:'지훈',txt:'얘들아 나 장가간다 ㅎㅎ',time:'오후 9:30',k:k(T_I1-.5)});
+  if(t>=T_I1)M.push({who:'지훈',img:true,inv:['지훈 ♥ 서연','12월 27일 토요일 낮 12시 30분'],time:'오후 9:30',head:false,k:k(T_I1)});
+  if(t>=T_I2)M.push({who:'과대 형',txt:'헐 축하한다!!',time:'오후 9:31',k:k(T_I2)});
+  if(t>=T_I3)M.push({who:'수연',img:true,inv:['수연 ♥ 도현','1월 10일 토요일 오후 1시'],time:'오후 9:44',k:k(T_I3)});
+  return {M,typed:'',kb:false}}
+scrDraw=(g,w,h,t)=>{const st=chatState(t);chatApp(g,w,h,st.M,st.typed,st.kb,t,'대학 동기 32')};
+
+/* ---------- poses ---------- */
+const LS2=LS;
+function poseRoom(t,mode){P.reset(RMIN);P.POSES[mode==='phone'?'sitPhone':'sit'](RMIN);idle(RMIN,t,2,false);
+  if(mode==='write'){for(const [s,k] of [[1,'l'],[-1,'r']]){P.aim(RMIN,'upperarm_'+k,'lowerarm_'+k,LS(s,[.12,-1,.5]));P.aim(RMIN,'lowerarm_'+k,'hand_'+k,LS(s,[-.35,-.08,1]))}}
+  RMIN.updateMatrixWorld(true);P.seat(RMIN,SEAT);if(mode==='write')P.aim(RMIN,'neck','head',[0,1,.7]);RMIN.updateMatrixWorld(true)}
+function povAt(t){poseRoom(t,'phone');const hp=bonePos(RMIN,'head',GR);const E=new THREE.Vector3(hp.x,hp.y+.02,hp.z-.06);
+  const hx=hh(t,.9,.012),hy=hh(t+3,.7,.01);const C=new THREE.Vector3(E.x+.03+hx,E.y-.2+hy,E.z-.34);HAND.position.copy(C);HAND.lookAt(GR.position.x+E.x,E.y+.1,GR.position.z+E.z);HAND.rotateZ(-.06+hh(t,.5,.03));
+  handL.position.set(C.x,C.y+.05,C.z+.15);return {E,C}}
+function commutersAt(t){COMM.forEach((w,i)=>{P.reset(w);P.POSES.stand(w);const sp=1.15;let x=w.x0+w.dir*t*sp;x=((x+13.6)%13.4+13.4)%13.4-13.6;
+  w.position.set(x,0,w.lane);w.rotation.y=w.dir>0?Math.PI/2:-Math.PI/2;const b=walkP(w,t/1.05+w.ph);P.ground(w,0);w.position.y+=b*.3;w.updateMatrixWorld(true)})}
+function standFace(w,t,seed,head){P.reset(w);P.POSES.stand(w);idle(w,t,seed,false);if(head)P.aim(w,'neck','head',head);P.ground(w,0);w.updateMatrixWorld(true)}
+function holdSheet(w,t,seed){P.reset(w);P.POSES.stand(w);idle(w,t,seed,false);P.ground(w,0);w.updateMatrixWorld(true);
+  const ry=w.rotation.y,fw=new THREE.Vector3(Math.sin(ry),0,Math.cos(ry)),rt=new THREE.Vector3(Math.cos(ry),0,-Math.sin(ry));
+  const ch=w.B.spine_03.getWorldPosition(new THREE.Vector3());const C=ch.clone().add(fw.clone().multiplyScalar(.3));C.y-=.12;
+  w.sheet.position.copy(C).sub(GL.position);w.sheet.lookAt(C.clone().add(fw).add(new THREE.Vector3(0,.35,0)));
+  ik2(w,'l',C.clone().add(rt.clone().multiplyScalar(.1)).add(new THREE.Vector3(0,-.06,0)),new THREE.Vector3(0,-1,0).add(rt.clone().multiplyScalar(.6)));
+  ik2(w,'r',C.clone().add(rt.clone().multiplyScalar(-.1)).add(new THREE.Vector3(0,-.06,0)),new THREE.Vector3(0,-1,0).add(rt.clone().multiplyScalar(-.6)));
+  P.aim(w,'neck','head',[0,1,.35]);w.updateMatrixWorld(true)}
+function watchOn(w){w.updateMatrixWorld(true);const a=w.B.lowerarm_l.getWorldPosition(new THREE.Vector3()),b=w.B.hand_l.getWorldPosition(new THREE.Vector3());
+  const p=a.clone().lerp(b,.97);const ax=b.clone().sub(a).normalize();WATCH.position.copy(p).sub(GB.position);
+  const up=new THREE.Vector3(0,1,0);const side=new THREE.Vector3().crossVectors(ax,up).normalize();const nrm=new THREE.Vector3().crossVectors(side,ax).normalize();
+  const m=new THREE.Matrix4().makeBasis(side,nrm,ax);WATCH.quaternion.setFromRotationMatrix(m);WATCH.position.add(nrm.clone().multiplyScalar(.036));WATCH.band.position.y=-.034;WATCH.nrm=nrm}
+
+/* ---------- frame ---------- */
+window.renderAt=async t=>{
+  ov.clearRect(0,0,W,H);let html='';S.fog=null;camA.clearViewOffset();
+  const [s0,sh]=shotAt(t);const tN=t-s0;let f=3,ap=.0006,tr='crt';
+  HAND.visible=false;RMIN.visible=true;RPH.visible=sh==='RM1';PEN.visible=false;WATCH.visible=false;BRIT.visible=false;MINSU.visible=false;
+  if(sh.startsWith('ST')||sh==='WR'){show(GB);envX('studio',.45,0x08090b);sunAt(GB,[2,8,3],.25,0xeef4ff);
+    // board state
+    BS.settle=[.5,1.0,1.25,1.5];BS.hi=-1;BS.hiA=0;BS.foot='';
+    if(sh==='ST1'){BS.settle=[.45,WT('p01','마감입니다.')-.2,.9,1.15]}
+    if(t>SG.p02-.2&&t<SG.p03){const w3=[WT('p02','돈,'),WT('p02','결혼,'),WT('p02','아이.')];const i=w3.filter(x=>t>=x-.1).length-1;if(i>=0){BS.hi=i;BS.hiA=c01((t-w3[i]+.1)/.2)*(t<WT('p02','아무도')?1:1-c01((t-WT('p02','아무도'))/.3))}}
+    if(t>=WT('p05','정했어?')-.4){BS.foot='? ? ?';BS.footT=WT('p05','정했어?')-.1}
+    if(t>=SG.p09-.2)BS.foot='';
+    const tc=(sh==='ST4'||sh==='WR')?Math.min(t,T_STOP):t;
+    boardTex.draw(t);setClock(14+Math.floor(tc));commutersAt(tc);
+    if(sh==='ST1'){const u=ease(c01(tN/3));camRaw(camA,GB,lv([-3.3,2.2,4.4],[-3.5,2.25,4.8],u),lv([-6.6,2.45,8.1],[-6.7,2.42,8.1],u),40);f=4.4;ap=.0009;tr='none';
+      html+=lab2(380,200,'서른','= 마감',c01((t-WT('p01','마감입니다.'))/.3))}
+    else if(sh==='ST2'){const u=ease(c01(tN/5));f=camSet(camA,GB,lv([-6.4,1.75,3.6],[-6.6,1.65,2.6],u),[-6.7,2.15,8],40);ap=.0005;tr='whip';
+      if(t>WT('p02','아무도')-.1)html+=lab2(675,150,'아무도 안 적었는데','다들 외우는 표',c01((t-WT('p02','아무도'))/.3))}
+    else if(sh==='ST3'){BRIT.visible=MINSU.visible=true;const tilt=c01((t-WT('p05','이렇게'))/.5);
+      standFace(BRIT,t,3,[.25*tilt+hh(t,.6,.03),1,-.12]);standFace(MINSU,t,6,[-.1,1,-.05]);
+      const u=ease(c01(tN/4.3));f=camSet(camA,GB,lv([-7.9,1.7,2.4],[-7.6,1.75,3.0],u),[-6.4,1.95,8],38);ap=.0007;tr='whip';
+      if(t>WT('p05','영국')-.1)html+=lab2(300,190,'바깥 사람의 눈','',c01((t-WT('p05','영국'))/.3));
+      if(t>WT('p05','정했어?')-.1){const [x,y]=proj(camA,GB,[BX+1.6,BY-.95,BZ-.1]);html+=lab2(x,y-10,'작성자: ?','',c01((t-WT('p05','정했어?'))/.3))}}
+    else if(sh==='ST4'){const u=ease(c01(tN/4.5));f=camSet(camA,GB,lv([-3.1,2.7,6.3],[-3.25,2.85,6.9],u),[-3.65,2.95,8],34);ap=.0012;tr='whip';
+      html+=lab2(380,190,'하이데거의 출구','',c01((t-WT('p09','출구는'))/.3)*(1-c01((t-WT('p09','끝난다는')+.2)/.25)));
+      if(t>WT('p09','끝난다는')-.1)html+=lab2(380,190,'언젠가 끝난다','죽음을 향한 존재',c01((t-WT('p09','끝난다는'))/.3));
+      if(t>T_STOP+.1){const [x,y]=proj(camA,GB,[CLX,CLY+.5,BZ-.1]);html+=lab2(x,y,'남의 시계 정지','',c01((t-T_STOP-.1)/.3))}}
+    else if(sh==='WR'){MINSU.visible=true;WATCH.visible=true;standFace(MINSU,t,6,null);const k=ease(c01(tN/.6));
+      const ry=0,fw=new THREE.Vector3(0,0,1);const ch=MINSU.B.spine_03.getWorldPosition(new THREE.Vector3());
+      ik2(MINSU,'l',ch.clone().add(new THREE.Vector3(.02+.1*k,-.28+.16*k,.2+.18*k)),new THREE.Vector3(1,-.6,-.3));P.aim(MINSU,'neck','head',[0,1,.5]);MINSU.updateMatrixWorld(true);watchOn(MINSU);
+      watchTex.draw(t-T_STOP);const wp=WATCH.position.clone();const n=WATCH.nrm;
+      const camP=wp.clone().add(n.clone().multiplyScalar(.26)).add(new THREE.Vector3(-.06,.0,-.1));
+      camRaw(camA,GB,[camP.x,camP.y,camP.z],[wp.x,wp.y,wp.z],32);f=camP.distanceTo(wp);ap=.003;tr='whip';
+      html+=lab2(1010,210,'내 시계','째깍',c01((t-WT('p09','내'))/.3))}
+    else if(sh==='ST5'){MINSU.visible=true;standFace(MINSU,t,6,[0,1,-.12]);const u=ease(c01(tN/3.4));
+      const hp=bonePos(MINSU,'head',GB);camRaw(camA,GB,lv([hp.x+.5,hp.y+.1,hp.z-.95],[hp.x+.38,hp.y+.06,hp.z-.7],u),[BX+.3,BY-.15,BZ],40);f=4;ap=.0012;tr='whip';
+      html+=lab2(380,190,'표: 그대로','',c01((t-WT('p10','그대로'))/.3));
+      if(t>WT('p10','누구')-.1)html+=lab2(380,320,'눈: 누구의 것?','',c01((t-WT('p10','누구'))/.3))}}
+  else if(sh==='RM1'||sh==='POV'||sh==='END'){show(GR);envX('studio',.14,0x05060a);sunAt(GR,[1,5,6],.15,0x7f9cff);scrTex.draw(t);
+    if(sh==='RM1'){poseRoom(t,'phone');const hw=RMIN.B.hand_r.getWorldPosition(new THREE.Vector3()).sub(GR.position);const hp=bonePos(RMIN,'head',GR);
+      RPH.position.set(hw.x+.03,hw.y+.06,hw.z-.08);RPH.lookAt(GR.position.x+hp.x,hp.y,GR.position.z+hp.z);RPH.rotateX(-Math.PI/2+.3);
+      const u=ease(c01(tN/3));f=camSet(camA,GR,lv([2.4,2.3,1.9],[2.0,2.0,1.5],u),[.1,.95,-.9],36);ap=.0007;tr='whip';
+      const [x,y]=proj(camA,GR,[hp.x,hp.y+.38,hp.z]);html+=lab2(x,y,'민수, 29세','',c01((t-WT('p03','스물아홉'))/.3));
+      html+=lab2(300,330,'통장 2,000만','',c01((t-WT('p03','통장엔'))/.3));html+=lab2(300,470,'애인 0','',c01((t-WT('p03','애인은'))/.3))}
+    else if(sh==='POV'){RMIN.visible=false;HAND.visible=true;const {E,C}=povAt(t);camRaw(camA,GR,[E.x,E.y,E.z],[C.x-.004,C.y+.012,C.z],26);f=C.distanceTo(E);ap=.0012;tr='whip';
+      html+=lab2(1100,300,'청첩장','',c01((t-T_I1-.1)/.3));if(t>T_I3)html+=lab2(1100,430,'또','',c01((t-T_I3-.1)/.3))}
+    else{poseRoom(t,'write');const t0=WT('p11','숨')-.1;inkCirc=ease(c01((t-t0)/1.1));inkTex.draw(0);PEN.visible=true;
+      const a=-1.2+inkCirc*Math.PI*2.15;const tip=inkCirc>0?inkXY(330+235*Math.cos(a),318+78*Math.sin(a)):inkXY(110,250);
+      const lift=t<t0?.03*(1-ease(c01((t-SG.p11+.1)/.6))):inkCirc>=1?ease(c01((t-t0-1.1)/.5))*.05:0;
+      PEN.position.set(tip.x,tip.y+lift,tip.z);const TW=GR.localToWorld(new THREE.Vector3(tip.x+.022,tip.y+lift+.05,tip.z+.04));{const LT=GR.localToWorld(new THREE.Vector3(.3,DESKY+.035,-1.3));ik2(RMIN,'l',LT,new THREE.Vector3(-.8,-.6,.3));if(RMIN.B.middle_01_l){const h0=RMIN.B.hand_l.getWorldPosition(new THREE.Vector3());aimW(RMIN,'hand_l','middle_01_l',new THREE.Vector3(.25,-.35,-1).normalize());RMIN.updateMatrixWorld(true)}}ik2(RMIN,'r',TW,new THREE.Vector3(.8,-.6,.4));if(RMIN.B.middle_01_r){const hw0=RMIN.B.hand_r.getWorldPosition(new THREE.Vector3());const tw=GR.localToWorld(tip.clone());aimW(RMIN,'hand_r','middle_01_r',tw.sub(hw0).normalize());RMIN.updateMatrixWorld(true)}
+      const hw=RMIN.B.hand_r.getWorldPosition(new THREE.Vector3());PEN.lookAt(hw.x-.01,hw.y+.03,hw.z);PEN.updateMatrixWorld(true);
+      const u=ease(c01(tN/3.5));camRaw(camA,GR,lv([.6,1.5,-1.2],[.59,1.36,-1.24],u),[.56,DESKY,-1.45],40);f=camA.position.distanceTo(GR.localToWorld(PADC.clone()));ap=.0012;tr='whip';
+      if(t>t0+1.2)html+=lab2(675,170,'당신은 몇 살?','',c01((t-t0-1.2)/.3))}}
+  else if(sh==='HM'){show(GH);envX('studio',.7,0x0b0907);sunAt(GH,[3,6,5],1.4,0xfff0dc);
+    RELS.forEach((w,i)=>{P.reset(w);P.POSES.sit(w);idle(w,t,i,false);for(const [s,k] of [[1,'l'],[-1,'r']]){P.aim(w,'upperarm_'+k,'lowerarm_'+k,LS(s,[.12,-1,.2]));P.aim(w,'lowerarm_'+k,'hand_'+k,LS(s,[-.4,-.3,1]))}
+      w.updateMatrixWorld(true);P.seat(w,w.sy);w.updateMatrixWorld(true);const hp=w.B.head.getWorldPosition(new THREE.Vector3());const tg=HMIN.B.head.getWorldPosition(new THREE.Vector3());const gz=tg.sub(hp).normalize();aimW(w,'neck','head',new THREE.Vector3(gz.x*.7,1+gz.y*.4,gz.z*.7))});
+    P.reset(HMIN);P.POSES.stand(HMIN);idle(HMIN,t,7,false);P.ground(HMIN,0);const dn=c01((t-WT('p04','몇인데.'))/.4);P.aim(HMIN,'neck','head',[0,1,.15+.45*dn]);HMIN.updateMatrixWorld(true);
+    P.reset(AUNT);P.POSES.stand(AUNT);idle(AUNT,t,5,false);P.ground(AUNT,0);AUNT.updateMatrixWorld(true);
+    P.aim(AUNT,'neck','head',[0,1,.12+.06*Math.sin(t*2)]);AUNT.updateMatrixWorld(true)
+    const u=ease(c01(tN/4.6));f=camSet(camA,GH,lv([1.4,1.6,-.6],[1.05,1.5,-.3],u),[-1.15,1.3,.6],40);ap=.0007;tr='whip';
+    {const hp=bonePos(HMIN,'head',GH);const k=c01((t-WT('p04','몇인데.'))/.35);AGE.visible=k>0;AGE.position.set(hp.x,hp.y+.34+.03*Math.sin(t*3),hp.z);AGE.scale.setScalar(Math.max(.001,pop(k)));AGE.lookAt(camA.position)}
+    {const hp=bonePos(AUNT,'head',GH);const [x,y]=proj(camA,GH,[hp.x,hp.y+.3,hp.z]);html+=lab2(x,y,'큰이모','',c01((t-WT('p04','큰이모가'))/.3)*(1-c01((t-WT('p04','만나는'))/.3)))
+      if(t>WT('p04','만나는')-.1)html+=lab2(x,y,'만나는 사람은?','',c01((t-WT('p04','만나는'))/.3)*(1-c01((t-WT('p04','지금'))/.25)))}
+    }
+  else if(sh==='RL'){show(GL);envX('studio',.18,0x050506);sunAt(GL,[2,6,5],.12);S.fog=new THREE.Fog(0x050506,6,14);
+    const on=[SG.p06-.05,WT('p06','할머니한테서,'),WT('p06','옆집한테서,')];RELAY.forEach((w,i)=>{holdSheet(w,t,i+2);w.spot.intensity=22*ease(c01((t-on[i])/.3))});
+    tvSpot.intensity=22*ease(c01((t-WT('p06','뉴스에서.'))/.3));tvGlow.intensity=1.5*ease(c01((t-WT('p06','뉴스에서.'))/.3));newsTex.draw(t);
+    NEWS.position.set(0,.62+.23,.24);NEWS.visible=t>WT('p06','뉴스에서.')-.05;
+    const u=ease(c01(tN/3.9));f=camSet(camA,GL,lv([2.2,1.55,1.3],[3.6,2.0,1.6],u),lv([-.6,1.2,-.6],[-1.6,1.05,-2.2],u),36);ap=.0006;tr='whip';
+    {const hp=bonePos(RELAY[0],'head',GL);const [x,y]=proj(camA,GL,[hp.x,hp.y+.3,hp.z]);html+=lab2(x,y,'엄마','받은 표',c01((t-WT('p06','받았거든요.'))/.3))}
+    if(t>on[1]){const hp=bonePos(RELAY[1],'head',GL);const [x,y]=proj(camA,GL,[hp.x,hp.y+.3,hp.z]);html+=lab2(x,y,'할머니','',c01((t-on[1])/.3))}
+    if(t>on[2]){const hp=bonePos(RELAY[2],'head',GL);const [x,y]=proj(camA,GL,[hp.x,hp.y+.3,hp.z]);html+=lab2(x,y,'옆집','',c01((t-on[2])/.3))}
+    if(t>WT('p06','뉴스에서.')){const [x,y]=proj(camA,GL,[TVG.position.x,1.35,TVG.position.z]);html+=lab2(x,y,'뉴스','',c01((t-WT('p06','뉴스에서.'))/.3))}}
+  else{show(GD);envX('studio',.75,0xcfccc4);sunAt(GD,[-4,9,6],1.6,0xfff6ea);S.fog=new THREE.Fog(0xcfccc4,9,30);S.background=new THREE.Color(0xcfccc4);
+    const tw=t-SG.p07+1;crowdAt(tw);const tStop=SG.p08+.2;const walking=t<tStop;const xm=-(Math.min(t,tStop)-SG.p07+1)*1.3;
+    P.reset(DMIN);P.POSES.stand(DMIN);const amp=walking?1:Math.max(0,1-(t-tStop)/.35);const b=walkP(DMIN,tw/1.05,amp);idle(DMIN,t,4,false);P.ground(DMIN,0);DMIN.position.x=xm;DMIN.position.y+=b*.3;DMIN.updateMatrixWorld(true);
+    if(sh==='DM1'){const u=ease(c01(tN/6.2));f=camSet(camA,GD,lv([xm+5,9,9],[xm+3,6.5,7],u),[xm,0.6,0],38);ap=.0003;tr='crt';
+      html+=lab2(330,190,'마르틴 하이데거','『존재와 시간』(1927)',c01((t-WT('p07','하이데거는'))/.3)*(1-c01((t-WT('p07','다들')+.2)/.25)));
+      if(t>WT('p07','세상')-.1)html+=lab2(1020,190,'세상 사람','das Man',c01((t-WT('p07','세상'))/.3));
+      if(t>WT('p07','누군지는')-.1)html+=lab2(1020,330,'= 아무도 아닌 사람','',c01((t-WT('p07','누군지는'))/.3))}
+    else{const u=ease(c01(tN/4.2));f=camSet(camA,GD,lv([xm-1.6,1.25,3.2],[xm-1.2,1.35,2.4],u),[xm,1.2,0],36);ap=.0012;tr='whip';
+      html+=lab2(330,190,'편하다','고를 필요 없음',c01((t-WT('p08','편합니다.'))/.3));
+      if(t>WT('p08','대신,')-.1)html+=lab2(330,330,'대신','내 인생도 아님',c01((t-WT('p08','대신,'))/.3))}}
+  if(tr!=='none')flash(t,s0,tr);shoot(camA,f,ap);applyTR();
+  labs.innerHTML=html;
+  const ph=PH.filter(p=>p[0].s-.05<=t).pop();const lineEnd=ph?ph[ph.length-1].e:0;const nextStart=(PH[PH.indexOf(ph)+1]||[{s:99}])[0].s;
+  if(ph&&t<Math.min(nextStart,lineEnd+1.0)){const a=c01((t-ph[0].s+.05)/.08);
+    sub.innerHTML=`<span style="opacity:${a};transform:translateY(${((1-a)*10).toFixed(1)}px);color:#fff;-webkit-text-stroke:7px rgba(0,0,0,.72);text-shadow:0 3px 12px rgba(0,0,0,.7)">${ph.map(w=>w.w).join(' ')}</span>`}else sub.innerHTML='';
+  logo.style.filter='none';
+  const e=c01((t-VEND-.3)/.3);endc.style.opacity=e;endc.style.background=`rgba(0,0,0,${.55*e})`;
+};
+const PH=[];for(const l of TL.segments){let cur=[],n=0;l.words.forEach((w,i)=>{cur.push(w);n+=w.w.length;const last=i===l.words.length-1;
+  if(last||(/[,.?]$/.test(w.w)&&n>=6&&l.words.slice(i+1).reduce((a,x)=>a+x.w.length,0)>=5)||n>=17){PH.push(cur);cur=[];n=0}})}
+await new Promise(r=>{const chk=()=>{let pend=0;S.traverse(o=>{if(o.isMesh){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{["map","normalMap","roughnessMap"].forEach(k=>{if(m[k]&&m[k].isTexture&&!m[k].image)pend++})})}});if(pend===0)r();else setTimeout(chk,100)};chk()});await new Promise(r=>setTimeout(r,500));window.ready=true;
+</script></body></html>
