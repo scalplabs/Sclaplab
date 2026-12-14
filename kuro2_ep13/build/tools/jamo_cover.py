@@ -75,10 +75,11 @@ def v_e(x, y, w, h):                                                            
 def v_ae(x, y, w, h):                                                                # ㅐ = | + stub + gap + |
     g2 = int(G * .8); R(x, y, T, h); R(x + T, y + h * .42, w - 3 * T - g2 + T, T); R(x + w - T, y, T, h)
 def v_yeo(x, y, w, h): R(x, y + h * .26, w - T, T); R(x, y + h * .6, w - T, T); R(x + w - T, y, T, h)   # ㅕ
+def v_ya(x, y, w, h): R(x, y, T, h); R(x + T, y + h * .26, w - T, T); R(x + T, y + h * .6, w - T, T)     # ㅑ
 def v_eu(x, y, w, h): R(x, y + h - T, w, T)                                         # ㅡ
 def v_u(x, y, w, h): R(x, y, w, T); R(x + (w - T) / 2, y, T, h)                     # ㅜ
 def v_o(x, y, w, h): R(x + (w - T) / 2, y, T, h - T); R(x, y + h - T, w, T)          # ㅗ
-V = {'ㅣ': (v_i, 'V', 1), 'ㅏ': (v_a, 'V', 2.0), 'ㅓ': (v_eo, 'V', 2.0), 'ㅔ': (v_e, 'V', 2.55), 'ㅡ': (v_eu, 'H', 1), 'ㅗ': (v_o, 'H', 2.2), 'ㅐ': (v_ae, 'V', 2.55), 'ㅕ': (v_yeo, 'V', 2.0), 'ㅜ': (v_u, 'H', 2.7)}
+V = {'ㅣ': (v_i, 'V', 1), 'ㅏ': (v_a, 'V', 2.0), 'ㅓ': (v_eo, 'V', 2.0), 'ㅔ': (v_e, 'V', 2.55), 'ㅡ': (v_eu, 'H', 1), 'ㅗ': (v_o, 'H', 2.2), 'ㅐ': (v_ae, 'V', 2.55), 'ㅕ': (v_yeo, 'V', 2.0), 'ㅑ': (v_ya, 'V', 2.0), 'ㅜ': (v_u, 'H', 2.7)}
 CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'; JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'; JONG = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'
 def syl(ch, x, y, w, h):
     if ch == '?':
