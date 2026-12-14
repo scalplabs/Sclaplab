@@ -31,7 +31,7 @@ cover)  cd "$P" && mkdir -p k2e12/cv
         # background: subtitle-free frame (see COVER_T)
         SCENE=k2e12/scene_nosub.html VW=1350 VH=1080 TIMES=${COVER_T:-16.3} node render5.js test k2e12/cvr >/dev/null 2>&1
         cp k2e12/cvr/f_00000.jpg k2e12/cv/bg.jpg
-        BY=240 BH=1440 MX=30 MY=40 SQ=1 python3 -I "$B/tools/jamo_cover.py" "$O/_mask.png" "부모님|기대대로|사는 중?" 1080 1920 '#000000' '#ffffff' '#ff0000' 2
+        BY=240 BH=1440 MX=30 MY=40 SQ=1 python3 -I "$B/tools/jamo_cover.py" "$O/_mask.png" "부모가|만드는|니인생" 1080 1920 '#000000' '#ffffff' '#ff0000' 2
         python3 -I "$B/tools/photo_jamo.py" k2e12/cv/bg.jpg "$O/_mask.png" "$O/KURO2_ep12_cover_jamo_feed_A.png" '#ffffff' '#ff3b30' '#000000' .5 3 .3
         python3 -I "$B/tools/photo_jamo.py" k2e12/cv/bg.jpg "$O/_mask.png" "$O/KURO2_ep12_cover_jamo_feed_B.png" '#0a0a0a' '#c8140c' '#ffffff' .4 3 .3
         rm -f "$O/_mask.png" ;;
