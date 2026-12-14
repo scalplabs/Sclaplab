@@ -4,7 +4,8 @@
 import sys
 from PIL import Image, ImageDraw, ImageFont
 W,H=1080,1920
-VY=int(sys.argv[3]) if len(sys.argv)>3 else 600          # top of the 1080x864 video
+VY=int(sys.argv[3]) if len(sys.argv)>3 else 600          # top of the video
+SM=int(sys.argv[4]) if len(sys.argv)>4 else 35           # side margin: Instagram's full-screen player crops ~40-60px each side
 FONT='/tmp/claude-0/-home-user/7c5aa7b2-f42c-5f17-afca-0327ff231b30/scratchpad/t10/kuro_video/pipeline/px/Pretendard-Bold.otf'
 G={'P':["1111.","1...1","1...1","1111.","1....","1....","1...."],
    'O':[".111.","1...1","1...1","1...1","1...1","1...1",".111."],
@@ -27,7 +28,7 @@ for size in range(84,40,-1):                              # biggest size that fi
     sp=size*.42                                           # wide word spacing like the reference
     tw=sum(d.textlength(w,font=f) for w in words)+sp*(len(words)-1)
     pw=pixw('POV',cell)+cell*3.2+pixw(':',cell)+cell*3.4
-    if pw+tw<=W-70:break
+    if pw+tw<=W-2*SM:break
 x=(W-(pw+tw))/2;cy=VY-34-size*.55                         # line centre: ~34px gap above the video
 x=pix(d,x,cy-cap/2,'POV',cell,(255,255,255,255))-cell+cell*3.2
 x=pix(d,x,cy-cap/2,':',cell,(255,255,255,255))-cell+cell*3.4
