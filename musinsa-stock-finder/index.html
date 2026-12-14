@@ -101,6 +101,7 @@
       <button class="btn out grow" id="copyBtn" type="button">URL 복사</button>
       <a class="btn pri grow" id="openBtn" href="#" target="_blank" rel="noopener" style="width:auto">바로가기 ↗</a>
     </div>
+    <button class="btn ghost sm hidden" id="webBtn" type="button" style="width:100%;margin-top:8px">웹(Chrome)으로 열기</button>
   </section>
 
   <!-- 5. 다른 매장 -->
@@ -191,6 +192,7 @@
     $('rStore').textContent = (s ? s.name : '') + ' (shopNo ' + state.shopNo + ')';
     $('rUrl').textContent = url;
     $('openBtn').href = url;
+    $('webBtn').onclick = function () { Android.openStock(url, false); };
     $('copyBtn').onclick = function () { copy(url); };
     $('result').classList.remove('hidden');
 
@@ -319,6 +321,18 @@
   var last = load(LS_LAST, null);
   state.shopNo = last && storeBy(last) ? last : null;
   renderStores();
+
+  // 안드로이드 앱: 재고조회 링크는 무신사 앱 안에서 열기 (없으면 웹으로)
+  if (window.Android && Android.openStock) {
+    $('openBtn').textContent = '무신사 앱에서 열기 ↗';
+    $('webBtn').classList.remove('hidden');
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="https://pdp-web.musinsa.com/"]');
+      if (!a) return;
+      e.preventDefault();
+      Android.openStock(a.href, true);
+    });
+  }
 
   // 안드로이드 앱이 공유받은 텍스트를 넘겨줄 때 호출
   window.__receiveShare = function (text) {

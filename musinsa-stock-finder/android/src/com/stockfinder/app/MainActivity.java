@@ -96,8 +96,34 @@ public class MainActivity extends Activity {
         }
     }
 
+    /**
+     * 재고조회 페이지 열기.
+     * preferApp=true: 무신사 앱 딥링크(musinsaad://web?link=...)로 무신사 앱 안에서 열기.
+     *   이 형식은 무신사 공유 단축 링크가 앱을 열 때 쓰는 것과 같은 형식입니다.
+     *   무신사 앱이 없거나 열 수 없으면 웹 브라우저로 엽니다.
+     */
+    private void openStock(String url, boolean preferApp) {
+        if (preferApp) {
+            try {
+                Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("musinsaad://web?link=" + Uri.encode(url)));
+                i.addCategory(Intent.CATEGORY_BROWSABLE);
+                startActivity(i);
+                return;
+            } catch (Exception e) {
+                // 무신사 앱 없음 → 웹으로
+            }
+        }
+        openExternal(url);
+    }
+
     /** 웹 화면(index.html)에서 window.Android 로 호출하는 기능 */
     class Bridge {
+        @JavascriptInterface
+        public void openStock(final String url, final boolean preferApp) {
+            if (url == null || !url.startsWith("https://pdp-web.musinsa.com/")) return;
+            runOnUiThread(new Runnable() { public void run() { MainActivity.this.openStock(url, preferApp); } });
+        }
+
         @JavascriptInterface
         public void copy(String text) {
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
