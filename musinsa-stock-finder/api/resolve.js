@@ -23,11 +23,16 @@ async function resolve(shortUrl) {
     redirect: 'manual',
     headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36' },
   });
-  const loc = r.headers.get('location') || '';
-  let m = loc.match(PRODUCT_RE);
-  if (!m && r.status === 200) m = (await r.text()).replace(/\\u003D/gi, '=').match(PRODUCT_RE);
+  let url = r.headers.get('location') || '';
+  if (!PRODUCT_RE.test(url) && r.status === 200) {
+    const body = (await r.text()).replace(/\\u003D/gi, '=').replace(/\\u0026/gi, '&').replace(/\\\//g, '/');
+    const m = body.match(/https:\/\/(?:www\.)?musinsa\.com\/(?:products|app\/goods|goods)\/\d+[^"'\s<>]*/i);
+    url = m ? m[0] : '';
+  }
+  const m = url.match(PRODUCT_RE);
   if (!m) return { status: 404, body: { ok: false, error: '링크에서 상품번호를 찾지 못했습니다', upstreamStatus: r.status } };
-  return { status: 200, body: { ok: true, goodsNo: m[1] } };
+  // url: Chrome 에서 단축 링크를 열었을 때 이동하는 실제 상품 주소
+  return { status: 200, body: { ok: true, goodsNo: m[1], url } };
 }
 
 module.exports = async function handler(req, res) {

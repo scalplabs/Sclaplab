@@ -173,7 +173,7 @@
     var s = $('status');
     if (!r) { s.className = 'status'; s.textContent = ''; return; }
     if (r.pending) { s.className = 'status'; s.textContent = '⏳ ' + r.error; return; }
-    if (r.ok) { s.className = 'status ok'; s.textContent = '✓ 상품번호 ' + r.goodsNo + (r.source === 'url' ? ' (URL에서 추출)' : r.source === 'short' ? ' (공유 링크에서 확인)' : ''); }
+    if (r.ok) { s.className = 'status ok'; s.textContent = '✓ 상품번호 ' + r.goodsNo + (r.source === 'url' ? ' (URL에서 추출)' : r.source === 'short' ? ' (공유 링크 → 상품 주소로 변환)' : ''); }
     else { s.className = 'status err'; s.textContent = '⚠ ' + r.error; }
   }
 
@@ -231,6 +231,15 @@
   }
 
   // 무신사 앱 공유 단축 링크 → /api/resolve 로 상품번호 확인
+  // 단축 링크 → 실제 상품 주소(Chrome 에서 열리는 주소)를 입력창에 붙여넣기
+  function applyResolved(url, goodsNo, autoShow) {
+    if (url) $('input').value = url;
+    state.goodsNo = goodsNo;
+    renderStatus({ ok: true, goodsNo: goodsNo, source: 'short' });
+    updateGenBtn();
+    if (autoShow && state.shopNo) renderResult();
+  }
+
   var pendingNative = {};
   window.__resolved = function (seq, goodsNo) {
     var cb = pendingNative[seq]; delete pendingNative[seq];
@@ -239,16 +248,14 @@
   function resolveShort(link, autoShow) {
     var seq = resolveSeq;
     if (window.Android && Android.resolve) {
-      pendingNative[seq] = function (goodsNo) {
+      pendingNative[seq] = function (url) {
         if (seq !== resolveSeq) return;
-        if (!goodsNo) {
+        var r = url ? MSF.extractGoodsNo(url) : { ok: false };
+        if (!r.ok) {
           renderStatus({ ok: false, error: '공유 링크를 풀지 못했습니다. 인터넷 연결을 확인하거나, 링크를 브라우저에서 연 뒤 주소창의 전체 URL(…/products/숫자)을 붙여넣어 주세요.' });
           return;
         }
-        state.goodsNo = goodsNo;
-        renderStatus({ ok: true, goodsNo: goodsNo, source: 'short' });
-        updateGenBtn();
-        if (autoShow && state.shopNo) renderResult();
+        applyResolved(url, r.goodsNo, autoShow);
       };
       Android.resolve(link, seq);
       return;
@@ -258,10 +265,7 @@
       .then(function (j) {
         if (seq !== resolveSeq) return;
         if (!j.ok) throw new Error(j.error);
-        state.goodsNo = j.goodsNo;
-        renderStatus({ ok: true, goodsNo: j.goodsNo, source: 'short' });
-        updateGenBtn();
-        if (autoShow && state.shopNo) renderResult();
+        applyResolved(j.url || '', j.goodsNo, autoShow);
       })
       .catch(function () {
         if (seq !== resolveSeq) return;

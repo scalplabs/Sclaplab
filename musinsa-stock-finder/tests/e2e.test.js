@@ -89,7 +89,7 @@ srv.listen(0, async () => {
   await p.goto(base + '?text=' + encodeURIComponent('https://musinsa.onelink.me/PvkC/a4yrcu1p'));
   await p.waitForFunction(() => document.getElementById('rUrl').textContent.includes('goodsNo='), null, { timeout: 15000 });
   assert.strictEqual(await p.textContent('#rUrl'), 'https://pdp-web.musinsa.com/pdp/goods?goodsNo=5316786&shopNo=99');
-  assert.match(await p.textContent('#status'), /공유 링크에서 확인/); ok('공유 단축 링크 musinsa.onelink.me/PvkC/a4yrcu1p → 5316786 자동 생성');
+  assert.match(await p.textContent('#status'), /공유 링크 → 상품 주소로 변환/); ok('공유 단축 링크 musinsa.onelink.me/PvkC/a4yrcu1p → 5316786 자동 생성');
   if (SHOT) await p.screenshot({ path: `${SHOT}/app-share.png` });
   const bad = await (await p.request.get(base + 'api/resolve?url=' + encodeURIComponent('https://example.com/'))).json();
   assert.strictEqual(bad.ok, false); ok('서버 함수: 무신사 단축 링크 외 주소 거부');

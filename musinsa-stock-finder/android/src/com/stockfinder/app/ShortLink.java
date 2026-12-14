@@ -10,7 +10,10 @@ import java.util.regex.Pattern;
 /** 무신사 공유 단축 링크(https://musinsa.onelink.me/...) → 상품번호 */
 public final class ShortLink {
     private static final Pattern PRODUCT = Pattern.compile("musinsa\\.com/(?:products|app/goods|goods)/(\\d+)", Pattern.CASE_INSENSITIVE);
+    // 본문 안의 실제 상품 주소 (https://www.musinsa.com/products/숫자?...)
+    private static final Pattern PRODUCT_URL = Pattern.compile("https://(?:www\\.)?musinsa\\.com/(?:products|app/goods|goods)/\\d+[^\"'\\s<>]*", Pattern.CASE_INSENSITIVE);
 
+    /** 단축 링크가 연결되는 실제 상품 주소 (Chrome 에서 열었을 때의 주소). 실패 시 null */
     public static String resolve(String shortUrl) {
         HttpURLConnection c = null;
         try {
@@ -24,18 +27,16 @@ public final class ShortLink {
             c.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36");
             int code = c.getResponseCode();
             String loc = c.getHeaderField("Location");
-            if (loc != null) {
-                Matcher m = PRODUCT.matcher(loc);
-                if (m.find()) return m.group(1);
-            }
+            if (loc != null && PRODUCT.matcher(loc).find()) return loc;
             if (code == 200) {
                 StringBuilder sb = new StringBuilder();
                 BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream(), "UTF-8"));
                 String line;
                 while ((line = r.readLine()) != null && sb.length() < 200000) sb.append(line);
                 r.close();
-                Matcher m = PRODUCT.matcher(sb.toString().replace("\\u003D", "="));
-                if (m.find()) return m.group(1);
+                String body = sb.toString().replace("\\u003D", "=").replace("\\u0026", "&").replace("\\/", "/");
+                Matcher m = PRODUCT_URL.matcher(body);
+                if (m.find()) return m.group(0);
             }
             return null;
         } catch (Exception e) {
