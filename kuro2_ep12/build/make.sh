@@ -39,3 +39,6 @@ shorts) python3 "$B/tools/shorts_pov.py" "$O/_pov.png" "부모님 기대대로 �
         ffmpeg -loglevel error -y -i "$O/kuro2_ep12_5x4.mp4" -i "$O/_pov.png" -filter_complex "[0:v]scale=1080:864:flags=lanczos,pad=1080:1920:0:600:black,setsar=1[b];[b][1:v]overlay=0:0" -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -profile:v high -r 30 -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$O/kuro2_ep12_shorts_9x16.mp4"; rm -f "$O/_pov.png" ;;
 *) echo "unknown step $s"; exit 1 ;;
 esac; done
+# 5:4 thumbnail (1350x1080), same text:
+#   BY=40 BH=1000 MX=260 MY=24 SQ=1 TK=.14 python3 -I tools/jamo_cover.py out/_mask54.png "부모가|만드는|니인생" 1350 1080 '#000000' '#ffffff' '#ff0000' 2
+#   photo_jamo.py bg.jpg out/_mask54.png KURO2_ep12_thumb_5x4_{A,B}.png  (same color args as cover A/B)
