@@ -22,7 +22,7 @@ col = fg
 def R(x, y, w, h): d.rectangle([x, y, x + max(w, 1) - 1, y + max(h, 1) - 1], fill=col)
 def ring(x, y, w, h):   # ㅇ: rounded, or square with SQ=1
     if __import__('os').environ.get('SQ') == '1':          # octagon ring: angular but still reads as ㅇ, not ㅁ
-        c = min(w, h) * .32
+        c = min(w, h) * (.32 if h > 3.4 * T else .2)
         oct_ = lambda x0, y0, x1, y1, c: [(x0 + c, y0), (x1 - c, y0), (x1, y0 + c), (x1, y1 - c), (x1 - c, y1), (x0 + c, y1), (x0, y1 - c), (x0, y0 + c)]
         d.polygon(oct_(x, y, x + w, y + h, c), fill=col)
         if w > 2 * T + 2 and h > 2 * T + 2: d.polygon(oct_(x + T, y + T, x + w - T, y + h - T, max(0, c - T * .414)), fill=bg)
@@ -59,8 +59,9 @@ def siot(x, y, w, h):                      # ㅅ: two legs from the top centre, 
 J['ㅅ'] = siot
 J['ㄷ'] = lambda x, y, w, h: (R(x, y, w, T), R(x, y, T, h), R(x, y + h - T, w, T))
 def hieut(x, y, w, h):                     # ㅎ: short stem, wide bar, ring
-    st = max(int(h * .1), T // 2); R(x + (w - T) / 2, y, T, st); by = y + st; R(x, by, w, T)
-    ry = by + T + int(G * .6); ring(int(x + w * .12), ry, int(w * .76), y + h - ry)
+    tight = h < 4.6 * T                                    # compact ㅎ: shorter stem and gap, ring keeps its hole
+    st = int(T * .45) if tight else max(int(h * .1), T // 2); R(x + (w - T) / 2, y, T, st); by = y + st; R(x, by, w, T)
+    ry = by + T + int(G * (.4 if tight else .6)); ring(int(x + w * .12), ry, int(w * .76), y + h - ry)
 J['ㅎ'] = hieut
 J['ㅌ'] = lambda x, y, w, h: (R(x, y, w, T), R(x, y, T, h), R(x, y + (h - T) // 2, w, T), R(x, y + h - T, w, T))
 J['ㅊ'] = lambda x, y, w, h: (R(x + (w - T) / 2, y, T, max(int(h * .14), T // 2)), jieut(x, y + max(int(h * .14), T // 2) + int(G * .5), w, h - max(int(h * .14), T // 2) - int(G * .5)))
@@ -89,6 +90,8 @@ def syl(ch, x, y, w, h):
     ci, mi, fi = CHO[i], JUNG[m], JONG[f].strip()
     fh = 0
     if fi: fh = max(int(h * .36), 3 * T + 2 * G) if fi == 'ㄹ' else int(h * .34)
+    hc = ci == 'ㅎ' and fi and V.get(mi, (0, 'V'))[1] == 'H'          # ㅎ over ㅗ/ㅜ with a final: tight stack
+    if hc and fi != 'ㄹ': fh = max(h - G - (int(T * 4.5) + G + int(T * 1.3)), int(T * 1.8))   # ㅎ gets ~4.5T, final the rest
     th = h - (fh + G if fi else 0)                          # top part height
     if mi == 'ㅚ':                                          # ㅈ over ㅗ, ㅣ on the right
         lw = w - T - G; oh = int(max(T * 2.6, th * .3)); J[ci](x, y, lw, th - oh - G); v_o(x, y + th - oh, lw, oh); R(x + w - T, y, T, th)
@@ -100,7 +103,9 @@ def syl(ch, x, y, w, h):
     else:
         fn, kind, sz = V[mi]; s = int(T * sz) + (G if mi in 'ㅔㅐ' else 0)
         if kind == 'V': J[ci](x, y, w - s - G, th); fn(x + w - s, y, s, th)
-        else: J[ci](x, y, w, th - s - G); fn(x, y + th - s, w, s)
+        else:
+            if hc: s = int(T * 1.3)                                 # short ㅗ stub so ㅎ keeps an open ring
+            J[ci](x, y, w, th - s - G); fn(x, y + th - s, w, s)
     if fi: J[fi](x, y + th + G, w, fh)
 def cwt(ch):                     # cell width weight: syllables with more vertical strokes get wider cells
     if ch == '?': return .62

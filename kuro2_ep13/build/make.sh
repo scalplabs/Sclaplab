@@ -31,7 +31,7 @@ cover)  cd "$P" && mkdir -p k2e13/cv
         # background: subtitle-free frame (see COVER_T)
         SCENE=k2e13/scene_nosub.html VW=1350 VH=1080 TIMES=${COVER_T:-17.3} node render5.js test k2e13/cvr >/dev/null 2>&1
         cp k2e13/cvr/f_00000.jpg k2e13/cv/bg.jpg
-        BY=240 BH=1440 MX=30 MY=40 SQ=1 python3 -I "$B/tools/jamo_cover.py" "$O/_mask.png" "지금은|결혼할|나이야" 1080 1920 '#000000' '#ffffff' '#ff0000' 2
+        BY=240 BH=1440 MX=30 MY=40 SQ=1 python3 -I "$B/tools/jamo_cover.py" "$O/_mask.png" "지금은|결혼할|나이야" 1080 1920 '#000000' '#ffffff' '#ff0000' 2 1,1.3,1
         python3 -I "$B/tools/photo_jamo.py" k2e13/cv/bg.jpg "$O/_mask.png" "$O/KURO2_ep13_cover_jamo_feed_A.png" '#ffffff' '#ff3b30' '#000000' .5 3 .3
         python3 -I "$B/tools/photo_jamo.py" k2e13/cv/bg.jpg "$O/_mask.png" "$O/KURO2_ep13_cover_jamo_feed_B.png" '#0a0a0a' '#c8140c' '#ffffff' .4 3 .3
         rm -f "$O/_mask.png" ;;
@@ -40,5 +40,5 @@ shorts) python3 "$B/tools/shorts_pov.py" "$O/_pov.png" "지금은 결혼할 나�
 *) echo "unknown step $s"; exit 1 ;;
 esac; done
 # 5:4 thumbnail (1350x1080), same text:
-#   BY=40 BH=1000 MX=260 MY=24 SQ=1 TK=.14 python3 -I tools/jamo_cover.py out/_mask54.png "지금은|결혼할|나이야" 1350 1080 '#000000' '#ffffff' '#ff0000' 2
+#   BY=40 BH=1000 MX=260 MY=24 SQ=1 TK=.14 python3 -I tools/jamo_cover.py out/_mask54.png "지금은|결혼할|나이야" 1350 1080 '#000000' '#ffffff' '#ff0000' 2 1,1.3,1
 #   photo_jamo.py bg.jpg out/_mask54.png KURO2_ep13_thumb_5x4_{A,B}.png  (same color args as cover A/B)
