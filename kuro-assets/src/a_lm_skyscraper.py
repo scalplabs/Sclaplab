@@ -29,6 +29,7 @@ LEATHER = lambda: mat('LoungeLeather', 0x3a2a22, 0, .45, coat=.2)
 FABRIC = lambda: mat('LoungeFabric', 0xb9b2a5, 0, .9)
 RUBBER = lambda: mat('Handrail', 0x111111, 0, .5)
 WATER = lambda: mat('PoolWater', 0x14324a, 0, .03, coat=1)
+CLEAR = lambda: mat('SkClearGlass', 0xeef5f8, 0, .02, transm=1.0, ior=1.45)
 PAVE = lambda: mat('PlazaPaving', 0xbdb8ae, 0, .7)
 LED = lambda: M_glow('LedStrip', 0xcfe6ff, 6)
 OFFICE = lambda: mat('OfficeLight', 0x1c1a18, 0, .15, emit=0xffc47a, emit_s=1.4)
@@ -41,8 +42,8 @@ U = math.pi / 2
 # ------------------------------------------------------------------ props
 def revolving_door(rt, R=1.6, H=2.6):
     cyl('rd_floor', R + .1, .03, (0, 0, 0), STEEL(), rt, 48)
-    tapered_shell('rd_drum_l', rt, R, R + .04, R, R + .04, 0, H, GLASS(), math.radians(25), math.radians(155), 32)
-    tapered_shell('rd_drum_r', rt, R, R + .04, R, R + .04, 0, H, GLASS(), math.radians(205), math.radians(335), 32)
+    tapered_shell('rd_drum_l', rt, R, R + .04, R, R + .04, 0, H, CLEAR(), math.radians(25), math.radians(155), 32)
+    tapered_shell('rd_drum_r', rt, R, R + .04, R, R + .04, 0, H, CLEAR(), math.radians(205), math.radians(335), 32)
     for a in (25, 155, 205, 335):
         r_ = math.radians(a); cyl(f'rd_post{a}', .05, H, (math.cos(r_) * (R + .02), math.sin(r_) * (R + .02), 0), STEEL(), rt, 12)
     cyl('rd_canopy', R + .15, .35, (0, 0, H), STEEL(), rt, 48)
@@ -52,7 +53,7 @@ def revolving_door(rt, R=1.6, H=2.6):
     for k in range(4):
         a = k * U
         w = node(f'rd_wing{k}', wings, (0, 0, 0), (0, 0, a))
-        box(f'rd_wing_glass{k}', (R - .15, .03, H - .15), ((R - .15) / 2 + .08, 0, H / 2), GLASS(), w)
+        box(f'rd_wing_glass{k}', (R - .15, .03, H - .15), ((R - .15) / 2 + .08, 0, H / 2), CLEAR(), w)
         box(f'rd_wing_frame{k}', (.05, .06, H - .1), (R - .05, 0, H / 2), STEEL(), w)
         box(f'rd_wing_push{k}', (R - .5, .08, .04), ((R - .15) / 2 + .1, 0, 1.05), STEEL(), w)
     clip(wings, 'spin', 'rotation_euler', [(0, (0, 0, 0)), (8, (0, 0, 2 * math.pi))], linear=True)
@@ -66,8 +67,8 @@ def escalator(rt, rise=6.0, run=10.0, w=1.2):
     for sd in (-1, 1):
         sn = node(f'es_side{sd}', e, (0, sd * (w / 2 + .12), 0))
         plate(f'es_panel{sd}', [[A, Bp, F, G], [Bp, C, E, F], [C, D, E]], .2, STEEL(), sn)
-        g = box(f'es_glass{sd}', (math.hypot(run, rise), .025, .85), (run / 2, 0, rise / 2 + .65), GLASS(), sn, rot=(0, -math.atan(s), 0))
-        for sx, zz in ((-1.2, .7), (run + 1.2, rise + .7)): box(f'es_glass_end{sd}{sx}', (1.6, .025, .85), (sx, 0, zz), GLASS(), sn)
+        g = box(f'es_glass{sd}', (math.hypot(run, rise), .025, .85), (run / 2, 0, rise / 2 + .65), CLEAR(), sn, rot=(0, -math.atan(s), 0))
+        for sx, zz in ((-1.2, .7), (run + 1.2, rise + .7)): box(f'es_glass_end{sd}{sx}', (1.6, .025, .85), (sx, 0, zz), CLEAR(), sn)
         pts = [(-1.5, 0, 1.0), (0, 0, 1.0), (run, 0, rise + 1.0), (run + 1.5, 0, rise + 1.0)]
         tube(f'es_rail{sd}', pts, .045, RUBBER(), sn, 8)
         for x, z in ((-1.5, 1.0), (run + 1.5, rise + 1.0)):
@@ -98,7 +99,7 @@ def security_gate(rt, n=1, pitch=2.0):
     for j, x in enumerate(xs):
         for sd in (-1, 1):
             h = node(f'sg_flap{j}{sd}', rt, (x + sd * (pitch / 2 - .14), 0, .55))
-            box(f'sg_flap_g{j}{sd}', (pitch / 2 - .16, .02, .7), (-sd * (pitch / 2 - .16) / 2, 0, 0), GLASS(), h)
+            box(f'sg_flap_g{j}{sd}', (pitch / 2 - .16, .02, .7), (-sd * (pitch / 2 - .16) / 2, 0, 0), CLEAR(), h)
             clip(h, 'open', 'rotation_euler', [(0, (0, 0, 0)), (.4, (0, 0, 0)), (1.0, (0, 0, sd * 1.45)), (2.4, (0, 0, sd * 1.45)), (3.0, (0, 0, 0))])
     rest(0)
 security_gate.keep_origin = True
@@ -237,7 +238,7 @@ def terrace(name, parent, outer, inner, z):
     """roof terrace ring between two shaft sizes: glass balustrade + planters"""
     for f, rz in (('s', 0), ('e', U), ('n', math.pi), ('w', -U)):
         fc = node(f'{name}_{f}', parent, (0, 0, z), (0, 0, rz))
-        box(f'{name}_{f}_bal', (2 * outer, .04, 1.1), (0, -outer + .1, .55), GLASS(), fc)
+        box(f'{name}_{f}_bal', (2 * outer, .04, 1.1), (0, -outer + .1, .55), CLEAR(), fc)
         box(f'{name}_{f}_cap', (2 * outer, .1, .06), (0, -outer + .1, 1.12), STEEL(), fc)
         for k in range(4):
             x = -outer + 4 + k * (2 * outer - 8) / 3
@@ -277,15 +278,15 @@ def skyscraper(rt):
         sphere(f'sk_bollard_led{k}', .1, (-13.5 + k * 3, -22, .9), LED(), rt, 10, 6, (1, 1, .4))
     # ================= lobby shell =================
     LH = 14.0
-    box('sk_lobby_floor', (35.6, 35.6, .1), (0, 0, -.05), FLOORG(), rt)
+    box('sk_lobby_floor', (35.6, 35.6, .1), (0, 0, -.03), FLOORG(), rt)
     for k in range(-5, 6):
-        box(f'sk_floor_stripe{k}', (.12, 22.4, .006), (k * 3.0, -6.8, .003), STONEL(), rt)
+        box(f'sk_floor_stripe{k}', (.12, 22.4, .006), (k * 3.0, -6.8, .023), STONEL(), rt)
     # front glass wall with sliding doors and two revolving doors
     gaps = [(-2.0, 2.0), (-7.75, -4.25), (4.25, 7.75)]
     obs = []
     for k in range(24):
         x0 = -18 + k * 1.5; x1 = x0 + 1.5; xc = (x0 + x1) / 2
-        obs.append(box(f'sk_fg_up{k}', (1.48, .04, LH - 3.4), (xc, -18, 3.4 + (LH - 3.4) / 2), GLASS(), rt))
+        obs.append(box(f'sk_fg_up{k}', (1.48, .04, LH - 3.4), (xc, -18, 3.4 + (LH - 3.4) / 2), CLEAR(), rt))
         lo = [(x0, x1)]
         for g0, g1 in gaps:
             nl = []
@@ -296,7 +297,7 @@ def skyscraper(rt):
                     if b > g1: nl.append((g1, b))
             lo = nl
         for a, b in lo:
-            if b - a > .05: obs.append(box(f'sk_fg_lo{k}_{a:.2f}', (b - a - .02, .04, 3.4), ((a + b) / 2, -18, 1.7), GLASS(), rt))
+            if b - a > .05: obs.append(box(f'sk_fg_lo{k}_{a:.2f}', (b - a - .02, .04, 3.4), ((a + b) / 2, -18, 1.7), CLEAR(), rt))
     join('sk_front_glass', obs, rt)
     obs = []
     for k in range(25):
@@ -309,7 +310,7 @@ def skyscraper(rt):
     DOORS = []
     for s in (-1, 1):
         lf = node(f'sk_slide{s}', rt, (s * 1.0, -18.0, 0))
-        box(f'sk_slide_g{s}', (1.95, .05, 3.3), (0, 0, 1.65), GLASS(), lf)
+        box(f'sk_slide_g{s}', (1.95, .05, 3.3), (0, 0, 1.65), CLEAR(), lf)
         box(f'sk_slide_fr{s}', (1.95, .08, .1), (0, 0, .05), STEEL(), lf)
         box(f'sk_slide_bar{s}', (.04, .08, 1.6), (-s * .85, -.05, 1.3), STEEL(), lf)
         clip(lf, 'open', 'location', [(0, (s * 1.0, -18, 0)), (.5, (s * 1.0, -18, 0)), (1.5, (s * 2.9, -18, 0))])
@@ -317,7 +318,7 @@ def skyscraper(rt):
         place(revolving_door, rt, f'sk_revolve{s}', (s * 6.0, -18.0, 0))
     box('sk_door_header', (4.4, .3, .2), (0, -18.1, 3.4), STEEL(), rt)
     # canopy on tension rods
-    box('sk_canopy_glass', (20, 6.0, .06), (0, -21.2, 5.6), GLASS(), rt)
+    box('sk_canopy_glass', (20, 6.0, .06), (0, -21.2, 5.6), CLEAR(), rt)
     for k in range(6):
         x = -10 + k * 4
         box(f'sk_canopy_beam{k}', (.14, 6.2, .3), (x, -21.2, 5.45), STEEL(), rt)
@@ -331,7 +332,7 @@ def skyscraper(rt):
         for k in range(15):
             y0 = -18 + k * 1.5
             if y0 >= 4.5: break
-            obs.append(box(f'sk_sg{s}_{k}', (1.48, .04, LH), (s * (y0 + .75), 0, LH / 2), GLASS(), sn))
+            obs.append(box(f'sk_sg{s}_{k}', (1.48, .04, LH), (s * (y0 + .75), 0, LH / 2), CLEAR(), sn))
         join(f'sk_side_glass{s}', obs, sn)
         box(f'sk_side_core{s}', (.5, 13.5, LH), (s * 17.8, 11.25, LH / 2), GRANITE(), rt)
         for k in range(16): box(f'sk_sm{s}_{k}', (.25, .08, LH), (s * 18.0, -18 + k * 1.5, LH / 2), STEEL(), rt)
@@ -407,7 +408,7 @@ def skyscraper(rt):
     for j, x in enumerate((-3, -1, 1, 3)):
         for sd in (-1, 1):
             h = node(f'sk_gflap{j}{sd}', gn, (x + sd * .86, 0, .55))
-            box(f'sk_gflap_g{j}{sd}', (.84, .02, .7), (-sd * .42, 0, 0), GLASS(), h)
+            box(f'sk_gflap_g{j}{sd}', (.84, .02, .7), (-sd * .42, 0, 0), CLEAR(), h)
             if x == 1: gl.append((h, sd))
             clip(h, 'open', 'rotation_euler', [(0, (0, 0, 0)), (.4, (0, 0, 0)), (1.0, (0, 0, sd * 1.45))])
     # escalators to the mezzanines + mezzanine decks with glass balustrades
@@ -415,10 +416,10 @@ def skyscraper(rt):
         place(escalator, rt, f'sk_esc{s}', (s * 14.5, -14.0, 0))
         box(f'sk_mezz{s}', (6.4, 8.5, .4), (s * 14.2, .25, 5.8), DARKM(), rt)
         box(f'sk_mezz_top{s}', (6.4, 8.5, .02), (s * 14.2, .25, 6.0), FLOORG(), rt)
-        box(f'sk_mezz_bal_side{s}', (.04, 8.5, 1.1), (s * 11.0, .25, 6.55), GLASS(), rt)
+        box(f'sk_mezz_bal_side{s}', (.04, 8.5, 1.1), (s * 11.0, .25, 6.55), CLEAR(), rt)
         box(f'sk_mezz_cap_side{s}', (.08, 8.5, .06), (s * 11.0, .25, 7.12), STEEL(), rt)
-        box(f'sk_mezz_bal_f{s}', (2.6, .04, 1.1), (s * 12.3, -4.0, 6.55), GLASS(), rt)
-        box(f'sk_mezz_bal_f2{s}', (2.0, .04, 1.1), (s * 16.4, -4.0, 6.55), GLASS(), rt)
+        box(f'sk_mezz_bal_f{s}', (2.6, .04, 1.1), (s * 12.3, -4.0, 6.55), CLEAR(), rt)
+        box(f'sk_mezz_bal_f2{s}', (2.0, .04, 1.1), (s * 16.4, -4.0, 6.55), CLEAR(), rt)
         place(lobby_lounge, rt, f'sk_mezz_lounge{s}', (s * 14.3, 1.5, 6.0), s * U)
         place(potted_palm, rt, f'sk_palm_front{s}', (s * 10.5, -16.0, 0))
         place(potted_palm, rt, f'sk_palm_mid{s}', (s * 4.5, 3.4, 0))
