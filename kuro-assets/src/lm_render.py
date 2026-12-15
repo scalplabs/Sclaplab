@@ -38,12 +38,14 @@ try:
     sky.air_density = 1.0
     for k in ('aerosol_density', 'dust_density'):
         if hasattr(sky, k): setattr(sky, k, 2.5 if dusk else 1.0)
+    if night and hasattr(sky, 'sun_disc'): sky.sun_disc = False
 except Exception as ex: print('SKYERR', ex)
 nt.links.new(sky.outputs['Color'], bg.inputs['Color'])
 bg.inputs['Strength'].default_value = .06 if night else (.35 if dusk else .25)
 if space: bg.inputs['Strength'].default_value = 0.0
 sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sc.collection.objects.link(sun)
 sun.data.energy = .15 if night else (1.6 if dusk else 4.5); sun.data.angle = .05
+if night: sun.visible_glossy = False  # no moon-disc reflections in glass
 if space: sun.data.energy = float(os.environ.get('SUN', 4.0))
 sun.data.color = (1, .62, .38) if dusk else (1, .96, .9)
 sun.rotation_euler = (math.radians(84 if dusk else 55), 0, math.radians(-160 if dusk else -20))
