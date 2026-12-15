@@ -23,7 +23,7 @@ GROUPS = [('a_study', 'Study / desk'), ('a_money', 'Money'), ('a_office', 'Offic
     ('a_cooking', 'Cooking action set'),
     ('a_weather', 'Weather & nature FX'),
     ('a_medical', 'Hospital & medical props'),
-    ('a_gadgets', 'Gadgets & tech action set'), ('a_playground', 'Playground & public spaces'), ('a_office2', 'Office action set'), ('a_home2', 'Home chores & daily routine'), ('a_hero_arch', 'Hero architecture'), ('a_museum', 'Museum / grand-interior props'), ('a_lm_lighthouse', 'Landmark: lighthouse'), ('a_lm_clocktower', 'Landmark: clock tower'), ('a_lm_cathedral', 'Landmark: cathedral'), ('a_lm_operahouse', 'Landmark: opera house'), ('a_lm_skyscraper', 'Landmark: glass skyscraper'), ('a_lm_obstower', 'Landmark: observation tower'), ('a_lm_palace', 'Landmark: Korean palace hall'), ('a_lm_glasshouse', 'Landmark: glass palm house'), ('a_lm_castle', 'Landmark: fairytale castle'), ('a_set_themepark', 'Walk-in set: amusement park'), ('a_set_aquarium', 'Walk-in set: aquarium'), ('a_set_airport', 'Walk-in set: airport gate + airliner'), ('a_set_stadium', 'Walk-in set: football stadium'), ('a_set_station', 'Walk-in set: rail terminus + bullet train'), ('a_set_concert', 'Walk-in set: arena concert'), ('a_set_orbital', 'Walk-in set: space station'), ('a_set_datacenter', 'Walk-in set: data centre')]
+    ('a_gadgets', 'Gadgets & tech action set'), ('a_playground', 'Playground & public spaces'), ('a_office2', 'Office action set'), ('a_home2', 'Home chores & daily routine'), ('a_hero_arch', 'Hero architecture'), ('a_museum', 'Museum / grand-interior props'), ('a_lm_lighthouse', 'Landmark: lighthouse'), ('a_lm_clocktower', 'Landmark: clock tower'), ('a_lm_cathedral', 'Landmark: cathedral'), ('a_lm_operahouse', 'Landmark: opera house'), ('a_lm_skyscraper', 'Landmark: glass skyscraper'), ('a_lm_obstower', 'Landmark: observation tower'), ('a_lm_palace', 'Landmark: Korean palace hall'), ('a_lm_glasshouse', 'Landmark: glass palm house'), ('a_lm_castle', 'Landmark: fairytale castle'), ('a_set_themepark', 'Walk-in set: amusement park'), ('a_set_aquarium', 'Walk-in set: aquarium'), ('a_set_airport', 'Walk-in set: airport gate + airliner'), ('a_set_stadium', 'Walk-in set: football stadium'), ('a_set_station', 'Walk-in set: rail terminus + bullet train'), ('a_set_concert', 'Walk-in set: arena concert'), ('a_set_orbital', 'Walk-in set: space station'), ('a_set_datacenter', 'Walk-in set: data centre'), ('a_set_exchange', 'Walk-in set: stock exchange')]
 SWAP = {'Screen', 'Chalkboard', 'Menu', 'NameTag', 'Signboard', 'Sign0', 'Sign1', 'Sign2', 'AdPanel', 'ScrollPage', 'Whiteboard', 'ProjScreen', 'PageL', 'PageR', 'LetterPaper', 'Wallpaper'}
 
 def glb_json(p):
@@ -61,7 +61,8 @@ def main():
         if rows:
             out += [f'## {title} ({len(rows)})', '', '| asset | size (m) | clips | swappable materials |', '|---|---|---|---|'] + rows + ['']
             total += len(rows)
-    rest = sorted(f[:-4] for f in os.listdir(GLB) if f.endswith('.glb') and f[:-4] not in seen)
+    skip = set(filter(None, os.environ.get('CATALOG_SKIP', '').split(',')))  # GLBs of a batch not committed yet
+    rest = sorted(f[:-4] for f in os.listdir(GLB) if f.endswith('.glb') and f[:-4] not in seen and f[:-4] not in skip)
     if rest:
         out += [f'## Other ({len(rest)})', ''] + [f'- `{n}`' for n in rest] + ['']; total += len(rest)
     out.insert(3, f'**{total} assets.**'); out.insert(4, '')
