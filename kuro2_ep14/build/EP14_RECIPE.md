@@ -24,3 +24,7 @@ C1 café push-in (취향/속물 labels) · PV1 POV group chat (hearts vs 정색)
 - The rotunda podium steps run z 17–21; the flat plaza starts at z 22 (y .3), the pool is x ±3.8, z 25–47.
 - Broken library audio: M04, M05, M07, S02, S05–S09, S13, S15, S16, S18–S20, S22–S27, S30, S32–S34 (stamp and shutter are synthesized in synth14.py).
 - Mix: M01 bed → M02 piano from the wedding shot, sidechain duck, loudnorm -14.
+
+## Camera (v2: strong moves)
+Helpers in _shots14.part: CRS (Catmull-Rom camera path), eo (ease-out), rig (handheld micro-shake + roll), dist3 (focus distance).
+C1 top-down drone dive to the table · C2 130° orbit · SC lateral slide, crash zoom onto the 반칙 pan · RX aerial spiral down then flythrough with roll · RH camera rides the gold 8천 tag head to head, cranes up at 똑같은 (keep r ≤ 5.9: hall columns) · EX long swoop from the market wall · C3 crash zoom · RS arc behind him · WD runway dolly then dolly-zoom (vertigo) at 전부 · PZ lateral track along the crowd, crane-up at 안.
