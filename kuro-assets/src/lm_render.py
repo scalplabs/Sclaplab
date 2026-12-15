@@ -15,6 +15,8 @@ for spec in filter(None, os.environ.get('EXTRA_GLBS', '').split(';')):
         if o.parent is None: o.parent = holder
     holder.location = (px, py, pz); holder.rotation_euler = (0, 0, prz)
 sc = bpy.context.scene
+for o in bpy.data.objects:   # HIDE="prefix1,prefix2" leaves those objects out (before/after shots)
+    if any(o.name.startswith(p) for p in filter(None, os.environ.get('HIDE', '').split(','))): o.hide_render = True
 mode = sys.argv[1]; out = sys.argv[2]; res = int(sys.argv[3]); samples = int(sys.argv[4]); shot = sys.argv[5]
 WANT_EXTRA = set(sys.argv[6].split(',')) if len(sys.argv) > 6 else set()
 ride = shot.startswith('ride@')

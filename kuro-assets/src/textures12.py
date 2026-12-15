@@ -85,3 +85,11 @@ _win = (np.sin(np.pi * (_xx + .5) / _A.shape[1]) * np.sin(np.pi * (_yy + .5) / _
 _a = Image.fromarray(np.clip(_A * _win * .3, 0, 255).astype('uint8'), 'L')
 Image.merge('RGBA', (_r, _g, _b, _a)).save(os.path.join(TEX, 'haze_faint.png'))
 print('haze_faint.png')
+
+# feather the light leak on every edge so a moving card never shows a hard border
+_l = Image.open(os.path.join(TEX, 'leak_warm.png')).convert('RGBA')
+_L = np.asarray(_l, dtype=np.float32).copy()
+_yy, _xx = np.mgrid[0:_L.shape[0], 0:_L.shape[1]]
+_L[..., 3] *= (np.sin(np.pi * (_xx + .5) / _L.shape[1]) ** .9) * (np.sin(np.pi * (_yy + .5) / _L.shape[0]) ** .6)
+Image.fromarray(np.clip(_L, 0, 255).astype('uint8'), 'RGBA').save(os.path.join(TEX, 'leak_warm.png'))
+print('leak_warm.png feathered')
