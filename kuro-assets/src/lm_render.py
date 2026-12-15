@@ -21,7 +21,8 @@ for o in bpy.data.objects:
         for st in tr.strips: st.extrapolation = 'HOLD'
 sc.frame_set(int(1 + 24 * float(shot.split('@')[1])) if fly else (int(1 + 24 * float(os.environ['AT'])) if os.environ.get('AT') else 91))   # the glTF importer lays clips out at 24 fps
 # ground
-bpy.ops.mesh.primitive_plane_add(size=600, location=(0, 0, -.01))
+space = mode == 'space'
+bpy.ops.mesh.primitive_plane_add(size=600, location=(0, 0, -.01 - (1e5 if space else 0)))
 fm = bpy.data.materials.new('ground'); fm.use_nodes = True
 b = fm.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (.18, .2, .17, 1); b.inputs['Roughness'].default_value = .9
 bpy.context.object.data.materials.append(fm)
@@ -40,8 +41,10 @@ try:
 except Exception as ex: print('SKYERR', ex)
 nt.links.new(sky.outputs['Color'], bg.inputs['Color'])
 bg.inputs['Strength'].default_value = .06 if night else (.35 if dusk else .25)
+if space: bg.inputs['Strength'].default_value = 0.0
 sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sc.collection.objects.link(sun)
 sun.data.energy = .15 if night else (1.6 if dusk else 4.5); sun.data.angle = .05
+if space: sun.data.energy = float(os.environ.get('SUN', 4.0))
 sun.data.color = (1, .62, .38) if dusk else (1, .96, .9)
 sun.rotation_euler = (math.radians(84 if dusk else 55), 0, math.radians(-160 if dusk else -20))
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
