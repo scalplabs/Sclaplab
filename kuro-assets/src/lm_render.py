@@ -8,8 +8,10 @@ bpy.ops.import_scene.gltf(filepath=os.path.join(kit.GLB, GLBNAME + '.glb'))
 sc = bpy.context.scene
 mode = sys.argv[1]; out = sys.argv[2]; res = int(sys.argv[3]); samples = int(sys.argv[4]); shot = sys.argv[5]
 WANT_EXTRA = set(sys.argv[6].split(',')) if len(sys.argv) > 6 else set()
-fly = shot.startswith('fly@')
-want = ({'illuminate', 'flythrough'} if fly else {'illuminate', 'open'}) | WANT_EXTRA
+ride = shot.startswith('ride@')
+fly = shot.startswith('fly@') or ride
+CAMOBJ = 'cam_ride' if ride else 'cam_flythrough'
+want = ({'illuminate', 'ride' if ride else 'flythrough'} if fly else {'illuminate', 'open'}) | WANT_EXTRA
 for o in bpy.data.objects:
     ad = o.animation_data
     if not ad: continue
@@ -17,7 +19,7 @@ for o in bpy.data.objects:
     for tr in ad.nla_tracks:
         tr.mute = tr.name not in want
         for st in tr.strips: st.extrapolation = 'HOLD'
-sc.frame_set(int(1 + 24 * float(shot[4:])) if fly else 91)   # the glTF importer lays clips out at 24 fps
+sc.frame_set(int(1 + 24 * float(shot.split('@')[1])) if fly else (int(1 + 24 * float(os.environ['AT'])) if os.environ.get('AT') else 91))   # the glTF importer lays clips out at 24 fps
 # ground
 bpy.ops.mesh.primitive_plane_add(size=600, location=(0, 0, -.01))
 fm = bpy.data.materials.new('ground'); fm.use_nodes = True
@@ -47,7 +49,7 @@ cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.ob
 cam.data.clip_end = 2000; cam.data.clip_start = .05
 inside = False
 if fly:
-    cam.matrix_world = bpy.data.objects['cam_flythrough'].matrix_world.copy(); cam.data.lens = 18; inside = True
+    cam.matrix_world = [o for o in bpy.data.objects if o.name.startswith(CAMOBJ)][0].matrix_world.copy(); cam.data.lens = 18; inside = True
 else:
     parts = shot.split('/'); loc = Vector(map(float, parts[0].split(','))); tgt = Vector(map(float, parts[1].split(',')))
     cam.location = loc; cam.data.lens = float(parts[2]); inside = len(parts) > 3
