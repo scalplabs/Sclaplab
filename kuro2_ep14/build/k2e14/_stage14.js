@@ -4,7 +4,7 @@ function MIX(gltf,root){const mx=new THREE.AnimationMixer(root);mx.A={};for(cons
   mx.at=(set)=>{for(const [n,a] of Object.entries(mx.A)){if(set[n]===undefined){a.stop();continue}a.play();a.paused=false;a.enabled=true;a.weight=1;const d=a.getClip().duration;a.time=set[n].loop?((set[n].t%d)+d)%d:Math.max(0,Math.min(d-1e-3,set[n].t))}mx.update(0)};return mx}
 const SEATP=(w,seatY)=>{w.updateMatrixWorld(true);P.seat(w,seatY);w.updateMatrixWorld(true)};
 function sitAt(w,t,seed,head,arms='table'){P.reset(w);P.POSES.sit(w);idle(w,t,seed,false);
-  if(arms==='table'){for(const [s,k] of [[1,'l'],[-1,'r']]){P.aim(w,'upperarm_'+k,'lowerarm_'+k,LS(s,[.14,-1,.42]));P.aim(w,'lowerarm_'+k,'hand_'+k,LS(s,[-.45,-.05,1]))}}
+  if(arms==='table'){for(const [s,k] of [[1,'l'],[-1,'r']]){P.aim(w,'upperarm_'+k,'lowerarm_'+k,LS(s,[.14,-1,.42]));P.aim(w,'lowerarm_'+k,'hand_'+k,LS(s,[-.45,-.05-(w.armDown||0),1]))}}
   w.updateMatrixWorld(true);P.seat(w,w.sy);if(head)P.aim(w,'neck','head',head);w.updateMatrixWorld(true)}
 function standAt(w,t,seed,head){P.reset(w);P.POSES.stand(w);idle(w,t,seed,!head);if(head)P.aim(w,'neck','head',head);P.ground(w,w.gy||0);w.updateMatrixWorld(true)}
 // people pool: [src,variant]
@@ -21,7 +21,7 @@ const GC=grp(0);
 const mCafe=await L('x/ka_cafe_interior');const cafe=mCafe.scene;GC.add(cafe);
 cafe.traverse(o=>{if(o.isMesh){o.material=o.material.clone();const n=o.material.name||'';if(o.name.startsWith('floor')){o.material.roughness=.35}}});
 const TBL=[-.37,.63],CTY=.8;   // the couple's table (top at .8), chairs at x=-.95 (her) / .15 (him)
-const HER=mkP(GC,'HER','sit');HER.position.set(-1.0,0,.63);HER.rotation.y=Math.PI/2;HER.sy=.47;
+const HER=mkP(GC,'HER','sit');HER.position.set(-1.0,0,.63);HER.rotation.y=Math.PI/2;HER.sy=.47;HER.armDown=.32;
 const HIM=mkP(GC,'HIM','sit');HIM.position.set(.2,0,.63);HIM.rotation.y=-Math.PI/2;HIM.sy=.47;
 const mCup=await L('x/ka_coffee_cup_hero');
 for(const [x,z] of [[-.62,.55],[-.1,.7]]){const o=put(GC,mCup,[0,0,0],0,1,'cup',false);fit(o,.11);o.position.set(x,CTY,z)}
@@ -87,7 +87,8 @@ console.log('STAGE','/* ---------- S. rooft',performance.now()|0);
 const GS=grp(3000);
 const mRs=await L('x/ka_set_restaurant');const RS=mRs.scene;GS.add(RS);const rsMix=MIX(mRs,RS);
 const RT=[-13,-13];
-RS.traverse(o=>{if(o.isMesh&&/^ft_d\d/.test(o.parent?.name||'')){const b=new THREE.Box3().setFromObject(o),c=b.getCenter(new THREE.Vector3());if(Math.hypot(c.x-GS.position.x-RT[0],c.z-RT[1])<1.6)o.visible=false}});
+GS.updateMatrixWorld(true);RS.traverse(o=>{if(o.isMesh&&/^ft_d\d/.test(o.parent?.name||'')){const b=new THREE.Box3().setFromObject(o),c=b.getCenter(new THREE.Vector3());if(Math.hypot(c.x-GS.position.x-RT[0],c.z-RT[1])<1.6)o.visible=false}});
+{const T2=RS.getObjectByName('rs_t2');for(const g of T2.children.filter(o=>/^ft_ch\d/.test(o.name))){const seat=g.children.find(o=>/seat/.test(o.name));const c=new THREE.Box3().setFromObject(seat).getCenter(new THREE.Vector3());g.parent.worldToLocal(c);g.applyMatrix4(new THREE.Matrix4().makeTranslation(c.x,c.y,c.z).multiply(new THREE.Matrix4().makeRotationY(Math.PI)).multiply(new THREE.Matrix4().makeTranslation(-c.x,-c.y,-c.z)))}}
 const RS_HER=mkP(GS,'HIM','sit');RS_HER.position.set(RT[0],0,RT[1]-.86);RS_HER.rotation.y=0;RS_HER.sy=.47;
 const RS_M=['X1','W2','W3'].map(k=>{const w=mkP(GS,k,'sit');w.position.set(RT[0],0,RT[1]+.86);w.rotation.y=Math.PI;w.sy=.47;return w});
 const rsL=ptLight(GS,[RT[0]+.3,1.9,RT[1]],0xffb877,2.6,5,true);
