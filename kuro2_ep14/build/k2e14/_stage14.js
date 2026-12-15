@@ -57,7 +57,7 @@ const GOLD=tag3(GT,tagTex('8천','연봉','#1a1408','#ffe08a','#e6b84a'),.9,1.6)
 const NPH=12,CRC=0xd9d6cf;
 const crowdGeo=[...Array(NPH)].map((_,i)=>bakeFig(CRC,f=>f.pose({walk:[i/NPH*1.05,1]})));
 const crowdMat=new THREE.MeshStandardMaterial({color:0xcfccc4,roughness:.55});
-const NCR=56;const CR_=[];{const r=rnd0(41);for(let i=0;i<NCR;i++){const dir=r()<.5?1:-1;const lane=r();const z=22.0+r()*3.0;CR_.push({x0:-8.5+r()*17,z,dir,ph:r(),sp:1.2+r()*.25,s:.95+r()*.12})}}
+const NCR=56;const CR_=[];{const r=rnd0(41);for(let i=0;i<NCR;i++){const dir=r()<.5?1:-1;const lane=r();const z=22.6+r()*1.9;CR_.push({x0:-8.5+r()*17,z,dir,ph:r(),sp:1.2+r()*.25,s:.95+r()*.12})}}
 const CIM=crowdGeo.map(g=>{const m=new THREE.InstancedMesh(g,crowdMat,NCR);m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;GT.add(m);m.visible=false;return m});
 const _cm=new THREE.Matrix4(),_cq=new THREE.Quaternion(),_cs=new THREE.Vector3(),_cp=new THREE.Vector3(),_cy=new THREE.Vector3(0,1,0);
 const PLAZAY=.3;
@@ -65,7 +65,7 @@ function crowdAt(t,on){CIM.forEach(m=>m.visible=on);if(!on)return;const cnt=Arra
   if(Math.abs(c.z-PZ_C[1])<1.3&&Math.abs(x-PZ_C[0])<1.4)continue;const p=((t/1.05+c.ph)%1+1)%1;const k=Math.floor(p*NPH)%NPH;
   _cp.set(x,PLAZAY,c.z);_cq.setFromAxisAngle(_cy,c.dir>0?Math.PI/2:-Math.PI/2);_cs.setScalar(c.s);_cm.compose(_cp,_cq,_cs);CIM[k].setMatrixAt(cnt[k]++,_cm)}
   CIM.forEach((m,i)=>{m.count=cnt[i];m.instanceMatrix.needsUpdate=true})}
-const PZ_C=[0,23.3];
+const PZ_C=[0,23.5];
 const PZ_HER=mkP(GT,'HER'),PZ_HIM=mkP(GT,'HIM');
 // passers-by with better 'conditions' (real people walking past the couple)
 const PASS=[['M2','연봉 1억'],['X3','키 187'],['W3','더 예쁨']].map(([k,l],i)=>{const w=mkP(GT,k);w.lab=l;w.i=i;return w});

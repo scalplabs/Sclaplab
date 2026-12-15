@@ -10,7 +10,7 @@
 | group | x | set | what |
 |---|---|---|---|
 | GC café | 0 | ka_cafe_interior | blind-date couple at table (-.37,.63); balance scale (ka_balance_scale, clip 'balance') with 얼굴/돈 tags; POV hand + phone |
-| GT rotunda | 1000 | ka_hero_grand_rotunda | aerial establishing then cam_lens flythrough clip (Simmel); hall (floor y=3) with 4 people and a gold "8천" tag hopping head to head; night plaza (y=.3, z 22–25) with 56 instanced mannequins, the couple holding hands (holdHands IK), 3 better-condition passers |
+| GT rotunda | 1000 | ka_hero_grand_rotunda | aerial establishing then cam_lens flythrough clip (Simmel); hall (floor y=3) with 4 people and a gold "8천" tag hopping head to head; night plaza (y=.3, crowd z 22.6–24.5, couple z 23.5) with 56 instanced mannequins, the couple holding hands (holdHands IK), 3 better-condition passers |
 | GX exchange | 2000 | ka_set_exchange | couple on trading floor (y 1.8), clips scroll/trade/bell, "LOVE ▲ 8,000 체결" ticker |
 | GS rooftop | 3000 | ka_set_restaurant | him at table (-13,-13), dates swap (X1/W2/W3) at 더/내일도/나옵니다 with flash |
 | GW wedding | 4000 | ka_set_wedding | groom and bride swap at 얼굴도/귀여움도, rapid swaps at 전부 |
@@ -21,7 +21,7 @@ C1 café push-in (취향/속물 labels) · PV1 POV group chat (hearts vs 정색)
 ## Gotchas
 - A part file must end with `</script></body></html>` or the module never runs (no error, just no load).
 - Identifier clashes with the shared infra (CT, LS): rename stage constants (couple table is TBL).
-- The rotunda podium steps run z 17–21; the flat plaza starts at z 22 (y .3), the pool is x ±3.8, z 25–47.
+- The rotunda podium steps run z 17–21.75; the flat plaza starts at z 22 (y .3); the pool rim starts at z 24.75 for |x|<3.8, so keep people in z 22.6–24.5 and the camera above 2m there.
 - Broken library audio: M04, M05, M07, S02, S05–S09, S13, S15, S16, S18–S20, S22–S27, S30, S32–S34 (stamp and shutter are synthesized in synth14.py).
 - Mix: M01 bed → M02 piano from the wedding shot, sidechain duck, loudnorm -14.
 
