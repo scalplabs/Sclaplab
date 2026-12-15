@@ -5,6 +5,15 @@ from mathutils import Vector
 kit.reset()
 GLBNAME = sys.argv.pop(1)
 bpy.ops.import_scene.gltf(filepath=os.path.join(kit.GLB, GLBNAME + '.glb'))
+# EXTRA_GLBS="name@x,y,z,rz;name2@..." adds drop-in pieces (e.g. the atmosphere pack) placed in the scene
+for spec in filter(None, os.environ.get('EXTRA_GLBS', '').split(';')):
+    nm, pos = spec.split('@'); px, py, pz, prz = map(float, pos.split(','))
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(kit.GLB, nm + '.glb'))
+    holder = bpy.data.objects.new('xtra_' + nm, None); bpy.context.scene.collection.objects.link(holder)
+    for o in set(bpy.data.objects) - before - {holder}:
+        if o.parent is None: o.parent = holder
+    holder.location = (px, py, pz); holder.rotation_euler = (0, 0, prz)
 sc = bpy.context.scene
 mode = sys.argv[1]; out = sys.argv[2]; res = int(sys.argv[3]); samples = int(sys.argv[4]); shot = sys.argv[5]
 WANT_EXTRA = set(sys.argv[6].split(',')) if len(sys.argv) > 6 else set()
@@ -65,6 +74,7 @@ if inside:
     L.location = p; L.data.energy = float(os.environ.get('FILL', 1200)); L.data.shadow_soft_size = 2.0; L.data.color = (1, .9, .78)
     sc.view_settings.exposure = float(os.environ.get('EXPO', -.6))
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = samples; sc.cycles.use_denoising = True
+sc.cycles.transparent_max_bounces = 128   # stacked haze cards turn black past the default 8
 sc.render.resolution_x = res; sc.render.resolution_y = int(res * 9 / 16)
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
