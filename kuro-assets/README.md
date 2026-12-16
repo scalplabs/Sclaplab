@@ -185,7 +185,10 @@ Seoul's Yeouido island, built from knowledge at real scale (1 unit = 1 m). Blend
 - Rendering in Blender with `src/lm_render.py`: `NOGROUND=1` hides the default ground, `CLIP=60000` sets the camera
   far clip, `MIST=0.00003` adds a bounded haze layer, `LAMPLIGHTS=15000` puts a warm spotlight under every street lamp
   for night shots, and `EXTRA_GLBS="ka_set_yeouido_banks@0,0,0,0;ka_set_yeouido_traffic@0,0,0,0"` loads the other two parts.
-  Signs are in English (no Korean font in the build).
+  `EXPO=-0.5` sets the exposure for outdoor shots, and `SUNEL=28 SUNAZ=100` set the sun's height and direction (a low side
+  sun brings out the facade depth). Signs are in English (no Korean font in the build).
+- Facades have real depth: glass towers carry 3D mullions, floor bands and fins on the painted window grid, stone
+  towers carry piers and window sills (`SKIN` in `a_yd_kit.py`; `SKIN_ON[0] = False` builds the flat version).
 
 ## Rebuilding or changing an asset
 

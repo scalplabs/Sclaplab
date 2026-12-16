@@ -22,6 +22,8 @@ def taper_block(b, w0, w1, d0, d1, z0, z1, style, cx=0.0):
         k = 0 if i % 2 == 0 else 1     # front/back use x, ends use y
         b.face([(a0[0] + cx, a0[1], z0), (c0[0] + cx, c0[1], z0), (c1[0] + cx, c1[1], z1), (a1[0] + cx, a1[1], z1)],
                [(a0[k] / tw, z0 / th), (c0[k] / tw, z0 / th), (c1[k] / tw, z1 / th), (a1[k] / tw, z1 / th)], m)
+        sh = lambda p: (p[0] + cx, p[1])
+        b.skin(sh(a0), sh(c0), sh(a1), sh(c1), z0, z1, m, a0[k] if i < 2 else -a0[k])
     return Q
 
 # ------------------------------------------------------------------ 63 Building

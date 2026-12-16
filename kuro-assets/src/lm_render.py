@@ -94,6 +94,12 @@ sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = sampl
 sc.cycles.transparent_max_bounces = 128   # stacked haze cards turn black past the default 8
 sc.render.resolution_x = res; sc.render.resolution_y = int(res * 9 / 16)
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
+if os.environ.get('EXPO') and not inside: sc.view_settings.exposure = float(os.environ['EXPO'])   # outdoor exposure too
+if os.environ.get('SUNEL'):   # sun elevation / azimuth in degrees, for both the sky model and the sun lamp
+    el = float(os.environ['SUNEL']); az = float(os.environ.get('SUNAZ', 160))
+    try: sky.sun_elevation = math.radians(el); sky.sun_rotation = math.radians(az)
+    except Exception: pass
+    sun.rotation_euler = (math.radians(90 - el), 0, math.radians(az - 180))
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
 sc.render.filepath = out
 bpy.ops.render.render(write_still=True)

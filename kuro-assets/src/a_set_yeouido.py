@@ -522,11 +522,37 @@ def island(rt):
 
 # ------------------------------------------------------------------ the opposite banks and the horizon
 def far_box(b, poly, H, style, roof=True):
-    """a distant building: textured walls and a roof, nothing else (a dozen triangles)"""
-    b.prism(poly, 0, H, (fmat(style), TILE[style]), zref=0, cap=fmat('roof') if roof else None)
-    if H > 30:
-        xs = [p[0] for p in poly]; ys = [p[1] for p in poly]
-        b.box((sum(xs) / 4, sum(ys) / 4, H + 2), ((max(xs) - min(xs)) * .4, (max(ys) - min(ys)) * .4, 4), CONC(), sc=4, mtop=fmat('roof'))
+    """a distant building, kept light (no facade bars) but not a plain box: a recessed glass base on towers, a
+    setback crown, a parapet band and roof plant, so the far skyline has real silhouettes"""
+    from a_yd_kit import SKIN_ON
+    keep = SKIN_ON[0]; SKIN_ON[0] = False
+    xs = [p[0] for p in poly]; ys = [p[1] for p in poly]; cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
+    w, d = max(xs) - min(xs), max(ys) - min(ys)
+    h = int(H * 7.3 + w * 3.1) % 7          # cheap per-building variety without a random stream
+    z = 0.0
+    if H > 30 and style not in ('shop', 'shop2') and not style.startswith('apt'):
+        b.prism(inset(poly, 1.2), 0, 6, (fmat('shop2'), TILE['shop2']), zref=0); z = 6.0   # recessed glass base
+    if H > 40 and h < 4 and min(w, d) > 16:
+        zs = H * (.78 + .03 * h)
+        b.prism(poly, z, zs, (fmat(style), TILE[style]), zref=0, cap=fmat('roof'))
+        top = inset(poly, 2.0 + h * .6)
+        b.prism(top, zs, H, (fmat(style), TILE[style]), zref=0, cap=fmat('roof') if roof else None)
+        b.prism(poly, zs, zs + 1.1, (CONC(), (8, 8)))
+        body = top
+    else:
+        b.prism(poly, z, H, (fmat(style), TILE[style]), zref=0, cap=fmat('roof') if roof else None)
+        body = poly
+    b.prism(body, H, H + (1.2 if H > 30 else .9), (CONC(), (8, 8)))          # parapet band
+    if style.startswith('apt'):
+        L = max(w, d)
+        for sgn in (-.38, .38):    # stair/lift machine rooms near both ends of a slab
+            ox, oy = (cx + sgn * L, cy) if w >= d else (cx, cy + sgn * L)
+            b.box((ox, oy, H + 2.2), (5.5, 7, 4.4) if w >= d else (7, 5.5, 4.4), CONC(), sc=4, mtop=fmat('roof'))
+    elif H > 30:
+        bxs = [p[0] for p in body]; bys = [p[1] for p in body]
+        b.box((cx, cy, H + 2), ((max(bxs) - min(bxs)) * .4, (max(bys) - min(bys)) * .4, 4), CONC(), sc=4, mtop=fmat('roof'))
+        if h == 5: b.prism(body, H + 1.2, H + 7, (M('CrownFin', 0xcfd3d6, .7, .3, double=True), (6, 6)))
+    SKIN_ON[0] = keep
 
 def south_edge(outer):
     """the Yeongdeungpo bank follows the island's south shore across the narrow Saetgang"""
@@ -539,7 +565,7 @@ def south_edge(outer):
     return f
 
 def banks(rt):
-    reset_protos(); rnd = random.Random(77)
+    reset_protos(); rnd = random.Random(77); SKIN_ON[0] = False   # across the river the bars are sub-pixel; keep the file light
     outer = chaikin(SHORE, 3); se = south_edge(outer)
     NB = 1780
     b = B(); fb = B()

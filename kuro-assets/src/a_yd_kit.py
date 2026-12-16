@@ -17,6 +17,19 @@ TILE = {   # style: (tile width m, tile height m) as painted in textures15.py
 GLASSY = {'cw_blue', 'cw_green', 'cw_silver', 'cw_dark', 'cw_gold', 'cw_bronze'}
 
 EMIT_BY = {'cw': .42, 'stone': .5, 'apt': .75, 'shop': .3}
+
+# real facade depth laid over the painted tiles: (bays per tile, floors per tile, frame colour, kind)
+SKIN = {
+    'cw_blue': (16, 12, 0x969ca2, 'cw'), 'cw_green': (16, 12, 0x788080, 'cw'), 'cw_silver': (16, 12, 0xc4c8cc, 'cw'),
+    'cw_dark': (16, 12, 0x34383c, 'fin'), 'cw_gold': (16, 12, 0xd2a652, 'cw'), 'cw_bronze': (16, 12, 0x6a5444, 'fin'),
+    'stone_beige': (12, 12, 0xc4b8a2, 'stone'), 'stone_grey': (12, 12, 0x989a98, 'stone'), 'stone_red': (12, 12, 0x966050, 'stone')}
+SKIN_ON = [True]          # set SKIN_ON[0] = False to build the flat (texture-only) version
+SKIN_FAR = [1e9]          # skip skins on walls taller than nothing / used by far filler if needed
+
+def skin_mat(style):
+    bays, floors, col, kind = SKIN[style]
+    if kind == 'stone': return M('Pier_' + style, col, 0, .62)
+    return M('Mull_' + style, col, 1.0 if style == 'cw_gold' else .85, .22 if style == 'cw_gold' else .3)
 def fmat(style, emit_s=None):
     """facade material: colour, normal, roughness (G), emission texture (night windows)"""
     name = f'Yd_{style}'
@@ -27,7 +40,13 @@ def fmat(style, emit_s=None):
         n = nt.nodes.new('ShaderNodeTexImage'); n.image = bpy.data.images.load(os.path.join(TEX, fn), check_existing=True)
         if nc: n.image.colorspace_settings.name = 'Non-Color'
         return n
-    c = img(f'yd_{style}_col.jpg', False); nt.links.new(c.outputs['Color'], b.inputs['Base Color'])
+    c = img(f'yd_{style}_col.jpg', False)
+    tint = {'cw_gold': (0xe2b45c, .62), 'cw_bronze': (0x9a7a58, .3), 'stone_grey': (0x6e706e, .35), 'stone_beige': (0x9a8c74, .3)}.get(style)
+    if tint:   # push metal-coated glass toward its real reflective tint so it reads as gold / bronze, not brown
+        mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['Factor'].default_value = tint[1]
+        h = tint[0]; mx.inputs['B'].default_value = tuple(((v / 255) ** 2.2) for v in ((h >> 16) & 255, (h >> 8) & 255, h & 255)) + (1,)
+        nt.links.new(c.outputs['Color'], mx.inputs['A']); nt.links.new(mx.outputs['Result'], b.inputs['Base Color'])
+    else: nt.links.new(c.outputs['Color'], b.inputs['Base Color'])
     r = img(f'yd_{style}_rgh.jpg', True); sp = nt.nodes.new('ShaderNodeSeparateColor')
     nt.links.new(r.outputs['Color'], sp.inputs['Color']); nt.links.new(sp.outputs['Green'], b.inputs['Roughness'])
     n = img(f'yd_{style}_nrm.jpg', True); nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = .8
@@ -37,6 +56,10 @@ def fmat(style, emit_s=None):
         b.inputs['Emission Strength'].default_value = emit_s if emit_s is not None else EMIT_BY.get(style.split('_')[0].rstrip('2'), .5)
     b.inputs['Metallic'].default_value = (.9 if style == 'cw_gold' else .78) if style in GLASSY else 0.0
     if style in GLASSY: b.inputs['Coat Weight'].default_value = .9; b.inputs['Coat Roughness'].default_value = .02
+    if style in ('cw_gold', 'cw_bronze'):   # sharper reflections on the coated glass
+        mr = nt.nodes.new('ShaderNodeMath'); mr.operation = 'MULTIPLY'; mr.inputs[1].default_value = .45
+        nt.links.new(sp.outputs['Green'], mr.inputs[0]); nt.links.new(mr.outputs['Value'], b.inputs['Roughness'])
+        b.inputs['Metallic'].default_value = .95
     kit_mats()[name] = m
     return m
 
@@ -97,9 +120,64 @@ class B:
             u0, u1 = (per + uoff) / tw, (per + L + uoff) / tw
             s.face([(a[0], a[1], z0), (b_[0], b_[1], z0), (b_[0], b_[1], z1), (a[0], a[1], z1)],
                    [(u0, (z0 - zref) / th), (u1, (z0 - zref) / th), (u1, (z1 - zref) / th), (u0, (z1 - zref) / th)], m)
+            s.skin(a, b_, a, b_, z0, z1, m, per + uoff, zref)
             per += L
         if cap is not None:
             s.face([(x, y, z1) for x, y in poly], [(x / capsc, y / capsc) for x, y in poly], cap)
+    def beam(s, p, q, nrm, w, d, m):
+        """thin bar from p to q standing proud of a wall whose outward normal is nrm (w across, d out)"""
+        p, q, nrm = Vector(p), Vector(q), Vector(nrm).normalized(); e = q - p
+        if e.length < 1e-3: return
+        sd = nrm.cross(e).normalized() * (w / 2); o = nrm * d
+        c = [p - sd, p + sd, p + sd + o, p - sd + o]; t = [q - sd, q + sd, q + sd + o, q - sd + o]
+        for i in range(4):
+            j = (i + 1) % 4
+            if i == 0: continue         # back face sits on the wall
+            s.quad_uvm([c[i], c[j], t[j], t[i]], m, 1.0)
+    def skin(s, A0, C0, A1, C1, z0, z1, mat_, u0, zref=0.0, ztop=None):
+        """mullions, transoms, fins or stone piers on one wall. A0-C0 is the bottom edge (2D) at z0, A1-C1 the top edge
+        at z1 (equal for a straight wall); u0 is the texture u (in metres) at A0 so the bars sit on the painted grid"""
+        style = mat_.name[3:] if mat_.name.startswith('Yd_') else None
+        if not SKIN_ON[0] or style not in SKIN or z1 - z0 < 2.0: return
+        tw, th = TILE[style]; bays, floors, col, kind = SKIN[style]; bay, fh = tw / bays, th / floors
+        A0, C0, A1, C1 = (Vector((p[0], p[1])) for p in (A0, C0, A1, C1))
+        e = C0 - A0; L = e.length
+        if L < 2 * bay: return
+        eh = e / L; nrm = Vector((eh.y, -eh.x, 0)); m = skin_mat(style)
+        e1 = C1 - A1; L1 = e1.length
+        P3 = lambda v, z: (v.x, v.y, z)
+        # vertical bars on the bay lines
+        k0 = math.ceil((u0 + .4) / bay); ul = u0 + L - .4
+        w, d = {'cw': (.09, .2), 'fin': (.12, .5), 'stone': (.46, .45)}[kind]
+        step = 1 if kind != 'stone' else 1
+        k = k0
+        while k * bay < ul:
+            t = k * bay - u0; pb = A0 + eh * t
+            tt = (pb - A1).dot(eh)
+            if .3 < tt < L1 - .3:
+                pt = A1 + eh * tt; zt = ztop(pt.x, pt.y) if ztop else z1
+                s.beam(P3(pb, z0 + .02), P3(pt, zt - .05), nrm, w, d, m)
+            k += step
+        # horizontal bars per floor
+        fl = math.ceil((z0 - zref) / fh + 1e-6)
+        zl = (z0, (z1 if ztop is None else min(ztop(A1.x, A1.y), ztop(C1.x, C1.y))))
+        zmax = z1 if ztop is None else min(ztop(A1.x, A1.y), ztop(C1.x, C1.y))
+        while zref + fl * fh < zmax - .3:
+            zf = zref + fl * fh; f = (zf - z0) / (z1 - z0)
+            a = A0.lerp(A1, f) + eh * .15; c = C0.lerp(C1, f) - eh * .15
+            if kind == 'stone':
+                s.hbar(a, c, zf + .78, .12, .34, nrm, m, zl); s.hbar(a, c, zf + fh - .5, .1, .22, nrm, m, zl)
+            else:
+                s.hbar(a, c, zf + .02, .16, .16 if kind == 'cw' else .22, nrm, m, zl); s.hbar(a, c, zf + .9, .07, .1, nrm, m, zl)
+            fl += 1
+    def hbar(s, a, c, z, h, d, nrm, m, zlim=None):
+        """horizontal bar of height h centred on z along a-c, d out from the wall"""
+        if zlim is not None and not (zlim[0] + h < z < zlim[1] - h): return
+        up = Vector((0, 0, h / 2)); o = Vector(nrm) * d
+        p = Vector((a.x, a.y, z)); q = Vector((c.x, c.y, z))
+        c4 = [p - up, p + up, p + up + o, p - up + o]; t4 = [q - up, q + up, q + up + o, q - up + o]
+        for i in (1, 2, 3):
+            j = (i + 1) % 4; s.quad_uvm([c4[i], c4[j], t4[j], t4[i]], m, 1.0)
     def done(s, name, parent=None, smooth=False):
         me = bpy.data.meshes.new(name); me.from_pydata(s.V, [], s.F)
         uvl = me.uv_layers.new(name='UVMap')
@@ -436,6 +514,7 @@ def prism_top(b, poly, z0, ztop, styles, zref=0.0, cap=None, capsc=20.0):
         za, zc = ztop(*a), ztop(*c)
         b.face([(a[0], a[1], z0), (c[0], c[1], z0), (c[0], c[1], zc), (a[0], a[1], za)],
                [(per / tw, (z0 - zref) / th), ((per + L) / tw, (z0 - zref) / th), ((per + L) / tw, (zc - zref) / th), (per / tw, (za - zref) / th)], m)
+        b.skin(a, c, a, c, z0, max(za, zc), m, per, zref, ztop=ztop)
         per += L
     if cap is not None:
         b.face([(x, y, ztop(x, y)) for x, y in poly], [(x / capsc, y / capsc) for x, y in poly], cap)
