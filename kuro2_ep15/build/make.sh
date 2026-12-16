@@ -8,7 +8,7 @@ B="$(cd "$(dirname "$0")" && pwd)"; P="$(cd "$B/../../kuro2_ep06/build/pipeline"
 FX="highpass=f=320,lowpass=f=3600,equalizer=f=1500:t=q:w=1.2:g=6,acompressor=threshold=-24dB:ratio=6:attack=3:release=80:makeup=4,asoftclip=type=tanh:threshold=0.55,acrusher=bits=11:mix=0.25:mode=log,aecho=0.6:0.3:18:0.12,volume=1.1"
 KA_BRANCH=origin/claude/project-thread-tv17b9
 KA="ka_ginkgo_tree ka_street_lamp ka_park_bench ka_traffic_light ka_ped_signal ka_cafe ka_room_courtroom ka_room_prison_cell"
-mkdir -p "$P/k2e15"; cp "$B"/k2e15/* "$P/k2e15/"; cp "$B"/assets/lux_*.glb "$P/k2e1/a/x/"
+mkdir -p "$P/k2e15"; cp -r "$B"/k2e15/* "$P/k2e15/"; cp "$B"/assets/lux_*.glb "$P/k2e1/a/x/"
 TITLE="인생엔|정답이|없다"
 steps="${@:-assets vo mix render post encode cover shorts}"
 for s in $steps; do echo "== $s"; case $s in
