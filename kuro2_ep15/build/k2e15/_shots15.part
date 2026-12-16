@@ -1,7 +1,7 @@
 /* ================= shots ================= */
 const ALL=[GSK,GCT,GCL];
 const show=(...gs)=>{ALL.forEach(g=>g.visible=gs.includes(g));SKY.visible=false;CLOUDS.visible=false;NIGHT.visible=false};
-const SH=[[0,'S1'],[SG.p02-.1,'S2'],[SG.p03-.1,'S3'],[SG.p04-.1,'S4'],[SG.p05-.1,'S5'],[SG.p06-.1,'S6'],[SG.p07-.1,'S7'],[SG.p08-.1,'S8'],[SG.p09-.1,'S9'],[SG.p10-.1,'S10'],[WT('p10','받아들이자,')+.55,'S10N'],[SG.p11-.1,'S11']];
+const SH=[[0,'S1'],[SG.p02-.1,'S2'],[SG.p03-.1,'S3'],[SG.p04-.1,'S4'],[SG.p05-.1,'S5'],[SG.p06-.1,'S6'],[SG.p07-.1,'S7'],[SG.p08-.1,'S8'],[SG.p09-.1,'S9'],[SG.p10-.1,'S10'],[WT('p10','편해지고,')-.05,'S10N'],[SG.p11-.1,'S11']];
 const shotAt=t=>SH.filter(s=>s[0]<=t).pop();
 const _EM=[];S.traverse(o=>{if(o.isMesh||o.isPoints){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&'envMapIntensity' in m&&!_EM.includes(m))_EM.push(m)})}});
 const envX=(k,i,bg)=>{env(k,i,bg);for(const m of _EM)m.envMapIntensity=i};
@@ -55,7 +55,7 @@ window.renderAt=async t=>{
     trafficAt(wt,sh==='S2');crowdAt(wt,{cross:sh==='S2',clear:['S5','S6','S7'].includes(sh)?[HERO_P[0],HERO_P[1],2.2]:sh==='S11'?[HERO_P[0]+3,HERO_P[1]-.5-1.2*(t-SG.p11+.1)+3,6.5]:null});
     bbMode=t>=WT('p02','알베르')-.08?1:0;bbT=bbMode?t-(WT('p02','알베르')-.08):t;bbTex.draw();
     if(sh==='S1'){ // drone over the river toward the Seongsu skyline
-      const u=eio(tN/3.3);camW(camA,[lerp(-110,-62,u),lerp(55,78,u),lerp(1150,560,u)],[-62,lerp(72,84,u),-120],32,1);shadowBox(330);tr='none';f=900;
+      const u=eio(tN/3.3);camW(camA,[lerp(-110,-62,u),lerp(55,78,u),lerp(1150,560,u)],[-62,lerp(72,84,u),-120],32,8);shadowBox(330);tr='none';f=900;
       const a=c01((t-1.0)/.35);if(a>0)for(const [k,T,n] of [['tri',TOWERS.tri[1],'트리마제'],['gf',TOWERS.gf[0],'갤러리아포레'],['ac',TOWERS.ac[0],'아크로서울포레스트']]){const [x,y]=W3(camA,[T.x,T.top+14,T.z]);html+=labS(x,y,n,'성수동',a)}}
     else if(sh==='S2'){ // high over the crosswalk, LED screen far back; crash zoom on '알베르'
       const TZ=WT('p02','알베르')-.3;const z=eio((t-TZ)/.38);
@@ -96,15 +96,16 @@ window.renderAt=async t=>{
       if(t>WT('p07','엇박자,')-.1)html+=labC(675,150,'엇박자','묻는 나 ↔ 답 없는 세상',c01((t-WT('p07','엇박자,'))/.3),'#ff8a5c',1);
       if(t>WT('p07','부조리예요.')-.05)html+=labC(675,880-130,'= 부조리','',c01((t-WT('p07','부조리예요.'))/.3),'#7fb2ff',1)}
     else if(sh==='S8'){ // cafe terrace: the book on the table, cover opens on '첫'
-      const B=BOOK.position;const u=eio(tN/3.0);const T_O=WT('p08','첫')-.05;
+      const B=BOOK.position;const u=eio(tN/3.4);const T_O=WT('p08','주인공')-.05;
       const pts=[[B.x+4.2,2.6,B.z+5.2],[B.x+1.6,1.5,B.z+1.9],[B.x+.16,BIS_Y+.34,B.z+.2]];const p=CRS(pts,u);
       camW(camA,p,[B.x,lerp(1.6,BIS_Y+.01,u),B.z-lerp(3,0,u)],lerp(44,34,u),.02,9000);shadowBox(8);f=Math.hypot(p[0]-B.x,p[1]-BIS_Y,p[2]-B.z);ap=.0012;
       BOOK.hinge.rotation.z=Math.PI*.96*eio((t-T_O)/.7);
-      pageK=[c01((t-WT('p08','"오늘'))/.3),c01((t-WT('p08','아니,'))/.3)];pageT.draw();
-      if(t>WT('p08','『이방인』이에요.')-.1&&t<T_O+.6){const [x,y]=W3(camA,[B.x,BIS_Y+.06,B.z]);html+=labC(x,y-40,'『이방인』','알베르 카뮈 · 1942',c01((t-WT('p08','『이방인』이에요.'))/.3)*c01((T_O+.6-t)/.3))}}
+      pageK=[c01((t-WT('p08','장례식에서'))/.3),c01((t-WT('p08','흘려요.'))/.3)];pageT.draw();
+      if(t>WT('p08','슬픈')-.1){const [x,y]=W3(camA,[B.x,BIS_Y+.03,B.z]);html+=labC(675,150,'슬픈 척 안 함','',c01((t-WT('p08','슬픈'))/.3),'#ffd36b')}
+      if(t>WT('p08','『이방인』이라는')-.1&&t<T_O+.6){const [x,y]=W3(camA,[B.x,BIS_Y+.06,B.z]);html+=labC(x,y-40,'『이방인』','알베르 카뮈 · 1942',c01((t-WT('p08','『이방인』이라는'))/.3)*c01((T_O+.6-t)/.3))}}
     else if(sh==='S10N'){ // Seongsu at night, slow drift
-      const u=ease(tN/3);camW(camA,[lerp(-20,-50,u),lerp(110,95,u),lerp(820,720,u)],[-60,70,-120],36,1);shadowBox(300);f=900;tr='crt';
-      if(t>WT('p10','행복했다는')-.1)html+=labC(675,150,'행복했다','이미, 그때도',c01((t-WT('p10','행복했다는'))/.3),'#ffd36b')}
+      const u=ease(tN/3);camW(camA,[lerp(-20,-50,u),lerp(110,95,u),lerp(820,720,u)],[-60,70,-120],36,8);shadowBox(300);f=900;tr='crt';
+      if(t>WT('p10','행복했다는')-.1)html+=labC(675,150,'행복했다','남이 정한 의미 없이도',c01((t-WT('p10','행복했다는'))/.3),'#ffd36b')}
     else if(sh==='S11'){ // sunset: hero walks off with the book, crane out over the river
       HERO.visible=true;const hz=HERO_P[1]-.5-1.2*tN;walker(HERO,HERO_P[0]+3,hz,Math.PI,t,0,[0,1,.05]);
       HERO.updateMatrixWorld(true);BOOK2.visible=tN<2.3;if(BOOK2.visible){HERO.B.hand_r.add(BOOK2);BOOK2.position.set(0,.09,.03);BOOK2.rotation.set(Math.PI/2,0,Math.PI/2)}
@@ -115,17 +116,21 @@ window.renderAt=async t=>{
     courtMix.at({gavel:{t:c01((t-WT('p09','재판을'))/.8)*.79}});
     standAt(MEU,t,3,[0,1,.18]);const pts=[[MEU.position.x+5000,0,MEU.position.z]];
     const mh=headAt(MEU,GCT,0);const mhW=new THREE.Vector3(mh[0]+5000,mh[1]-.1,mh[2]);
-    const PT=WT('p09','사람들은');GAL.forEach((w,i)=>{standAt(w,t,5+i,[0,1,.05]);const k=c01((t-PT-i*.18)/.35);if(k>0){const S_=bonePos(w,'upperarm_r',GCT);const tgt=new THREE.Vector3(S_.x+5000,S_.y,S_.z).lerp(mhW,.35*ease(k)).add(new THREE.Vector3(0,-.25*(1-ease(k)),0));ik2(w,'r',k<1?new THREE.Vector3(S_.x+5000,S_.y-.55,S_.z).lerp(tgt,ease(k)):tgt,new THREE.Vector3(0,-1,0))}});
-    const u=eio(tN/7.2);camW(camA,lv([5000-.1,2.3,-1.6],[5000-1.3,1.75,-.6],u),lv([5000-1.6,1.4,2.2],[5000-1.9,1.55,1.6],u),lerp(48,40,u),.05,60);f=lerp(3.6,1.8,u);ap=.0009;
+    const PT=WT('p09','장례식')-.1;GAL.forEach((w,i)=>{standAt(w,t,5+i,[0,1,.05]);const k=c01((t-PT-i*.18)/.35);if(k>0){const S_=bonePos(w,'upperarm_r',GCT);const tgt=new THREE.Vector3(S_.x+5000,S_.y,S_.z).lerp(mhW,.35*ease(k)).add(new THREE.Vector3(0,-.25*(1-ease(k)),0));ik2(w,'r',k<1?new THREE.Vector3(S_.x+5000,S_.y-.55,S_.z).lerp(tgt,ease(k)):tgt,new THREE.Vector3(0,-1,0))}});
+    const u=eio(tN/11);camW(camA,lv([5000-.1,2.3,-1.6],[5000-1.3,1.75,-.6],u),lv([5000-1.6,1.4,2.2],[5000-1.9,1.55,1.6],u),lerp(48,40,u),.05,60);f=lerp(3.6,1.8,u);ap=.0009;
     const [mx,my]=W3(camA,[mh[0]+5000,mh[1]+.35,mh[2]]);
-    if(t>WT('p09','뫼르소는')-.1&&t<WT('p09','사람들은'))html+=labC(mx,my,'뫼르소','피고인 · 살인 혐의',c01((t-WT('p09','뫼르소는'))/.3)*c01((WT('p09','사람들은')-t)/.25));
-    stamp(mx-230,my+180,'안 울었음','#e03a3a',t-WT('p09','울었다는'),-.14);stamp(mx+200,my+60,'괴물','#e03a3a',t-WT('p09','문제'),.12);
-    if(t>WT('p09','어떻게든')-.1)html+=labC(675,150,'어떻게든','이유를 붙이고 싶은 사람들',c01((t-WT('p09','어떻게든'))/.3),'#ff8a5c')}
+    const T_W=WT('p09','왜'),T_S=WT('p09','"햇빛'),T_D=WT('p09','다들');
+    if(t>WT('p09','재판을')-.1&&t<T_W)html+=labC(mx,my,'뫼르소','피고인 · 살인 혐의',c01((t-WT('p09','재판을'))/.3)*c01((T_W-t)/.25));
+    if(t>T_W-.1&&t<T_D+.3)html+=labC(675,150,'왜 죽였나?','',c01((t-T_W)/.3)*c01((T_D+.3-t)/.3));
+    if(t>T_S-.05&&t<T_D+.6)sayB(mx,my,'햇빛 때문에',c01((t-T_S)/.35)*c01((T_D+.6-t)/.3),true);
+    stamp(mx-250,my+190,'장례식에서 안 울었음','#e03a3a',t-(WT('p09','장례식')+.3),-.12);stamp(mx+210,my+40,'냉혈한','#e03a3a',t-WT('p09','냉혈한이라'),.12);
+    if(t>WT('p09','어떻게든')-.1)html+=labC(675,150,'억지로 붙인 이유','',c01((t-WT('p09','어떻게든'))/.3),'#ff8a5c')}
   else if(sh==='S10'){show(GCL);envX('studio',.12,0x02030a);sunW([6000,0,0],[0,1,0],0,0xffffff);shadowBox(6);
-    sitAt(MEU2,t,4,[0,1,lerp(.1,-.45,c01((t-WT('p10','편안해져요.'))/1.2))]);
-    const br=c01((t-WT('p10','받아들이자,'))/.6);moon.intensity=lerp(45,110,br);cellL.intensity=lerp(0,4,br);STARW.material.color.setScalar(lerp(1,1.6,br));R.toneMappingExposure=lerp(1,1.35,br);
-    const u=eio(tN/(SH.find(s=>s[1]==='S10N')[0]-s0));camW(camA,lv([6000+.7,1.25,2.9],[6000+.25,1.55,.3],u),lv([6000-.6,1.3,-.6],[6000+.1,2.3,-1.9],u),lerp(44,40,u),.05,60);f=lerp(3.4,2.2,u);ap=.0008;
-    if(t>WT('p10','무관심하다는')-.1)html+=labC(675,150,'세상의 무관심','받아들이기',c01((t-WT('p10','무관심하다는'))/.3))}
+    sitAt(MEU2,t,4,[0,1,lerp(.1,-.45,c01((t-WT('p10','밤하늘을'))/1.0))]);
+    const br=c01((t-WT('p10','인정하니까'))/.9);moon.intensity=lerp(45,110,br);cellL.intensity=lerp(0,4,br);STARW.material.color.setScalar(lerp(1,1.6,br));R.toneMappingExposure=lerp(1,1.35,br);
+    const u=eio((t-Math.max(s0,WT('p10','깨달아요.')-1.5))/(SH.find(s=>s[1]==='S10N')[0]-Math.max(s0,WT('p10','깨달아요.')-1.5)));camW(camA,lv([6000+.7,1.25,2.9],[6000+1.0,1.45,1.5],u),lv([6000-.6,1.3,-.6],[6000-.25,1.75,-1.3],u),lerp(44,50,u),.05,60);f=lerp(3.4,2.2,u);ap=.0008;
+    const T_I=WT('p10','인정하니까');if(t>WT('p10','세상은')-.1&&t<T_I)html+=labC(675,150,'세상은 답을 안 준다','',c01((t-WT('p10','세상은'))/.3)*c01((T_I-t)/.2));
+    if(t>T_I-.05)html+=labC(675,150,'답 없음 인정','→ 편안함',c01((t-T_I)/.3),'#ffd36b')}
   if(tr!=='none')flash(t,s0,tr);shoot(camA,f,ap);applyTR();if(blurPx>0)R.domElement.style.filter=`blur(${blurPx.toFixed(1)}px)`;
   labs.innerHTML=html;
   const ph=PH.filter(p=>p[0].s-.05<=t).pop();const lineEnd=ph?ph[ph.length-1].e:0;const nextStart=(PH[PH.indexOf(ph)+1]||[{s:99}])[0].s;

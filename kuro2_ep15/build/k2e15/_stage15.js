@@ -61,23 +61,23 @@ const TX_APT=winTex(8,15,['#5a6670','#3f4952'],.35,'#eeeae2',.42,7);
 const WHITE_=M(0xf1f0ea,.5),CONC=M(0xc9c6bd,.8);
 // ground, river, banks
 const GROUNDM=M(0x6f726b,.95);
-{const g=new THREE.Mesh(new THREE.PlaneGeometry(9000,3100),GROUNDM);g.rotation.x=-Math.PI/2;g.position.set(0,-.02,78-1550);g.receiveShadow=true;GSK.add(g)}
+{const g=new THREE.Mesh(new THREE.PlaneGeometry(9000,3100),GROUNDM);g.rotation.x=-Math.PI/2;g.position.set(0,-.4,78-1550);g.receiveShadow=true;GSK.add(g)}
 const WATER=new THREE.MeshStandardMaterial({color:0x2d4a5a,roughness:.07,metalness:.9});
 {const nt=ctex(512,512,(g,w,h)=>{const id=g.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const a=Math.sin(x*.09+Math.sin(y*.05)*2)*.5+Math.sin(y*.13+x*.02)*.5;const i=(y*w+x)*4;id.data[i]=128+a*30;id.data[i+1]=128+Math.cos(y*.11+x*.03)*30;id.data[i+2]=255;id.data[i+3]=255}g.putImageData(id,0,0)});
-  nt.colorSpace=THREE.NoColorSpace;nt.wrapS=nt.wrapT=THREE.RepeatWrapping;nt.repeat.set(140,50);WATER.normalMap=nt;WATER.normalScale.set(.12,.12);
+  nt.colorSpace=THREE.NoColorSpace;nt.wrapS=nt.wrapT=THREE.RepeatWrapping;nt.repeat.set(140,50);WATER.roughness=.16;
   const w=new THREE.Mesh(new THREE.PlaneGeometry(9000,3000),WATER);w.rotation.x=-Math.PI/2;w.position.set(0,-1.6,78+1500);GSK.add(w);
   box(9000,2.2,1.2,CONC,[0,-.5,77.6],GSK);box(9000,.9,.4,CONC,[0,.45,73],GSK)}
 // expressway (z 54..72) + river path
 const ASPH=M(0x3a3c3f,.9);
 {const lane=ctex(256,256,(g,w,h)=>{g.fillStyle='#3b3d40';g.fillRect(0,0,w,h);const r=rnd0(2);for(let i=0;i<900;i++){g.fillStyle=`rgba(${r()<.5?0:255},${r()<.5?0:255},${r()<.5?0:255},.05)`;g.fillRect(r()*w,r()*h,2,2)}});lane.wrapS=lane.wrapT=THREE.RepeatWrapping;lane.repeat.set(400,2);
-  const m=new THREE.MeshStandardMaterial({map:lane,roughness:.85});const p=new THREE.Mesh(new THREE.PlaneGeometry(9000,18),m);p.rotation.x=-Math.PI/2;p.position.set(0,.01,63);p.receiveShadow=true;GSK.add(p);
-  const dash=new THREE.InstancedMesh(new THREE.BoxGeometry(4,.02,.18),M(0xf2f2ee,.6),900);let n=0;for(const z of [57.5,60.8,66.7,69.9])for(let x=-1800;x<1800&&n<900;x+=16){_m4.makeTranslation(x,.03,z);dash.setMatrixAt(n++,_m4)}dash.count=n;GSK.add(dash);
-  box(9000,.06,.25,M(0xe8c440,.6),[0,.03,63.8],GSK);box(9000,.06,.25,M(0xe8c440,.6),[0,.03,64.2],GSK);box(9000,.8,.5,CONC,[0,.4,54],GSK)}
+  const m=new THREE.MeshStandardMaterial({map:lane,roughness:.85});const p=new THREE.Mesh(new THREE.PlaneGeometry(9000,18),m);p.rotation.x=-Math.PI/2;p.position.set(0,.05,63);p.receiveShadow=true;GSK.add(p);
+  const dash=new THREE.InstancedMesh(new THREE.BoxGeometry(4,.02,.18),M(0xf2f2ee,.6),900);let n=0;for(const z of [57.5,60.8,66.7,69.9])for(let x=-1800;x<1800&&n<900;x+=16){_m4.makeTranslation(x,.09,z);dash.setMatrixAt(n++,_m4)}dash.count=n;GSK.add(dash);
+  box(9000,.06,.25,M(0xe8c440,.6),[0,.09,63.8],GSK);box(9000,.06,.25,M(0xe8c440,.6),[0,.09,64.2],GSK);box(9000,.8,.5,CONC,[0,.4,54],GSK)}
 // park strip (z 18..53): grass + path
 const GRASS=new THREE.MeshStandardMaterial({color:0x5e7b3e,roughness:.95});
 {const gt=ctex(256,256,(g,w,h)=>{g.fillStyle='#6a8a46';g.fillRect(0,0,w,h);const r=rnd0(3);for(let i=0;i<3000;i++){g.fillStyle=`rgba(${30+r()*60|0},${70+r()*60|0},${20+r()*30|0},.35)`;g.fillRect(r()*w,r()*h,2,3)}});gt.wrapS=gt.wrapT=THREE.RepeatWrapping;gt.repeat.set(300,4);GRASS.map=gt;GRASS.color.set(0xffffff);
-  const p=new THREE.Mesh(new THREE.PlaneGeometry(9000,35),GRASS);p.rotation.x=-Math.PI/2;p.position.set(0,.005,35.5);p.receiveShadow=true;GSK.add(p);
-  const pth=new THREE.Mesh(new THREE.PlaneGeometry(9000,4),M(0xb9ab92,.9));pth.rotation.x=-Math.PI/2;pth.position.set(0,.02,31);pth.receiveShadow=true;GSK.add(pth)}
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(9000,35),GRASS);p.rotation.x=-Math.PI/2;p.position.set(0,.03,35.5);p.receiveShadow=true;GSK.add(p);
+  const pth=new THREE.Mesh(new THREE.PlaneGeometry(9000,4),M(0xb9ab92,.9));pth.rotation.x=-Math.PI/2;pth.position.set(0,.07,31);pth.receiveShadow=true;GSK.add(pth)}
 // local street (z 0..14), sidewalks, crosswalk at x=0
 const paveTex=(rx,ry)=>{const t=ctex(512,512,(g,w,h)=>{g.fillStyle='#b9b5ad';g.fillRect(0,0,w,h);const r=rnd0(8);for(let y=0;y<4;y++)for(let x=0;x<4;x++){const v=176+r()*18|0;g.fillStyle=`rgb(${v},${v-3},${v-8})`;g.fillRect(x*128+(y%2)*64+2,y*128+2,124,124)}
   for(let i=0;i<2500;i++){g.fillStyle=`rgba(0,0,0,${r()*.06})`;g.fillRect(r()*w,r()*h,2,2)}});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);return new THREE.MeshStandardMaterial({map:t,roughness:.85})};
@@ -91,7 +91,7 @@ const PAVE=paveTex(2200,1.5);
   const sw2=new THREE.Mesh(new THREE.BoxGeometry(9000,.15,4.2),PAVE);sw2.position.set(0,-.075,16.1);sw2.receiveShadow=true;GSK.add(sw2);
   box(9000,.17,.25,M(0xbdbab2,.7),[0,-.07,.05],GSK);box(9000,.17,.25,M(0xbdbab2,.7),[0,-.07,13.95],GSK)}
 // plaza (z -6..-47) in front of the podium building
-{const t=paveTex(32,10);const p=new THREE.Mesh(new THREE.PlaneGeometry(130,42),t);p.rotation.x=-Math.PI/2;p.position.set(0,.001,-27);p.receiveShadow=true;GSK.add(p)}
+{const t=paveTex(32,10);const p=new THREE.Mesh(new THREE.PlaneGeometry(130,42),t);p.rotation.x=-Math.PI/2;p.position.set(0,.012,-27);p.receiveShadow=true;GSK.add(p)}
 // podium building with the vertical LED screen
 const POD={x0:-48,x1:48,z0:-75,z1:-48,h:24};
 {const w=POD.x1-POD.x0,d=POD.z1-POD.z0;const body=box(w,POD.h,d,M(0xa9a59c,.8),[0,POD.h/2,(POD.z0+POD.z1)/2],GSK);
@@ -227,8 +227,8 @@ const coverT=new THREE.Texture(coverImg);coverT.colorSpace=THREE.SRGBColorSpace;
 let pageK=[0,0];
 const pageT=ctex(400,676,(g,w,h)=>{g.fillStyle='#f7f3e8';g.fillRect(0,0,w,h);g.fillStyle='#8a8070';kfont(g,400,18);g.textAlign='center';g.fillText('1부',w/2,70);g.fillText('1',w/2,100);
   g.fillStyle='#1d1b18';g.textAlign='left';kfont(g,800,44);
-  if(pageK[0]>0){g.globalAlpha=pageK[0];g.fillText('오늘 엄마가 죽었다.',34,190)}
-  if(pageK[1]>0){g.globalAlpha=pageK[1];g.fillText('아니, 어쩌면 어제.',34,256)}
+  if(pageK[0]>0){g.globalAlpha=pageK[0];g.fillText('엄마 장례식,',34,190)}
+  if(pageK[1]>0){g.globalAlpha=pageK[1];g.fillText('뫼르소는 울지 않았다.',34,256)}
   g.globalAlpha=.25;g.fillStyle='#3a362f';for(let i=0;i<11;i++)g.fillRect(40,320+i*28,(i%5===4?180:320),9);g.globalAlpha=1});
 function mkBook(){const b=new THREE.Group();const cream=M(0xf3eee0,.85),cv=M(0x1c1c1c,.5);
   const pages=new THREE.Mesh(new THREE.BoxGeometry(BKW-.004,BKT-.004,BKD-.006),cream);pages.position.set(.001,BKT/2,0);b.add(pages);

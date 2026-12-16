@@ -21,7 +21,7 @@ vo)     cd "$E/vo"
         cp timeline.json "$P/k2e15/timeline15.json" ;;
 mix)    python3 "$E/mix/mix.py" ;;
 render) bash "$P/k2e15/build.sh"   # ~11 GB RAM for 3 workers; more workers can run out of memory
-        cd "$P" && SCENE=k2e15/scene.html VW=1350 VH=1080 RANGES=0-56.45 WORKERS=${WORKERS:-3} node render5.js full k2e15/full ;;
+        cd "$P" && SCENE=k2e15/scene.html VW=1350 VH=1080 RANGES=0-64.95 WORKERS=${WORKERS:-3} node render5.js full k2e15/full ;;
 post)   cd "$P/k2e15" && mkdir -p post
         for i in 0 1 2 3; do PART=$i NPART=4 python3 ../k2e1/post.py full post & done; wait ;;
 encode) ffmpeg -loglevel error -y -framerate 30 -i "$P/k2e15/post/f_%05d.jpg" -i "$E/mix/mix.wav" -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart "$O/kuro2_ep15_5x4.mp4"

@@ -5,7 +5,7 @@ A=os.environ.get('KA','/tmp/claude-0/-home-user/7c5aa7b2-f42c-5f17-afca-0327ff23
 TL=json.load(open(os.path.join(H,'../vo/timeline.json')));SG={s['id']:s['start'] for s in TL['segments']};SE={s['id']:s['end'] for s in TL['segments']}
 def WT(i,w):s=[x for x in TL['segments'] if x['id']==i][0];return [x['s'] for x in s['words'] if w in x['w']][0]
 TOT=TL['total']
-TZ=WT('p02','알베르')-.3;TN=WT('p10','받아들이자')+.55
+TZ=WT('p02','알베르')-.3;TN=WT('p10','편해지고')-.05
 fx=[('traffic',0,.05,SG['p03']),('S17_crowd_murmur',.3,.025,SG['p03']),
     ('S01_whoosh',TZ-.05,.08,1),('S04_crt_on',TZ+.25,.05,1.2),
     ('traffic',SG['p03']-.1,.03,SG['p04']-SG['p03']),('S17_crowd_murmur',SG['p03']-.1,.04,SG['p04']-SG['p03']),('steps',SG['p03']-.1,.04,SG['p04']-SG['p03']),
@@ -16,9 +16,9 @@ fx=[('traffic',0,.05,SG['p03']),('S17_crowd_murmur',.3,.025,SG['p03']),
     ('S10_phone_tap',WT('p06','아무리')+.05,.08,.4),('S10_phone_tap',WT('p06','아무리')+.35,.08,.4),('S10_phone_tap',WT('p06','아무리')+.6,.08,.4),
     ('S11_notification',WT('p06','우주는'),.06,1.0),('stamp',WT('p06','읽씹'),.12,1.2),
     ('S01_whoosh',SG['p07']-.3,.05,1),('traffic',SG['p07']-.1,.04,SG['p08']-SG['p07']),('S17_crowd_murmur',SG['p07']-.1,.04,SG['p08']-SG['p07']),
-    ('roomtone',SG['p08']-.1,.04,SG['p09']-SG['p08']),('S17_crowd_murmur',SG['p08']-.1,.015,SG['p09']-SG['p08']),('S12_page_turn',WT('p08','첫')-.05,.12,1.2),
+    ('roomtone',SG['p08']-.1,.04,SG['p09']-SG['p08']),('S17_crowd_murmur',SG['p08']-.1,.015,SG['p09']-SG['p08']),('S12_page_turn',WT('p08','주인공')-.05,.12,1.2),
     ('S17_crowd_murmur',SG['p09']-.1,.035,SG['p10']-SG['p09']),('stamp',WT('p09','재판을')+.2,.12,1),
-    ('stamp',WT('p09','울었다는'),.14,1.2),('stamp',WT('p09','문제'),.15,1.2),
+    ('S28_ui_pop',WT('p09','"햇빛'),.1,.6),('stamp',WT('p09','장례식')+.3,.14,1.2),('stamp',WT('p09','냉혈한'),.15,1.2),
     ('S31_metal_door',SG['p10']-.1,.05,1.6),('roomtone',SG['p10']-.1,.05,TN-SG['p10']),('S01_whoosh',TN-.3,.06,1.2),('traffic',TN,.02,SG['p11']-TN),
     ('S17_crowd_murmur',SG['p11']-.1,.03,TOT-SG['p11']),('steps',SG['p11']-.1,.035,3.0)]
 ins=[os.path.join(H,'../vo/vo_fx.wav'),A+'music/G01_girard_bgm_v1.mp3',A+'music/M08_hopeful_ambient_closing.mp3']
