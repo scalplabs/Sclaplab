@@ -26,6 +26,7 @@
 성수동 타워(트리마제, 갤러리아포레, 아크로서울포레스트를 본뜬 모델), 강·도로·광장, 전광판, 책은 KURO 절차적 제작
 배경 세트 3D: 법정, 감옥, 카페, 은행나무, 가로등, 벤치, 신호등은 모두 KURO 직접 제작
 자동차 3D (Sketchfab, CC BY 4.0, 폴리곤·텍스처 축소): "2025 Tesla Model Y" by BloxBloger, "Tesla Cybertruck" by TheOminousDuck, "2021 BMW M4 Competition" by ngon_3d, "2023 BMW M3 Touring" by ddiaz-design, "2016 Rolls-Royce Dawn" by ddiaz-design, "2025 Mercedes-Benz G-Class AMG G 63" by ddiaz-design, "Lamborghini Aventador" by Outlaw_Games, "Porsche 911 GT3" by Outlaw_Games
+바닥 텍스처 (Sketchfab, CC BY 4.0, 해상도 축소·색 보정): "Asphalt Wet Flat - PBR Seamless", "Seamless floor Tiled Texture III", "Seamless floor Tiled Texture IV" by .arthur, "Asphalt05", "Grass02", "Concrete01" by Publicdomaintextures, "Seamless paving stone PBR texture" by goodmushroomstudio
 인물 3D: Renderpeople "Eric Rigged 001", "Nathan Animated 003", "Carla Rigged 001", "Claudia Rigged 002", "Sophia Animated 003" (Sketchfab, CC BY 4.0), 자세·옷 색 수정
 조명 HDRI Poly Haven (CC0) · 효과음 일부 KURO 직접 제작 · BGM·효과음 KURO 라이브러리
 

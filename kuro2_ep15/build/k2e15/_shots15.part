@@ -21,7 +21,7 @@ const W3=(cam,p)=>{const v=new THREE.Vector3(...p).project(cam);return [(v.x*.5+
 function camW(cam,pos,look,fov,near=.3,far=12000){cam.fov=fov;cam.near=near;cam.far=far;cam.position.set(...pos);cam.lookAt(...look);cam.updateProjectionMatrix();cam.updateMatrixWorld(true)}
 const sunW=(c,d,int,col,dist=900)=>{const n=Math.hypot(...d);sun.position.set(c[0]+d[0]/n*dist,c[1]+d[1]/n*dist,c[2]+d[2]/n*dist);sun.target.position.set(...c);sun.intensity=int;sun.color.setHex(col);sun.target.updateMatrixWorld()};
 // world-time with fast-forward windows (p05 crowd and cars run ahead, the hero does not)
-const FF=[[SG.p05+.25,SG.p06-.1,5],[SG.p07-.1,SG.p08-.1,2.5]];
+const FF=[[SG.p05+.25,SG.p06-.1,2.5],[SG.p07-.1,SG.p08-.1,2.5]];
 const wtime=t=>{let w=t;for(const [a,b,r] of FF)w+=(r-1)*Math.max(0,Math.min(t,b)-a);return w};
 function worldMode(mode){   // 'day' | 'dusk' | 'night'
   NIGHT.visible=mode==='night';SKY.visible=false;CLOUDS.visible=false;S.backgroundBlurriness=0;
@@ -47,7 +47,7 @@ function phoneAt(t,x,y,sc){const read=t>=T_R;const M_=[{date:'2026년 12월 16�
 
 window.renderAt=async t=>{
   ov.clearRect(0,0,W,H);let html='';S.fog=null;camA.clearViewOffset();shadowBox(40);R.toneMappingExposure=1;
-  let blurPx=0;const [s0,sh]=shotAt(t);const tN=t-s0;let f=30,ap=0,tr='crt';const wt=wtime(t);
+  let blurPx=0;const [s0,sh]=shotAt(t);const tN=t-s0;let f=30,ap=0,tr='none';const wt=wtime(t);
   hideP();HRING.visible=false;BOOK.visible=true;
   if(sh.startsWith('S')&&!['S9','S10'].includes(sh)){show(GSK);
     const night=sh==='S10N',dusk=sh==='S11';worldMode(night?'night':dusk?'dusk':'day');
@@ -56,11 +56,11 @@ window.renderAt=async t=>{
     bbMode=t>=WT('p02','알베르')-.08?1:0;bbT=bbMode?t-(WT('p02','알베르')-.08):t;bbTex.draw();
     if(sh==='S1'){ // drone over the river toward the Seongsu skyline
       const u=eio(tN/3.3);camW(camA,[lerp(-110,-62,u),lerp(55,78,u),lerp(1150,560,u)],[-62,lerp(72,84,u),-120],32,8);shadowBox(330);tr='none';f=900;
-      const a=c01((t-1.0)/.35);if(a>0)for(const [k,T,n] of [['tri',TOWERS.tri[1],'트리마제'],['gf',TOWERS.gf[0],'갤러리아포레'],['ac',TOWERS.ac[0],'아크로서울포레스트']]){const [x,y]=W3(camA,[T.x,T.top+14,T.z]);html+=labS(x,y,n,'성수동',a)}}
+      }
     else if(sh==='S2'){ // high over the crosswalk, LED screen far back; crash zoom on '알베르'
       const TZ=WT('p02','알베르')-.3;const z=eio((t-TZ)/.38);
       const p0=[lerp(-16,-13,tN/2),24,38],l0=[5,3,-14];const p1=[BB.x-2.5,BB.y-.6,BB.z+24],l1=[BB.x,BB.y,BB.z];
-      camW(camA,lv(p0,p1,z),lv(l0,l1,z),lerp(42,36,z),.3);shadowBox(60);f=lerp(40,24,z);ap=z>.95?.0004:0;tr='crt';
+      camW(camA,lv(p0,p1,z),lv(l0,l1,z),lerp(42,36,z),.3);shadowBox(60);f=lerp(40,24,z);ap=z>.95?.0004:0;tr='none';
       if(t>=TZ&&t<TZ+.38)blurPx=Math.sin(c01((t-TZ)/.38)*Math.PI)*6;
       const la=c01((t-(WT('p02','카뮈')+.05))/.3);if(la>0){const [x,y]=W3(camA,[BB.x+BB.w/2+.6,BB.y+3.5,BB.z]);html+=labC(Math.min(x+150,1180),y,'알베르 카뮈','(1913–1960)',la)}}
     else if(sh==='S3'){ // sidewalk tracking with commuters
@@ -71,7 +71,7 @@ window.renderAt=async t=>{
       const cen=[2,3].map(i=>[i,Math.abs(W3(camA,headAt(COMM[i],GSK,.45))[0]-675)]).sort((a,b)=>a[1]-b[1])[0][0];BT[1][1]=cen;
       const drawn=[];for(const [ts,i,tx] of BT){const hp=headAt(COMM[i],GSK,.45);let [x,y]=W3(camA,hp);for(const [qx,qy] of drawn)if(Math.abs(qx-x)<300&&Math.abs(qy-y)<95)y=qy-95;if(t>=ts)drawn.push([x,y]);sayB(x,y,tx,c01((t-ts)/.4))}}
     else if(sh==='S4'){ // crane up the wavy tower; the rooftop sign flips
-      const T=TOWERS.gf[0];const u=eio(tN/2.1);const y=lerp(22,T.top+9,u);camW(camA,[T.x+8,y-2,T.z+62],[T.x,lerp(y+20,T.top+9,u),T.z],40,1);shadowBox(160);f=60;tr='crt';
+      const T=TOWERS.gf[0];const u=eio(tN/2.1);const y=lerp(22,T.top+9,u);camW(camA,[T.x+8,y-2,T.z+62],[T.x,lerp(y+20,T.top+9,u),T.z],40,1);shadowBox(160);f=60;tr='none';
       const TF=WT('p04','달라요.')-.4;const k=ease(c01((t-TF)/.55));SIGN.rotation.x=-Math.PI*k;
       if(t>WT('p04','철학에서')&&t<TF)html+=labC(675,150,'일상의 부조리','억울함, 말이 안 됨',c01((t-WT('p04','철학에서'))/.3));
       if(t>TF+.4)html+=labC(675,150,'철학의 부조리','전혀 다른 뜻',c01((t-TF-.4)/.3),'#7fb2ff')}
@@ -104,7 +104,7 @@ window.renderAt=async t=>{
       if(t>WT('p08','슬픈')-.1){const [x,y]=W3(camA,[B.x,BIS_Y+.03,B.z]);html+=labC(675,150,'슬픈 척 안 함','',c01((t-WT('p08','슬픈'))/.3),'#ffd36b')}
       if(t>WT('p08','『이방인』이라는')-.1&&t<T_O+.6){const [x,y]=W3(camA,[B.x,BIS_Y+.06,B.z]);html+=labC(x,y-40,'『이방인』','알베르 카뮈 · 1942',c01((t-WT('p08','『이방인』이라는'))/.3)*c01((T_O+.6-t)/.3))}}
     else if(sh==='S10N'){ // Seongsu at night, slow drift
-      const u=ease(tN/3);camW(camA,[lerp(-20,-50,u),lerp(110,95,u),lerp(820,720,u)],[-60,70,-120],36,8);shadowBox(300);f=900;tr='crt';
+      const u=ease(tN/3);camW(camA,[lerp(-20,-50,u),lerp(110,95,u),lerp(820,720,u)],[-60,70,-120],36,8);shadowBox(300);f=900;tr='none';
       if(t>WT('p10','행복했다는')-.1)html+=labC(675,150,'행복했다','남이 정한 의미 없이도',c01((t-WT('p10','행복했다는'))/.3),'#ffd36b')}
     else if(sh==='S11'){ // sunset: hero walks off with the book, crane out over the river
       HERO.visible=true;const hz=HERO_P[1]-.5-1.2*tN;walker(HERO,HERO_P[0]+3,hz,Math.PI,t,0,[0,1,.05]);

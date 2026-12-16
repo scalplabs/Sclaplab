@@ -59,8 +59,13 @@ const TX_AC=winTex(2,1,['#5f7486','#33475a'],.12,'#b9c0c6',.45,5);
 const TX_CITY=winTex(6,10,['#59636c','#3c454e'],.28,'#d6d2c8',.35,6);
 const TX_APT=winTex(8,15,['#5a6670','#3f4952'],.35,'#eeeae2',.42,7);
 const WHITE_=M(0xf1f0ea,.5),CONC=M(0xc9c6bd,.8);
+// PBR ground textures (Sketchfab, CC-BY; see caption credits)
+const _TL=new THREE.TextureLoader();
+async function pbrT(n){const ts=await Promise.all(['c','r','n'].map(k=>_TL.loadAsync(`k2e15/tex/${n}_${k}.jpg`)));ts[0].colorSpace=THREE.SRGBColorSpace;for(const t of ts){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=16}return {c:ts[0],r:ts[1],n:ts[2]}}
+function pbrM(T,w,h,tile,o={}){const cl=t=>{const x=t.clone();x.repeat.set(w/tile,h/tile);x.needsUpdate=true;return x};const ns=o.ns??.7;const m=new THREE.MeshStandardMaterial({map:cl(T.c),roughnessMap:cl(T.r),normalMap:cl(T.n),normalScale:new THREE.Vector2(ns,ns),roughness:o.rough??1,metalness:0});if(o.tint)m.color.setRGB(...o.tint);return m}
+const [TX_WET,TX_XPW,TX_SW,TX_PLZ,TX_PTH,TX_GRS,TX_CON]=await Promise.all(['asph_wet','asph05','tile3','tile4','pave','grass02','conc01'].map(pbrT));
 // ground, river, banks
-const GROUNDM=M(0x6f726b,.95);
+const GROUNDM=pbrM(TX_CON,9000,3100,6,{tint:[.62,.63,.6]});
 {const g=new THREE.Mesh(new THREE.PlaneGeometry(9000,3100),GROUNDM);g.rotation.x=-Math.PI/2;g.position.set(0,-.4,78-1550);g.receiveShadow=true;GSK.add(g)}
 const WATER=new THREE.MeshStandardMaterial({color:0x2d4a5a,roughness:.07,metalness:.9});
 {const nt=ctex(512,512,(g,w,h)=>{const id=g.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const a=Math.sin(x*.09+Math.sin(y*.05)*2)*.5+Math.sin(y*.13+x*.02)*.5;const i=(y*w+x)*4;id.data[i]=128+a*30;id.data[i+1]=128+Math.cos(y*.11+x*.03)*30;id.data[i+2]=255;id.data[i+3]=255}g.putImageData(id,0,0)});
@@ -70,28 +75,28 @@ const WATER=new THREE.MeshStandardMaterial({color:0x2d4a5a,roughness:.07,metalne
 // expressway (z 54..72) + river path
 const ASPH=M(0x3a3c3f,.9);
 {const lane=ctex(256,256,(g,w,h)=>{g.fillStyle='#3b3d40';g.fillRect(0,0,w,h);const r=rnd0(2);for(let i=0;i<900;i++){g.fillStyle=`rgba(${r()<.5?0:255},${r()<.5?0:255},${r()<.5?0:255},.05)`;g.fillRect(r()*w,r()*h,2,2)}});lane.wrapS=lane.wrapT=THREE.RepeatWrapping;lane.repeat.set(400,2);
-  const m=new THREE.MeshStandardMaterial({map:lane,roughness:.85});const p=new THREE.Mesh(new THREE.PlaneGeometry(9000,18),m);p.rotation.x=-Math.PI/2;p.position.set(0,.05,63);p.receiveShadow=true;GSK.add(p);
+  const m=pbrM(TX_XPW,9000,18,3,{tint:[.78,.78,.8],ns:.6});const p=new THREE.Mesh(new THREE.PlaneGeometry(9000,18),m);p.rotation.x=-Math.PI/2;p.position.set(0,.05,63);p.receiveShadow=true;GSK.add(p);
   const dash=new THREE.InstancedMesh(new THREE.BoxGeometry(4,.02,.18),M(0xf2f2ee,.6),900);let n=0;for(const z of [57.5,60.8,66.7,69.9])for(let x=-1800;x<1800&&n<900;x+=16){_m4.makeTranslation(x,.09,z);dash.setMatrixAt(n++,_m4)}dash.count=n;GSK.add(dash);
   box(9000,.06,.25,M(0xe8c440,.6),[0,.09,63.8],GSK);box(9000,.06,.25,M(0xe8c440,.6),[0,.09,64.2],GSK);box(9000,.8,.5,CONC,[0,.4,54],GSK)}
 // park strip (z 18..53): grass + path
 const GRASS=new THREE.MeshStandardMaterial({color:0x5e7b3e,roughness:.95});
-{const gt=ctex(256,256,(g,w,h)=>{g.fillStyle='#6a8a46';g.fillRect(0,0,w,h);const r=rnd0(3);for(let i=0;i<3000;i++){g.fillStyle=`rgba(${30+r()*60|0},${70+r()*60|0},${20+r()*30|0},.35)`;g.fillRect(r()*w,r()*h,2,3)}});gt.wrapS=gt.wrapT=THREE.RepeatWrapping;gt.repeat.set(300,4);GRASS.map=gt;GRASS.color.set(0xffffff);
+{const gt=ctex(256,256,(g,w,h)=>{g.fillStyle='#6a8a46';g.fillRect(0,0,w,h);const r=rnd0(3);for(let i=0;i<3000;i++){g.fillStyle=`rgba(${30+r()*60|0},${70+r()*60|0},${20+r()*30|0},.35)`;g.fillRect(r()*w,r()*h,2,3)}});GRASS.copy(pbrM(TX_GRS,9000,35,3,{tint:[.8,.85,.8],ns:.6}));
   const p=new THREE.Mesh(new THREE.PlaneGeometry(9000,35),GRASS);p.rotation.x=-Math.PI/2;p.position.set(0,.03,35.5);p.receiveShadow=true;GSK.add(p);
-  const pth=new THREE.Mesh(new THREE.PlaneGeometry(9000,4),M(0xb9ab92,.9));pth.rotation.x=-Math.PI/2;pth.position.set(0,.07,31);pth.receiveShadow=true;GSK.add(pth)}
+  const pth=new THREE.Mesh(new THREE.PlaneGeometry(9000,4),pbrM(TX_PTH,9000,4,1.6,{tint:[1.05,1,.95],ns:.8}));pth.rotation.x=-Math.PI/2;pth.position.set(0,.07,31);pth.receiveShadow=true;GSK.add(pth)}
 // local street (z 0..14), sidewalks, crosswalk at x=0
 const paveTex=(rx,ry)=>{const t=ctex(512,512,(g,w,h)=>{g.fillStyle='#b9b5ad';g.fillRect(0,0,w,h);const r=rnd0(8);for(let y=0;y<4;y++)for(let x=0;x<4;x++){const v=176+r()*18|0;g.fillStyle=`rgb(${v},${v-3},${v-8})`;g.fillRect(x*128+(y%2)*64+2,y*128+2,124,124)}
   for(let i=0;i<2500;i++){g.fillStyle=`rgba(0,0,0,${r()*.06})`;g.fillRect(r()*w,r()*h,2,2)}});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);return new THREE.MeshStandardMaterial({map:t,roughness:.85})};
 const PAVE=paveTex(2200,1.5);
-{const r=new THREE.Mesh(new THREE.PlaneGeometry(9000,14),new THREE.MeshStandardMaterial({color:0x45474a,roughness:.88}));r.rotation.x=-Math.PI/2;r.position.set(0,-.13,7);r.receiveShadow=true;GSK.add(r);
+{const r=new THREE.Mesh(new THREE.PlaneGeometry(9000,14),pbrM(TX_WET,9000,14,3.5,{tint:[.95,1,1.1],ns:.9,rough:.6}));r.rotation.x=-Math.PI/2;r.position.set(0,-.13,7);r.receiveShadow=true;GSK.add(r);
   for(const z of [7-.15,7+.15])box(9000,.02,.15,M(0xe8c440,.6),[0,-.11,z],GSK);
   const dsh=new THREE.InstancedMesh(new THREE.BoxGeometry(3,.02,.15),M(0xf0f0ec,.6),800);let n=0;for(const z of [3.5,10.5])for(let x=-1500;x<1500;x+=9){if(Math.abs(x)<8)continue;_m4.makeTranslation(x,-.11,z);dsh.setMatrixAt(n++,_m4)}dsh.count=n;GSK.add(dsh);
   const zebra=new THREE.InstancedMesh(new THREE.BoxGeometry(.55,.025,5.2),M(0xf4f4f0,.5),30);n=0;for(let z=.8;z<13.6;z+=1.0){_m4.makeRotationY(Math.PI/2).setPosition(0,-.105,z);zebra.setMatrixAt(n++,_m4)}zebra.count=n;zebra.receiveShadow=true;GSK.add(zebra);
   for(const x of [-3.4,3.4])box(.35,.02,14,M(0xf4f4f0,.5),[x,-.105,7],GSK);
-  const sw1=new THREE.Mesh(new THREE.BoxGeometry(9000,.15,6.2),PAVE);sw1.position.set(0,-.075,-3.1);sw1.receiveShadow=true;GSK.add(sw1);
-  const sw2=new THREE.Mesh(new THREE.BoxGeometry(9000,.15,4.2),PAVE);sw2.position.set(0,-.075,16.1);sw2.receiveShadow=true;GSK.add(sw2);
+  const sw1=new THREE.Mesh(new THREE.BoxGeometry(9000,.15,6.2),pbrM(TX_SW,9000,6.2,2,{tint:[1.75,1.72,1.66],ns:.8}));sw1.position.set(0,-.075,-3.1);sw1.receiveShadow=true;GSK.add(sw1);
+  const sw2=new THREE.Mesh(new THREE.BoxGeometry(9000,.15,4.2),pbrM(TX_SW,9000,4.2,2,{tint:[1.75,1.72,1.66],ns:.8}));sw2.position.set(0,-.075,16.1);sw2.receiveShadow=true;GSK.add(sw2);
   box(9000,.17,.25,M(0xbdbab2,.7),[0,-.07,.05],GSK);box(9000,.17,.25,M(0xbdbab2,.7),[0,-.07,13.95],GSK)}
 // plaza (z -6..-47) in front of the podium building
-{const t=paveTex(32,10);const p=new THREE.Mesh(new THREE.PlaneGeometry(130,42),t);p.rotation.x=-Math.PI/2;p.position.set(0,.012,-27);p.receiveShadow=true;GSK.add(p)}
+{const t=pbrM(TX_PLZ,130,42,3.2,{tint:[1.95,1.92,1.85],ns:.8});const p=new THREE.Mesh(new THREE.PlaneGeometry(130,42),t);p.rotation.x=-Math.PI/2;p.position.set(0,.012,-27);p.receiveShadow=true;GSK.add(p)}
 // podium building with the vertical LED screen
 const POD={x0:-48,x1:48,z0:-75,z1:-48,h:24};
 {const w=POD.x1-POD.x0,d=POD.z1-POD.z0;const body=box(w,POD.h,d,M(0xa9a59c,.8),[0,POD.h/2,(POD.z0+POD.z1)/2],GSK);
@@ -154,7 +159,7 @@ TOWERS.ac=[[52,-178,200],[104,-158,192]].map(([x,z,h])=>{const g=new THREE.Group
 const mGink=await L('x/ka_ginkgo_tree'),mLamp=await L('x/ka_street_lamp'),mBench=await L('x/ka_park_bench'),mTL=await L('x/ka_traffic_light'),mPed=await L('x/ka_ped_signal');
 const TREES=INST(mGink,260,GSK,true);{const r=rnd0(31);TREES.begin();
   for(let x=-600;x<600;x+=14+r()*8){TREES.add(x,0,22+r()*5,r()*6,.8+r()*.4);TREES.add(x+5,0,40+r()*10,r()*6,.8+r()*.5)}
-  for(let x=-300;x<300;x+=12){if(Math.abs(x)<7)continue;TREES.add(x,0,-1.2,r()*6,.75+r()*.15);TREES.add(x+3,0,17.2,r()*6,.75+r()*.15)}
+  for(let x=-300;x<300;x+=12){if(Math.abs(x)<7)continue;const _s=.75+r()*.15;if(x<-45||x>65)TREES.add(x,0,-1.2,r()*6,_s);TREES.add(x+3,0,17.2,r()*6,.75+r()*.15)}
   for(const [x,z] of [[-34,-12],[-34,-32],[34,-12],[34,-32],[-12,-40],[12,-40],[44,-22],[-44,-22]])TREES.add(x,0,z,r()*6,.9);TREES.end()}
 const LAMPS=INST(mLamp,120,GSK,false);LAMPS.begin();for(let x=-300;x<300;x+=22){LAMPS.add(x+11,0,-.6,Math.PI);LAMPS.add(x,0,14.6,0)}LAMPS.end();
 const BENCH=INST(mBench,20,GSK,true);BENCH.begin();for(const [x,z,ry] of [[-30,-20,Math.PI/2],[30,-20,-Math.PI/2],[-30,-28,Math.PI/2],[30,-28,-Math.PI/2],[-8,-40,0],[8,-40,0],[-50,31,0],[-30,31,0],[20,31,0],[40,31,0]])BENCH.add(x,0,z,ry);BENCH.end();
