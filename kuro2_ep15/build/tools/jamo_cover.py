@@ -96,6 +96,8 @@ def syl(ch, x, y, w, h):
     th = h - (fh + G if fi else 0)                          # top part height
     if mi == 'ㅚ':                                          # ㅈ over ㅗ, ㅣ on the right
         lw = w - T - G; oh = int(max(T * 2.6, th * .3)); J[ci](x, y, lw, th - oh - G); v_o(x, y + th - oh, lw, oh); R(x + w - T, y, T, th)
+    elif mi == 'ㅢ':                                        # initial over ㅡ, ㅣ on the right
+        lw = w - T - G; oh = int(max(T * 2.6, th * .3)); J[ci](x, y, lw, th - oh - G); R(x, y + th - oh + (oh - T) * .45, lw, T); R(x + w - T, y, T, th)
     elif mi == 'ㅙ':                                        # initial over ㅗ, ㅐ on the right
         ew = int(T * 2.55) + G; lw = w - ew - G; oh = int(max(T * 2.6, th * .3)); J[ci](x, y, lw, th - oh - G); v_o(x, y + th - oh, lw, oh); v_ae(x + w - ew, y, ew, th)
     elif mi == 'ㅝ':                                        # initial over ㅜ, ㅓ on the right
