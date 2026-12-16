@@ -163,6 +163,30 @@ obj.traverse(o => { if (o.material?.name === 'Screen') {
 Names used: `Screen, Whiteboard, Chalkboard, ProjScreen, Signboard, AdPanel, Menu, NameTag, PageL, PageR,
 LetterPaper, ScrollPage, Sign0-2, Wallpaper`.
 
+## Yeouido (whole-island city set)
+
+Seoul's Yeouido island, built from knowledge at real scale (1 unit = 1 m). Blender x runs along the island axis
+(west → east), +y points north across the Han toward Mapo; in three.js that is x, z = -y.
+
+- `ka_set_yeouido` is the island: roads with lanes, crosswalks and sidewalks, Yeouido Park (pond, pavilion, plaza,
+  ~1,400 trees, cherry edges), Hangang Park and the ferry pier, the riverbank, all bridges (Mapo, Wonhyo, Seogang arch,
+  Hangang railway truss, three over Saetgang), about 110 office/low-rise blocks and about 170 apartment slabs with
+  balconies, railings, AC units and lit entrance halls, street trees, lamps and parked cars. The 9 landmarks below are placed in it.
+- `ka_set_yeouido_banks` is everything across the water: the Mapo and Yeongdeungpo banks (detailed first two rows,
+  simple far blocks behind), Bamseom, Namsan with N Seoul Tower, Gwanaksan and a ring of horizon ridges.
+- `ka_set_yeouido_traffic` holds the moving parts: about 280 cars on the main roads and a cruise boat (clip `traffic`,
+  40 s loop) and `cam_flythrough` (clip `flythrough`, a 60 s aerial pass). Load all three GLBs at the same origin.
+- Landmarks, each also its own GLB with its origin at the building's centre: `ka_yd_63` (63 Building), `ka_yd_parc1`
+  (Parc1 towers and The Hyundai), `ka_yd_ifc` (IFC towers and mall), `ka_yd_assembly` (National Assembly),
+  `ka_yd_kbs`, `ka_yd_lgtwin`, `ka_yd_fki`, `ka_yd_gospel` (Full Gospel Church), `ka_yd_krx` (Korea Exchange).
+- Sources: `src/a_yd_kit.py` (facade materials, office/apartment/low-rise generators, rooftops, lobbies),
+  `src/a_yd_landmarks.py`, `src/a_set_yeouido.py`, facade textures from `src/textures15.py` (`tex/yd_*`).
+  Previews: `previews/yeouido/` in the shared project folder.
+- Rendering in Blender with `src/lm_render.py`: `NOGROUND=1` hides the default ground, `CLIP=60000` sets the camera
+  far clip, `MIST=0.00003` adds a bounded haze layer, `LAMPLIGHTS=15000` puts a warm spotlight under every street lamp
+  for night shots, and `EXTRA_GLBS="ka_set_yeouido_banks@0,0,0,0;ka_set_yeouido_traffic@0,0,0,0"` loads the other two parts.
+  Signs are in English (no Korean font in the build).
+
 ## Rebuilding or changing an asset
 
 Sources are in `src/` (Blender 5.x `bpy` module, Python 3.13).

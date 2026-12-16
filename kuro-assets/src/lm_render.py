@@ -33,7 +33,7 @@ for o in bpy.data.objects:
 sc.frame_set(int(1 + 24 * float(shot.split('@')[1])) if fly else (int(1 + 24 * float(os.environ['AT'])) if os.environ.get('AT') else 91))   # the glTF importer lays clips out at 24 fps
 # ground
 space = mode == 'space'
-bpy.ops.mesh.primitive_plane_add(size=600, location=(0, 0, -.01 - (1e5 if space else 0)))
+bpy.ops.mesh.primitive_plane_add(size=600, location=(0, 0, -.01 - (1e5 if space or os.environ.get('NOGROUND') else 0)))   # NOGROUND=1: the set has its own terrain
 fm = bpy.data.materials.new('ground'); fm.use_nodes = True
 b = fm.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (.18, .2, .17, 1); b.inputs['Roughness'].default_value = .9
 bpy.context.object.data.materials.append(fm)
@@ -62,7 +62,7 @@ sun.data.color = (1, .62, .38) if dusk else (1, .96, .9)
 sun.rotation_euler = (math.radians(84 if dusk else 55), 0, math.radians(-160 if dusk else -20))
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
 # shot: "x,y,z/tx,ty,tz/lens" (add "/in" for an interior: soft fill light at the target) or "fly@SECONDS"
-cam.data.clip_end = 2000; cam.data.clip_start = .05
+cam.data.clip_end = float(os.environ.get('CLIP', 2000)); cam.data.clip_start = .05
 inside = False
 if fly:
     cam.matrix_world = [o for o in bpy.data.objects if o.name.startswith(CAMOBJ)][0].matrix_world.copy(); cam.data.lens = 18; inside = True
@@ -75,6 +75,21 @@ if inside:
     L = bpy.data.objects.new('fill', bpy.data.lights.new('fill', 'POINT')); sc.collection.objects.link(L)
     L.location = p; L.data.energy = float(os.environ.get('FILL', 1200)); L.data.shadow_soft_size = 2.0; L.data.color = (1, .9, .78)
     sc.view_settings.exposure = float(os.environ.get('EXPO', -.6))
+if os.environ.get('LAMPLIGHTS'):   # a warm spot light under every street-lamp head (night / dusk sets)
+    for o in [o for o in bpy.data.objects if o.name.startswith('lamp_') and o.type == 'MESH']:
+        L = bpy.data.objects.new('lampL', bpy.data.lights.new('lampL', 'SPOT')); sc.collection.objects.link(L)
+        L.location = o.matrix_world @ Vector((2.2, 0, 8.6)); L.data.energy = float(os.environ.get('LAMPLIGHTS')); L.data.spot_size = math.radians(105)
+        L.data.spot_blend = .8; L.data.color = (1, .82, .6); L.data.shadow_soft_size = .3
+if os.environ.get('MIST'):   # aerial perspective: a thin scattering slab of air, 3 km deep (a world volume would eat the sun)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 1500)); air = bpy.context.object; air.scale = (80000, 80000, 3000); air.name = 'air'
+    vm = bpy.data.materials.new('air'); vm.use_nodes = True; vt = vm.node_tree
+    for nd in list(vt.nodes):
+        if nd.type == 'BSDF_PRINCIPLED': vt.nodes.remove(nd)
+    vol = vt.nodes.new('ShaderNodeVolumePrincipled'); vol.inputs['Density'].default_value = float(os.environ['MIST'])
+    vol.inputs['Color'].default_value = (.62, .7, .8, 1) if not dusk else (.85, .62, .5, 1)
+    vol.inputs['Anisotropy'].default_value = .4
+    vt.links.new(vol.outputs['Volume'], [nd for nd in vt.nodes if nd.type == 'OUTPUT_MATERIAL'][0].inputs['Volume'])
+    air.data.materials.append(vm); air.visible_shadow = True
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = samples; sc.cycles.use_denoising = True
 sc.cycles.transparent_max_bounces = 128   # stacked haze cards turn black past the default 8
 sc.render.resolution_x = res; sc.render.resolution_y = int(res * 9 / 16)

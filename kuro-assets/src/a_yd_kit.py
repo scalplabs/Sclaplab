@@ -1,0 +1,445 @@
+"""Yeouido kit: a fast mesh builder (one object per building, many materials), facade materials from textures15.py with
+night emission, and generators for office towers, Korean apartment slabs, low-rise commercial blocks, trees, street lights
+and cars that are shared as linked duplicates so a whole district stays light."""
+import sys, os, math, random
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kit import *
+from a_hero_arch import node
+import bpy, bmesh
+from mathutils import Vector
+
+# ------------------------------------------------------------------ materials
+TILE = {   # style: (tile width m, tile height m) as painted in textures15.py
+    'cw_blue': (24, 48), 'cw_green': (25.6, 48), 'cw_silver': (22.4, 48), 'cw_dark': (24, 48), 'cw_gold': (20, 46.8), 'cw_bronze': (24, 48),
+    'stone_beige': (21.6, 45.6), 'stone_grey': (19.2, 43.2), 'stone_red': (24, 42),
+    'apt_white': (36.4, 28), 'apt_cream': (36.4, 28), 'apt_grey': (36.4, 28), 'apt_side_w': (14, 28), 'apt_side_c': (14, 28),
+    'apt_corr': (36.4, 27), 'apt_corr2': (36.4, 27), 'shop': (32, 8.4), 'shop2': (32, 8.4), 'roof': (20, 20)}
+GLASSY = {'cw_blue', 'cw_green', 'cw_silver', 'cw_dark', 'cw_gold', 'cw_bronze'}
+
+EMIT_BY = {'cw': .42, 'stone': .5, 'apt': .75, 'shop': .3}
+def fmat(style, emit_s=None):
+    """facade material: colour, normal, roughness (G), emission texture (night windows)"""
+    name = f'Yd_{style}'
+    if name in kit_mats(): return kit_mats()[name]
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    def img(fn, nc):
+        n = nt.nodes.new('ShaderNodeTexImage'); n.image = bpy.data.images.load(os.path.join(TEX, fn), check_existing=True)
+        if nc: n.image.colorspace_settings.name = 'Non-Color'
+        return n
+    c = img(f'yd_{style}_col.jpg', False); nt.links.new(c.outputs['Color'], b.inputs['Base Color'])
+    r = img(f'yd_{style}_rgh.jpg', True); sp = nt.nodes.new('ShaderNodeSeparateColor')
+    nt.links.new(r.outputs['Color'], sp.inputs['Color']); nt.links.new(sp.outputs['Green'], b.inputs['Roughness'])
+    n = img(f'yd_{style}_nrm.jpg', True); nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = .8
+    nt.links.new(n.outputs['Color'], nm.inputs['Color']); nt.links.new(nm.outputs['Normal'], b.inputs['Normal'])
+    if style != 'roof':
+        e = img(f'yd_{style}_emi.jpg', False); nt.links.new(e.outputs['Color'], b.inputs['Emission Color'])
+        b.inputs['Emission Strength'].default_value = emit_s if emit_s is not None else EMIT_BY.get(style.split('_')[0].rstrip('2'), .5)
+    b.inputs['Metallic'].default_value = (.9 if style == 'cw_gold' else .78) if style in GLASSY else 0.0
+    if style in GLASSY: b.inputs['Coat Weight'].default_value = .9; b.inputs['Coat Roughness'].default_value = .02
+    kit_mats()[name] = m
+    return m
+
+def kit_mats():
+    import kit as _k; return _k._MATS
+
+def M(name, color, metal=0.0, rough=.5, **kw): return mat('Yd' + name, color, metal, rough, **kw)
+CONC = lambda: M('Concrete', 0xffffff, 0, .85, tex='concrete_col.jpg', ntex='concrete_nrm.jpg', nstr=.5)
+PAINTW = lambda: M('PaintWhite', 0xe6e3da, 0, .7)
+STEEL = lambda: M('Steel', 0x9aa0a6, .8, .35)
+DARKM = lambda: M('DarkMetal', 0x2a2d31, .7, .4)
+CLEAR = lambda: M('ClearGlass', 0x9fb4bd, 0, .02, alpha=.28, double=True)
+LOBBY = lambda: M('LobbyWall', 0x6f6a62, 0, .5, emit=0xffe6c4, emit_s=.35)
+LOBBYC = lambda: M('LobbyCeiling', 0xf4efe6, 0, .5, emit=0xfff0d6, emit_s=1.6)
+RED = lambda: M('AviationRed', 0xff2a1a, 0, .4, emit=0xff2a1a, emit_s=8)
+SIGNW = lambda: M('SignWhite', 0xffffff, 0, .4, emit=0xffffff, emit_s=3.5)
+
+# ------------------------------------------------------------------ builder
+class B:
+    """collects quads / triangles with UVs and material slots, makes one mesh object"""
+    def __init__(s): s.V = []; s.F = []; s.UV = []; s.MI = []; s.mats = []
+    def mi(s, m):
+        if m not in s.mats: s.mats.append(m)
+        return s.mats.index(m)
+    def face(s, pts, uvs, m):
+        i0 = len(s.V); s.V += [tuple(p) for p in pts]; s.F.append(tuple(range(i0, i0 + len(pts)))); s.UV.append(uvs); s.MI.append(s.mi(m))
+    def quad_uvm(s, pts, m, sc=1.0):
+        """planar UV in metres / sc, from the dominant axis"""
+        a, b_, c = Vector(pts[0]), Vector(pts[1]), Vector(pts[2]); n = (b_ - a).cross(c - a)
+        ax = max(range(3), key=lambda i: abs(n[i]))
+        k = [(1, 2), (0, 2), (0, 1)][ax]
+        s.face(pts, [(p[k[0]] / sc, p[k[1]] / sc) for p in pts], m)
+    def box(s, c, size, m, rz=0.0, sc=1.0, top=True, bottom=False, mtop=None):
+        cx, cy, cz = c; sx, sy, sz = (v / 2 for v in size); cr, sr = math.cos(rz), math.sin(rz)
+        P = lambda x, y, z: (cx + x * cr - y * sr, cy + x * sr + y * cr, cz + z)
+        v = [P(x, y, z) for z in (-sz, sz) for y in (-sy, sy) for x in (-sx, sx)]
+        quads = [(0, 1, 5, 4), (1, 3, 7, 5), (3, 2, 6, 7), (2, 0, 4, 6)]
+        if top: quads.append((4, 5, 7, 6))
+        if bottom: quads.append((0, 2, 3, 1))
+        for q in quads: s.quad_uvm([v[i] for i in q], (mtop or m) if q == (4, 5, 7, 6) else m, sc)
+    def cyl(s, c, r, h, m, n=16, top=True, r2=None):
+        cx, cy, cz = c; r2 = r if r2 is None else r2
+        for i in range(n):
+            a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
+            p = [(cx + r * math.cos(a0), cy + r * math.sin(a0), cz), (cx + r * math.cos(a1), cy + r * math.sin(a1), cz),
+                 (cx + r2 * math.cos(a1), cy + r2 * math.sin(a1), cz + h), (cx + r2 * math.cos(a0), cy + r2 * math.sin(a0), cz + h)]
+            s.face(p, [(i / n * 2 * math.pi * r, 0), ((i + 1) / n * 2 * math.pi * r, 0), ((i + 1) / n * 2 * math.pi * r, h), (i / n * 2 * math.pi * r, h)], m)
+        if top:
+            pts = [(cx + r2 * math.cos(2 * math.pi * i / n), cy + r2 * math.sin(2 * math.pi * i / n), cz + h) for i in range(n)]
+            s.face(pts, [(p[0], p[1]) for p in pts], m)
+    def prism(s, poly, z0, z1, styles, zref=0.0, uoff=0.0, cap=None, capsc=20.0):
+        """walls of a 2D polygon (CCW) from z0 to z1. styles: one (material, (tile_w, tile_h)) or a list per edge.
+        UV u runs along the perimeter in tile widths (so windows wrap the corners), v = (z - zref) / tile_h"""
+        n = len(poly); per = 0.0
+        for i in range(n):
+            a, b_ = poly[i], poly[(i + 1) % n]; L = math.dist(a, b_)
+            m, (tw, th) = styles[i] if isinstance(styles, list) else styles
+            u0, u1 = (per + uoff) / tw, (per + L + uoff) / tw
+            s.face([(a[0], a[1], z0), (b_[0], b_[1], z0), (b_[0], b_[1], z1), (a[0], a[1], z1)],
+                   [(u0, (z0 - zref) / th), (u1, (z0 - zref) / th), (u1, (z1 - zref) / th), (u0, (z1 - zref) / th)], m)
+            per += L
+        if cap is not None:
+            s.face([(x, y, z1) for x, y in poly], [(x / capsc, y / capsc) for x, y in poly], cap)
+    def done(s, name, parent=None, smooth=False):
+        me = bpy.data.meshes.new(name); me.from_pydata(s.V, [], s.F)
+        uvl = me.uv_layers.new(name='UVMap')
+        k = 0
+        for f, uv in zip(me.polygons, s.UV):
+            for li, t in zip(f.loop_indices, uv): uvl.data[li].uv = t
+        for m in s.mats: me.materials.append(m)
+        for f, i in zip(me.polygons, s.MI): f.material_index = i
+        me.validate(); me.update()
+        ob = bpy.data.objects.new(name, me); link(ob, parent)
+        return ob
+
+def rect(cx, cy, w, d, rz=0.0):
+    cr, sr = math.cos(rz), math.sin(rz)
+    return [(cx + x * cr - y * sr, cy + x * sr + y * cr) for x, y in ((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))]
+
+def chamfer(cx, cy, w, d, c, rz=0.0, round_n=0):
+    """rectangle with cut (or rounded) corners"""
+    pts = []
+    for (sx, sy, a0) in ((1, -1, -math.pi / 2), (1, 1, 0), (-1, 1, math.pi / 2), (-1, -1, math.pi)):
+        ccx, ccy = sx * (w / 2 - c), sy * (d / 2 - c)
+        if round_n:
+            for k in range(round_n + 1):
+                a = a0 + (math.pi / 2) * k / round_n; pts.append((ccx + c * math.cos(a), ccy + c * math.sin(a)))
+        else:
+            pts += [(ccx + c * math.cos(a0), ccy + c * math.sin(a0)), (ccx + c * math.cos(a0 + math.pi / 2), ccy + c * math.sin(a0 + math.pi / 2))]
+    cr, sr = math.cos(rz), math.sin(rz)
+    return [(cx + x * cr - y * sr, cy + x * sr + y * cr) for x, y in pts]
+
+def inset(poly, d):
+    """move every edge of a convex CCW polygon inwards by d"""
+    n = len(poly); out = []
+    for i in range(n):
+        p0, p1, p2 = Vector(poly[i - 1]), Vector(poly[i]), Vector(poly[(i + 1) % n])
+        e0 = (p1 - p0).normalized(); e1 = (p2 - p1).normalized()
+        n0 = Vector((-e0.y, e0.x)); n1 = Vector((-e1.y, e1.x)); nb = (n0 + n1).normalized()
+        out.append(tuple(p1 + nb * (d / max(.2, nb.dot(n0)))))
+    return out
+
+# ------------------------------------------------------------------ rooftops
+def rooftop(b, poly, z, rnd, tall=False, crown=None):
+    """parapet, plant room, HVAC boxes, cooling towers, antennas, window-washing rails, aviation lights"""
+    pin = inset(poly, .35)
+    b.prism(pin, z, z + 1.1, (CONC(), (8, 8)))      # parapet inner face (outward-facing walls of the inset ring read as the inside)
+    b.face([(x, y, z + .02) for x, y in pin], [(x / 6, y / 6) for x, y in pin], fmat('roof'))
+    xs = [p[0] for p in pin]; ys = [p[1] for p in pin]; cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
+    w, d = (max(xs) - min(xs)), (max(ys) - min(ys))
+    # plant room in the middle
+    pw, pd = w * rnd.uniform(.35, .55), d * rnd.uniform(.35, .55); ph = rnd.uniform(4, 7) if tall else rnd.uniform(3, 4.5)
+    b.box((cx, cy, z + ph / 2), (pw, pd, ph), CONC(), sc=4, mtop=fmat('roof'))
+    b.box((cx + pw * .25, cy, z + ph + .25), (pw * .3, pd * .5, .5), DARKM())
+    for k in range(rnd.randint(2, 6)):   # HVAC units with fan grilles
+        hx = cx + rnd.uniform(-w * .4, w * .4); hy = cy + rnd.uniform(-d * .4, d * .4)
+        if abs(hx - cx) < pw / 2 + 1.5 and abs(hy - cy) < pd / 2 + 1.5: continue
+        b.box((hx, hy, z + .7), (rnd.uniform(1.8, 3.2), rnd.uniform(1.2, 2.0), 1.4), STEEL(), sc=2)
+        b.cyl((hx, hy, z + 1.4), .45, .08, DARKM(), 10)
+    if tall:
+        for k in range(rnd.randint(1, 3)):
+            b.cyl((cx + rnd.uniform(-w * .3, w * .3), cy + rnd.uniform(-d * .3, d * .3), z + ph), .12, rnd.uniform(6, 16), STEEL(), 6, top=False)
+        for (x, y) in poly:   # red aviation lights on the corners
+            b.box((x * .98 + cx * .02, y * .98 + cy * .02, z + 1.25), (.3, .3, .3), RED())
+        # window-cleaning gantry rail round the roof edge
+        b.prism(inset(poly, 1.2), z + 1.1, z + 1.35, (STEEL(), (4, 4)))
+    if crown == 'frame':
+        b.prism(poly, z + 1.1, z + 6.5, (M('CrownFin', 0xcfd3d6, .7, .3, double=True), (6, 6)))
+
+# ------------------------------------------------------------------ building types
+def lobby(b, poly, z0, h, rnd, sign=None):
+    """recessed ground floor: clear glass wall, bright ceiling, a canopy over the door"""
+    pin = inset(poly, 1.6)
+    b.prism(pin, z0, z0 + h, (LOBBY(), (6, 6)))
+    b.prism(inset(poly, 1.4), z0, z0 + h, (CLEAR(), (6, 6)))
+    for (x, y) in poly:    # corner columns at the old face line
+        b.box((x * .97 + sum(p[0] for p in poly) / len(poly) * .03, y * .97 + sum(p[1] for p in poly) / len(poly) * .03, z0 + h / 2), (1.0, 1.0, h), M('ColumnStone', 0x8c8a86, 0, .5), sc=2)
+    b.face([(x, y, z0 + h - .05) for x, y in reversed(pin)], [(x / 4, y / 4) for x, y in reversed(pin)], LOBBYC())
+
+def office(parent, name, poly, floors, style, rnd, fh=4.0, podium=None, setbacks=(), crown=None, lobby_h=8.0, sign=None):
+    """glass or stone office tower; setbacks: list of (floor index, inset m)"""
+    b = B(); fm = (fmat(style), TILE[style])
+    z = 0.0
+    if podium:
+        pst, pfl = podium      # podium style and floors, footprint grown by 6 m
+        pp = inset(poly, -6)
+        b.prism(pp, 0, 6.0, (fmat('shop'), TILE['shop']), zref=0)
+        b.prism(pp, 6.0, 6.0 + pfl * 4.5, (fmat(pst), TILE[pst]), zref=6.0, cap=fmat('roof'))
+        rooftop_small(b, pp, 6.0 + pfl * 4.5, rnd)
+    else:
+        lobby(b, poly, 0, lobby_h, rnd)
+        z = lobby_h
+    cur = poly; zf = z; sb = dict(setbacks)
+    top = z + (floors - (lobby_h / fh if not podium else 0)) * fh if False else z + floors * fh
+    f = 0
+    while f < floors:
+        nxt = min([k for k in sb if k > f] + [floors])
+        z1 = z + (nxt - f) * fh
+        b.prism(cur, z if f else z, z1, fm, zref=0.0, uoff=rnd.uniform(0, 40))
+        if nxt in sb:
+            new = inset(cur, sb[nxt])
+            b.face([(x, y, z1) for x, y in cur] , [(x / 6, y / 6) for x, y in cur], fmat('roof'))
+            cur = new
+        z = z1; f = nxt
+    rooftop(b, cur, z, rnd, tall=z > 90, crown=crown)
+    ob = b.done(name, parent)
+    if sign:
+        t = text(name + '_sign', sign, 2.2, (poly[0][0] * .5 + poly[1][0] * .5, poly[0][1] * .5 + poly[1][1] * .5 - .3, z - 4), SIGNW(), parent, .2)
+        e = Vector(poly[1]) - Vector(poly[0]); t.rotation_euler = (math.pi / 2, 0, math.atan2(e.y, e.x))
+    return ob, z
+
+def rooftop_small(b, poly, z, rnd):
+    pin = inset(poly, .3)
+    b.prism(pin, z, z + .9, (CONC(), (8, 8)))
+    b.face([(x, y, z + .02) for x, y in pin], [(x / 6, y / 6) for x, y in pin], fmat('roof'))
+    xs = [p[0] for p in pin]; ys = [p[1] for p in pin]
+    for k in range(rnd.randint(2, 5)):
+        b.box((rnd.uniform(min(xs) + 3, max(xs) - 3), rnd.uniform(min(ys) + 3, max(ys) - 3), z + .7), (rnd.uniform(2, 4), rnd.uniform(1.4, 2.4), 1.4), STEEL(), sc=2)
+    # roof garden patch
+    if rnd.random() < .5:
+        cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
+        b.box((cx, cy, z + .25), ((max(xs) - min(xs)) * .4, (max(ys) - min(ys)) * .3, .5), M('RoofLawn', 0xffffff, 0, .9, tex='grass_col.jpg'), sc=3)
+
+def apartment(parent, name, cx, cy, rz, L, floors, front='apt_white', back='apt_corr', side='apt_side_w', rnd=None,
+              D=12.5, fh=2.8, dong=None, brand='KURO', piloti=True, crown=True, detail=True):
+    """Korean apartment slab (panseok-hyeong): balcony front (-y local) with real slab lips and unit walls, corridor or
+    rear windows behind, painted end walls with the big dong number, rooftop machine rooms and water tank, piloti"""
+    rnd = rnd or random.Random(1)
+    b = B(); cr, sr = math.cos(rz), math.sin(rz)
+    W = lambda x, y: (cx + x * cr - y * sr, cy + x * sr + y * cr)
+    poly = [W(-L / 2, -D / 2), W(L / 2, -D / 2), W(L / 2, D / 2), W(-L / 2, D / 2)]
+    z0 = fh if piloti else 0.0; H = z0 + floors * fh
+    styles = [(fmat(front), TILE[front]), (fmat(side), TILE[side]), (fmat(back), TILE[back]), (fmat(side), TILE[side])]
+    b.prism(poly, z0, H, styles, zref=z0, uoff=rnd.uniform(0, 30))
+    # piloti: columns and a recessed lobby band
+    if piloti:
+        pin = [W(-L / 2 + 1.2, -D / 2 + 1.5), W(L / 2 - 1.2, -D / 2 + 1.5), W(L / 2 - 1.2, D / 2 - 1.5), W(-L / 2 + 1.2, D / 2 - 1.5)]
+        b.prism(pin, 0, z0, [(M('PilotiWall', 0xb9b4aa, 0, .7), (6, 6))] * 4)
+        b.face(list(reversed([(x, y, z0) for x, y in pin])), [(0, 0), (1, 0), (1, 1), (0, 1)], PAINTW())
+        nx = int(L // 7.8)
+        for i in range(nx + 1):
+            for yy in (-D / 2 + .5, D / 2 - .5):
+                x, y = W(-L / 2 + .5 + i * (L - 1) / nx, yy); b.box((x, y, z0 / 2), (.9, .9, z0), PAINTW(), rz=rz, sc=2)
+        for i in range(max(1, int(L // 26))):        # lit entrance halls at the back
+            ex = -L / 2 + (i + .5) * L / max(1, int(L // 26))
+            x, y = W(ex, D / 2 - 1.6); b.box((x, y, z0 / 2), (4.5, .2, z0 - .2), LOBBY(), rz=rz)
+            x, y = W(ex, D / 2 + 1.0); b.box((x, y, z0 - .1), (5.5, 3.0, .2), PAINTW(), rz=rz)
+    # balcony slab lips and unit party walls on the front: the real depth that sells it close up
+    u = 5.2
+    nU = max(1, int(round(L / u)))
+    for f in range(floors + 1):
+        z = z0 + f * fh
+        x, y = W(0, -D / 2 - .18); b.box((x, y, z + .1), (L + .3, .36, .2), PAINTW(), rz=rz, sc=3)
+    for i in range(nU + 1):
+        x, y = W(-L / 2 + i * L / nU, -D / 2 - .2); b.box((x, y, (z0 + H) / 2), (.28, .42, H - z0), PAINTW(), rz=rz, sc=3)
+    RAIL = M('BalconyRail', 0xcfd2d0, .6, .35); ACU = M('ACUnit', 0xe9e8e2, 0, .5); GRILL = M('ACGrill', 0x2c2e30, .3, .6)
+    for f in range(floors if detail else 0):   # railing bar and sill on every balcony, outdoor AC units on some
+        z = z0 + f * fh
+        x, y = W(0, -D / 2 - .3); b.box((x, y, z + 1.05), (L, .06, .07), RAIL, rz=rz)
+        x, y = W(0, -D / 2 - .26); b.box((x, y, z + .55), (L, .04, .5), M('BalconyPanel', 0xd9dbd8, 0, .4, alpha=.55, double=True), rz=rz)
+        for i in range(nU):
+            if rnd.random() < .22:
+                ux = -L / 2 + (i + rnd.choice((.25, .75))) * L / nU
+                x, y = W(ux, -D / 2 - .55); b.box((x, y, z + .45), (.85, .32, .6), ACU, rz=rz)
+                x, y = W(ux, -D / 2 - .72); b.box((x, y, z + .45), (.5, .02, .45), GRILL, rz=rz)
+            if rnd.random() < .12:   # planters / laundry on the rail
+                ux = -L / 2 + (i + .5) * L / nU
+                x, y = W(ux, -D / 2 - .4); b.box((x, y, z + 1.2), (rnd.uniform(.8, 1.8), .25, .3), M('Planter', 0x5f7d45, 0, .9) if rnd.random() < .6 else M('Laundry', 0xd8d2c8, 0, .9), rz=rz)
+    HEDGE = M('Hedge', 0xffffff, 0, .9, tex='grass_col.jpg', ntex='grass_nrm.jpg', nstr=1.5)
+    for side in ((-1, 1) if detail else ()):
+        x, y = W(0, side * (D / 2 + (3.6 if side > 0 else 1.6))); b.box((x, y, .45), (L - 4, 1.0, .9), HEDGE, rz=rz, sc=1.5)
+    # back: stair/lift cores standing proud with vertical windows
+    for i in range(max(1, int(L // 26))):
+        ex = -L / 2 + (i + .5) * L / max(1, int(L // 26))
+        x, y = W(ex, D / 2 + 1.4); b.box((x, y, (z0 + H + 3) / 2), (6.0, 2.8, H + 3 - z0), M('CoreWall', 0xd9d6cc, 0, .7, tex='concrete_col.jpg'), rz=rz, sc=4, mtop=fmat('roof'))
+        x, y = W(ex, D / 2 + 2.82); b.box((x, y, (z0 + H) / 2 + 1), (1.0, .05, H - z0 - 2), M('StairGlass', 0x3a4448, 0, .08, emit=0xffe7c0, emit_s=.6), rz=rz)
+    # roof: parapet, machine rooms, water tank, crown frame
+    b.prism([W(-L / 2, -D / 2), W(L / 2, -D / 2), W(L / 2, D / 2), W(-L / 2, D / 2)], H, H + 1.2, styles if False else (PAINTW(), (4, 4)), cap=fmat('roof'))
+    for i in range(max(1, int(L // 26))):
+        ex = -L / 2 + (i + .5) * L / max(1, int(L // 26))
+        x, y = W(ex, 1.5); b.box((x, y, H + 2.4), (7.0, 5.0, 4.8), PAINTW(), rz=rz, sc=3, mtop=fmat('roof'))
+    x, y = W(L * .25, 0); b.box((x, y, H + 3.2), (4.0, 4.0, 3.2), M('WaterTank', 0x5d86a6, 0, .5), rz=rz)
+    if crown:
+        for sx in (-1, 1):
+            x, y = W(sx * (L / 2 - .2), -D / 2 + .2); b.box((x, y, H + 4), (.6, .6, 8.0), PAINTW(), rz=rz)
+        x, y = W(0, -D / 2 + .2); b.box((x, y, H + 7.6), (L, .6, .8), PAINTW(), rz=rz)
+    ob = b.done(name, parent)
+    # big dong number and brand on the end walls
+    if dong:
+        for sx in (-1, 1):
+            x, y = W(sx * (L / 2 + .06), -1.0)
+            t = text(f'{name}_dong{sx}', str(dong), 4.2, (x, y, H - 7.5), M('DongNumber', 0x2f5f86, 0, .6), parent, .12)
+            t.rotation_euler = (math.pi / 2, 0, rz + (math.pi / 2 if sx > 0 else -math.pi / 2))
+            x, y = W(sx * (L / 2 + .06), -1.0)
+            t2 = text(f'{name}_brand{sx}', brand, 2.0, (x, y, H - 11), M('BrandGrey', 0x6d7175, 0, .5), parent, .1)
+            t2.rotation_euler = (math.pi / 2, 0, rz + (math.pi / 2 if sx > 0 else -math.pi / 2))
+    return ob, H
+
+def lowrise(parent, name, poly, floors, upper, rnd, fh=3.6):
+    """2-4 floor commercial strip: shop floors, offices above, roof clutter and rooftop signs"""
+    b = B()
+    b.prism(poly, 0, 8.4, (fmat(rnd.choice(['shop', 'shop2'])), TILE['shop']), zref=0, uoff=rnd.uniform(0, 30))
+    top = 8.4 + max(0, floors - 2) * fh
+    if floors > 2: b.prism(poly, 8.4, top, (fmat(upper), TILE[upper]), zref=8.4)
+    b.face([(x, y, top) for x, y in poly], [(x / 6, y / 6) for x, y in poly], fmat('roof'))
+    rooftop_small(b, poly, top, rnd)
+    return b.done(name, parent), top
+
+# ------------------------------------------------------------------ shared props (one mesh, many linked copies)
+_PROTO = {}
+def reset_protos(): _PROTO.clear()
+def proto(key, fn):
+    if key not in _PROTO:
+        b = B(); fn(b); o = b.done('proto_' + key, None)
+        bpy.context.scene.collection.objects.unlink(o); _PROTO[key] = o
+    return _PROTO[key].data
+
+def inst(key, fn, parent, loc, rz=0.0, sc=1.0, name=None):
+    me = proto(key, fn)
+    o = bpy.data.objects.new(name or f'{key}_{len(parent.children)}', me); link(o, parent)
+    o.location = loc; o.rotation_euler = (0, 0, rz); o.scale = (sc,) * 3
+    return o
+
+def _blob(b, c, r, m, rnd, n=10, rings=6, sq=.8):
+    cx, cy, cz = c; rows = []
+    for i in range(rings + 1):
+        th = math.pi * i / rings; row = []
+        for j in range(n):
+            ph = 2 * math.pi * j / n; k = 1 + rnd.uniform(-.18, .18)
+            row.append((cx + r * k * math.sin(th) * math.cos(ph), cy + r * k * math.sin(th) * math.sin(ph), cz + r * sq * k * math.cos(th)))
+        rows.append(row)
+    for i in range(rings):
+        for j in range(n):
+            p = [rows[i][j], rows[i + 1][j], rows[i + 1][(j + 1) % n], rows[i][(j + 1) % n]]
+            b.face(p, [(j / n * 3, i / rings * 3), (j / n * 3, (i + 1) / rings * 3), ((j + 1) / n * 3, (i + 1) / rings * 3), ((j + 1) / n * 3, i / rings * 3)], m)
+
+LEAF = lambda: M('Leaf', 0x7f9c58, 0, .8, tex='grass_col.jpg', ntex='grass_nrm.jpg', nstr=1.2)
+LEAF2 = lambda: M('LeafDark', 0x5f7a44, 0, .8, tex='grass_col.jpg', ntex='grass_nrm.jpg', nstr=1.2)
+BLOSSOM = lambda: M('Blossom', 0xf2c6d2, 0, .75, ntex='grass_nrm.jpg', nstr=1.0)
+BARK = lambda: M('Bark', 0x4a3c30, 0, .9)
+
+def tree_fn(kind, seed):
+    def f(b):
+        rnd = random.Random(seed)
+        h = {'street': 6.5, 'park': 9.0, 'cherry': 5.5, 'pine': 8.0}[kind]
+        b.cyl((0, 0, 0), .2 if kind != 'park' else .28, h * .55, BARK(), 7, top=False, r2=.14)
+        lm = BLOSSOM() if kind == 'cherry' else (LEAF2() if kind in ('park', 'pine') else LEAF())
+        if kind == 'pine':
+            for k in range(4):
+                b.cyl((0, 0, h * .35 + k * h * .16), 2.6 - k * .55, h * .2, lm, 9, r2=1.2 - k * .25)
+            return
+        R = {'street': 2.4, 'park': 3.6, 'cherry': 3.0}[kind]
+        _blob(b, (0, 0, h * .7), R, lm, rnd, sq=.75)
+        for k in range(5):
+            a = rnd.uniform(0, 6.28); d = R * .55
+            _blob(b, (math.cos(a) * d, math.sin(a) * d, h * .62 + rnd.uniform(-.5, .9)), R * rnd.uniform(.5, .7), lm, rnd, 8, 5)
+    return f
+
+def lamp_fn(b):
+    b.cyl((0, 0, 0), .11, 9.0, M('LampPole', 0x5b6066, .7, .4), 8, top=False, r2=.08)
+    b.box((1.1, 0, 9.0), (2.4, .12, .12), M('LampPole', 0x5b6066, .7, .4))
+    b.box((2.2, 0, 8.88), (.9, .32, .16), DARKM())
+    b.box((2.2, 0, 8.79), (.8, .26, .03), M('LampHead', 0xfff1d6, 0, .3, emit=0xffe2b0, emit_s=14))
+
+def car_fn(color, seed):
+    def f(b):
+        P = M(f'Car{color:06x}', color, .55, .25, coat=1.0); G = M('CarGlass', 0x151a1f, 0, .05, coat=1)
+        T = M('Tyre', 0x18181a, 0, .8)
+        b.box((0, 0, .55), (4.5, 1.82, .62), P, sc=2)
+        b.box((-.2, 0, 1.12), (2.4, 1.6, .52), G, sc=2)
+        b.box((-.2, 0, 1.4), (2.2, 1.5, .05), P, sc=2)
+        for sx in (-1.45, 1.4):
+            for sy in (-.86, .86): b.cyl((sx, sy, .34), .34, .1, T, 10) if False else b.box((sx, sy, .34), (.66, .24, .66), T)
+        b.box((2.26, 0, .62), (.04, 1.5, .12), M('HeadL', 0xffffff, 0, .3, emit=0xfff4e0, emit_s=6))
+        b.box((-2.26, 0, .66), (.04, 1.5, .1), M('TailL', 0xff2222, 0, .3, emit=0xff1a1a, emit_s=4))
+    return f
+CAR_COLORS = [0xf2f2f0, 0x111214, 0x8e9499, 0x2b3b52, 0xd7d8d6, 0x5a1d22, 0x1b1c1e, 0xc8ccd0, 0x3c4a3a, 0xb8a888]
+
+# ------------------------------------------------------------------ protos built from the older object-based builders
+def proto_obj(key, builder, recolor=None):
+    """run an object-based builder into a temp root at the origin, join every mesh into one shared mesh.
+    recolor: (material name, new material) swaps a material (car paint colours)."""
+    if key in _PROTO: return _PROTO[key].data
+    import kit as _k
+    snap = dict(_k._CLIPS)
+    tmp = bpy.data.objects.new('tmp_' + key, None); link(tmp)
+    builder(tmp)
+    bpy.context.view_layer.update()
+    for o in tmp.children_recursive:
+        if o.animation_data: o.animation_data_clear()
+    bpy.context.view_layer.update()
+    obs = [o for o in tmp.children_recursive if o.type == 'MESH']
+    j = join('proto_' + key, obs)
+    for o in list(tmp.children_recursive): bpy.data.objects.remove(o, do_unlink=True)
+    bpy.data.objects.remove(tmp, do_unlink=True)
+    _k._CLIPS.clear(); _k._CLIPS.update(snap)
+    for i, m in enumerate(j.data.materials):
+        if recolor and m and m.name.startswith(recolor[0]): j.data.materials[i] = recolor[1]
+        elif m and m.name.startswith('Headlight'): j.data.materials[i] = M('HeadlightOn', 0xffffff, 0, .05, emit=0xfff2dd, emit_s=25)
+        elif m and m.name.startswith('Taillight'): j.data.materials[i] = M('TaillightOn', 0x9a0c12, 0, .2, emit=0xff1a1a, emit_s=8)
+    bpy.context.scene.collection.objects.unlink(j); _PROTO[key] = j
+    return j.data
+
+def inst_obj(key, builder, parent, loc, rz=0.0, sc=1.0, recolor=None):
+    me = proto_obj(key, builder, recolor)
+    o = bpy.data.objects.new(f'{key}_{len(parent.children)}', me); link(o, parent)
+    o.location = loc; o.rotation_euler = (0, 0, rz); o.scale = (sc,) * 3
+    return o
+
+def car_real(parent, loc, rz, color):
+    """the detailed sedan from a_outdoor (faces -y) in a paint colour; heading rz=0 drives toward -y"""
+    from a_outdoor import car
+    P = M(f'Paint{color:06x}', color, .55, .22, coat=1.0)
+    return inst_obj(f'sedan{color:06x}', car, parent, loc, rz, recolor=('CarPaint', P))
+
+def tree_real(parent, loc, rz, kind='zelkova', sc=1.0):
+    """branching tree with alpha leaf cards (a_nature2)"""
+    from a_nature2 import grow_tree, bark_mesh, card_cloud, M_card, M_bark, root_flare
+    P = {'zelkova': (11, 8.0, 'leaf_green.png', 'YdLeafCards', 7, .9, .7, 4, .26, .3, .75),
+         'ginkgo': (23, 9.0, 'ginkgo.png', 'YdGinkgoCards', 6, .8, .5, 4, .22, .55, .45),
+         'cherry': (31, 5.5, 'blossom.png', 'YdBlossomCards', 8, .75, .6, 4, .2, .2, .9),
+         'park': (47, 11.0, 'leaf_green.png', 'YdLeafCards', 7, 1.1, .8, 4, .34, .3, .7)}[kind]
+    seed, H, tex, mn, per, size, spread, depth, r0, up, sp = P
+    def build_tree(rt):
+        rnd = random.Random(seed)
+        tubes, tips = grow_tree(rnd, H, depth, r0, sp, up)
+        bark_mesh('branches', tubes, M_bark(), rt)
+        card_cloud('foliage', [t for t in tips if t[2] >= depth - 1], M_card(mn, tex), rt, rnd, per, size, spread)
+    return inst_obj('tree_' + kind, build_tree, parent, loc, rz, sc)
+
+def prism_top(b, poly, z0, ztop, styles, zref=0.0, cap=None, capsc=20.0):
+    """walls from z0 up to a per-vertex top height (ztop: function (x, y) -> z, linear for a flat sloped roof)"""
+    n = len(poly); per = 0.0
+    for i in range(n):
+        a, c = poly[i], poly[(i + 1) % n]; L = math.dist(a, c)
+        m, (tw, th) = styles[i] if isinstance(styles, list) else styles
+        za, zc = ztop(*a), ztop(*c)
+        b.face([(a[0], a[1], z0), (c[0], c[1], z0), (c[0], c[1], zc), (a[0], a[1], za)],
+               [(per / tw, (z0 - zref) / th), ((per + L) / tw, (z0 - zref) / th), ((per + L) / tw, (zc - zref) / th), (per / tw, (za - zref) / th)], m)
+        per += L
+    if cap is not None:
+        b.face([(x, y, ztop(x, y)) for x, y in poly], [(x / capsc, y / capsc) for x, y in poly], cap)
+
+def poly_xf(poly, cx, cy, rz):
+    cr, sr = math.cos(rz), math.sin(rz)
+    return [(cx + x * cr - y * sr, cy + x * sr + y * cr) for x, y in poly]

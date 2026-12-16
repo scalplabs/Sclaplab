@@ -435,7 +435,7 @@ def export(rt, name):
                               export_apply=True, export_yup=True, export_image_format='AUTO',
                               export_jpeg_quality=88, export_extras=False, export_cameras=False,
                               export_lights=False, export_animations=True, export_animation_mode='NLA_TRACKS',
-                              export_force_sampling=True, export_frame_range=False)
+                              **{'export_force_sampling': True, 'export_frame_range': False, **EXPORT_OPTS})
     if pose: _patch_glb(path, pose)
     tris = 0
     dg = bpy.context.evaluated_depsgraph_get()
@@ -446,6 +446,7 @@ def export(rt, name):
     return path
 
 REST = [0.0]
+EXPORT_OPTS = {}   # per-script overrides for the glTF exporter (e.g. no forced sampling for big animated sets)
 def rest(t):
     """the pose (in seconds on the clip timeline) that the GLB's default node transforms will have"""
     REST[0] = t
