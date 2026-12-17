@@ -72,8 +72,9 @@ def fan(b, P, z, m, sc=8.0):
         b.face([(cx, cy, z), (a[0], a[1], z), (c[0], c[1], z)], [(cx / sc, cy / sc), (a[0] / sc, a[1] / sc), (c[0] / sc, c[1] / sc)], m)
 
 # ------------------------------------------------------------------ materials
-# Poly Haven 'Asphalt 02' (Rob Tuytel, CC0): scanned colour, roughness and normal maps
-ASPH = lambda: M('Asphalt', 0xb8b8b8, 0, .8, tex='ph/asphalt_02/asphalt_02_diff_1k.jpg', rtex='ph/asphalt_02/asphalt_02_rough_1k.jpg', ntex='ph/asphalt_02/asphalt_02_nor_gl_1k.jpg', nstr=1.0)
+# Sketchfab 'Asphalt01' by Publicdomaintextures (CC BY 4.0, see kuro-assets/sketchfab/yeouido/credits.txt): PBR colour,
+# roughness (G of the metal-rough map) and normal maps, downscaled to 1k
+ASPH = lambda: M('Asphalt', 0xc4c4c4, 0, .85, tex='../sketchfab/yeouido/road/asph01/textures/Material_baseColor_1k.jpg', rtex='../sketchfab/yeouido/road/asph01/textures/Material_metallicRoughness_1k.jpg', ntex='../sketchfab/yeouido/road/asph01/textures/Material_normal_1k.jpg', nstr=1.0)
 PAVE = lambda: M('Paving', 0xa9a7a2, 0, .7, tex='paving_col.jpg', ntex='paving_nrm.jpg', nstr=.6)
 PLAZA = lambda: M('Plaza', 0x8f8c86, 0, .75, tex='paving_col.jpg', ntex='paving_nrm.jpg', nstr=.5)
 GRASS = lambda: M('Grass', 0x9aa27a, 0, .9, tex='grass_col.jpg', ntex='grass_nrm.jpg', nstr=.8)
@@ -369,7 +370,7 @@ def fill_block(rt, inner, cell, zone, rnd, avoid, ctr):
                               side='apt_side_w' if fr != 'apt_cream' else 'apt_side_c', rnd=rnd, dong=100 + (ctr['dong'] % 20) + 1, brand=rnd.choice(['SIBEOM', 'SAMIK', 'DAEKYO', 'KONGJAK', 'MOKHWA', 'HANYANG']))
                     avoid.append((cx - Lx / 2 - 3, cx + Lx / 2 + 3, cy - 10, cy + 10)); made += 1
                     for k in range(int(Lx // 10)):     # parked cars and trees between the rows
-                        if rnd.random() < .6: car_real(rt, (cx - Lx / 2 + 5 + k * 10, cy + 13, 0.0), 0, rnd.choice(CAR_COLORS))
+                        if rnd.random() < .6: car_mix(rt, (cx - Lx / 2 + 5 + k * 10, cy + 13, 0.0), 0, rnd.choice(CAR_COLORS))
                         tree_real(rt, (cx - Lx / 2 + 3 + k * 10, cy - 13, 0.05), rnd.uniform(0, 6.3), rnd.choice(['zelkova', 'park', 'cherry']), rnd.uniform(.8, 1.1))
                 x += Lx + rnd.uniform(12, 24)
             y -= rnd.uniform(40, 48)
@@ -440,7 +441,7 @@ def dress_roads(rt, net, rnd, avoid_trees, moving=False, static=True):
                 for q in range(rnd.randint(0, 3)):
                     s = stop - q * 6.5 if sd < 0 else stop + q * 6.5
                     hd = math.atan2(uy, ux) if sd < 0 else math.atan2(-uy, -ux)
-                    car_real(rt, (x0 + ux * s + nx * sd * off, y0 + uy * s + ny * sd * off, .03), hd + math.pi / 2, rnd.choice(CAR_COLORS))
+                    car_mix(rt, (x0 + ux * s + nx * sd * off, y0 + uy * s + ny * sd * off, .03), hd + math.pi / 2, rnd.choice(CAR_COLORS), rnd)
 
 
 TRAFFIC_T = 40.0
@@ -448,7 +449,7 @@ CARS = [0]
 def car_moving(rt, x0, y0, ux, uy, ox, oy, L, s0, sd, rnd):
     col = rnd.choice(CAR_COLORS)
     heading = math.atan2(uy, ux) if sd < 0 else math.atan2(-uy, -ux)
-    o = car_real(rt, (0, 0, .03), heading + math.pi / 2, col)
+    o = car_mix(rt, (0, 0, .03), heading + math.pi / 2, col, rnd)
     v = rnd.uniform(9, 15)                 # m/s
     dist = v * TRAFFIC_T
     keys = []; sk = []

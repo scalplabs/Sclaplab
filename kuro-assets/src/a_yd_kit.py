@@ -488,6 +488,48 @@ def inst_obj(key, builder, parent, loc, rz=0.0, sc=1.0, recolor=None):
     o.location = loc; o.rotation_euler = (0, 0, rz); o.scale = (sc,) * 3
     return o
 
+# Sketchfab cars (CC BY 4.0, credits in kuro-assets/sketchfab/yeouido/credits.txt):
+# "TESLA MODEL S 90D ALL-WHEEL DRIVE" by vrchris, "Tesla Cybertruck" by PolyDucky
+SKCARS = {'model_s': ('tesla_model_s_90d.glb', 4.97, 0.0), 'cybertruck': ('tesla_cybertruck.glb', 5.68, math.pi / 2)}
+SKCAR_FLIP = {'model_s': False, 'cybertruck': True}      # checked in a test render: the truck's nose points +y as imported
+def _skcar_builder(key):
+    fn, length, rot = SKCARS[key]
+    def build(rt):
+        from mathutils import Matrix, Vector
+        path = os.path.join(os.path.dirname(TEX), 'sketchfab', 'yeouido', 'cars', fn)
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=path)
+        new = [o for o in bpy.data.objects if o not in before]
+        bpy.context.view_layer.update()
+        ms = [o for o in new if o.type == 'MESH']
+        lo = Vector((1e9,) * 3); hi = Vector((-1e9,) * 3)
+        for o in ms:
+            for v in o.bound_box:
+                w = o.matrix_world @ Vector(v); lo = Vector(map(min, lo, w)); hi = Vector(map(max, hi, w))
+        c = (lo + hi) / 2; ext = hi - lo
+        L0 = max(ext.x, ext.y); sc = length / L0
+        rz = rot + (math.pi if SKCAR_FLIP[key] else 0.0)
+        fix = Matrix.Rotation(rz, 4, 'Z') @ Matrix.Scale(sc, 4) @ Matrix.Translation(Vector((-c.x, -c.y, -lo.z)))
+        for o in ms:
+            o.matrix_world = fix @ o.matrix_world
+            o.parent = None
+        for o in ms:
+            mw = o.matrix_world.copy(); o.parent = rt; o.matrix_world = mw
+        for o in new:
+            if o.type != 'MESH': bpy.data.objects.remove(o, do_unlink=True)
+    return build
+
+def car_sk(parent, loc, rz, key):
+    return inst_obj('sk_' + key, _skcar_builder(key), parent, loc, rz)
+
+CARRND = random.Random(777)   # own stream, so the rest of the layout stays the same
+def car_mix(parent, loc, rz, color, rnd=None):
+    """street car: a share of the Sketchfab Teslas mixed into the modelled sedans"""
+    r = CARRND.random()
+    if r < .30: return car_sk(parent, loc, rz, 'model_s')
+    if r < .40: return car_sk(parent, loc, rz, 'cybertruck')
+    return car_real(parent, loc, rz, color)
+
 def car_real(parent, loc, rz, color):
     """the detailed sedan from a_outdoor (faces -y) in a paint colour; heading rz=0 drives toward -y"""
     from a_outdoor import car

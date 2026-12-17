@@ -1,0 +1,23 @@
+Sketchfab assets for the Yeouido scene. Only CC BY 4.0 models are included (allowed in YouTube videos with credit).
+
+cars/tesla_cybertruck.glb
+  "Tesla Cybertruck" by PolyDucky - CC BY 4.0
+  https://sketchfab.com/3d-models/tesla-cybertruck-1ab0c3f248fa47019c4311abce9731a0
+  (reduced: polygons and textures simplified)
+cars/tesla_model_s_90d.glb
+  "TESLA MODEL S 90D ALL-WHEEL DRIVE" by vrchris - CC BY 4.0
+  https://sketchfab.com/3d-models/tesla-model-s-90d-all-wheel-drive-cad404f3c3b341b7a7bd954d4f2770b2
+  (reduced)
+
+road/asph_wet/  (glTF + PBR textures, downscaled 4096 -> 2048 JPG)
+  "Asphalt Wet Flat - PBR Seamless" by -Arthur- (.arthur) - CC BY 4.0
+  https://sketchfab.com/3d-models/asphalt-wet-flat-pbr-seamless-9d95f96c46a44854a1cbc0e5a0b10543
+road/asph01/
+  "Asphalt01" by Publicdomaintextures - CC BY 4.0
+  https://sketchfab.com/3d-models/asphalt01-764553df75eb4874b9350679fa60cbd1
+road/asph05/
+  "Asphalt05" by Publicdomaintextures - CC BY 4.0
+  https://sketchfab.com/3d-models/asphalt05-ec35da7ebfe14a7db0bd88a2d4595478
+
+NOT included: the BMW M4 / M3 Touring, Porsche 911 GT3, Lamborghini Aventador, Mercedes G63, Rolls-Royce Dawn and Tesla Model Y
+models used in KURO2 EP15-17 are CC BY-NC or CC BY-NC-SA (non-commercial), so they do not meet the CC BY / CC0 requirement.
