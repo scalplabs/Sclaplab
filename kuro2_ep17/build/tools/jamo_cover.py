@@ -91,6 +91,7 @@ def syl(ch, x, y, w, h):
     ci, mi, fi = CHO[i], JUNG[m], JONG[f].strip()
     fh = 0
     if fi: fh = max(int(h * .36), 3 * T + 2 * G) if fi == 'ㄹ' else int(h * .34)
+    if fi == 'ㄹ' and V.get(mi, (0, 'V'))[1] == 'H': fh = 3 * T + 2 * G          # ㅗ/ㅜ stacks: tight ㄹ so the initial keeps its height
     hc = ci == 'ㅎ' and fi and V.get(mi, (0, 'V'))[1] == 'H'          # ㅎ over ㅗ/ㅜ with a final: tight stack
     if hc and fi != 'ㄹ': fh = max(h - G - (int(T * 4.5) + G + int(T * 1.3)), int(T * 1.8))   # ㅎ gets ~4.5T, final the rest
     th = h - (fh + G if fi else 0)                          # top part height

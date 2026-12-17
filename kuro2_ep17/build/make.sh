@@ -32,10 +32,10 @@ cover)  cd "$P" && mkdir -p k2e17/cv
         # background: subtitle-free close-up of the friend with his switch on (t=28.6)
         SCENE=k2e17/scene_nosub.html VW=1350 VH=1080 TIMES=${COVER_T:-28.6} node render5.js test k2e17/cvr >/dev/null 2>&1
         BG="$P/k2e17/cvr/f_00000.jpg"
-        BY=200 BH=1520 MX=30 MY=40 SQ=1 TK=.15 python3 -I "$B/tools/jamo_cover.py" "$O/_mask.png" "$TITLE" 1080 1920 '#000000' '#ffffff' '#ff0000' 3 1,1,1,1
+        BY=200 BH=1520 MX=30 MY=40 SQ=1 TK=.11 python3 -I "$B/tools/jamo_cover.py" "$O/_mask.png" "$TITLE" 1080 1920 '#000000' '#ffffff' '#ff0000' 3 1,1.45,1,1.25
         python3 -I "$B/tools/photo_jamo.py" "$BG" "$O/_mask.png" "$O/KURO2_ep17_cover_jamo_feed_A.png" '#ffffff' '#ff3b30' '#000000' .5 3 .3
         python3 -I "$B/tools/photo_jamo.py" "$BG" "$O/_mask.png" "$O/KURO2_ep17_cover_jamo_feed_B.png" '#0a0a0a' '#c8140c' '#ffffff' .4 3 .3
-        BY=30 BH=1020 MX=300 MY=20 SQ=1 TK=.13 python3 -I "$B/tools/jamo_cover.py" "$O/_mask54.png" "$TITLE" 1350 1080 '#000000' '#ffffff' '#ff0000' 3 1,1,1,1
+        BY=30 BH=1020 MX=300 MY=20 SQ=1 TK=.1 python3 -I "$B/tools/jamo_cover.py" "$O/_mask54.png" "$TITLE" 1350 1080 '#000000' '#ffffff' '#ff0000' 3 1,1.45,1,1.25
         python3 -I "$B/tools/photo_jamo.py" "$BG" "$O/_mask54.png" "$O/KURO2_ep17_thumb_5x4_A.png" '#ffffff' '#ff3b30' '#000000' .5 3 .3
         python3 -I "$B/tools/photo_jamo.py" "$BG" "$O/_mask54.png" "$O/KURO2_ep17_thumb_5x4_B.png" '#0a0a0a' '#c8140c' '#ffffff' .4 3 .3
         rm -f "$O/_mask.png" "$O/_mask54.png" ;;
