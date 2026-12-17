@@ -462,8 +462,11 @@ def car_moving(rt, x0, y0, ux, uy, ox, oy, L, s0, sd, rnd):
     o.location = keys[0][1]
 
 # ------------------------------------------------------------------ the island
+SPOTS_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yd_car_spots.json')
+
 def island(rt):
     reset_protos(); rnd = random.Random(2026)
+    import a_yd_kit; a_yd_kit.CAR_SPOTS = []      # parked and queued cars go into ka_set_yeouido_cars (the island GLB is near GitHub's 100 MB cap)
     outer = chaikin(SHORE, 3)
     water(rt)
     island_ground(rt, outer)
@@ -521,6 +524,19 @@ def island(rt):
     for x in (-900, 150, 1100):
         bridge(rt, f'yd_saetgang_bridge_{x}', x, -720, -520, 20, 'girder', rnd, 4)
     print('BUILDINGS', ctr)
+    for o in bpy.data.objects:      # dong numbers and signs: 4 curve steps per glyph segment is plenty at street distance
+        if o.type == 'FONT': o.data.resolution_u = 4
+    import json
+    with open(SPOTS_JSON, 'w') as f: json.dump(a_yd_kit.CAR_SPOTS, f)
+    print('CAR SPOTS', len(a_yd_kit.CAR_SPOTS)); a_yd_kit.CAR_SPOTS = None
+    rest(0)
+
+def street_cars(rt):
+    """the parked and queued Sketchfab cars that island() recorded in yd_car_spots.json.
+    Load it together with ka_set_yeouido (same origin)."""
+    import json
+    reset_protos()
+    for key, x, y, z, rz in json.load(open(SPOTS_JSON)): car_sk(rt, (x, y, z), rz, key)
     rest(0)
 
 # ------------------------------------------------------------------ the opposite banks and the horizon
@@ -697,6 +713,6 @@ def traffic(rt):
     print('MOVING CARS', CARS[0])
     rest(0)
 
-island.keep_origin = True; banks.keep_origin = True; traffic.keep_origin = True
-ASSETS = {'ka_set_yeouido': island, 'ka_set_yeouido_banks': banks, 'ka_set_yeouido_traffic': traffic}
+island.keep_origin = True; banks.keep_origin = True; traffic.keep_origin = True; street_cars.keep_origin = True
+ASSETS = {'ka_set_yeouido': island, 'ka_set_yeouido_banks': banks, 'ka_set_yeouido_traffic': traffic, 'ka_set_yeouido_cars': street_cars}
 if __name__ == '__main__': run(ASSETS)

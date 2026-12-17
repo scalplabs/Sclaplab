@@ -243,20 +243,88 @@ def rooftop(b, poly, z, rnd, tall=False, crown=None):
             b.cyl((cx + rnd.uniform(-w * .3, w * .3), cy + rnd.uniform(-d * .3, d * .3), z + ph), .12, rnd.uniform(6, 16), STEEL(), 6, top=False)
         for (x, y) in poly:   # red aviation lights on the corners
             b.box((x * .98 + cx * .02, y * .98 + cy * .02, z + 1.25), (.3, .3, .3), RED())
-        # window-cleaning gantry rail round the roof edge
+        # window-cleaning gantry rail round the roof edge, and the building maintenance unit (BMU) crane parked on it
         b.prism(inset(poly, 1.2), z + 1.1, z + 1.35, (STEEL(), (4, 4)))
+        bx_, by_ = pin[0][0] * .8 + cx * .2, pin[0][1] * .8 + cy * .2
+        BMU = M('BMUYellow', 0xd8d4c8, .3, .45)
+        b.box((bx_, by_, z + 1.8), (3.2, 2.4, 2.2), BMU, sc=2); b.box((bx_, by_, z + 3.6), (1.0, 1.0, 1.6), BMU)
+        ang = math.atan2(cy - by_, cx - bx_) + math.pi
+        b.beam((bx_, by_, z + 4.3), (bx_ + math.cos(ang) * 9, by_ + math.sin(ang) * 9, z + 4.9), (0, 0, 1), .45, .55, BMU)
+        # louvre screen round the plant room
+        LOUV = M('Louvre', 0x7b8085, .7, .4)
+        for kz in range(int(ph / .35)):
+            zz = z + .4 + kz * .35
+            for (sx, sy, ww, dd) in ((0, -1, pw + 1.6, .06), (0, 1, pw + 1.6, .06), (-1, 0, .06, pd + 1.6), (1, 0, .06, pd + 1.6)):
+                b.box((cx + sx * (pw / 2 + .8), cy + sy * (pd / 2 + .8), zz), (ww, dd if dd > .1 else .18, .12) if sy else (.18, dd, .12), LOUV, top=kz == int(ph / .35) - 1)
+        # cooling tower pair
+        for sx in (-1, 1):
+            tx_, ty_ = cx + sx * (pw / 2 + 4.5), cy - pd / 2 + 2
+            if abs(tx_ - cx) < w / 2 - 2:
+                b.box((tx_, ty_, z + 1.5), (3.4, 3.4, 3.0), M('CoolingTower', 0xa9adb0, .3, .55), sc=2)
+                b.cyl((tx_, ty_, z + 3.0), 1.3, .9, DARKM(), 12)
     if crown == 'frame':
         b.prism(poly, z + 1.1, z + 6.5, (M('CrownFin', 0xcfd3d6, .7, .3, double=True), (6, 6)))
 
 # ------------------------------------------------------------------ building types
+def _edges(poly):
+    n = len(poly)
+    for i in range(n):
+        a, c = Vector(poly[i]), Vector(poly[(i + 1) % n]); e = c - a; L = e.length
+        if L < 1e-3: continue
+        eh = e / L; yield a, c, eh, Vector((eh.y, -eh.x)), L
+
 def lobby(b, poly, z0, h, rnd, sign=None):
-    """recessed ground floor: clear glass wall, bright ceiling, a canopy over the door"""
-    pin = inset(poly, 1.6)
+    """recessed double-height ground floor: stone plinth, clear glass on a 1.5 m mullion grid with a transom, a bright
+    ceiling, a column on the old face line every ~8.4 m, and on the longest side the main entrance: cantilevered steel
+    canopy, revolving door between two swing doors, a stone sign monolith and bollards"""
+    pg = inset(poly, 1.4); pin = inset(poly, 7.5)        # glass line, then a real 6 m deep lobby behind it
     b.prism(pin, z0, z0 + h, (LOBBY(), (6, 6)))
-    b.prism(inset(poly, 1.4), z0, z0 + h, (CLEAR(), (6, 6)))
-    for (x, y) in poly:    # corner columns at the old face line
-        b.box((x * .97 + sum(p[0] for p in poly) / len(poly) * .03, y * .97 + sum(p[1] for p in poly) / len(poly) * .03, z0 + h / 2), (1.0, 1.0, h), M('ColumnStone', 0x8c8a86, 0, .5), sc=2)
-    b.face([(x, y, z0 + h - .05) for x, y in reversed(pin)], [(x / 4, y / 4) for x, y in reversed(pin)], LOBBYC())
+    b.prism(pg, z0 + .45, z0 + h, (CLEAR(), (6, 6)))
+    b.face([(x, y, z0 + .03) for x, y in pg], [(x / 2, y / 2) for x, y in pg], M('LobbyFloor', 0xb8b2a6, 0, .18))
+    b.face([(x, y, z0 + h - .05) for x, y in reversed(pg)], [(x / 4, y / 4) for x, y in reversed(pg)], LOBBYC())
+    for a, c, eh, nrm, L in _edges(pin):                # reception desks and planters inside
+        if L > 14:
+            o = (a + c) / 2 + nrm * 1.6; b.box((o.x, o.y, z0 + .55), (min(8, L * .3), .9, 1.1), M('DeskStone', 0xe8e2d6, 0, .3), rz=math.atan2(eh.y, eh.x))
+            for sx in (-1, 1):
+                o2 = o + eh * sx * min(L * .35, 9); b.cyl((o2.x, o2.y, z0), .6, .7, M('PlanterDark', 0x2c2c2c, 0, .5), 10)
+                b.cyl((o2.x, o2.y, z0 + .7), .5, 1.3, M('LobbyTree', 0x46663a, 0, .8), 8, r2=.15)
+    b.prism(inset(poly, 1.3), z0, z0 + .45, (M('PlinthGranite', 0x3a3a3c, 0, .28), (4, 4)))
+    MUL = M('LobbyMullion', 0x8e959b, .85, .3); COL = M('ColumnStone', 0x8c8a86, 0, .5, tex='concrete_col.jpg')
+    cx = sum(p[0] for p in poly) / len(poly); cy = sum(p[1] for p in poly) / len(poly)
+    for a, c, eh, nrm, L in _edges(pg):
+        n = max(1, int(L / 1.5))
+        for k in range(1, n):
+            p = a + eh * (L * k / n); b.box((p.x + nrm.x * .05, p.y + nrm.y * .05, z0 + (h + .45) / 2), (.08, .16, h - .45), MUL, rz=math.atan2(eh.y, eh.x))
+        m = (a + c) / 2; b.box((m.x + nrm.x * .05, m.y + nrm.y * .05, z0 + h * .62), (L, .14, .1), MUL, rz=math.atan2(eh.y, eh.x))
+    ea, ec, _, _, eL = max(_edges(poly), key=lambda t: t[4] * (1.0 - .15 * t[3].y)); em = (ea + ec) / 2; eW = min(14.0, eL * .4)
+    for a, c, eh, nrm, L in _edges(poly):
+        n = max(1, int(round(L / 8.4)))
+        for k in range(n + 1):
+            p = a + eh * (L * k / n) - nrm * .55 - eh * (.55 if k == n else -.55 if k == 0 else 0)
+            if (p - em).length < eW / 2 + 1.0: continue      # keep the main entrance clear
+            b.box((p.x, p.y, z0 + h / 2), (1.0, 1.0, h), COL, rz=math.atan2(eh.y, eh.x), sc=2)
+    # soffit band where the tower face starts
+    b.prism(poly, z0 + h - .6, z0 + h, (M('SoffitBand', 0x5b5f63, .6, .35), (6, 6)))
+    # main entrance on the longest edge
+    a, c, eh, nrm, L = max(_edges(poly), key=lambda t: t[4] * (1.0 - .15 * t[3].y))   # longest side, street (-y) side on a tie
+    m = (a + c) / 2; rz = math.atan2(eh.y, eh.x); W = min(14.0, L * .4)
+    STEELC = M('CanopySteel', 0xb8bcc0, .85, .28)
+    cz = z0 + min(5.2, h - 1.2)
+    o = m + nrm * 2.2; b.box((o.x, o.y, cz), (W, 5.6, .35), STEELC, rz=rz, sc=2)
+    o = m + nrm * 2.2; b.box((o.x, o.y, cz - .2), (W - .6, 5.2, .05), LOBBYC(), rz=rz)        # lit soffit
+    for sx in (-1, 1):                                                                       # tension rods up to the facade
+        p = m + eh * sx * (W / 2 - .6) + nrm * 4.8; q = m + eh * sx * (W / 2 - .6) - nrm * .3
+        b.beam((p.x, p.y, cz + .15), (q.x, q.y, cz + 3.4), (eh.x * -sx, eh.y * -sx, 0) if False else (eh.x, eh.y, 0), .06, .06, STEELC)
+    o = m - nrm * 1.3; b.cyl((o.x, o.y, z0), 1.5, 2.6, CLEAR(), 16, top=False)                  # revolving door drum
+    b.cyl((o.x, o.y, z0 + 2.6), 1.6, .35, STEELC, 16)
+    for t in range(4):
+        aa = t * math.pi / 2 + .3
+        b.box((o.x + math.cos(aa) * .7, o.y + math.sin(aa) * .7, z0 + 1.25), (1.4, .05, 2.4), M('DoorGlassFrame', 0x9aa0a6, .8, .2, alpha=.5, double=True), rz=aa)
+    for sx in (-1, 1):
+        o2 = m + eh * sx * 3.0 - nrm * 1.35; b.box((o2.x, o2.y, z0 + 1.3), (1.8, .12, 2.6), DARKM(), rz=rz)
+    o = m + nrm * 6.5 + eh * (W / 2 + 3.5); b.box((o.x, o.y, z0 + 1.4), (2.4, .7, 2.8), M('SignStone', 0x2d2f31, 0, .35), rz=rz)
+    for k in range(-3, 4):                                                                   # bollards
+        o = m + nrm * 6.2 + eh * k * 2.2; b.cyl((o.x, o.y, z0), .14, .9, STEEL(), 8)
 
 def office(parent, name, poly, floors, style, rnd, fh=4.0, podium=None, setbacks=(), crown=None, lobby_h=8.0, sign=None):
     """glass or stone office tower; setbacks: list of (floor index, inset m)"""
@@ -488,12 +556,15 @@ def inst_obj(key, builder, parent, loc, rz=0.0, sc=1.0, recolor=None):
     o.location = loc; o.rotation_euler = (0, 0, rz); o.scale = (sc,) * 3
     return o
 
-# Sketchfab cars (CC BY 4.0, credits in kuro-assets/sketchfab/yeouido/credits.txt):
-# "TESLA MODEL S 90D ALL-WHEEL DRIVE" by vrchris, "Tesla Cybertruck" by PolyDucky
-SKCARS = {'model_s': ('tesla_model_s_90d.glb', 4.97, 0.0), 'cybertruck': ('tesla_cybertruck.glb', 5.68, math.pi / 2)}
-SKCAR_FLIP = {'model_s': False, 'cybertruck': True}      # checked in a test render: the truck's nose points +y as imported
+# Sketchfab cars; names, creators, licences and links in kuro-assets/sketchfab/yeouido/credits.txt
+# (Model S and Cybertruck are CC BY 4.0; the rest are CC BY-NC / CC BY-NC-SA 4.0: non-commercial videos only)
+SKCARS = {'model_s': ('tesla_model_s_90d.glb', 4.97), 'cybertruck': ('tesla_cybertruck.glb', 5.68), 'model_y': ('lux_modely.glb', 4.75),
+          'm4': ('lux_m4.glb', 4.79), 'm3': ('lux_m3.glb', 4.80), 'gt3': ('lux_porsche.glb', 4.57), 'aventador': ('lux_lambo.glb', 4.80),
+          'g63': ('lux_g63.glb', 4.87), 'dawn': ('lux_rolls.glb', 5.29)}
+SKCAR_FLIP = {'cybertruck': True, 'aventador': True}      # checked in a test render: these noses point +y after the length is laid along y
+CAR_WEIGHTS = [('model_s', 12), ('model_y', 12), ('m4', 11), ('m3', 10), ('g63', 12), ('gt3', 9), ('aventador', 7), ('dawn', 8), ('cybertruck', 6)]
 def _skcar_builder(key):
-    fn, length, rot = SKCARS[key]
+    fn, length = SKCARS[key]
     def build(rt):
         from mathutils import Matrix, Vector
         path = os.path.join(os.path.dirname(TEX), 'sketchfab', 'yeouido', 'cars', fn)
@@ -502,13 +573,15 @@ def _skcar_builder(key):
         new = [o for o in bpy.data.objects if o not in before]
         bpy.context.view_layer.update()
         ms = [o for o in new if o.type == 'MESH']
-        lo = Vector((1e9,) * 3); hi = Vector((-1e9,) * 3)
+        import numpy as np      # real vertices: some imported bound boxes are stale and lift the car off the road
+        P = []
         for o in ms:
-            for v in o.bound_box:
-                w = o.matrix_world @ Vector(v); lo = Vector(map(min, lo, w)); hi = Vector(map(max, hi, w))
+            a = np.empty(len(o.data.vertices) * 3); o.data.vertices.foreach_get('co', a); a = a.reshape(-1, 3)
+            W = np.array(o.matrix_world); P.append(a @ W[:3, :3].T + W[:3, 3])
+        P = np.vstack(P); lo = Vector(P.min(0).tolist()); hi = Vector(P.max(0).tolist())
         c = (lo + hi) / 2; ext = hi - lo
         L0 = max(ext.x, ext.y); sc = length / L0
-        rz = rot + (math.pi if SKCAR_FLIP[key] else 0.0)
+        rz = (math.pi / 2 if ext.x > ext.y else 0.0) + (math.pi if SKCAR_FLIP.get(key) else 0.0)
         fix = Matrix.Rotation(rz, 4, 'Z') @ Matrix.Scale(sc, 4) @ Matrix.Translation(Vector((-c.x, -c.y, -lo.z)))
         for o in ms:
             o.matrix_world = fix @ o.matrix_world
@@ -523,12 +596,16 @@ def car_sk(parent, loc, rz, key):
     return inst_obj('sk_' + key, _skcar_builder(key), parent, loc, rz)
 
 CARRND = random.Random(777)   # own stream, so the rest of the layout stays the same
-def car_mix(parent, loc, rz, color, rnd=None):
-    """street car: a share of the Sketchfab Teslas mixed into the modelled sedans"""
-    r = CARRND.random()
-    if r < .30: return car_sk(parent, loc, rz, 'model_s')
-    if r < .40: return car_sk(parent, loc, rz, 'cybertruck')
-    return car_real(parent, loc, rz, color)
+CAR_SPOTS = None      # when a list, street cars are only recorded here (they go into their own GLB)
+def car_mix(parent, loc, rz, color=None, rnd=None):
+    """street car: one of the Sketchfab cars, picked by CAR_WEIGHTS from its own random stream"""
+    tot = sum(w for _, w in CAR_WEIGHTS); r = CARRND.random() * tot
+    for key, w in CAR_WEIGHTS:
+        r -= w
+        if r <= 0: break
+    if CAR_SPOTS is not None:
+        CAR_SPOTS.append((key, round(loc[0], 3), round(loc[1], 3), round(loc[2], 3), round(rz, 4))); return None
+    return car_sk(parent, loc, rz, key)
 
 def car_real(parent, loc, rz, color):
     """the detailed sedan from a_outdoor (faces -y) in a paint colour; heading rz=0 drives toward -y"""

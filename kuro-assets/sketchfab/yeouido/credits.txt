@@ -1,23 +1,40 @@
-Sketchfab assets for the Yeouido scene. Only CC BY 4.0 models are included (allowed in YouTube videos with credit).
+Sketchfab assets for the Yeouido scene (ka_set_yeouido, ka_set_yeouido_cars, ka_set_yeouido_traffic).
+Put these credits in the video description.
 
-cars/tesla_cybertruck.glb
-  "Tesla Cybertruck" by PolyDucky - CC BY 4.0
-  https://sketchfab.com/3d-models/tesla-cybertruck-1ab0c3f248fa47019c4311abce9731a0
-  (reduced: polygons and textures simplified)
-cars/tesla_model_s_90d.glb
-  "TESLA MODEL S 90D ALL-WHEEL DRIVE" by vrchris - CC BY 4.0
-  https://sketchfab.com/3d-models/tesla-model-s-90d-all-wheel-drive-cad404f3c3b341b7a7bd954d4f2770b2
-  (reduced)
+NON-COMMERCIAL ONLY: the cars marked CC BY-NC / CC BY-NC-SA below may only be used in non-commercial videos
+(the user confirmed on 2026-12-17 that the KURO videos are non-commercial). A monetised or sponsored video
+would need them swapped for the CC BY cars. CC BY-NC-SA also means any adapted version of the model itself
+must be shared under the same licence.
 
-road/asph_wet/  (glTF + PBR textures, downscaled 4096 -> 2048 JPG)
-  "Asphalt Wet Flat - PBR Seamless" by -Arthur- (.arthur) - CC BY 4.0
-  https://sketchfab.com/3d-models/asphalt-wet-flat-pbr-seamless-9d95f96c46a44854a1cbc0e5a0b10543
-road/asph01/
-  "Asphalt01" by Publicdomaintextures - CC BY 4.0
-  https://sketchfab.com/3d-models/asphalt01-764553df75eb4874b9350679fa60cbd1
-road/asph05/
-  "Asphalt05" by Publicdomaintextures - CC BY 4.0
-  https://sketchfab.com/3d-models/asphalt05-ec35da7ebfe14a7db0bd88a2d4595478
+Cars (cars/)
+  lux_m4.glb       "2021 BMW M4 Competition" by Ricy (ngon_3d) - CC BY-NC 4.0
+                   https://sketchfab.com/3d-models/2021-bmw-m4-competition-d3f07b471d9f4a2c9a2acf79d88a3645
+  lux_m3.glb       "2023 BMW M3 Touring" by Ddiaz Design - CC BY-NC-SA 4.0
+                   https://sketchfab.com/3d-models/2023-bmw-m3-touring-f540fdbc0d93435d96ef354f01720dc0
+  lux_porsche.glb  "Porsche 911 GT3" by Outlaw Games - CC BY-NC 4.0
+                   https://sketchfab.com/3d-models/porsche-911-gt3-593c83f3662a4a45a016f95dedd9f243
+  lux_lambo.glb    "Lamborghini Aventador" by Outlaw Games - CC BY-NC 4.0
+                   https://sketchfab.com/3d-models/lamborghini-aventador-e328d9f5dcfd48bdbe8c73324b52ece3
+  lux_g63.glb      "2025 Mercedes-Benz G-Class AMG G 63" by Ddiaz Design - CC BY-NC-SA 4.0
+                   https://sketchfab.com/3d-models/2025-mercedes-benz-g-class-amg-g-63-f583b5bfc17346c08573dc4f1edebefe
+  lux_rolls.glb    "2016 Rolls-Royce Dawn" by Ddiaz Design - CC BY-NC-SA 4.0
+                   https://sketchfab.com/3d-models/2016-rolls-royce-dawn-0765c8e6583949adbcd6c4607b263fda
+  lux_modely.glb   "2025 Tesla Model Y" by BloxBloger - CC BY-NC 4.0
+                   https://sketchfab.com/3d-models/2025-tesla-model-y-619601e7800d418da5922c4fa7833f74
+  tesla_cybertruck.glb  "Tesla Cybertruck" by PolyDucky - CC BY 4.0
+                   https://sketchfab.com/3d-models/tesla-cybertruck-1ab0c3f248fa47019c4311abce9731a0  (reduced)
+  tesla_model_s_90d.glb "TESLA MODEL S 90D ALL-WHEEL DRIVE" by vrchris - CC BY 4.0
+                   https://sketchfab.com/3d-models/tesla-model-s-90d-all-wheel-drive-cad404f3c3b341b7a7bd954d4f2770b2  (reduced)
+  Creator, licence and link of each car are also embedded in its GLB (asset.extras).
+  Note: KURO2's EP15-17 caption files list these cars as "CC BY 4.0" and credit the Cybertruck to
+  "TheOminousDuck"; the embedded data says otherwise (see above).
 
-NOT included: the BMW M4 / M3 Touring, Porsche 911 GT3, Lamborghini Aventador, Mercedes G63, Rolls-Royce Dawn and Tesla Model Y
-models used in KURO2 EP15-17 are CC BY-NC or CC BY-NC-SA (non-commercial), so they do not meet the CC BY / CC0 requirement.
+Road (road/)
+  asph01/  "Asphalt01" by Publicdomaintextures - CC BY 4.0  (textures downscaled to 1024 px)
+           https://sketchfab.com/3d-models/asphalt01-764553df75eb4874b9350679fa60cbd1
+
+Text in a video description, ready to paste:
+  3D cars from Sketchfab: "2021 BMW M4 Competition" by Ricy (CC BY-NC 4.0); "2023 BMW M3 Touring", "2025 Mercedes-Benz
+  G-Class AMG G 63" and "2016 Rolls-Royce Dawn" by Ddiaz Design (CC BY-NC-SA 4.0); "Porsche 911 GT3" and "Lamborghini
+  Aventador" by Outlaw Games (CC BY-NC 4.0); "2025 Tesla Model Y" by BloxBloger (CC BY-NC 4.0); "Tesla Cybertruck" by
+  PolyDucky (CC BY 4.0); "TESLA MODEL S 90D" by vrchris (CC BY 4.0). Road texture "Asphalt01" by Publicdomaintextures (CC BY 4.0).

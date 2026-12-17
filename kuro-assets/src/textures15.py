@@ -51,7 +51,9 @@ class Tile:
     def save(s, name, nstr=6.0):
         c = np.clip(s.col, 0, 255).astype(np.uint8)
         Image.fromarray(c).save(os.path.join(OUT, f'yd_{name}_col.jpg'), quality=90)
-        h = np.asarray(Image.fromarray((np.clip(s.hgt, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.8)), float) / 255
+        h = np.clip(s.hgt, 0, 1); k = np.exp(-np.arange(-3, 4) ** 2 / (2 * .8 ** 2)); k /= k.sum()     # float blur
+        h = np.apply_along_axis(lambda r: np.convolve(np.pad(r, 3, mode='wrap'), k, 'valid'), 1, h)
+        h = np.apply_along_axis(lambda r: np.convolve(np.pad(r, 3, mode='wrap'), k, 'valid'), 0, h)
         gy, gx = np.gradient(h); nx, ny = -gx * nstr * s.ppm / 10, gy * nstr * s.ppm / 10; nz = np.ones_like(nx)
         L = np.sqrt(nx ** 2 + ny ** 2 + nz ** 2)
         n = np.dstack([(nx / L + 1) * 127.5, (ny / L + 1) * 127.5, (nz / L + 1) * 127.5])
@@ -66,7 +68,7 @@ def warm(k):   # interior light colours: 0 cool office .. 1 warm home
 def glass_interior(t, m, tint, depth_rgb, lit_p, blinds_p, warmth, ceil=True, curtains=None):
     """vision glass: tinted reflection-friendly dark glass, a faint ceiling band and furniture inside, blinds or curtains,
     plus the night emission for lit cells"""
-    var = t.cell(-12, 12)[..., None]
+    var = t.cell(-7, 7)[..., None]
     g = np.asarray(tint, float) + var + (t.fy / t.fh)[..., None] * 6
     t.paint(m, g, h=.15, r=.04)
     # what is behind the glass: ceiling band, furniture silhouettes low down
@@ -80,7 +82,7 @@ def glass_interior(t, m, tint, depth_rgb, lit_p, blinds_p, warmth, ceil=True, cu
     rel = (t.fy - (t.fh - drop * t.fh))
     bm = m & bl & (rel > 0)
     slat = (np.sin(t.fy * 2 * math.pi / .09) > .3)
-    t.col[bm] = np.asarray([176, 178, 176]) * (.92 + .08 * slat[bm])[..., None]
+    t.col[bm] = t.col[bm] * .5 + np.asarray([176, 178, 176]) * .5 * (.94 + .06 * slat[bm])[..., None]   # seen through the tinted glass
     if curtains is not None:
         cc = np.array(curtains, float); idx = (t.cell(0, len(cc) - .001)).astype(int)
         side = t.cell(.25, .6)
@@ -96,13 +98,17 @@ def glass_interior(t, m, tint, depth_rgb, lit_p, blinds_p, warmth, ceil=True, cu
     t.emi = np.maximum(t.emi, e)
 
 # ------------------------------------------------------------------ styles
-def curtain_wall(name, tint, mull, spand, seed, bay=1.5, fh=4.0, bays=16, floors=12, warmth=.15, lit=.72, blinds=.45, fins=False):
+def curtain_wall(name, tint, mull, spand, seed, bay=1.5, fh=4.0, bays=16, floors=12, warmth=.15, lit=.72, blinds=.22, fins=False):
     t = Tile(bays, bay, floors, fh, 1024, 2048, seed)
     t.paint(np.ones(t.X.shape, bool), mull, h=.6, r=.32)
     vision = t.band(.95, fh - .08) & t.vband(.05, bay - .05)
     sp = t.band(.08, .87) & t.vband(.05, bay - .05)
     t.paint(sp, np.asarray(spand) + t.cell(-6, 6)[..., None], h=.25, r=.18)
     glass_interior(t, vision, tint, [200, 205, 210], lit, blinds, warmth)
+    tx, ty = t.cell(-.05, .05), t.cell(-.05, .05)
+    for mm, zc in ((vision, (fh + .87) / 2), (sp, .48)):
+        t.hgt[mm] += (tx * (t.bx - bay / 2) + ty * (t.fy - zc))[mm]
+    t.rgh[vision] += t.cell(0, .035)[vision]          # some panes dustier than others
     # thin cap lines (pressure plates) a touch proud
     t.hgt[t.vband(0, .025) | t.vband(bay - .025, bay)] = .9
     if fins:
@@ -223,7 +229,7 @@ def roof(name, seed):
 STYLES = {
     'cw_blue':   lambda: curtain_wall('cw_blue', [42, 70, 92], [150, 156, 162], [40, 52, 62], 151),
     'cw_green':  lambda: curtain_wall('cw_green', [46, 80, 78], [120, 128, 128], [36, 54, 52], 152, bay=1.6),
-    'cw_silver': lambda: curtain_wall('cw_silver', [96, 108, 118], [196, 200, 204], [120, 126, 132], 153, bay=1.4, blinds=.3),
+    'cw_silver': lambda: curtain_wall('cw_silver', [96, 108, 118], [196, 200, 204], [120, 126, 132], 153, bay=1.4, blinds=.16),
     'cw_dark':   lambda: curtain_wall('cw_dark', [28, 32, 38], [52, 56, 60], [22, 24, 28], 154, bay=1.5, fins=True),
     'cw_gold':   lambda: curtain_wall('cw_gold', [120, 92, 48], [168, 140, 84], [96, 74, 40], 155, bay=1.25, fh=3.9, warmth=.3),
     'cw_bronze': lambda: curtain_wall('cw_bronze', [70, 56, 44], [96, 80, 64], [52, 42, 34], 156, bay=1.5, fins=True),

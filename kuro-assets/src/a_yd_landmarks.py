@@ -6,6 +6,7 @@ import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 from a_yd_kit import *
+from mathutils import Vector
 from a_hero_arch import node
 from lm_common import run
 
@@ -217,14 +218,35 @@ def hyundai(parent, x, y, rz):
     return n
 
 # ------------------------------------------------------------------ IFC Seoul
+def fold(poly, out=1.2, minL=30):
+    """prismatic plan: every long edge gets a vertical crease at its middle pushed out by `out` m, so each face is two
+    glass planes that catch the sky at different angles (IFC Seoul)"""
+    res = []
+    for i in range(len(poly)):
+        a, c = Vector(poly[i]), Vector(poly[(i + 1) % len(poly)]); res.append(tuple(a))
+        e = c - a
+        if e.length > minL:
+            nrm = Vector((e.y, -e.x)).normalized(); res.append(tuple((a + c) / 2 + nrm * out))
+    return res
+
 def slant_tower(b, poly, H, slope, style, rnd, dirx=1.0, lobby_h=10):
-    """glass tower whose roof is cut on a slant (IFC style); slope = metres of drop across the plan"""
+    """glass tower whose roof is cut on a slant (IFC style); slope = metres of drop across the plan.
+    The faces are folded on a vertical crease (fold()), and a white crease fin runs up each fold and corner"""
+    flat = poly; poly = fold(poly)
     xs = [p[0] for p in poly]; x0, x1 = min(xs), max(xs)
     ztop = lambda x, y: H - slope * ((x - x0) / (x1 - x0) if dirx > 0 else (x1 - x) / (x1 - x0))
-    lobby(b, poly, 0, lobby_h, rnd)
+    lobby(b, flat, 0, lobby_h, rnd)
     prism_top(b, poly, lobby_h, ztop, (fmat(style), TILE[style]), cap=M('SlantGlass', 0x6f8796, .6, .1))
     # a frame along the slanted edge
-    b.prism(poly, H - slope - 2, H - slope - 1.4, (M('IFCFrame', 0xd5d9dc, .8, .3), (6, 6)))
+    FR = M('IFCFrame', 0xd5d9dc, .8, .3)
+    b.prism(poly, H - slope - 2, H - slope - 1.4, (FR, (6, 6)))
+    cx = sum(p[0] for p in poly) / len(poly); cy = sum(p[1] for p in poly) / len(poly)
+    for (px, py) in poly:        # crease and corner fins up the full height
+        nrm = Vector((px - cx, py - cy, 0)).normalized()
+        b.beam((px, py, lobby_h), (px, py, ztop(px, py) - .3), nrm, .5, .35, FR)
+    # mechanical floors read as darker louvre bands at about one third and two thirds of the height
+    for zf in (H * .36, H * .7):
+        b.prism(inset(poly, -.15), zf, zf + 3.6, (M('IFCLouvre', 0x3c4248, .7, .45, ntex='yd_cw_dark_nrm.jpg', nstr=.6), (24, 48)))
 
 def bifc(parent, x=0, y=0, rz=0):
     """IFC Seoul: Three IFC (roof 279 m, 284 m, 55 floors) in the middle, One IFC (184.5 m, 32 floors), Two IFC
@@ -349,21 +371,57 @@ def bkbs(parent, x=0, y=0, rz=0):
 
 # ------------------------------------------------------------------ LG Twin Towers
 def blgtwin(parent, x=0, y=0, rz=0):
-    """LG Twin Towers: two 143 m, 34-floor towers in bronze glass, a glass atrium four floors high between them"""
+    """LG Twin Towers (SOM, 1987): two 143 m, 34-floor towers on long chamfered plates in amber-bronze reflective glass,
+    the facade divided on the structural grid (vertical fins on every bay, a darker spandrel band on every floor), a
+    four-storey glass atrium between them with a Korean door-lattice pattern in its glass, the second-floor Twin Bridge
+    (2024 renovation), a plaza with fountains in front and a low patterned boundary wall"""
     n = _node(parent, 'yd_lgtwin', x, y, rz); rnd = random.Random(6)
+    BR = M('LGSpandrel', 0x3b2e24, .85, .3, coat=.6); CAP = M('LGCrown', 0x5a4a3a, .8, .35)
     for i, sx in enumerate((-45, 45)):
-        office(n, f'yd_lgtwin_{"ew"[i]}', chamfer(sx, 0, 58, 28, 9), 34, 'cw_bronze', rnd, crown='frame')
+        poly = chamfer(sx, 0, 58, 28, 9)
+        _, ztop = office(n, f'yd_lgtwin_{"ew"[i]}', poly, 34, 'cw_bronze', rnd, crown='frame')
+        b = B()
+        for f in range(1, 35):            # proud spandrel band on every floor, the strong horizontal rhythm of the towers
+            z = 8.0 + f * 4.0 - .2
+            b.prism(inset(poly, -.25), z - .55, z + .25, (BR, (6, 6)))
+        b.prism(inset(poly, -.6), ztop - 1.0, ztop + 6.5, (CAP, (6, 6)))      # deep crown band hiding the roof plant
+        for (px, py) in poly:                                                   # vertical fins on the chamfer corners
+            nrm = Vector((px - sx, py, 0)).normalized(); b.beam((px, py, 8.0), (px, py, ztop + 6.5), nrm, .7, .6, CAP)
+        b.done(f'yd_lgtwin_detail_{"ew"[i]}', n)
     b = B(); AG = M('AtriumGlass', 0x9fb4bd, .2, .04, alpha=.4, double=True, emit=0xffe6c4, emit_s=.6); AF = M('AtriumFrame', 0x3a3530, .7, .35)
+    LAT = M('AtriumLattice', 0x6b5540, .3, .5)
     at = rect(0, 0, 34, 24)
     b.prism(at, 0, 19, (AG, (4, 4)), cap=AG)
     for i in range(9):
         xx = -17 + i * 34 / 8
         for sy in (-1, 1): b.box((xx, sy * 12, 9.5), (.35, .35, 19), AF)
     for zz in (4.7, 9.5, 14.2, 19): b.prism(inset(at, -.1), zz - .2, zz, (AF, (4, 4)))
+    for sy in (-1, 1):                  # lattice (changsal) pattern inside the glass: a fine square grid with diagonal crosses
+        for i in range(33):
+            xx = -16.5 + i * 33 / 32
+            b.box((xx, sy * 11.7, 9.5), (.05, .05, 18.6), LAT, top=False)
+        for k in range(37):
+            b.box((0, sy * 11.7, .2 + k * .52), (33.4, .05, .05), LAT, top=False)
     b.box((0, 0, 1.2), (20, 12, .4), M('AtriumFloor', 0xd9d3c8, 0, .4))
+    # Twin Bridge on the second floor, glazed, from tower to tower through the atrium
+    b.box((0, -4, 7.2), (34, 5, .5), M('BridgeSlab', 0xe0dcd4, 0, .4)); b.box((0, -4, 8.7), (34, 5.2, 2.6), CLEAR(), top=False)
+    b.box((0, -4, 10.1), (34, 5.4, .3), AF)
+    # plaza: paving, two fountains, rock garden, and the low boundary wall with the flower-wall (kkotdam) pattern
+    PV = M('Paving', 0xa9a7a2, 0, .7, tex='paving_col.jpg', ntex='paving_nrm.jpg', nstr=.6)
+    b.quad_uvm([(-80, -55, .05), (80, -55, .05), (80, -14, .05), (-80, -14, .05)], PV, 4)
+    for fx in (-30, 30):
+        b.cyl((fx, -34, 0), 7, .6, M('FountainRim', 0xcfc9bd, 0, .5), 32); b.cyl((fx, -34, .05), 6.4, .58, M('FountainWater', 0x5a7a86, 0, .05, coat=1), 32)
+        for k in range(5): b.cyl((fx + math.cos(k * 1.26) * 3, -34 + math.sin(k * 1.26) * 3, .6), .12, 1.6 + k % 2, M('Jet', 0xe8f2f6, 0, .1, alpha=.5), 6, r2=.02)
+    WALL = M('KkotdamBrick', 0x8a5a44, 0, .8); TILEW = M('KkotdamTile', 0xd8cbb4, 0, .6)
+    for k in range(32):
+        xx = -78 + k * 5
+        b.box((xx + 2.5, -56, .9), (5, .5, 1.8), WALL, sc=1)
+        b.box((xx + 2.5, -56.26, 1.0), (1.2, .04, 1.2), TILEW, rz=math.pi / 4 if False else 0)
+    for k in range(10):
+        b.box((-60 + rnd.uniform(-8, 8), -46 + rnd.uniform(-3, 3), .5), (rnd.uniform(1.5, 3), rnd.uniform(1, 2), rnd.uniform(.6, 1.2)), M('Rock', 0x7d7a72, 0, .9), rz=rnd.uniform(0, 3))
     b.done('yd_lgtwin_atrium', n)
     for sx in (-45, 45):
-        text(f'yd_lgtwin_sign{sx}', 'LG', 6, (sx, -14.6, 128), M('LGRed', 0xa50034, 0, .4, emit=0xff2060, emit_s=2), n, .3)
+        text(f'yd_lgtwin_sign{sx}', 'LG', 6, (sx, -14.9, 128), M('LGRed', 0xa50034, 0, .4, emit=0xff2060, emit_s=2), n, .3)
     return n
 
 # ------------------------------------------------------------------ FKI Tower

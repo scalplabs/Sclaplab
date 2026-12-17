@@ -171,11 +171,18 @@ Seoul's Yeouido island, built from knowledge at real scale (1 unit = 1 m). Blend
 - `ka_set_yeouido` is the island: roads with lanes, crosswalks and sidewalks, Yeouido Park (pond, pavilion, plaza,
   ~1,400 trees, cherry edges), Hangang Park and the ferry pier, the riverbank, all bridges (Mapo, Wonhyo, Seogang arch,
   Hangang railway truss, three over Saetgang), about 110 office/low-rise blocks and about 170 apartment slabs with
-  balconies, railings, AC units and lit entrance halls, street trees, lamps and parked cars. The 9 landmarks below are placed in it.
+  balconies, railings, AC units and lit entrance halls, street trees and lamps. The 9 landmarks below are placed in it.
+  Office towers have 6 m deep glass lobbies (mullion grid, columns, steel entrance canopy, revolving door, sign monolith,
+  bollards) and tall ones carry a BMU crane, louvre screen and cooling towers on the roof.
 - `ka_set_yeouido_banks` is everything across the water: the Mapo and Yeongdeungpo banks (detailed first two rows,
   simple far blocks behind), Bamseom, Namsan with N Seoul Tower, Gwanaksan and a ring of horizon ridges.
 - `ka_set_yeouido_traffic` holds the moving parts: about 280 cars on the main roads and a cruise boat (clip `traffic`,
-  40 s loop) and `cam_flythrough` (clip `flythrough`, a 60 s aerial pass). Load all three GLBs at the same origin.
+  40 s loop) and `cam_flythrough` (clip `flythrough`, a 60 s aerial pass).
+- `ka_set_yeouido_cars` holds the ~1,050 parked and queued cars (kept out of the island GLB so it stays under GitHub's
+  100 MB limit; positions in `src/yd_car_spots.json`). All cars, parked and moving, are Sketchfab models: Tesla Model S,
+  Model Y and Cybertruck, BMW M4 and M3 Touring, Porsche 911 GT3, Lamborghini Aventador, Mercedes-AMG G 63, Rolls-Royce
+  Dawn. Seven of them are CC BY-NC / CC BY-NC-SA: non-commercial videos only. Credits: `sketchfab/yeouido/credits.txt`.
+  Load all four GLBs at the same origin.
 - Landmarks, each also its own GLB with its origin at the building's centre: `ka_yd_63` (63 Building), `ka_yd_parc1`
   (Parc1 towers and The Hyundai), `ka_yd_ifc` (IFC towers and mall), `ka_yd_assembly` (National Assembly),
   `ka_yd_kbs`, `ka_yd_lgtwin`, `ka_yd_fki`, `ka_yd_gospel` (Full Gospel Church), `ka_yd_krx` (Korea Exchange).
@@ -184,7 +191,7 @@ Seoul's Yeouido island, built from knowledge at real scale (1 unit = 1 m). Blend
   Previews: `previews/yeouido/` in the shared project folder.
 - Rendering in Blender with `src/lm_render.py`: `NOGROUND=1` hides the default ground, `CLIP=60000` sets the camera
   far clip, `MIST=0.00003` adds a bounded haze layer, `LAMPLIGHTS=15000` puts a warm spotlight under every street lamp
-  for night shots, and `EXTRA_GLBS="ka_set_yeouido_banks@0,0,0,0;ka_set_yeouido_traffic@0,0,0,0"` loads the other two parts.
+  for night shots, and `EXTRA_GLBS="ka_set_yeouido_banks@0,0,0,0;ka_set_yeouido_traffic@0,0,0,0;ka_set_yeouido_cars@0,0,0,0"` loads the other parts.
   `EXPO=-0.5` sets the exposure for outdoor shots, and `SUNEL=28 SUNAZ=100` set the sun's height and direction (a low side
   sun brings out the facade depth). Signs are in English (no Korean font in the build).
 - Facades have real depth: glass towers carry 3D mullions, floor bands and fins on the painted window grid, stone
