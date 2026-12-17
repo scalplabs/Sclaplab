@@ -1,0 +1,13 @@
+  if(tr!=='none')flash(t,s0,tr);shoot(camA,f,ap);applyTR();if(blurPx>0)R.domElement.style.filter=`blur(${blurPx.toFixed(1)}px)`;
+  labs.innerHTML=html;
+  const ph=PH.filter(p=>p[0].s-.05<=t).pop();const lineEnd=ph?ph[ph.length-1].e:0;const nextStart=(PH[PH.indexOf(ph)+1]||[{s:99}])[0].s;
+  if(ph&&t<Math.min(nextStart,lineEnd+1.0)){const a=c01((t-ph[0].s+.05)/.08);
+    sub.innerHTML=`<span style="opacity:${a};transform:translateY(${((1-a)*10).toFixed(1)}px);color:#fff;-webkit-text-stroke:7px rgba(0,0,0,.72);text-shadow:0 3px 12px rgba(0,0,0,.7)">${ph.map(w=>w.w).join(' ')}</span>`}else sub.innerHTML='';
+  logo.style.filter='none';
+  const e=c01((t-VEND-.3)/.3);endc.style.opacity=e;endc.style.background=`rgba(0,0,0,${.55*e})`;
+};
+const PH=[];for(const l of TL.segments){let cur=[],n=0;l.words.forEach((w,i)=>{cur.push(w);n+=w.w.length;const last=i===l.words.length-1;
+  if(last||(/[,.?"]$/.test(w.w)&&n>=6&&l.words.slice(i+1).reduce((a,x)=>a+x.w.length,0)>=5)||n>=17){PH.push(cur);cur=[];n=0}})}
+await new Promise(r=>{const chk=()=>{let pend=0;S.traverse(o=>{if(o.isMesh){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{["map","normalMap","roughnessMap"].forEach(k=>{if(m[k]&&m[k].isTexture&&!m[k].image)pend++})})}});if(pend===0)r();else setTimeout(chk,100)};chk()});await new Promise(r=>setTimeout(r,500));console.log('READY',performance.now()|0);window.ready=true;
+
+</script></body></html>

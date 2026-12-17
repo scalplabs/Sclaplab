@@ -1,0 +1,6 @@
+/* ================= shots EP17 ================= */
+const ALL=[GSK];
+const show=(...gs)=>{ALL.forEach(g=>g.visible=gs.includes(g));SKY.visible=false;CLOUDS.visible=false;NIGHT.visible=false};
+const WE=(id,w,n=0)=>{const s=TL.segments.find(x=>x.id===id);const m=s.words.filter(x=>x.w.replace(/[.,?!"']/g,'')===w.replace(/[.,?!"']/g,''))[n];return m?m.s:s.start};
+const T_WI=WE('p07','그');
+const SH=[[0,'S1'],[SG.p02-.1,'S2'],[SG.p03-.1,'S3'],[SG.p04-.1,'S4'],[SG.p05-.1,'S5'],[SG.p06-.1,'S6'],[SG.p07-.1,'S7'],[T_WI-.1,'S7B'],[SG.p08-.1,'S8'],[SG.p09-.1,'S9'],[SG.p10-.1,'S10']];
