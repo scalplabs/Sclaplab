@@ -1,0 +1,11 @@
+Model Information:
+* title:	Asphalt05
+* source:	https://sketchfab.com/3d-models/asphalt05-ec35da7ebfe14a7db0bd88a2d4595478
+* author:	Publicdomaintextures (https://sketchfab.com/Publicdomaintextures)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Asphalt05" (https://sketchfab.com/3d-models/asphalt05-ec35da7ebfe14a7db0bd88a2d4595478) by Publicdomaintextures (https://sketchfab.com/Publicdomaintextures) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
