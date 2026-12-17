@@ -72,7 +72,8 @@ def fan(b, P, z, m, sc=8.0):
         b.face([(cx, cy, z), (a[0], a[1], z), (c[0], c[1], z)], [(cx / sc, cy / sc), (a[0] / sc, a[1] / sc), (c[0] / sc, c[1] / sc)], m)
 
 # ------------------------------------------------------------------ materials
-ASPH = lambda: M('Asphalt', 0xffffff, 0, .75, tex='asphalt_col.jpg', ntex='asphalt_nrm.jpg', nstr=.6)
+# Poly Haven 'Asphalt 02' (Rob Tuytel, CC0): scanned colour, roughness and normal maps
+ASPH = lambda: M('Asphalt', 0xb8b8b8, 0, .8, tex='ph/asphalt_02/asphalt_02_diff_1k.jpg', rtex='ph/asphalt_02/asphalt_02_rough_1k.jpg', ntex='ph/asphalt_02/asphalt_02_nor_gl_1k.jpg', nstr=1.0)
 PAVE = lambda: M('Paving', 0xa9a7a2, 0, .7, tex='paving_col.jpg', ntex='paving_nrm.jpg', nstr=.6)
 PLAZA = lambda: M('Plaza', 0x8f8c86, 0, .75, tex='paving_col.jpg', ntex='paving_nrm.jpg', nstr=.5)
 GRASS = lambda: M('Grass', 0x9aa27a, 0, .9, tex='grass_col.jpg', ntex='grass_nrm.jpg', nstr=.8)
@@ -100,7 +101,7 @@ def build_roads(rt, net, rnd):
     def strip(x0, y0, x1, y1, w, z=.03, kind='road'):
         dx, dy = x1 - x0, y1 - y0; L = math.hypot(dx, dy); ux, uy = dx / L, dy / L; nx, ny = -uy, ux
         h = w / 2
-        b.quad_uvm([(x0 + nx * h, y0 + ny * h, z), (x0 - nx * h, y0 - ny * h, z), (x1 - nx * h, y1 - ny * h, z), (x1 + nx * h, y1 + ny * h, z)][::-1], ASPH(), 8)
+        b.quad_uvm([(x0 + nx * h, y0 + ny * h, z), (x0 - nx * h, y0 - ny * h, z), (x1 - nx * h, y1 - ny * h, z), (x1 + nx * h, y1 + ny * h, z)][::-1], ASPH(), 4)
         for sd in (-1, 1):   # curbs and sidewalks
             o0 = h; o1 = h + SW
             pts = [(x0 + nx * sd * o0, y0 + ny * sd * o0), (x1 + nx * sd * o0, y1 + ny * sd * o0), (x1 + nx * sd * o1, y1 + ny * sd * o1), (x0 + nx * sd * o1, y0 + ny * sd * o1)]
@@ -154,7 +155,7 @@ def build_roads(rt, net, rnd):
             if sp[0] < yc < sp[1] and not (yc != 0 and PARK_X[0] < xc < PARK_X[1]):
                 hx, hy = w / 2 + SW, aw / 2 + SW
                 b.face([(xc - hx, yc - hy, .03), (xc + hx, yc - hy, .03), (xc + hx, yc + hy, .03), (xc - hx, yc + hy, .03)],
-                       [((xc - hx) / 8, (yc - hy) / 8), ((xc + hx) / 8, (yc - hy) / 8), ((xc + hx) / 8, (yc + hy) / 8), ((xc - hx) / 8, (yc + hy) / 8)], ASPH())
+                       [((xc - hx) / 4, (yc - hy) / 4), ((xc + hx) / 4, (yc - hy) / 4), ((xc + hx) / 4, (yc + hy) / 4), ((xc - hx) / 4, (yc + hy) / 4)], ASPH())
                 inter.append((xc, yc))
     b.done('yd_roads', rt); bm.done('yd_road_markings', rt)
     return inter
@@ -163,7 +164,7 @@ def ring_road(rt, outer, rnd, net):
     """the riverside ring (Olympic-daero / Noddeul-ro side): 22 m carriageway on the embankment top, sidewalk inside"""
     b = B()
     A = offset(outer, -8); Bq = offset(outer, -30); Cq = offset(outer, -35)
-    ring(b, A, Bq, .03, .03, ASPH(), 8)
+    ring(b, A, Bq, .03, .03, ASPH(), 4)
     ring(b, Bq, Cq, .16, .16, PAVE(), 3)
     ring(b, offset(outer, -18.9), offset(outer, -19.1), .04, .04, LINEY(), 4)
     b.done('yd_ring_road', rt)
@@ -282,7 +283,7 @@ def bridge(rt, name, x, y0, y1, w, kind, rnd, zmax=12.0, rz_tilt=0.0):
     pts = [(x, y0 + L * i / N, zf(i / N)) for i in range(N + 1)]
     for (ax, ay, az), (cx, cy, cz) in zip(pts, pts[1:]):
         h = w / 2
-        b.face([(ax - h, ay, az), (ax + h, ay, az), (cx + h, cy, cz), (cx - h, cy, cz)], [((ax - h) / 8, ay / 8), ((ax + h) / 8, ay / 8), ((cx + h) / 8, cy / 8), ((cx - h) / 8, cy / 8)], ASPH())
+        b.face([(ax - h, ay, az), (ax + h, ay, az), (cx + h, cy, cz), (cx - h, cy, cz)], [((ax - h) / 4, ay / 4), ((ax + h) / 4, ay / 4), ((cx + h) / 4, cy / 4), ((cx - h) / 4, cy / 4)], ASPH())
         th = 2.6 if kind != 'truss' else 1.4
         for sx in (-1, 1):      # deck edge beams
             b.face([(ax + sx * h, ay, az), (cx + sx * h, cy, cz), (cx + sx * h, cy, cz - th), (ax + sx * h, ay, az - th)][::(1 if sx > 0 else -1)],
@@ -478,6 +479,7 @@ def island(rt):
     for f, x, y, rz, r in LM:
         f(rt, x, y, rz); avoid.append((x - r, x + r, y - r, y + r))
     avoid.append((PARK_X[0] - 20, PARK_X[1] + 20, -500, 650))
+    avoid.append((1640 - 165, 1640 - 20, 10 - 30, 10 + 40))     # the 63 Building's long annex running west
     # National Assembly campus extras: members' office building, library, Yunjung-ro cherry trees
     office(rt, 'assembly_members_office', rect(-1060, 330, 140, 30), 10, 'stone_grey', rnd)
     office(rt, 'assembly_library', rect(-1300, -150, 70, 50), 6, 'stone_beige', rnd)
@@ -509,7 +511,7 @@ def island(rt):
         if any(a0 < x < a1 and c0 < y < c1 for a0, a1, c0, c1 in avoid): continue
         if x > -690 and rnd.random() < .85: continue
         tree_real(rt, (x, y, 0), rnd.uniform(0, 6), rnd.choice(['park', 'zelkova', 'cherry']), rnd.uniform(.85, 1.25))
-    dress_roads(rt, net, rnd, avoid[:9] + [(PARK_X[0] - 1, PARK_X[1] + 1, -480, 630)])
+    dress_roads(rt, net, rnd, avoid[:9] + [(PARK_X[0] - 1, PARK_X[1] + 1, -480, 630), avoid[10]])
     # bridges
     bridge(rt, 'yd_mapo_bridge', 700, 700, 1720, 26, 'girder', rnd, 13)
     bridge(rt, 'yd_wonhyo_bridge', 1480, 520, 1720, 22, 'box', rnd, 15)
@@ -584,8 +586,8 @@ def banks(rt):
         b.quad_uvm([(x0, y0, -4), (x1, y1, -4), (x1, y1 - 30, 0), (x0, y0 - 30, 0)][::-1], EG, 6)
         b.quad_uvm([(x0, y0 + 30, -7.5), (x1, y1 + 30, -7.5), (x1, y1 + 30.1, -4), (x0, y0 + 30.1, -4)], RIPRAP(), 3)
         b.face([(x0, -5000, 0), (x1, -5000, 0), (x1, y1 - 30, 0), (x0, y0 - 30, 0)], [(x0 / 10, -500), (x1 / 10, -500), (x1 / 10, (y1 - 30) / 10), (x0 / 10, (y0 - 30) / 10)], GROUND)
-        b.box(((x0 + x1) / 2, (y0 + y1) / 2 - 50, .05), (51, 22, .1), ASPH(), rz=math.atan2(y1 - y0, x1 - x0), sc=8)
-    b.box((1000, NB + 62, .05), (16000, 26, .1), ASPH(), sc=8)
+        b.box(((x0 + x1) / 2, (y0 + y1) / 2 - 50, .05), (51, 22, .1), ASPH(), rz=math.atan2(y1 - y0, x1 - x0), sc=4)
+    b.box((1000, NB + 62, .05), (16000, 26, .1), ASPH(), sc=4)
     b.box((1000, NB + 62, .11), (16000, .3, .02), LINEY())
     for q in (((-30000, -30000), (30000, -5000)), ((-30000, 7000), (30000, 30000)), ((-30000, -5000), (-7000, 7000)), ((9000, -5000), (30000, 7000))):
         (qa, qb), (qc, qd) = q
@@ -603,7 +605,7 @@ def banks(rt):
                 cy = ytop + side * (r * 130 + 65); cx = x + 65
                 d = r * 130 + 65 + abs(cx - 300) * .15
                 # streets of the grid
-                fb.box((cx, cy - side * 65, .04), (130, 12, .08), ASPH(), sc=8); fb.box((cx - 65, cy, .045), (12, 130, .08), ASPH(), sc=8)
+                fb.box((cx, cy - side * 65, .04), (130, 12, .08), ASPH(), sc=4); fb.box((cx - 65, cy, .045), (12, 130, .08), ASPH(), sc=4)
                 if rnd.random() < .06: continue
                 near = r < 2 and -2600 < cx < 4200
                 kind = rnd.random()

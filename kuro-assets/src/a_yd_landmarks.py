@@ -27,39 +27,118 @@ def taper_block(b, w0, w1, d0, d1, z0, z1, style, cx=0.0):
     return Q
 
 # ------------------------------------------------------------------ 63 Building
+def loft(b, P0, P1, z0, z1, mats, tile, zref=0.0, skinas=None):
+    """walls between two plans with the same number of points (P0 at z0, P1 at z1); mats is one material or a list per
+    edge. u = position along each edge's own direction in metres, so window columns stay vertical as the plan shrinks"""
+    n = len(P0); tw, th = tile
+    for i in range(n):
+        a0, c0, a1, c1 = P0[i], P0[(i + 1) % n], P1[i], P1[(i + 1) % n]
+        ex, ey = c0[0] - a0[0], c0[1] - a0[1]; L = math.hypot(ex, ey)
+        if L < 1e-3: continue
+        ex, ey = ex / L, ey / L; U = lambda p: p[0] * ex + p[1] * ey
+        m = mats[i] if isinstance(mats, list) else mats
+        b.face([(a0[0], a0[1], z0), (c0[0], c0[1], z0), (c1[0], c1[1], z1), (a1[0], a1[1], z1)],
+               [(U(a0) / tw, (z0 - zref) / th), (U(c0) / tw, (z0 - zref) / th), (U(c1) / tw, (z1 - zref) / th), (U(a1) / tw, (z1 - zref) / th)], m)
+        b.skin(a0, c0, a1, c1, z0, z1, skinas.get(m, m) if skinas else m, U(a0), zref)
+
 def b63(parent, x=0, y=0, rz=0):
-    """63 Building (roof 249.6 m, mast 274 m, 60 floors above ground): one smooth taper clad in about 13,900 panes of
-    gold reflective glass, read as a near-mirror gold skin with fine vertical mullions; 62F plant level and the mast
-    frame on the roof; 63 Square podium at the base"""
+    """63 Building (63 floors incl. 3 below ground, roof 249.6 m, mast 274 m). Researched shape: a slab whose wide
+    gold faces keep the same width all the way up while the depth narrows in a curve toward the roof (the river face
+    curves in more than the street face), so from the end it reads as a slim sail. Each narrow end face is split by a
+    full-height recessed dark slot with a gold pier in it; dark plant bands cross the gold skin at about a third and two
+    thirds of the height and a deep band wraps the top under the roof; a slim red-and-white mast stands on the roof
+    plant. A long, low convention/aquarium annex runs out from the south-west end (local -x)."""
     n = _node(parent, 'yd_63', x, y, rz); rnd = random.Random(63)
-    b = B()
-    pod = chamfer(0, 6, 110, 52, 8)
-    b.prism(pod, 0, 6, (fmat('shop2'), TILE['shop2']), zref=0)
-    b.prism(pod, 6, 17, (fmat('cw_bronze'), TILE['cw_bronze']), zref=6, cap=fmat('roof'))
-    rooftop_small(b, pod, 17, rnd)
-    W0, W1, D = 56.0, 26.0, 28.0; H = 249.6; N = 22
-    prof = lambda f: (W0 + (W1 - W0) * f ** 1.25, D * (1 - .12 * f))
-    for k in range(N):      # many thin tapers: one smooth profile, no ledges
-        z0 = 17 + (H - 17) * k / N; z1 = 17 + (H - 17) * (k + 1) / N
-        w0, d0 = prof(k / N); w1, d1 = prof((k + 1) / N)
-        taper_block(b, w0, w1, d0, d1, z0, z1, 'cw_gold')
-    wt, dt = prof(1.0)
-    # roof: parapet, the 62F plant room and the frame that carries the mast
-    b.prism(rect(0, 0, wt, dt), H, H + 1.4, (M('GoldParapet', 0xc99a48, 1, .2), (6, 6)))
-    b.box((0, 0, H + .05), (wt - .4, dt - .4, .1), fmat('roof'))
-    b.box((0, 0, H + 3), (wt * .6, dt * .6, 6), CONC(), sc=4, mtop=fmat('roof'))
+    b = B(); H = 249.6; W = 60.0; c = 1.6; sw, sd = 9.0, 2.6
+    GOLD = M('Gold63Glass', 0xe0ad52, 1.0, .07, coat=.85, ntex='yd_cw_gold_nrm.jpg', nstr=.7); DARK = fmat('cw_dark')
+    # (one even, mirror-like gold: the real skin reads as a single reflective sheet, not as varied panes)
+    TG, TD = TILE['cw_gold'], TILE['cw_dark']; SK = {GOLD: fmat('cw_gold')}   # mullions as on the other gold towers
+    BAND = M('Gold63Band', 0x1c2430, .85, .12, coat=.6)      # dark blue-grey spandrel glass of the plant bands
+    SLOT = M('Gold63Slot', 0x12161c, .9, .08, coat=.8)
+    def depth(z):
+        f = max(0.0, min(1.0, z / H)); g = f ** 2.3
+        return 22.0 - 9.5 * g, 22.0 - 5.5 * g             # river (front, -y) side, street (back, +y) side
+    def plan(z):
+        yf, yb = -depth(z)[0], depth(z)[1]; yc = (yf + yb) / 2; h = W / 2
+        # the outer shell (gold) with chamfered corners; the slots are cut into the ends
+        return [(-h + c, yf), (h - c, yf), (h, yf + c), (h, yc - sw / 2), (h - sd, yc - sw / 2), (h - sd, yc + sw / 2),
+                (h, yc + sw / 2), (h, yb - c), (h - c, yb), (-h + c, yb), (-h, yb - c), (-h, yc + sw / 2), (-h + sd, yc + sw / 2),
+                (-h + sd, yc - sw / 2), (-h, yc - sw / 2), (-h, yf + c)]
+    SLOTE = {3, 4, 5, 11, 12, 13}                              # edges inside the end slots
+    bands = [(0, 7.5, 'lobby'), (80.5, 85.0, 'band'), (164.0, 168.5, 'band'), (232.0, H, 'top')]
+    zs = sorted(set([0.0, H] + [z for a_, b_, _ in bands for z in (a_, b_)] + [7.5 + (H - 7.5) * k / 26 for k in range(27)]))
+    zs = [z for i, z in enumerate(zs) if i == 0 or z - zs[i - 1] > 1.0]
+    kind = lambda zm: next((k for a_, b_, k in bands if a_ <= zm <= b_), 'gold')
+    LOBBYG = fmat('shop2')
+    for z0, z1 in zip(zs, zs[1:]):
+        k = kind((z0 + z1) / 2); P0, P1 = plan(z0), plan(z1)
+        if k == 'gold':
+            loft(b, P0, P1, z0, z1, [SLOT if i in SLOTE else GOLD for i in range(16)], TG, skinas=SK)
+        elif k == 'lobby':
+            loft(b, P0, P1, z0, z1, [SLOT if i in SLOTE else LOBBYG for i in range(16)], TILE['shop2'])
+        else:
+            loft(b, P0, P1, z0, z1, [SLOT if i in SLOTE else BAND for i in range(16)], (6, 6))
+    # the gold piers that stand inside each slot (two dark slits either side of a gold fin, as seen on the end faces)
+    for sx in (-1, 1):
+        for z0, z1 in zip(zs, zs[1:]):
+            if kind((z0 + z1) / 2) == 'lobby': continue
+            yc0 = (-depth(z0)[0] + depth(z0)[1]) / 2; yc1 = (-depth(z1)[0] + depth(z1)[1]) / 2
+            xo, xi = sx * (W / 2 - .25), sx * (W / 2 - sd)
+            Pq = lambda yc: [(xi, yc - 1.0), (xo, yc - 1.0), (xo, yc + 1.0), (xi, yc + 1.0)] if sx > 0 else [(xo, yc - 1.0), (xi, yc - 1.0), (xi, yc + 1.0), (xo, yc + 1.0)]
+            loft(b, Pq(yc0), Pq(yc1), z0, z1, GOLD, TG, skinas=SK)
+    # thin horizontal fins at the band edges, catching the light
+    FIN = M('Gold63Fin', 0xe0b25e, 1, .25)
+    for a_, b_, k in bands[1:]:
+        for zz in (a_, b_):
+            if zz >= H - .5: continue
+            P = plan(zz); Q = [(px * 1.012, py * 1.03) for px, py in P]
+            for i in range(16):
+                if i in SLOTE: continue
+                p, q = P[i], P[(i + 1) % 16]; pq, qq = Q[i], Q[(i + 1) % 16]
+                b.face([(p[0], p[1], zz), (q[0], q[1], zz), (qq[0], qq[1], zz), (pq[0], pq[1], zz)], [(0, 0), (1, 0), (1, 1), (0, 1)], FIN)
+                b.face([(pq[0], pq[1], zz), (qq[0], qq[1], zz), (qq[0], qq[1], zz + .35), (pq[0], pq[1], zz + .35)], [(0, 0), (1, 0), (1, .1), (0, .1)], FIN)
+                b.face([(pq[0], pq[1], zz + .35), (qq[0], qq[1], zz + .35), (q[0], q[1], zz + .35), (p[0], p[1], zz + .35)], [(0, 0), (1, 0), (1, 1), (0, 1)], FIN)
+    # roof: parapet, stepped plant floors, the mast
+    PT = plan(H); outer = [p for i, p in enumerate(PT)]
+    b.face([(px, py, H) for px, py in PT], [(px / 6, py / 6) for px, py in PT], fmat('roof'))
+    b.prism(PT, H, H + 1.2, (M('GoldParapet', 0xc99a48, 1, .2), (6, 6)))
+    yf, yb = -depth(H)[0], depth(H)[1]; yc = (yf + yb) / 2
+    b.prism(rect(-4, yc, W - 16, (yb - yf) - 9), H, H + 5.5, (BAND, (6, 6)), cap=fmat('roof'))
+    b.prism(rect(-8, yc, 22, 10), H + 5.5, H + 9.5, (CONC(), (8, 8)), cap=fmat('roof'))
+    for k2 in range(6):    # window-washing gantry rails along the roof edges
+        b.box((-W / 2 + 6 + k2 * 9.6, yf + 1.2, H + 1.6), (.3, .3, .8), STEEL())
     LAT = M('MastFrame', 0xd8d8d4, .6, .4)
+    mx = 10.0
     for sx in (-1, 1):
-        for sy in (-1, 1): b.box((sx * 2.6, sy * 2.6, H + 6 + 6.5), (.5, .5, 13), LAT)
-    for zz in (H + 9, H + 13, H + 18.5):
-        for sy in (-1, 1): b.box((0, sy * 2.6, zz), (5.7, .3, .3), LAT); b.box((sy * 2.6, 0, zz), (.3, 5.7, .3), LAT)
-    b.box((0, 0, H + 19), (6, 6, .4), LAT)
-    b.cyl((0, 0, H + 19), .55, 274 - H - 19, STEEL(), 8)
+        for sy in (-1, 1): b.box((mx + sx * 1.6, yc + sy * 1.6, H + 5.5 + 4), (.35, .35, 8), LAT)
+    for zz in (H + 7, H + 10.5, H + 13.2):
+        for sy in (-1, 1): b.box((mx, yc + sy * 1.6, zz), (3.5, .2, .2), LAT); b.box((mx + sy * 1.6, yc, zz), (.2, 3.5, .2), LAT)
+    WH = M('MastWhite', 0xeeeeea, 0, .4); RD = M('MastRed', 0xd02a1e, 0, .45)
+    z = H + 13.5; seg = (274.0 - z) / 7
+    for k2 in range(7):
+        r0 = .62 - .05 * k2; b.cyl((mx, yc, z), r0, seg, RD if k2 % 2 == 0 else WH, 12, r2=r0 - .05); z += seg
     for sx in (-1, 1):
-        for sy in (-1, 1): b.box((sx * (wt / 2 - 1), sy * (dt / 2 - 1), H + 1.7), (.4, .4, .4), RED())
-    b.box((0, 0, 274.3), (.5, .5, .5), RED()); b.box((0, 0, H + 19.6), (.4, .4, .4), RED())
+        for sy in (-1, 1): b.box((sx * (W / 2 - 1.2), (yf + 1.2) if sy < 0 else (yb - 1.2), H + 1.6), (.4, .4, .4), RED())
+    b.box((mx, yc, 274.3), (.5, .5, .5), RED()); b.box((mx, yc, H + 14), (.4, .4, .4), RED())
+    # entrance canopies on both long faces
+    for sy in (-1, 1):
+        yy = -22.0 if sy < 0 else 22.0
+        b.box((0, yy + sy * 4, 6.2), (24, 8, .5), DARKM())
+        for sx in (-1, 1): b.cyl((sx * 10.5, yy + sy * 7.4, 0), .25, 6.0, STEEL(), 8)
     b.done('yd_63_body', n)
-    text('yd_63_sign', '63', 9, (W0 / 2 - 14, -D / 2 - .6, 30), SIGNW(), n, .3)
+    # annex: the long low 63 Square base (aquarium, convention and wedding halls) out from the SW end, with its own
+    # bronze curtain wall over a stone base, a glass link to the tower and a roof terrace
+    a = B(); ax0, ax1, ad = -30.0, -150.0, 36.0
+    pod = chamfer((ax0 + ax1) / 2, 2, ax0 - ax1, ad, 5)
+    a.prism(pod, 0, 6.5, (fmat('stone_beige'), TILE['stone_beige']), zref=0)
+    a.prism(pod, 6.5, 21, (fmat('cw_bronze'), TILE['cw_bronze']), zref=6.5, cap=fmat('roof'))
+    a.box(((ax0 + ax1) / 2, 2, 21.6), (ax0 - ax1 - 3, ad - 3, 1.2), M('GoldParapet', 0xc99a48, 1, .2), top=False)
+    rooftop_small(a, inset(pod, 8), 21, rnd)
+    a.box((-22, 2, 11), (18, 16, 22), CLEAR())                       # glass link block where the annex meets the tower
+    for k2 in range(9):                                              # entrance bays along the street side
+        a.box((ax1 + 8 + k2 * 13, ad / 2 + 2 + 2.2, 3.6), (8, 4.4, .35), DARKM())
+    a.done('yd_63_annex', n)
+    text('yd_63_sign', '63', 7, (0, -depth(238.0)[0] - .35, 237.5), SIGNW(), n, .3)
     return n
 
 # ------------------------------------------------------------------ Parc1 + The Hyundai Seoul
