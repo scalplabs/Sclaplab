@@ -326,7 +326,7 @@ def lobby(b, poly, z0, h, rnd, sign=None):
     for k in range(-3, 4):                                                                   # bollards
         o = m + nrm * 6.2 + eh * k * 2.2; b.cyl((o.x, o.y, z0), .14, .9, STEEL(), 8)
 
-def office(parent, name, poly, floors, style, rnd, fh=4.0, podium=None, setbacks=(), crown=None, lobby_h=8.0, sign=None, podium_base='painted'):
+def office(parent, name, poly, floors, style, rnd, fh=4.0, podium=None, setbacks=(), crown=None, lobby_h=8.0, sign=None, podium_base='shops_lite'):
     """glass or stone office tower; setbacks: list of (floor index, inset m)"""
     b = B(); fm = (fmat(style), TILE[style])
     z = 0.0
@@ -336,7 +336,9 @@ def office(parent, name, poly, floors, style, rnd, fh=4.0, podium=None, setbacks
         if podium_base == 'lobby': lobby(b, pp, 0, 6.0, rnd)        # glazed office lobby round the podium
         elif podium_base == 'shops':                                  # real shop fronts under the textured sign band
             b.prism(pp, 3.3, 6.0, (fmat('shop'), TILE['shop']), zref=0); storefront(b, pp, 3.3, random.Random(name))
-        else: b.prism(pp, 0, 6.0, (fmat('shop'), TILE['shop']), zref=0)   # painted shop band (the island default: GLB size)
+        elif podium_base == 'shops_lite':                             # lighter shop fronts (the island default)
+            b.prism(pp, 3.3, 6.0, (fmat('shop'), TILE['shop']), zref=0); storefront(b, pp, 3.3, random.Random(name), lite=True)
+        else: b.prism(pp, 0, 6.0, (fmat('shop'), TILE['shop']), zref=0)   # painted shop band only
         b.prism(pp, 6.0, 6.0 + pfl * 4.5, (fmat(pst), TILE[pst]), zref=6.0, cap=fmat('roof'))
         rooftop_small(b, pp, 6.0 + pfl * 4.5, rnd)
     else:
@@ -448,7 +450,7 @@ def apartment(parent, name, cx, cy, rz, L, floors, front='apt_white', back='apt_
             t2.rotation_euler = (math.pi / 2, 0, rz + (math.pi / 2 if sx > 0 else -math.pi / 2))
     return ob, H
 
-def storefront(b, poly, h, rnd):
+def storefront(b, poly, h, rnd, lite=False):
     """real street-level shop fronts under a textured upper band: granite riser, clear glass on a ~1.6 m mullion grid
     set 0.5 m back, stone piers between shop bays, one glass door per bay, a lit 4 m deep shop interior with a bright
     ceiling, counters and shelves, and pendant lights"""
@@ -467,7 +469,7 @@ def storefront(b, poly, h, rnd):
             p = a + eh * (bw * k) + nrm * .25
             b.box((p.x, p.y, h / 2), (.55, .7, h), PIER, rz=rz)
         for k in range(nb):
-            s0 = a + eh * (bw * k); nm = max(2, int(round(bw / 1.6)))
+            s0 = a + eh * (bw * k); nm = max(2, int(round(bw / (2.4 if lite else 1.6))))
             for j in range(1, nm):                    # mullions
                 p = s0 + eh * (bw * j / nm) + nrm * .03
                 b.box((p.x, p.y, (h + .3) / 2), (.06, .12, h - .3), MUL, rz=rz)
@@ -476,6 +478,9 @@ def storefront(b, poly, h, rnd):
             for sx in (-1, 0, 1):                                                              # frameless pair: stiles, rails, pull bars
                 q = p + eh * (sx * .95); b.box((q.x, q.y, 1.2), (.07 if sx else .04, .12, 2.4), DOOR, rz=rz)
             b.box((p.x, p.y, 2.42), (1.98, .14, .1), DOOR, rz=rz); b.box((p.x, p.y, .1), (1.98, .12, .2), DOOR, rz=rz)
+            if lite:                                                                            # podiums: counter only
+                q = s0 + eh * (bw * .5) - nrm * 2.2; b.box((q.x, q.y, .5), (bw * .45, 1.0, 1.0), SHELF, rz=rz)
+                continue
             for sx in (-1, 1):
                 q = p + eh * (sx * .2) + nrm * .1; b.box((q.x, q.y, 1.15), (.035, .035, 1.1), STEEL(), rz=rz)
             q = s0 + eh * (bw * .5) - nrm * 2.2                                                # counter / display table

@@ -175,9 +175,10 @@ Seoul's Yeouido island, built from knowledge at real scale (1 unit = 1 m). Blend
   Office towers have 6 m deep glass lobbies (mullion grid, columns, steel entrance canopy, revolving door, sign monolith,
   bollards) and tall ones carry a BMU crane, louvre screen and cooling towers on the roof. Low-rise shop blocks have real
   glazed shop fronts at street level (granite riser, mullions, glass doors, a lit 4 m deep shop with counters, shelves
-  and pendants), fabric awnings and lit blade signs (`storefront()` in `a_yd_kit.py`). Tower shop podiums keep the
-  painted shop band so the island GLB stays under 100 MB; `office(..., podium_base='shops')` gives a podium the real
-  shop fronts and `podium_base='lobby'` a glass office lobby (KBS, KRX).
+  and pendants), fabric awnings and lit blade signs (`storefront()` in `a_yd_kit.py`). Tower shop podiums get a lighter
+  version (glass, piers, mullions, doors, counters; `podium_base='shops_lite'`, the default) so the island GLB stays
+  under 100 MB; `podium_base='shops'` gives the full one, `'painted'` only the painted band and `'lobby'` a glass office
+  lobby (KBS, KRX). Road paint is flat quads.
 - `ka_set_yeouido_banks` is everything across the water: the Mapo and Yeongdeungpo banks (detailed first two rows,
   simple far blocks behind), Bamseom, Namsan with N Seoul Tower, Gwanaksan and a ring of horizon ridges.
 - `ka_set_yeouido_traffic` holds the moving parts: about 280 cars on the main roads and a cruise boat (clip `traffic`,

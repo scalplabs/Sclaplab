@@ -604,7 +604,16 @@ def obvan(b, x, y, rz, rnd):
     b.box(W(-1.4, 0, 1.95), (7.6, 2.5, 3.2), WH, rz=rz)
     b.box(W(-1.4, 0, 1.4), (7.62, 2.52, .35), BL, rz=rz)
     b.box(W(3.4, 0, 1.45), (2.0, 2.4, 2.2), WH, rz=rz)
-    b.box(W(4.25, 0, 2.0), (.3, 2.2, .9), M('CarGlass', 0x151a1f, 0, .05, coat=1), rz=rz)
+    GL = M('CarGlass', 0x151a1f, 0, .05, coat=1)
+    b.box(W(4.35, 0, 2.0), (.12, 2.2, .9), GL, rz=rz)                                     # windscreen
+    for v in (-1.22, 1.22): b.box(W(3.55, v, 2.05), (1.2, .06, .75), GL, rz=rz)          # cab side windows
+    b.box(W(4.42, 0, .75), (.16, 2.45, .45), DARKM(), rz=rz)                              # bumper
+    b.box(W(4.42, 0, 1.25), (.06, 1.6, .4), M('Grille', 0x2a2d31, .6, .4), rz=rz)
+    for v in (-.95, .95):
+        b.box(W(4.44, v, 1.25), (.05, .35, .2), M('HeadL', 0xffffff, 0, .3, emit=0xfff4e0, emit_s=6), rz=rz)
+        b.box(W(4.1, v * 1.35, 2.35), (.1, .25, .35), DARKM(), rz=rz)                     # mirrors
+    b.box(W(-5.22, 0, 1.6), (.04, 2.2, 2.4), M('VanDoor', 0xdfe2e4, .2, .4), rz=rz)       # rear doors
+    for v in (-1.26, 1.26): b.box(W(-1.4, v, 2.6), (5.5, .04, .5), M('VanLogo', 0x2a5fb0, 0, .4, emit=0x3f7fff, emit_s=.6), rz=rz)
     for u in (3.6, -.4, -3.4):
         for v in (-1.1, 1.1): b.box(W(u, v, .5), (1.0, .35, 1.0), M('Tyre', 0x18181a, 0, .8), rz=rz)
     d = Vector(W(-2.4, 0, 3.75)); b.cyl(tuple(d), 1.3, .25, PAINTW(), 16, r2=1.0)

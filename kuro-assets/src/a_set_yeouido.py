@@ -19,6 +19,12 @@ from mathutils import Vector
 SHORE = [(-1750, 0), (-1300, -300), (-800, -470), (-200, -560), (400, -560), (1000, -480), (1500, -300), (1850, -50),
          (1950, 60), (1700, 300), (1300, 520), (800, 680), (200, 720), (-400, 690), (-1000, 560), (-1500, 330)]   # CCW
 
+def flatmark(bm, c, size, m, rz):
+    """paint on the road: one flat quad (the 1 cm sides of a box never show and only cost GLB size)"""
+    cx, cy, cz = c; hx, hy = size[0] / 2, size[1] / 2; cr, sr = math.cos(rz), math.sin(rz)
+    P = [(cx + x * cr - y * sr, cy + x * sr + y * cr, cz) for x, y in ((-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy))]
+    bm.face(P, [(0, 0), (1, 0), (1, 1), (0, 1)], m)
+
 def chaikin(P, it=3):
     for _ in range(it):
         Q = []
@@ -113,19 +119,19 @@ def build_roads(rt, net, rnd):
         # markings: double yellow centre, dashed white lanes
         lanes = max(1, int(w / 3.4) // 2)
         for sd in (-.18, .18):
-            bm.box(((x0 + x1) / 2 + nx * sd, (y0 + y1) / 2 + ny * sd, z + .006), (L - 4, .15, .01), LINEY(), rz=math.atan2(dy, dx))
+            flatmark(bm, ((x0 + x1) / 2 + nx * sd, (y0 + y1) / 2 + ny * sd, z + .011), (L - 4, .15), LINEY(), math.atan2(dy, dx))
         for k in range(1, lanes):
             off = k * (h / lanes)
             for sd in (-1, 1):
                 t = 3.0
                 while t < L - 6:
                     cx, cy = x0 + ux * t + nx * sd * off, y0 + uy * t + ny * sd * off
-                    bm.box((cx + ux * 2.5, cy + uy * 2.5, z + .006), (5, .15, .01), LINEW(), rz=math.atan2(dy, dx)); t += 15
+                    flatmark(bm, (cx + ux * 2.5, cy + uy * 2.5, z + .011), (5, .15), LINEW(), math.atan2(dy, dx)); t += 15
         for sd in (-1, 1):   # stop lines and crosswalks at both ends
             for e, sg in ((0, 1), (L, -1)):
                 for k in range(-int(h / 1.8), int(h / 1.8) + 1):
                     cx, cy = x0 + ux * (e + sg * 3.5) + nx * k * 1.8, y0 + uy * (e + sg * 3.5) + ny * k * 1.8
-                    bm.box((cx, cy, z + .007), (5.5, 1.0, .01), LINEW(), rz=math.atan2(dy, dx))
+                    flatmark(bm, (cx, cy, z + .012), (5.5, 1.0), LINEW(), math.atan2(dy, dx))
                 break
         net.segs.append((x0, y0, x1, y1, w, kind))
 
