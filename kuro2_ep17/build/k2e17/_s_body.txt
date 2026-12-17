@@ -33,12 +33,12 @@ window.renderAt=async t=>{
     if(t>T_D&&t<T_A+.2){const [x,y]=W3(camA,[SW.position.x,SW.position.y+.2,SW.position.z]);html+=labC(x,y-30,'OFF','',c01((t-T_D)/.3)*c01((T_A+.2-t)/.2),'#ff6a5a')}
     if(t>T_A+.1){const [x,y]=W3(camA,[FSW.position.x,FSW.position.y+.2,FSW.position.z]);html+=labC(x,y-40,'안심','친구 스위치 ON',c01((t-T_A-.1)/.3),'#4dff8f')}}
   else if(sh==='S2'){ // crane up over the table: the word itself
-    seatHero(t,[0,1,.8]);seatFr(t,[0,1,.35]);swAt(SW,HERO,.34,.02);swAt(FSW,FR,.34,.02);SW.off(1);FSW.set(1);
+    seatHero(t,[0,1,.8]);seatFr(t,[0,1,.35]);
     const u=eio(tN/3.4);camW(camA,lv([BIS.x-.5,1.3,BIS.z+.95],[BIS.x+.2,6.2,BIS.z+3.0],u),lv([BIS.x+.62,1.18,BIS.z-.1],[BIS.x,BIS_Y,BIS.z],u),lerp(32,40,u),.05,9000);shadowBox(10);f=lerp(1.4,6.5,u);ap=.0008;
-    faceCam(SW);faceCam(FSW);const T_N=WE('p02','남의');
+    const T_N=WE('p02','남의');
     html+=labC(675,140,'Schadenfreude','샤덴프로이데',c01((t-SG.p02)/.3),'#ffd36b',1);
     if(t>T_N-.1)html+=labC(675,730,'Schaden + Freude','불행 + 기쁨',c01((t-T_N)/.3),'#fff',1);
-    if(t>WE('p02','몰래')-.05){const [x,y]=W3(camA,[FSW.position.x,FSW.position.y+.2,FSW.position.z]);html+=labS(x+60,y-60,'몰래','',c01((t-WE('p02','몰래'))/.3),'#4dff8f')}}
+    if(t>WE('p02','몰래')-.05){const [x,y]=W3(camA,headAt(FR,GSK,.3));html+=labS(x+60,y-60,'몰래','',c01((t-WE('p02','몰래'))/.3),'#4dff8f')}}
   else if(sh==='S3'){ // crash zoom onto the LED screen: Schopenhauer
     const TZ=s0+.3;const z=eio((t-TZ)/.38);
     const p0=[lerp(-16,-13,tN/2),24,38],l0=[5,3,-14];const p1=[BB.x-2.5,BB.y-.6,BB.z+24],l1=[BB.x,BB.y,BB.z];
@@ -48,18 +48,16 @@ window.renderAt=async t=>{
     const T_G=WE('p03','가장');if(t>T_G-.1)html+=labC(675,730,'인간 본성에서 가장 악한 감정','『도덕의 기초에 관하여』, 1840',c01((t-T_G)/.3),'#ff6a5a',1)}
   else if(sh==='S4'){ // plaza: strangers far away, the friend right next to me
     HERO.visible=true;HERO.position.set(H4[0],0,H4[1]);HERO.rotation.y=.15;HERO.gy=0;standAt(HERO,t,2,[0,1,.1]);
-    FR.visible=true;FR.position.set(H4[0]+.75,0,H4[1]+.15);FR.rotation.y=-.35;FR.gy=0;standAt(FR,t,5,[-.3,1,.1]);swAt(FSW,FR,.3,-.12,.4);
+    FR.visible=true;FR.position.set(H4[0]+.75,0,H4[1]+.15);FR.rotation.y=-.35;FR.gy=0;standAt(FR,t,5,[-.3,1,.1]);
     const T_M=WE('p04','모르는'),T_C=WE('p04','가까운'),T_S=WE('p04','세게');
-    const kS=ease(c01((t-T_S)/.2));FSW.set(.55+.45*kS);FSW.scale.setScalar(2.2*(1+.3*kS));
-    const u=eio(tN/3.6),v=eio((t-T_C+.2)/1.0);camW(camA,lv(lv([H4[0]-.6,2.4,H4[1]+6.8],[H4[0]-.3,1.9,H4[1]+4.6],u),[H4[0]+1.0,1.5,H4[1]+2.0],v),lv([H4[0],1.2,H4[1]-4],[H4[0]+.7,1.35,H4[1]],v),lerp(44,36,v),.2);shadowBox(20);f=lerp(7,2.2,v);ap=.0008;faceCam(FSW);
+    const u=eio(tN/3.6),v=eio((t-T_C+.2)/1.0);camW(camA,lv(lv([H4[0]-.6,2.4,H4[1]+6.8],[H4[0]-.3,1.9,H4[1]+4.6],u),[H4[0]+1.0,1.5,H4[1]+2.0],v),lv([H4[0],1.2,H4[1]-4],[H4[0]+.7,1.35,H4[1]],v),lerp(44,36,v),.2);shadowBox(20);f=lerp(7,2.2,v);ap=.0008;
     if(t>T_M-.1&&t<T_C)html+=labC(675,140,'모르는 사람','별 느낌 없음',c01((t-T_M)/.3)*c01((T_C-t)/.15),'#cfd6dc');
     if(t>T_C-.05){const fh=headAt(FR,GSK,.35);const [x,y]=W3(camA,fh);html+=labS(x+90,Math.max(y-70,150),'가까운 사람',t>T_S?'훨씬 세게':'',c01((t-T_C)/.3),'#ff6a5a')}}
   else if(sh==='S5'||sh==='S6'||sh==='S9'){
-    const {a,pl,pr}=scaleScene(t);SW.scale.setScalar(5);FSW.scale.setScalar(5);swAt(SW,HERO,.5,0,.1);swAt(FSW,FR,.5,0,-.1);faceCam(SW);faceCam(FSW);
+    const {a,pl,pr}=scaleScene(t);
     if(sh==='S5'){ // far success = a show; close success = my report card
       const T_C=WE('p05','가까운'),T_R=WE('p05','성적표가');
       const u=eio(tN/5),ang=lerp(-.5,-.15,u);camW(camA,[SC_P[0]+Math.sin(ang)*19,lerp(2.4,4.4,u),SC_P[1]+Math.cos(ang)*19],[SC_P[0],lerp(6.2,5.8,u),SC_P[1]],lerp(48,42,u),.3);shadowBox(26);f=19;
-      SW.set(ease(c01((t-T_UPH)/.2)));FSW.set(1-ease(c01((t-T_UPH-.3)/.2))*.8);
       if(t<T_C)html+=labC(675,140,'멀리 있는 사람이 잘되면','구경거리',c01((t-SG.p05)/.3)*c01((T_C-t)/.15),'#cfd6dc',1);
       else html+=labC(675,140,'가까운 사람이 잘되면',t>T_R?'내 성적표':'',c01((t-T_C)/.3),'#ff6a5a',1);
       const k=c01((t-T_R+.1)/.4);if(k>0){BD_PROMO.visible=true;BD_PROMO.position.set(pr.x+1.0,lerp(pr.y+6,pr.y+.6,k*k),pr.z+.3);BD_PROMO.rotation.set(0,-.25,0)}}
@@ -67,19 +65,16 @@ window.renderAt=async t=>{
       const u=eio(tN/3.3);camW(camA,[SC_P[0]+lerp(-4,-1,u),lerp(3.2,4.2,u),SC_P[1]+lerp(16,13,u)],[SC_P[0],5.6,SC_P[1]],46,.3);shadowBox(26);f=15;
       BD_PROMO.visible=true;BD_PROMO.position.set(pr.x+1.0,pr.y+.6,pr.z+.3);BD_PROMO.rotation.set(0,-.25,0);
       const k=c01((t-T_FALL+.05)/.4);if(k>0){BD_FAIL.visible=true;BD_FAIL.position.set(pl.x-1.0,lerp(pl.y+6,pl.y+.6,k*k),pl.z+.3);BD_FAIL.rotation.set(0,.25,0)}
-      if(t<T_FALL+.3)SW.set(1);else SW.off(ease(c01((t-T_FALL-.3)/.18)));FSW.set(.2+.8*ease(c01((t-T_FALL-.6)/.2)));
       if(t>T_FALL+.5){const [x,y]=W3(camA,headAt(HERO,GSK,.5));html+=labS(x-60,y-60,'당신 ↓','',c01((t-T_FALL-.5)/.3),'#ff6a5a')}
       if(t>T_FUP-.1){const [x,y]=W3(camA,headAt(FR,GSK,.5));html+=labS(x+60,y-60,'그 사람 성적 ↑','',c01((t-T_FUP)/.3),'#4dff8f')}}
     else { // S9: when I rise, whose switch stays on?
       const u=eio(tN/5);camW(camA,[SC_P[0]+lerp(6,4.5,u),lerp(3.5,4.6,u),SC_P[1]+lerp(13,10.5,u)],[lerp(SC_P[0],pr.x,u*.6),6,SC_P[1]],44,.3);shadowBox(26);f=12;
-      if(t<T_GOOD+.2)SW.off(1);else SW.set(ease(c01((t-T_GOOD-.2)/.18)));
-      if(t<T_GOOD+.5)FSW.set(1);else FSW.off(ease(c01((t-T_GOOD-.5)/.2)));
       if(t<T_GOOD)html+=labC(675,140,'망했을 때 곁에 있는 사람?','',c01((t-SG.p09)/.3)*c01((T_GOOD-t)/.15),'#cfd6dc',1);
       else html+=labC(675,140,'잘됐을 때','진심으로 기뻐하는 사람',c01((t-T_GOOD)/.3),'#4dff8f',1);
-      if(t>T_GOOD+.6){const [x,y]=W3(camA,[FSW.position.x,FSW.position.y+.4,FSW.position.z]);html+=labS(x+50,y-50,'스위치 OFF','',c01((t-T_GOOD-.6)/.3),'#ff6a5a')}}}
+      if(t>T_GOOD+.6){const [x,y]=W3(camA,headAt(FR,GSK,.5));html+=labS(x+60,y-60,'표정 굳음','',c01((t-T_GOOD-.6)/.3),'#ff6a5a')}}}
   else if(sh==='S7'){ // "I closed my business" - the longest, warmest comfort
-    seatHero(t,[0,1,.7]);seatFr(t,[0,1,.35]);swAt(SW,HERO,.34,.02);SW.off(1);
-    const u=eio(tN/3.4);camW(camA,lv([BIS.x-.05,1.38,BIS.z+1.6],[BIS.x-.2,1.32,BIS.z+1.3],u),[BIS.x-.62,1.12,BIS.z+.15],36,.05,9000);shadowBox(6);f=1.1;ap=.0016;faceCam(SW);
+    seatHero(t,[0,1,.7]);seatFr(t,[0,1,.35]);
+    const u=eio(tN/3.4);camW(camA,lv([BIS.x-.05,1.38,BIS.z+1.6],[BIS.x-.2,1.32,BIS.z+1.3],u),[BIS.x-.62,1.12,BIS.z+.15],36,.05,9000);shadowBox(6);f=1.1;ap=.0016;
     const T0=WE('p07','망했다고')-.25;const pk=eo((t-T0)/.35);
     const ms=[[0,'나 사업 접었어',1],[.55,'헐 진짜?',0],[.8,'원래 다 그래',0],[1.25,'괜찮아 괜찮아 ㅋㅋ',0],[1.65,'솔직히 좀 불안해 보였어',0],[2.05,'다시 회사 들어가면 되지 ㅎㅎ',0],[2.45,'오늘 술은 내가 산다!!',0]];
     const M_=[{date:'오늘'}];ms.forEach(([d,tx,me])=>{if(t>T0+d)M_.push(me?{me:1,txt:tx,time:'오후 11:02',k:c01((t-T0-d)/.2)}:{who:'준호',txt:tx,time:'오후 11:03',k:c01((t-T0-d)/.2)})});
@@ -92,18 +87,16 @@ window.renderAt=async t=>{
     if(t>WE('p07','위로',1)-.1)html+=labC(675,140,'그 위로','',c01((t-WE('p07','위로',1))/.3)*(t<T_S?1:0)+(t>=T_S?0:0),'#fff');
     if(t>T_S-.05){const [x,y]=W3(camA,[FSW.position.x,FSW.position.y+.2,FSW.position.z]);html+=labC(x,y-40,'묘하게 신남','',c01((t-T_S)/.3),'#4dff8f')}}
   else if(sh==='S8'){ // pull back: not a bad person, just the one sitting next to you
-    seatHero(t,[0,1,.6]);seatFr(t,[0,1,.35]);swAt(SW,HERO,.34,.02);swAt(FSW,FR,.34,.02);SW.off(1);FSW.set(1);
-    const u=eio(tN/3.4);camW(camA,lv([BIS.x-.3,1.4,BIS.z+1.7],[BIS.x+.5,3.4,BIS.z+6.5],u),lv([BIS.x,1.05,BIS.z],[BIS.x,.9,BIS.z],u),lerp(40,40,u),.05,9000);shadowBox(12);f=lerp(1.8,6.5,u);ap=.0007;faceCam(SW);faceCam(FSW);
+    seatHero(t,[0,1,.6]);seatFr(t,[0,1,.35]);
+    const u=eio(tN/3.4);camW(camA,lv([BIS.x-.3,1.4,BIS.z+1.7],[BIS.x+.5,3.4,BIS.z+6.5],u),lv([BIS.x,1.05,BIS.z],[BIS.x,.9,BIS.z],u),lerp(40,40,u),.05,9000);shadowBox(12);f=lerp(1.8,6.5,u);ap=.0007;
     const T_N=WE('p08','아니에요'),T_Y=WE('p08','옆에');
     if(t<T_Y-.1)html+=labC(675,140,t<T_N?'나쁜 사람?':'나쁜 사람 X','',c01((t-SG.p08)/.3)*c01((T_Y-.1-t)/.15),t<T_N?'#fff':'#9fd0ff');
     if(t>T_Y-.1){html+=labC(675,140,'그냥 옆에 있어서','',c01((t-T_Y)/.3),'#ffd36b');
       const a=W3(camA,headAt(HERO,GSK,.3)),b=W3(camA,headAt(FR,GSK,.3));html+=labS((a[0]+b[0])/2,Math.min(a[1],b[1])-70,'거리 1m','',c01((t-T_Y-.2)/.3),'#ffd36b')}}
   else if(sh==='S10'){ // dusk: I get up with my own switch on and walk away; the question stays on screen
     const T_W=s0+1.5;
-    if(t<T_W){seatHero(t,[0,1,.2]);swAt(SW,HERO,.34,.02);faceCam(SW)}
-    else{const k=t-T_W;walker(HERO,SEAT[0][0]+.2+1.15*k,SEAT[0][1]+1.8,Math.PI/2,t,0,[0,1,.05]);
-      const hp=HERO.B.hand_r.getWorldPosition(new THREE.Vector3());SW.visible=true;SW.position.copy(hp).add(new THREE.Vector3(0,.04,0));SW.rotation.set(0,0,0);SW.scale.setScalar(1.2)}
-    SW.set(ease(c01((t-s0-.3)/.18)));
+    if(t<T_W){seatHero(t,[0,1,.2])}
+    else{const k=t-T_W;walker(HERO,SEAT[0][0]+.2+1.15*k,SEAT[0][1]+1.8,Math.PI/2,t,0,[0,1,.05]);}
     const cu=eio((t-T_W)/(TL.total-T_W));const kk=Math.max(0,t-T_W),hx=SEAT[0][0]+.2+1.15*kk,hz=SEAT[0][1]+1.8,K1=1.4,u1=eio(kk/K1),u2=eio((kk-K1)/(TL.total-T_W-K1));
     const pA=[BIS.x+.9,1.35,BIS.z+1.2],pB=[hx-1.2,3.4,hz+5.2],pC=[hx-5,19,hz+24];
     const uu=eio(kk/(TL.total-T_W));const cpos=t<T_W?lv(pA,[BIS.x+.8,1.32,BIS.z+1.1],eio(tN/1.5)):lv([hx-1.4,2.8,hz+4.6],pC,uu);
