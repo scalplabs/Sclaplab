@@ -9,7 +9,7 @@ FX="highpass=f=320,lowpass=f=3600,equalizer=f=1500:t=q:w=1.2:g=6,acompressor=thr
 KA_BRANCH=origin/claude/project-thread-tv17b9
 KA="ka_ginkgo_tree ka_street_lamp ka_park_bench ka_traffic_light ka_ped_signal ka_cafe ka_terrace_string_lights ka_coin_stacks ka_balance_scale"
 mkdir -p "$P/k2e17"; cp -r "$B"/k2e17/* "$P/k2e17/"; cp "$B"/assets/lux_*.glb "$P/k2e1/a/x/"
-TITLE="제일 먼저|안심하는|친구"
+TITLE="남의|불행은|나의|행복"
 steps="${@:-assets vo mix render post encode cover shorts}"
 for s in $steps; do echo "== $s"; case $s in
 assets) cd "$B" && git fetch origin claude/project-thread-tv17b9 >/dev/null 2>&1 || true
@@ -32,10 +32,10 @@ cover)  cd "$P" && mkdir -p k2e17/cv
         # background: subtitle-free close-up of the friend with his switch on (t=28.6)
         SCENE=k2e17/scene_nosub.html VW=1350 VH=1080 TIMES=${COVER_T:-28.6} node render5.js test k2e17/cvr >/dev/null 2>&1
         BG="$P/k2e17/cvr/f_00000.jpg"
-        BY=240 BH=1440 MX=30 MY=40 SQ=1 TK=.15 python3 -I "$B/tools/jamo_cover.py" "$O/_mask.png" "$TITLE" 1080 1920 '#000000' '#ffffff' '#ff0000' 2 1,1,1
+        BY=200 BH=1520 MX=30 MY=40 SQ=1 TK=.15 python3 -I "$B/tools/jamo_cover.py" "$O/_mask.png" "$TITLE" 1080 1920 '#000000' '#ffffff' '#ff0000' 3 1,1,1,1
         python3 -I "$B/tools/photo_jamo.py" "$BG" "$O/_mask.png" "$O/KURO2_ep17_cover_jamo_feed_A.png" '#ffffff' '#ff3b30' '#000000' .5 3 .3
         python3 -I "$B/tools/photo_jamo.py" "$BG" "$O/_mask.png" "$O/KURO2_ep17_cover_jamo_feed_B.png" '#0a0a0a' '#c8140c' '#ffffff' .4 3 .3
-        BY=40 BH=1000 MX=260 MY=24 SQ=1 TK=.13 python3 -I "$B/tools/jamo_cover.py" "$O/_mask54.png" "$TITLE" 1350 1080 '#000000' '#ffffff' '#ff0000' 2 1,1,1
+        BY=30 BH=1020 MX=300 MY=20 SQ=1 TK=.13 python3 -I "$B/tools/jamo_cover.py" "$O/_mask54.png" "$TITLE" 1350 1080 '#000000' '#ffffff' '#ff0000' 3 1,1,1,1
         python3 -I "$B/tools/photo_jamo.py" "$BG" "$O/_mask54.png" "$O/KURO2_ep17_thumb_5x4_A.png" '#ffffff' '#ff3b30' '#000000' .5 3 .3
         python3 -I "$B/tools/photo_jamo.py" "$BG" "$O/_mask54.png" "$O/KURO2_ep17_thumb_5x4_B.png" '#0a0a0a' '#c8140c' '#ffffff' .4 3 .3
         rm -f "$O/_mask.png" "$O/_mask54.png" ;;
