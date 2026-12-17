@@ -189,6 +189,12 @@ Seoul's Yeouido island, built from knowledge at real scale (1 unit = 1 m). Blend
   sun brings out the facade depth). Signs are in English (no Korean font in the build).
 - Facades have real depth: glass towers carry 3D mullions, floor bands and fins on the painted window grid, stone
   towers carry piers and window sills (`SKIN` in `a_yd_kit.py`; `SKIN_ON[0] = False` builds the flat version).
+- Landmarks were checked against published facts (heights, floors, plan sizes, facade systems): the Assembly is
+  122 x 81 m with 24 octagonal 32.5 m columns and a 64 m copper dome topping out near 69 m; FKI has the folded facade
+  (vision glass tilted 15 degrees down, PV spandrels 30 degrees up); 63 is one smooth taper of near-mirror gold glass
+  with the mast frame on the roof; Parc1 has red mega braces and Tower 2 at 247 m, The Hyundai six floors under three
+  pitched skylights; IFC's mall is underground under two glass pavilions and an angular skylight spine; KRX has amber
+  stone panels (`stone_amber`). Each function's docstring in `a_yd_landmarks.py` lists the figures it follows.
 
 ## Rebuilding or changing an asset
 

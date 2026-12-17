@@ -28,84 +28,113 @@ def taper_block(b, w0, w1, d0, d1, z0, z1, style, cx=0.0):
 
 # ------------------------------------------------------------------ 63 Building
 def b63(parent, x=0, y=0, rz=0):
-    """249 m gold-glass tower: floor plates shrink toward the top, ends cut on the diagonal; 63 Square podium"""
+    """63 Building (roof 249.6 m, mast 274 m, 60 floors above ground): one smooth taper clad in about 13,900 panes of
+    gold reflective glass, read as a near-mirror gold skin with fine vertical mullions; 62F plant level and the mast
+    frame on the roof; 63 Square podium at the base"""
     n = _node(parent, 'yd_63', x, y, rz); rnd = random.Random(63)
-    b = B(); GOLDF = M('GoldFin', 0xc69a44, 1, .25)
-    # podium: 3 floors of dark glass with the aquarium/mall entrances
+    b = B()
     pod = chamfer(0, 6, 110, 52, 8)
     b.prism(pod, 0, 6, (fmat('shop2'), TILE['shop2']), zref=0)
     b.prism(pod, 6, 17, (fmat('cw_bronze'), TILE['cw_bronze']), zref=6, cap=fmat('roof'))
     rooftop_small(b, pod, 17, rnd)
-    # main shaft, in 6 stacked tapers so the side profile steps like the real one
-    W0, W1, D = 56.0, 26.0, 28.0; H = 249.0
-    segs = [(17, 60), (60, 105), (105, 150), (150, 195), (195, 232), (232, 249)]
-    for z0, z1 in segs:
-        f0 = (z0 - 17) / (H - 17); f1 = (z1 - 17) / (H - 17)
-        w0 = W0 + (W1 - W0) * f0 ** 1.25; w1 = W0 + (W1 - W0) * f1 ** 1.25
-        taper_block(b, w0, w1, D, D * (1 - .12 * f1), z0, z1, 'cw_gold')
-        b.box((0, -D / 2 - .2, z1 - .3), (w1 + .4, .5, .6), GOLDF)        # gold ledge at each step
-        b.box((0, D / 2 + .2, z1 - .3), (w1 + .4, .5, .6), GOLDF)
-    # vertical gold mullion fins on the long faces every 3 m
-    for i in range(-9, 10):
-        xx = i * 3.0
-        if abs(xx) < W1 / 2: b.box((xx, -D / 2 - .25, (17 + 232) / 2), (.18, .5, 232 - 17), GOLDF)
-    # crown: the 63 ART deck and the sloped top with the antenna
-    b.box((0, 0, 249.5), (W1 - 2, D * .85 - 2, 1.0), fmat('roof'))
-    b.box((0, 0, 253), (10, 10, 6), CONC(), sc=4)
-    b.cyl((0, 0, 256), .6, 22, STEEL(), 8)
+    W0, W1, D = 56.0, 26.0, 28.0; H = 249.6; N = 22
+    prof = lambda f: (W0 + (W1 - W0) * f ** 1.25, D * (1 - .12 * f))
+    for k in range(N):      # many thin tapers: one smooth profile, no ledges
+        z0 = 17 + (H - 17) * k / N; z1 = 17 + (H - 17) * (k + 1) / N
+        w0, d0 = prof(k / N); w1, d1 = prof((k + 1) / N)
+        taper_block(b, w0, w1, d0, d1, z0, z1, 'cw_gold')
+    wt, dt = prof(1.0)
+    # roof: parapet, the 62F plant room and the frame that carries the mast
+    b.prism(rect(0, 0, wt, dt), H, H + 1.4, (M('GoldParapet', 0xc99a48, 1, .2), (6, 6)))
+    b.box((0, 0, H + .05), (wt - .4, dt - .4, .1), fmat('roof'))
+    b.box((0, 0, H + 3), (wt * .6, dt * .6, 6), CONC(), sc=4, mtop=fmat('roof'))
+    LAT = M('MastFrame', 0xd8d8d4, .6, .4)
     for sx in (-1, 1):
-        for sy in (-1, 1): b.box((sx * (W1 / 2 - 1), sy * (D * .42), 250.4), (.4, .4, .4), RED())
-    b.box((0, 0, 278.3), (.5, .5, .5), RED())
+        for sy in (-1, 1): b.box((sx * 2.6, sy * 2.6, H + 6 + 6.5), (.5, .5, 13), LAT)
+    for zz in (H + 9, H + 13, H + 18.5):
+        for sy in (-1, 1): b.box((0, sy * 2.6, zz), (5.7, .3, .3), LAT); b.box((sy * 2.6, 0, zz), (.3, 5.7, .3), LAT)
+    b.box((0, 0, H + 19), (6, 6, .4), LAT)
+    b.cyl((0, 0, H + 19), .55, 274 - H - 19, STEEL(), 8)
+    for sx in (-1, 1):
+        for sy in (-1, 1): b.box((sx * (wt / 2 - 1), sy * (dt / 2 - 1), H + 1.7), (.4, .4, .4), RED())
+    b.box((0, 0, 274.3), (.5, .5, .5), RED()); b.box((0, 0, H + 19.6), (.4, .4, .4), RED())
     b.done('yd_63_body', n)
-    t = text('yd_63_sign', '63', 9, (W0 / 2 - 14, -D / 2 - .6, 30), SIGNW(), n, .3)
+    text('yd_63_sign', '63', 9, (W0 / 2 - 14, -D / 2 - .6, 30), SIGNW(), n, .3)
     return n
 
 # ------------------------------------------------------------------ Parc1 + The Hyundai Seoul
-def red_frame_tower(b, cx, cy, w, d, H, style, rnd, crown=26):
-    """Parc1 tower: glass box held by red mega columns at the corners that rise past the roof, red belt trusses"""
+def red_frame_tower(b, cx, cy, w, d, H, style, rnd, crown=15):
+    """Parc1 tower: concrete core + red steel mega columns at the corners that rise past the roof, red belt trusses and
+    red mega braces (X) on every face between the belts"""
     REDF = M('Parc1Red', 0xd3402a, 0, .45, coat=.3)
     poly = rect(cx, cy, w, d)
     lobby(b, poly, 0, 12, rnd)
     b.prism(poly, 12, H, (fmat(style), TILE[style]), zref=0, uoff=rnd.uniform(0, 30))
     b.face([(x, y, H) for x, y in poly], [(x / 6, y / 6) for x, y in poly], fmat('roof'))
     rooftop(b, inset(poly, 4), H, rnd, tall=True)
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            b.box((cx + sx * (w / 2 + 1.2), cy + sy * (d / 2 + 1.2), (H + crown) / 2), (4.2, 4.2, H + crown), REDF, sc=6)
-    for zb in (H * .3, H * .62, H * .95):     # outrigger belts
+    C = [(cx + sx * (w / 2 + 1.2), cy + sy * (d / 2 + 1.2)) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    for (px, py) in C:
+        b.box((px, py, (H + crown) / 2), (4.2, 4.2, H + crown), REDF, sc=6)
+    belts = [12, H * .3, H * .62, H * .95]
+    for zb in belts[1:]:     # outrigger belts
         for sy in (-1, 1): b.box((cx, cy + sy * (d / 2 + .7), zb), (w + 4.8, 1.4, 6.0), REDF, sc=6)
         for sx in (-1, 1): b.box((cx + sx * (w / 2 + .7), cy, zb), (1.4, d + 4.8, 6.0), REDF, sc=6)
+    for i in range(4):       # mega braces: an X on each face in every band between belts
+        a, c = C[i], C[(i + 1) % 4]; ex, ey = c[0] - a[0], c[1] - a[1]; L = math.hypot(ex, ey)
+        nrm = (ey / L, -ex / L, 0)
+        off = lambda p: (p[0] - nrm[0] * 1.0, p[1] - nrm[1] * 1.0)
+        A, Cc = off(a), off(c)
+        for z0, z1 in zip(belts[:-1], belts[1:]):
+            b.beam((A[0], A[1], z0 + 3), (Cc[0], Cc[1], z1 - 3), nrm, 2.2, 1.3, REDF)
+            b.beam((Cc[0], Cc[1], z0 + 3), (A[0], A[1], z1 - 3), nrm, 2.2, 1.3, REDF)
     b.box((cx, cy, H + crown - 1.5), (w + 4.8, d + 4.8, 3.0), REDF, sc=6, top=True)
 
 def bparc1(parent, x=0, y=0, rz=0):
+    """Parc1: Tower 1 roof 318 m / 333 m with the frame (69 floors), Tower 2 247 m (51 floors), Fairmont hotel at the
+    south-east end, The Hyundai Seoul in the middle"""
     n = _node(parent, 'yd_parc1', x, y, rz); rnd = random.Random(1)
     b = B()
-    red_frame_tower(b, -60, 40, 56, 40, 333, 'cw_silver', rnd)
-    red_frame_tower(b, 30, 60, 50, 36, 256, 'cw_silver', rnd, 20)
+    red_frame_tower(b, -60, 40, 56, 40, 318, 'cw_silver', rnd, 15)
+    red_frame_tower(b, 30, 60, 50, 36, 236, 'cw_silver', rnd, 11)
     office(n, 'yd_parc1_hotel', chamfer(85, -10, 44, 30, 5), 48, 'cw_dark', rnd, crown='frame')
     b.done('yd_parc1_towers', n)
     hyundai(n, -10, -95, 0)
     return n
 
 def hyundai(parent, x, y, rz):
-    """The Hyundai Seoul: 8-floor department store wrapped in white horizontal louvre bands, glass roof over the atrium,
-    the roof garden"""
+    """The Hyundai Seoul: six-storey glass mall wrapped in white horizontal bands, a full-height void under three large
+    pitched skylights (pitched roof sections after traditional Korean roofs), planted roof terraces"""
     n = _node(parent, 'yd_thehyundai', x, y, rz); rnd = random.Random(5)
     b = B(); WH = M('HyundaiBand', 0xf1efe9, 0, .45); GL = M('HyundaiGlass', 0x3d4c55, .2, .08, emit=0xffe6c2, emit_s=.5)
+    SKY = M('HyundaiSkylight', 0xbcd0d6, .3, .05, alpha=.45, double=True, emit=0xfff0d8, emit_s=.4); FR = M('SkylightFrame', 0xe8e8e6, .7, .3)
     poly = chamfer(0, 0, 170, 100, 20, round_n=5)
+    FH = 5.6; NF = 6; TOP = 7 + (NF - 1) * FH
     b.prism(poly, 0, 7, (fmat('shop'), TILE['shop']))
-    b.prism(inset(poly, .6), 7, 42, (GL, (8, 8)))
-    for k in range(8):   # wavy white bands, each floor shifted a little in/out
-        z = 7 + k * 4.4
+    b.prism(inset(poly, .6), 7, TOP, (GL, (8, 8)))
+    for k in range(NF - 1):   # wavy white bands, each floor shifted a little in/out
+        z = 7 + k * FH
         ring = inset(poly, -.8 - .6 * math.sin(k * .9))
-        b.prism(ring, z + 2.6, z + 4.4, (WH, (6, 6)))
-        b.face([(xx, yy, z + 4.4) for xx, yy in ring], [(xx / 9, yy / 9) for xx, yy in ring], WH)
-    b.face([(xx, yy, 42) for xx, yy in poly], [(xx / 6, yy / 6) for xx, yy in poly], fmat('roof'))
-    b.box((0, 0, 43.5), (70, 32, 3), M('AtriumRoof', 0xbcd0d6, .3, .05, alpha=.5, double=True))
-    b.box((55, 0, 42.5), (40, 60, 1.0), M('RoofLawn', 0xffffff, 0, .9, tex='grass_col.jpg'), sc=3)
+        b.prism(ring, z + FH - 1.9, z + FH, (WH, (6, 6)))
+        b.face([(xx, yy, z + FH) for xx, yy in ring], [(xx / 9, yy / 9) for xx, yy in ring], WH)
+    b.face([(xx, yy, TOP) for xx, yy in poly], [(xx / 6, yy / 6) for xx, yy in poly], fmat('roof'))
+    for gx in (-48, 0, 48):   # three pitched skylights over the void
+        L2, W2, R = 21, 13, 9.0
+        z0 = TOP + .6
+        for sy in (-1, 1):
+            b.face([(gx - L2, sy * W2, z0), (gx + L2, sy * W2, z0), (gx + L2, 0, z0 + R), (gx - L2, 0, z0 + R)][::(1 if sy < 0 else -1)],
+                   [(0, 0), (1, 0), (1, 1), (0, 1)][::(1 if sy < 0 else -1)], SKY)
+        for sx in (-1, 1):
+            b.face([(gx + sx * L2, -W2, z0), (gx + sx * L2, W2, z0), (gx + sx * L2, 0, z0 + R)][::(1 if sx > 0 else -1)], [(0, 0), (1, 0), (.5, 1)][::(1 if sx > 0 else -1)], SKY)
+        b.box((gx, 0, z0 - .3), (2 * L2 + 1, 2 * W2 + 1, .6), FR)
+        b.beam((gx - L2, 0, z0 + R), (gx + L2, 0, z0 + R), (0, 0, 1), .5, .4, FR)
+        for k in range(8):
+            xx = gx - L2 + k * 2 * L2 / 7
+            for sy in (-1, 1): b.beam((xx, sy * W2, z0), (xx, 0, z0 + R), (0, -sy * .7, .7), .25, .25, FR)
+    for gx in (-74, 74):   # planted terraces at both ends
+        b.box((gx, 0, TOP + .3), (18, 60, .6), M('RoofLawn', 0xffffff, 0, .9, tex='grass_col.jpg'), sc=3)
     b.done('yd_thehyundai_body', n)
-    for i in range(10): tree_real(n, (45 + (i % 5) * 7, -20 + (i // 5) * 40, 43), i * 1.3, 'zelkova', .7)
-    t = text('yd_thehyundai_sign', 'THE HYUNDAI', 4, (0, -51.5, 30), M('HyundaiSign', 0x2f2f2f, 0, .4, emit=0xffffff, emit_s=1.5), n, .2)
+    for i in range(12): tree_real(n, ((-1) ** i * 74 + rnd.uniform(-5, 5), -24 + (i // 2) * 9, TOP + .6), i * 1.3, 'zelkova', .6)
+    t = text('yd_thehyundai_sign', 'THE HYUNDAI', 4, (0, -51.5, TOP - 10), M('HyundaiSign', 0x2f2f2f, 0, .4, emit=0xffffff, emit_s=1.5), n, .2)
     return n
 
 # ------------------------------------------------------------------ IFC Seoul
@@ -119,60 +148,108 @@ def slant_tower(b, poly, H, slope, style, rnd, dirx=1.0, lobby_h=10):
     b.prism(poly, H - slope - 2, H - slope - 1.4, (M('IFCFrame', 0xd5d9dc, .8, .3), (6, 6)))
 
 def bifc(parent, x=0, y=0, rz=0):
+    """IFC Seoul: Three IFC (roof 279 m, 284 m, 55 floors) in the middle, One IFC (184.5 m, 32 floors), Two IFC
+    (29 floors), Conrad (196 m, 38 floors); rectangular plates with shallow chamfered corners, prismatic glass; the mall is
+    underground: two glass entry pavilions at the ends of the park, joined by an angular 'dragon' skylight that dips below
+    the plaza and rises again over the central atrium"""
     n = _node(parent, 'yd_ifc', x, y, rz); rnd = random.Random(2)
     b = B()
-    slant_tower(b, chamfer(-70, 30, 58, 44, 6), 284, 22, 'cw_blue', rnd)          # Three IFC
-    slant_tower(b, chamfer(5, 75, 50, 38, 5), 155, 14, 'cw_blue', rnd, -1)       # One IFC
-    slant_tower(b, chamfer(75, 40, 48, 36, 5), 140, 14, 'cw_blue', rnd)          # Two IFC
-    slant_tower(b, chamfer(70, -55, 44, 30, 5), 199, 16, 'cw_silver', rnd, -1)   # Conrad
-    mall = rect(0, -10, 150, 70)
-    b.prism(mall, 0, 8, (fmat('shop2'), TILE['shop2']))
-    b.face([(xx, yy, 8) for xx, yy in mall], [(xx / 8, yy / 8) for xx, yy in mall], M('MallRoofDeck', 0x8f9293, 0, .7, tex='paving_col.jpg'))
-    PG = M('PavilionGlass', 0xa5c0c8, .1, .03, alpha=.35, double=True); PF = M('PavilionFrame', 0xe3e5e6, .8, .3)
-    for (px, py, s) in ((-40, -15, 26), (5, -25, 30), (45, -8, 24)):   # the three glass cubes over the mall
-        b.box((px, py, 8 + s / 2), (s, s, s), PG, top=True)
-        for k in range(1, 4):
-            b.box((px, py - s / 2, 8 + k * s / 4), (s + .1, .25, .25), PF); b.box((px - s / 2, py, 8 + k * s / 4), (.25, s + .1, .25), PF)
-            b.box((px + s / 2, py, 8 + k * s / 4), (.25, s + .1, .25), PF); b.box((px, py + s / 2, 8 + k * s / 4), (s + .1, .25, .25), PF)
+    slant_tower(b, chamfer(-70, 30, 58, 44, 4), 284, 10, 'cw_blue', rnd)           # Three IFC
+    slant_tower(b, chamfer(5, 75, 50, 38, 3.5), 184.5, 9, 'cw_blue', rnd, -1)     # One IFC
+    slant_tower(b, chamfer(75, 40, 48, 36, 3.5), 172, 9, 'cw_blue', rnd)          # Two IFC
+    slant_tower(b, chamfer(70, -55, 44, 30, 3.5), 196, 8, 'cw_silver', rnd, -1)   # Conrad
+    PV = M('Paving', 0xa9a7a2, 0, .7, tex='paving_col.jpg', ntex='paving_nrm.jpg', nstr=.6)
+    GR = M('Grass', 0xffffff, 0, .9, tex='grass_col.jpg', ntex='grass_nrm.jpg', nstr=.8)
+    b.quad_uvm([(-95, -50, .05), (95, -50, .05), (95, 25, .05), (-95, 25, .05)], PV, 4)
+    b.quad_uvm([(-60, -40, .09), (60, -40, .09), (60, -24, .09), (-60, -24, .09)], GR, 6)
+    b.quad_uvm([(-60, -6, .09), (60, -6, .09), (60, 10, .09), (-60, 10, .09)], GR, 6)
+    PG = M('PavilionGlass', 0xa5c0c8, .1, .03, alpha=.35, double=True, emit=0xffe7c8, emit_s=.5); PF = M('PavilionFrame', 0xe3e5e6, .8, .3)
+    # dragon skylight along the park: ridge height by x, below 0 it dips under the plaza
+    xs = [-82 + 8 * i for i in range(21)]
+    hof = lambda xx: 11 * math.cos(xx / 82 * math.pi) ** 2 * (1 if abs(xx) < 30 else 0) + (13 * ((abs(xx) - 52) / 30) if abs(xx) > 52 else 0) - (2.5 if 30 <= abs(xx) <= 52 else 0)
+    yc, hw = -15, 8
+    for x0, x1 in zip(xs[:-1], xs[1:]):
+        h0, h1 = hof(x0), hof(x1)
+        if h0 <= .3 and h1 <= .3:
+            b.quad_uvm([(x0, yc - hw, .15), (x1, yc - hw, .15), (x1, yc + hw, .15), (x0, yc + hw, .15)], PG, 4); continue
+        h0, h1 = max(h0, .3), max(h1, .3)
+        w0, w1 = hw * (.6 + .4 * min(1, h0 / 8)), hw * (.6 + .4 * min(1, h1 / 8))
+        b.face([(x0, yc - w0, .1), (x1, yc - w1, .1), (x1, yc, h1), (x0, yc, h0)], [(0, 0), (1, 0), (1, 1), (0, 1)], PG)
+        b.face([(x1, yc + w1, .1), (x0, yc + w0, .1), (x0, yc, h0), (x1, yc, h1)], [(0, 0), (1, 0), (1, 1), (0, 1)], PG)
+        b.beam((x0, yc, h0), (x1, yc, h1), (0, 0, 1), .4, .35, PF)
+        for sy, w in ((-1, w0), (1, w0)): b.beam((x0, yc + sy * w, .1), (x0, yc, h0), (0, sy * .7, .7), .3, .3, PF)
+    for sx in (-1, 1):    # entry pavilions: faceted glass prisms leaning out over the stairs
+        px = sx * 86
+        pav = [(px - 8, yc - 11), (px + 8, yc - 11), (px + 8, yc + 11), (px - 8, yc + 11)]
+        zt = lambda xx, yy, px=px, sx=sx: 9 + 7 * (sx * (xx - px) + 8) / 16
+        prism_top(b, pav, .1, zt, (PG, (4, 4)), cap=PG)
+        for (vx, vy) in pav: b.box((vx, vy, zt(vx, vy) / 2), (.45, .45, zt(vx, vy)), PF)
+        for zz in (4, 8): b.prism(pav, zz, zz + .3, (PF, (4, 4)))
     b.done('yd_ifc_towers', n)
-    text('yd_ifc_sign', 'IFC', 6, (-70, -1, 250), SIGNW(), n, .3)
+    text('yd_ifc_sign', 'IFC', 6, (-70, 7.4, 250), SIGNW(), n, .3)
     return n
 
 # ------------------------------------------------------------------ National Assembly
 def bassembly(parent, x=0, y=0, rz=0):
-    """122 m square granite hall on a stepped plinth, 24 square columns, broad cornice, green dome, front lawn and fountain"""
+    """National Assembly Proceeding Hall: 122 x 81 m granite hall on a 5.44 m stepped base, 24 octagonal columns 32.5 m
+    tall (8 across the front), wide flat eaves, copper dome 64 m across at the base, top about 69 m above ground;
+    50 m wide grand stair, front lawn and fountain"""
     n = _node(parent, 'yd_assembly', x, y, rz); rnd = random.Random(3)
     ST = M('Granite', 0xd8d3c8, 0, .55, ntex='concrete_nrm.jpg', nstr=.4); STD = M('GraniteDark', 0x9d978c, 0, .6)
+    WIN = M('AssemblyWindow', 0x1f2629, .5, .08, coat=.8, emit=0xffe4b8, emit_s=.22)
     b = B()
-    for k, (w, h) in enumerate(((150, 1.5), (140, 3.0), (130, 4.5))):     # stepped plinth
-        b.box((0, 0, h - .75), (w, w, 1.5), ST, sc=3)
-    b.box((0, -80, 1.5), (60, 30, 3.0), ST, sc=2)       # grand stair block
-    for k in range(10): b.box((0, -95 + k * 1.5, .15 + k * .3), (60, 1.5, .3), ST, sc=2)
-    core = rect(0, 0, 100, 100)
-    b.prism(core, 4.5, 34, (fmat('stone_grey'), TILE['stone_grey']), zref=4.5)
-    for s in range(4):   # 6 columns per face plus the corners: 24 in all
-        for i in range(7):
-            t = -57 + i * 19
-            px, py = [(t, -61), (61, t), (-t, 61), (-61, -t)][s]
-            if i == 6: continue
-            b.box((px, py, 19.5), (3.0, 3.0, 30), ST, sc=4)
-    b.box((0, 0, 36), (128, 128, 4), ST, sc=4, mtop=fmat('roof'))       # cornice slab
-    b.box((0, 0, 38.6), (124, 124, 1.2), STD, sc=4, mtop=fmat('roof'))
-    b.cyl((0, 0, 39.2), 33, 6, ST, 48)                                 # drum
+    LX, LY = 122.0, 81.0; ZB = 5.44; ZC = ZB + 32.5
+    for k, (gx, gy, h) in enumerate(((150, 110, 1.8), (142, 102, 3.6), (134, 94, ZB))):     # stepped granite base
+        b.box((0, 0, h - .9), (gx, gy, 1.8), ST, sc=3)
+    # 50 m grand stair up the front
+    for k in range(18):
+        b.box((0, -47 - 18 * .9 + k * .9 + .45, (k + 1) * ZB / 18 / 2), (50, .9 + (18 - k) * 0, (k + 1) * ZB / 18), ST, sc=2)
+    for sx in (-1, 1): b.box((sx * 26.5, -55, ZB / 2 + .4), (3, 17, ZB + .8), ST, sc=2)
+    # hall behind the colonnade, with tall window bays between the columns
+    core = rect(0, 0, LX - 14, LY - 14)
+    b.prism(core, ZB, ZC, (ST, (8, 8)))
+    def bays(a, c, nb, nrm):
+        for i in range(nb):
+            t = (i + .5) / nb; px, py = a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t
+            for zz, hh in ((ZB + 2, 13.5), (ZB + 18, 12.5)):
+                b.box((px + nrm[0] * .12, py + nrm[1] * .12, zz + hh / 2), (4.2 if nrm[1] else .3, .3 if nrm[1] else 4.2, hh), WIN, top=False)
+    hx, hy = (LX - 14) / 2, (LY - 14) / 2
+    bays((-hx, -hy), (hx, -hy), 7, (0, -1)); bays((-hx, hy), (hx, hy), 7, (0, 1))
+    bays((-hx, -hy), (-hx, hy), 5, (-1, 0)); bays((hx, -hy), (hx, hy), 5, (1, 0))
+    # 24 octagonal columns: 8 on the front and back (corners included), 4 between on each side
+    cx_ = [-LX / 2 + 3 + i * (LX - 6) / 7 for i in range(8)]
+    cy_ = [-LY / 2 + 3 + i * (LY - 6) / 5 for i in range(1, 5)]
+    cols = [(xx, -LY / 2 + 3) for xx in cx_] + [(xx, LY / 2 - 3) for xx in cx_] + [(-LX / 2 + 3, yy) for yy in cy_] + [(LX / 2 - 3, yy) for yy in cy_]
+    for (px, py) in cols:
+        b.box((px, py, ZB + .6), (4.4, 4.4, 1.2), ST)                     # plinth
+        b.cyl((px, py, ZB + 1.2), 1.75, 30.0, ST, 8, top=False, r2=1.6)   # octagonal shaft
+        b.box((px, py, ZC - .65), (4.0, 4.0, 1.3), ST)                    # capital block
+    # wide flat eaves and attic
+    b.box((0, 0, ZC + 1.6), (LX + 8, LY + 8, 3.2), ST, sc=4, mtop=fmat('roof'))
+    b.box((0, 0, ZC + .1), (LX + 7.6, LY + 7.6, .2), STD, sc=4)
+    b.box((0, 0, ZC + 4.2), (LX - 4, LY - 4, 2.0), STD, sc=4, mtop=fmat('roof'))
+    b.cyl((0, 0, ZC + 5.2), 33.5, 2.6, ST, 64)                            # low drum the dome sits on
     b.done('yd_assembly_hall', n)
-    dome = lathe('yd_assembly_dome', [(32.5, 0), (31, 5), (27, 10), (20, 14.5), (11, 17.2), (0, 18)], (0, 0, 45.2),
-                 M('DomeCopper', 0x5f8f7a, .55, .45), n, 64, angle=40, close_bot=False)
-    lan = cyl('yd_assembly_lantern', 2.2, 3, (0, 0, 63), ST, n, 16)
-    # lawn, fountain and the paths out to the gate
+    zd = ZC + 7.8; Hd = 69.2 - zd
+    prof = [(32.0, 0), (31.4, Hd * .18), (29.6, Hd * .36), (26.4, Hd * .54), (21.6, Hd * .7), (15.2, Hd * .84), (8.0, Hd * .94), (0, Hd)]
+    lathe('yd_assembly_dome', prof, (0, 0, zd), M('DomeCopper', 0x5f8f7a, .55, .45), n, 64, angle=40, close_bot=False)
+    rib = B(); RB = M('DomeSeam', 0x4c7564, .55, .5)
+    for i in range(16):   # standing seams of the copper sheets
+        a = i / 16 * 2 * math.pi
+        for (r0, z0), (r1, z1) in zip(prof[:-2], prof[1:-1]):
+            rib.beam((r0 * math.cos(a), r0 * math.sin(a), zd + z0), (r1 * math.cos(a), r1 * math.sin(a), zd + z1),
+                     (math.cos(a), math.sin(a), .3), .35, .18, RB)
+    rib.done('yd_assembly_dome_seams', n)
     g = B(); GR = M('Grass', 0xffffff, 0, .9, tex='grass_col.jpg', ntex='grass_nrm.jpg', nstr=.8); PV = M('Paving', 0xa9a7a2, 0, .7, tex='paving_col.jpg', ntex='paving_nrm.jpg', nstr=.6)
     g.quad_uvm([(-200, -260, .03), (200, -260, .03), (200, 160, .03), (-200, 160, .03)], GR, 6)
-    g.quad_uvm([(-12, -260, .06), (12, -260, .06), (12, -95, .06), (-12, -95, .06)], PV, 3)
+    g.quad_uvm([(-12, -260, .06), (12, -260, .06), (12, -63, .06), (-12, -63, .06)], PV, 3)
+    g.quad_uvm([(-30, -66, .07), (30, -66, .07), (30, -60, .07), (-30, -60, .07)], PV, 3)
     g.cyl((0, -170, 0), 22, .8, ST, 40, top=False); g.cyl((0, -170, .05), 21, .6, M('FountainWater', 0x5a7a86, 0, .05, coat=1), 40)
     g.cyl((0, -170, .6), 2.5, 2.0, ST, 16)
     g.done('yd_assembly_grounds', n)
     for i in range(36):
         a = i / 36 * 2 * math.pi
-        tree_real(n, (math.cos(a) * 175 + rnd.uniform(-5, 5), math.sin(a) * 175 * .9 - 40, 0), rnd.uniform(0, 6), 'pine' if False else 'park', rnd.uniform(.9, 1.2))
+        tree_real(n, (math.cos(a) * 175 + rnd.uniform(-5, 5), math.sin(a) * 175 * .9 - 40, 0), rnd.uniform(0, 6), 'park', rnd.uniform(.9, 1.2))
     return n
 
 # ------------------------------------------------------------------ KBS
@@ -193,34 +270,69 @@ def bkbs(parent, x=0, y=0, rz=0):
 
 # ------------------------------------------------------------------ LG Twin Towers
 def blgtwin(parent, x=0, y=0, rz=0):
+    """LG Twin Towers: two 143 m, 34-floor towers in bronze glass, a glass atrium four floors high between them"""
     n = _node(parent, 'yd_lgtwin', x, y, rz); rnd = random.Random(6)
     for i, sx in enumerate((-45, 45)):
         office(n, f'yd_lgtwin_{"ew"[i]}', chamfer(sx, 0, 58, 28, 9), 34, 'cw_bronze', rnd, crown='frame')
-    lowrise(n, 'yd_lgtwin_podium', rect(0, 0, 60, 30), 3, 'cw_bronze', rnd)
+    b = B(); AG = M('AtriumGlass', 0x9fb4bd, .2, .04, alpha=.4, double=True, emit=0xffe6c4, emit_s=.6); AF = M('AtriumFrame', 0x3a3530, .7, .35)
+    at = rect(0, 0, 34, 24)
+    b.prism(at, 0, 19, (AG, (4, 4)), cap=AG)
+    for i in range(9):
+        xx = -17 + i * 34 / 8
+        for sy in (-1, 1): b.box((xx, sy * 12, 9.5), (.35, .35, 19), AF)
+    for zz in (4.7, 9.5, 14.2, 19): b.prism(inset(at, -.1), zz - .2, zz, (AF, (4, 4)))
+    b.box((0, 0, 1.2), (20, 12, .4), M('AtriumFloor', 0xd9d3c8, 0, .4))
+    b.done('yd_lgtwin_atrium', n)
     for sx in (-45, 45):
         text(f'yd_lgtwin_sign{sx}', 'LG', 6, (sx, -14.6, 128), M('LGRed', 0xa50034, 0, .4, emit=0xff2060, emit_s=2), n, .3)
     return n
 
 # ------------------------------------------------------------------ FKI Tower
 def bfki(parent, x=0, y=0, rz=0):
+    """FKI Tower (245 m, 50 floors): every floor of the facade is folded, the vision glass canted 15 degrees down and the
+    photovoltaic spandrel above it canted 30 degrees up to the sun, so the walls ripple in horizontal bands; dark
+    corner posts, a rooftop atrium under angled PV panels, a glass podium"""
     n = _node(parent, 'yd_fki', x, y, rz); rnd = random.Random(8)
     b = B()
-    # facade bulges out on two faces and leans back near the top
-    zs = [0, 40, 80, 120, 160, 200, 245]
-    for k in range(len(zs) - 1):
-        z0, z1 = zs[k], zs[k + 1]
-        w0 = 54 + 6 * math.sin(math.pi * z0 / 245); w1 = 54 + 6 * math.sin(math.pi * z1 / 245)
-        taper_block(b, w0, w1 - (8 if k == len(zs) - 2 else 0), 40, 40 - (10 if k == len(zs) - 2 else 0), z0, z1, 'cw_dark')
-    FIN = M('FKIFin', 0xe9ecee, .6, .3)
-    for i in range(-7, 8):      # white vertical fins on the long faces, bowing with the facade
-        for sy in (-1, 1):
-            for k in range(len(zs) - 2):
-                z0, z1 = zs[k], zs[k + 1]; xx = i * 3.6
-                b.box((xx, sy * 20.3, (z0 + z1) / 2), (.35, .6, z1 - z0), FIN)
-    b.box((0, 0, 245.5), (44, 28, 1.0), fmat('roof'))
-    b.cyl((0, 0, 246), .5, 12, STEEL(), 8); b.box((0, 0, 258.3), (.5, .5, .5), RED())
+    W, Dp, FH, NF = 54.0, 40.0, 4.9, 50
+    VIS = fmat('cw_dark'); PVM = M('FKIPV', 0x1b2232, .5, .2, coat=.7); POST = M('FKIPost', 0x2b2e32, .7, .35); MUL = M('FKIMullion', 0x8d9399, .8, .3)
+    poly = rect(0, 0, W, Dp)
+    pod = chamfer(0, 0, W + 24, Dp + 16, 10, round_n=4)
+    b.prism(pod, 0, 11, (fmat('shop2'), TILE['shop2']), cap=fmat('roof'))
+    rooftop_small(b, pod, 11, rnd)
+    lobby(b, poly, 11, 6, rnd)
+    hv = FH * math.tan(math.radians(30)) / (math.tan(math.radians(15)) + math.tan(math.radians(30)))
+    run = hv * math.tan(math.radians(15))
+    tw, th = TILE['cw_dark']
+    for i in range(4):
+        a, c = poly[i], poly[(i + 1) % 4]; ex, ey = c[0] - a[0], c[1] - a[1]; L = math.hypot(ex, ey)
+        nx, ny = ey / L, -ex / L
+        A, Cc = (a[0] + ex / L * .8, a[1] + ey / L * .8), (c[0] - ex / L * .8, c[1] - ey / L * .8)
+        out = lambda p, d: (p[0] + nx * d, p[1] + ny * d)
+        for f in range(4, NF + 1):
+            z0 = f * FH - 2.6 if False else 17 + (f - 4) * FH
+            if z0 + FH > 246: break
+            zm, z1 = z0 + hv, z0 + FH
+            a0, c0 = A, Cc; a1, c1 = out(A, run), out(Cc, run)
+            b.face([(*a0, z0), (*c0, z0), (*c1, zm), (*a1, zm)], [(0, z0 / th), (L / tw, z0 / th), (L / tw, zm / th), (0, zm / th)], VIS)
+            b.face([(*a1, zm), (*c1, zm), (*c0, z1), (*a0, z1)], [(0, 0), (L / 6, 0), (L / 6, 1), (0, 1)], PVM)
+            b.face([(*a0, z0), (*a1, zm), (*a0, z1)], [(0, 0), (1, 0), (0, 1)], POST)
+            b.face([(*c0, z1), (*c1, zm), (*c0, z0)], [(0, 0), (1, 0), (0, 1)], POST)
+            for k in range(1, int(L // 3)):    # mullions on the vision glass
+                p = (A[0] + ex / L * k * 3, A[1] + ey / L * k * 3)
+                b.beam((*out(p, run * .02), z0 + .05), (*out(p, run * .98), zm - .05), (nx, ny, -run / hv), .12, .12, MUL)
+    ztop = 17 + (int((246 - 17) // FH)) * FH
+    for (px, py) in poly: b.box((px * .985, py * .985, (11 + ztop) / 2), (1.8, 1.8, ztop - 11), POST, sc=4)
+    b.box((0, 0, ztop + .4), (W, Dp, .8), fmat('roof'))
+    # rooftop atrium with rows of angled PV
+    b.prism(inset(poly, 4), ztop + .8, ztop + 7, (M('FKIAtrium', 0x9fb4bd, .2, .05, alpha=.45, double=True, emit=0xffe6c4, emit_s=.6), (4, 4)))
+    for k in range(8):
+        yy = -Dp / 2 + 6 + k * (Dp - 12) / 7
+        b.face([(-W / 2 + 4, yy - 1.6, ztop + 7), (W / 2 - 4, yy - 1.6, ztop + 7), (W / 2 - 4, yy + 1.6, ztop + 8.8), (-W / 2 + 4, yy + 1.6, ztop + 8.8)],
+               [(0, 0), (8, 0), (8, 1), (0, 1)], PVM)
+    b.cyl((0, 0, ztop + 9), .5, 6, STEEL(), 8); b.box((0, 0, ztop + 15.3), (.5, .5, .5), RED())
     b.done('yd_fki_body', n)
-    text('yd_fki_sign', 'FKI', 5, (0, -20.8, 225), SIGNW(), n, .3)
+    text('yd_fki_sign', 'FKI', 5, (0, -Dp / 2 - run - .4, ztop - 20), SIGNW(), n, .3)
     return n
 
 # ------------------------------------------------------------------ Full Gospel Church
@@ -243,8 +355,9 @@ def bgospel(parent, x=0, y=0, rz=0):
 
 # ------------------------------------------------------------------ KRX (Korea Exchange)
 def bkrx(parent, x=0, y=0, rz=0):
+    """Korea Exchange: the renovated envelope in large amber limestone-look porcelain panels over a glass base"""
     n = _node(parent, 'yd_krx', x, y, rz); rnd = random.Random(10)
-    office(n, 'yd_krx_main', rect(0, 0, 64, 36), 22, 'stone_grey', rnd, podium=('stone_red', 1))
+    office(n, 'yd_krx_main', rect(0, 0, 64, 36), 22, 'stone_amber', rnd, podium=('cw_dark', 1))
     text('yd_krx_sign', 'KRX', 4, (0, -24.2, 12), SIGNW(), n, .2)
     return n
 

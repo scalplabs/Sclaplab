@@ -22,7 +22,10 @@ EMIT_BY = {'cw': .42, 'stone': .5, 'apt': .75, 'shop': .3}
 SKIN = {
     'cw_blue': (16, 12, 0x969ca2, 'cw'), 'cw_green': (16, 12, 0x788080, 'cw'), 'cw_silver': (16, 12, 0xc4c8cc, 'cw'),
     'cw_dark': (16, 12, 0x34383c, 'fin'), 'cw_gold': (16, 12, 0xd2a652, 'cw'), 'cw_bronze': (16, 12, 0x6a5444, 'fin'),
-    'stone_beige': (12, 12, 0xc4b8a2, 'stone'), 'stone_grey': (12, 12, 0x989a98, 'stone'), 'stone_red': (12, 12, 0x966050, 'stone')}
+    'stone_beige': (12, 12, 0xc4b8a2, 'stone'), 'stone_grey': (12, 12, 0x989a98, 'stone'), 'stone_red': (12, 12, 0x966050, 'stone'),
+    'stone_amber': (12, 12, 0xb8946a, 'stone')}
+ALIAS = {'stone_amber': 'stone_beige'}   # styles that reuse another style's painted textures with their own tint
+TILE['stone_amber'] = TILE['stone_beige']
 SKIN_ON = [True]          # set SKIN_ON[0] = False to build the flat (texture-only) version
 SKIN_FAR = [1e9]          # skip skins on walls taller than nothing / used by far filler if needed
 
@@ -40,26 +43,27 @@ def fmat(style, emit_s=None):
         n = nt.nodes.new('ShaderNodeTexImage'); n.image = bpy.data.images.load(os.path.join(TEX, fn), check_existing=True)
         if nc: n.image.colorspace_settings.name = 'Non-Color'
         return n
-    c = img(f'yd_{style}_col.jpg', False)
-    tint = {'cw_gold': (0xe2b45c, .62), 'cw_bronze': (0x9a7a58, .3), 'stone_grey': (0x6e706e, .35), 'stone_beige': (0x9a8c74, .3)}.get(style)
+    src = ALIAS.get(style, style)
+    c = img(f'yd_{src}_col.jpg', False)
+    tint = {'cw_gold': (0xf2c464, .93), 'stone_amber': (0xa39a7e, .62), 'cw_bronze': (0x9a7a58, .3), 'stone_grey': (0x6e706e, .35), 'stone_beige': (0x9a8c74, .3)}.get(style)
     if tint:   # push metal-coated glass toward its real reflective tint so it reads as gold / bronze, not brown
         mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['Factor'].default_value = tint[1]
         h = tint[0]; mx.inputs['B'].default_value = tuple(((v / 255) ** 2.2) for v in ((h >> 16) & 255, (h >> 8) & 255, h & 255)) + (1,)
         nt.links.new(c.outputs['Color'], mx.inputs['A']); nt.links.new(mx.outputs['Result'], b.inputs['Base Color'])
     else: nt.links.new(c.outputs['Color'], b.inputs['Base Color'])
-    r = img(f'yd_{style}_rgh.jpg', True); sp = nt.nodes.new('ShaderNodeSeparateColor')
+    r = img(f'yd_{src}_rgh.jpg', True); sp = nt.nodes.new('ShaderNodeSeparateColor')
     nt.links.new(r.outputs['Color'], sp.inputs['Color']); nt.links.new(sp.outputs['Green'], b.inputs['Roughness'])
-    n = img(f'yd_{style}_nrm.jpg', True); nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = .8
+    n = img(f'yd_{src}_nrm.jpg', True); nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = .8
     nt.links.new(n.outputs['Color'], nm.inputs['Color']); nt.links.new(nm.outputs['Normal'], b.inputs['Normal'])
     if style != 'roof':
-        e = img(f'yd_{style}_emi.jpg', False); nt.links.new(e.outputs['Color'], b.inputs['Emission Color'])
-        b.inputs['Emission Strength'].default_value = emit_s if emit_s is not None else EMIT_BY.get(style.split('_')[0].rstrip('2'), .5)
+        e = img(f'yd_{src}_emi.jpg', False); nt.links.new(e.outputs['Color'], b.inputs['Emission Color'])
+        b.inputs['Emission Strength'].default_value = emit_s if emit_s is not None else (.14 if style == 'cw_gold' else EMIT_BY.get(style.split('_')[0].rstrip('2'), .5))
     b.inputs['Metallic'].default_value = (.9 if style == 'cw_gold' else .78) if style in GLASSY else 0.0
     if style in GLASSY: b.inputs['Coat Weight'].default_value = .9; b.inputs['Coat Roughness'].default_value = .02
     if style in ('cw_gold', 'cw_bronze'):   # sharper reflections on the coated glass
-        mr = nt.nodes.new('ShaderNodeMath'); mr.operation = 'MULTIPLY'; mr.inputs[1].default_value = .45
+        mr = nt.nodes.new('ShaderNodeMath'); mr.operation = 'MULTIPLY'; mr.inputs[1].default_value = .3 if style == 'cw_gold' else .45
         nt.links.new(sp.outputs['Green'], mr.inputs[0]); nt.links.new(mr.outputs['Value'], b.inputs['Roughness'])
-        b.inputs['Metallic'].default_value = .95
+        b.inputs['Metallic'].default_value = .78 if style == 'cw_gold' else .95
     kit_mats()[name] = m
     return m
 
