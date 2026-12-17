@@ -94,7 +94,9 @@ def weather_material(mat, amount=1.0):
     if rs.is_linked: r0 = rs.links[0].from_socket
     else:
         v = N('ShaderNodeValue'); v.outputs[0].default_value = rs.default_value; r0 = v.outputs[0]
-    L(math_('ADD', r0, math_('MULTIPLY', g, val=.25)), rs)
+    # glossy parts (window panes in the facade maps) keep their gloss, so the windows still mirror the sky
+    keep = rng(r0, .12, .4, 0.0, 1.0)
+    L(math_('ADD', r0, math_('MULTIPLY', math_('MULTIPLY', g, keep), val=.25)), rs)
     mat['_weathered'] = 1
     return True
 
@@ -137,17 +139,17 @@ def camera(cam, focus=None, fstop=None):
         cam.data.dof.use_dof = True; cam.data.dof.focus_distance = (focus - cam.location).length
         cam.data.dof.aperture_fstop = fstop; cam.data.dof.aperture_blades = 7; cam.data.dof.aperture_rotation = math.radians(10)
 
-def compositor(scene, bloom=.25, dispersion=.008, vignette=.22):
+def compositor(scene, bloom=.25, dispersion=.005, vignette=.22):
     ng = bpy.data.node_groups.new('photoreal_comp', 'CompositorNodeTree')
     ng.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
     N = ng.nodes.new; L = ng.links.new
     rl = N('CompositorNodeRLayers'); out = N('NodeGroupOutput'); img = rl.outputs['Image']
     if bloom:
         gl = N('CompositorNodeGlare'); gl.inputs['Type'].default_value = 'Bloom'
-        gl.inputs['Threshold'].default_value = 1.2; gl.inputs['Strength'].default_value = bloom; gl.inputs['Size'].default_value = .6
+        gl.inputs['Threshold'].default_value = 3.0   # only lamps, signs and sun glints, not the daylit sky; gl.inputs['Strength'].default_value = bloom; gl.inputs['Size'].default_value = .6
         L(img, gl.inputs['Image']); img = gl.outputs['Image']
     if dispersion:
-        ld = N('CompositorNodeLensdist'); ld.inputs['Dispersion'].default_value = dispersion; ld.inputs['Distortion'].default_value = -.004
+        ld = N('CompositorNodeLensdist'); ld.inputs['Dispersion'].default_value = dispersion; ld.inputs['Distortion'].default_value = 0.0   # straight lines stay straight on buildings
         ld.inputs['Fit'].default_value = True; L(img, ld.inputs['Image']); img = ld.outputs['Image']
     if vignette:
         em = N('CompositorNodeEllipseMask')
@@ -171,7 +173,7 @@ def apply(scene, focus=None, fstop=None, weather=1.0, bloom=.25):
     weather_all(weather) if weather else None
     camera(scene.camera, focus, fstop)
     if os.environ.get('HDRI'): hdri_world(scene, os.environ['HDRI'], float(os.environ.get('HDRI_S', 1.0)), float(os.environ.get('HDRI_ROT', 0)))
-    try: compositor(scene, bloom)
+    try: compositor(scene, bloom, dispersion=float(os.environ.get('DISP', .0015)))
     except Exception as ex: print('PHOTOREAL comp skipped:', ex)
     scene.cycles.use_denoising = True
     if hasattr(scene.cycles, 'denoiser'): scene.cycles.denoiser = 'OPENIMAGEDENOISE'
