@@ -326,14 +326,17 @@ def lobby(b, poly, z0, h, rnd, sign=None):
     for k in range(-3, 4):                                                                   # bollards
         o = m + nrm * 6.2 + eh * k * 2.2; b.cyl((o.x, o.y, z0), .14, .9, STEEL(), 8)
 
-def office(parent, name, poly, floors, style, rnd, fh=4.0, podium=None, setbacks=(), crown=None, lobby_h=8.0, sign=None):
+def office(parent, name, poly, floors, style, rnd, fh=4.0, podium=None, setbacks=(), crown=None, lobby_h=8.0, sign=None, podium_base='painted'):
     """glass or stone office tower; setbacks: list of (floor index, inset m)"""
     b = B(); fm = (fmat(style), TILE[style])
     z = 0.0
     if podium:
         pst, pfl = podium      # podium style and floors, footprint grown by 6 m
         pp = inset(poly, -6)
-        b.prism(pp, 0, 6.0, (fmat('shop'), TILE['shop']), zref=0)
+        if podium_base == 'lobby': lobby(b, pp, 0, 6.0, rnd)        # glazed office lobby round the podium
+        elif podium_base == 'shops':                                  # real shop fronts under the textured sign band
+            b.prism(pp, 3.3, 6.0, (fmat('shop'), TILE['shop']), zref=0); storefront(b, pp, 3.3, random.Random(name))
+        else: b.prism(pp, 0, 6.0, (fmat('shop'), TILE['shop']), zref=0)   # painted shop band (the island default: GLB size)
         b.prism(pp, 6.0, 6.0 + pfl * 4.5, (fmat(pst), TILE[pst]), zref=6.0, cap=fmat('roof'))
         rooftop_small(b, pp, 6.0 + pfl * 4.5, rnd)
     else:
@@ -445,14 +448,81 @@ def apartment(parent, name, cx, cy, rz, L, floors, front='apt_white', back='apt_
             t2.rotation_euler = (math.pi / 2, 0, rz + (math.pi / 2 if sx > 0 else -math.pi / 2))
     return ob, H
 
+def storefront(b, poly, h, rnd):
+    """real street-level shop fronts under a textured upper band: granite riser, clear glass on a ~1.6 m mullion grid
+    set 0.5 m back, stone piers between shop bays, one glass door per bay, a lit 4 m deep shop interior with a bright
+    ceiling, counters and shelves, and pendant lights"""
+    pg = inset(poly, .5); pin = inset(poly, 4.5)
+    b.prism(pin, 0, h, (M('ShopBack', 0x8a8070, 0, .6, emit=0xffe2b8, emit_s=.45), (4, 4)))
+    b.prism(pg, .3, h, (CLEAR(), (6, 6)))
+    b.face([(x, y, .02) for x, y in pg], [(x / 2, y / 2) for x, y in pg], M('ShopFloor', 0xcfc8ba, 0, .25))
+    b.face([(x, y, h - .02) for x, y in reversed(pg)], [(x / 4, y / 4) for x, y in reversed(pg)], LOBBYC())
+    b.prism(inset(poly, .45), 0, .3, (M('ShopRiser', 0x2e2f31, 0, .3), (4, 4)))
+    MUL = M('ShopMullion', 0x34383c, .7, .35); PIER = M('ShopPier', 0x9a958c, 0, .55, tex='concrete_col.jpg')
+    DOOR = M('ShopDoorFrame', 0x1e2022, .6, .3); SHELF = M('ShopShelf', 0xe9e4da, 0, .4)
+    GOODS = [M(f'ShopGoods{c:06x}', c, 0, .6) for c in (0xc44b3c, 0x3a6fb2, 0xe0b84a, 0x4c8a52, 0xf0ece2)]
+    for a, c, eh, nrm, L in _edges(pg):
+        rz = math.atan2(eh.y, eh.x); nb = max(1, int(round(L / 7.5))); bw = L / nb
+        for k in range(nb + 1):                       # piers on the shop boundaries
+            p = a + eh * (bw * k) + nrm * .25
+            b.box((p.x, p.y, h / 2), (.55, .7, h), PIER, rz=rz)
+        for k in range(nb):
+            s0 = a + eh * (bw * k); nm = max(2, int(round(bw / 1.6)))
+            for j in range(1, nm):                    # mullions
+                p = s0 + eh * (bw * j / nm) + nrm * .03
+                b.box((p.x, p.y, (h + .3) / 2), (.06, .12, h - .3), MUL, rz=rz)
+            p = s0 + eh * (bw * .5) + nrm * .03; b.box((p.x, p.y, h - .55), (bw - .6, .12, .06), MUL, rz=rz)   # transom
+            dj = rnd.choice([.25, .5, .75]); p = s0 + eh * (bw * dj) + nrm * .05             # glass door
+            for sx in (-1, 0, 1):                                                              # frameless pair: stiles, rails, pull bars
+                q = p + eh * (sx * .95); b.box((q.x, q.y, 1.2), (.07 if sx else .04, .12, 2.4), DOOR, rz=rz)
+            b.box((p.x, p.y, 2.42), (1.98, .14, .1), DOOR, rz=rz); b.box((p.x, p.y, .1), (1.98, .12, .2), DOOR, rz=rz)
+            for sx in (-1, 1):
+                q = p + eh * (sx * .2) + nrm * .1; b.box((q.x, q.y, 1.15), (.035, .035, 1.1), STEEL(), rz=rz)
+            q = s0 + eh * (bw * .5) - nrm * 2.2                                                # counter / display table
+            b.box((q.x, q.y, .5), (bw * .45, 1.0, 1.0), SHELF, rz=rz)
+            for t in range(3):
+                g = q + eh * (bw * .45 * (t - 1) / 3); b.box((g.x, g.y, 1.12), (.5, .4, .25), rnd.choice(GOODS), rz=rz)
+            q = s0 + eh * (bw * .5) - nrm * 3.9                                                # wall shelving
+            b.box((q.x, q.y, 1.1), (bw * .7, .5, 2.2), SHELF, rz=rz)
+            for t in range(4):
+                g = q + eh * (bw * .7 * (t - 1.5) / 4) + nrm * .27; b.box((g.x, g.y, .6 + .55 * (t % 3)), (bw * .14, .1, .35), rnd.choice(GOODS), rz=rz)
+            for t in (-1, 1):                                                                   # pendants
+                g = s0 + eh * (bw * (.5 + t * .22)) - nrm * 1.6
+                b.box((g.x, g.y, h - .5), (.03, .03, .9), DARKM())
+                b.cyl((g.x, g.y, h - 1.15), .22, .2, M('Pendant', 0xfff4e0, 0, .3, emit=0xffd9a0, emit_s=8), 10)
+
 def lowrise(parent, name, poly, floors, upper, rnd, fh=3.6):
-    """2-4 floor commercial strip: shop floors, offices above, roof clutter and rooftop signs"""
+    """2-4 floor commercial strip: real glazed shop fronts, textured shop band and offices above, roof clutter"""
     b = B()
-    b.prism(poly, 0, 8.4, (fmat(rnd.choice(['shop', 'shop2'])), TILE['shop']), zref=0, uoff=rnd.uniform(0, 30))
+    SH = 3.3
+    b.prism(poly, SH, 8.4, (fmat(rnd.choice(['shop', 'shop2'])), TILE['shop']), zref=0, uoff=rnd.uniform(0, 30))
     top = 8.4 + max(0, floors - 2) * fh
     if floors > 2: b.prism(poly, 8.4, top, (fmat(upper), TILE[upper]), zref=8.4)
     b.face([(x, y, top) for x, y in poly], [(x / 6, y / 6) for x, y in poly], fmat('roof'))
     rooftop_small(b, poly, top, rnd)
+    # street level: a lit sign box over every shop bay, fabric awnings on some, a slab ledge between shops and offices
+    SIGNC = [0xd23c32, 0x2a5fb0, 0x1f8a5a, 0xe2a020, 0x2c2c2c, 0xf2f2ee]
+    rnd = random.Random(name)      # own stream: the island layout after this building stays the same
+    storefront(b, poly, SH, rnd)
+    for a, c, eh, nrm, L in _edges(poly):
+        rz = math.atan2(eh.y, eh.x); nb = max(1, int(round(L / 7.5))); bw = L / nb
+        m = (a + c) / 2 + nrm * .3; b.box((m.x, m.y, 8.4), (L, .6, .3), PAINTW(), rz=rz)       # ledge under the offices
+        m = (a + c) / 2 + nrm * .12; b.box((m.x, m.y, SH), (L, .3, .14), DARKM(), rz=rz)        # head of the shop fronts
+        for k in range(nb):
+            p = a + eh * (bw * (k + .5))
+            if rnd.random() < .4:                    # fabric awning just under the sign band
+                acol = rnd.choice([0x8a2a24, 0x24466e, 0x3c5a34, 0xd9d2c0, 0x2c2c2c])
+                w = bw * .42
+                b.face([(p.x - eh.x * w, p.y - eh.y * w, SH - .05), (p.x + eh.x * w, p.y + eh.y * w, SH - .05),
+                        (p.x + eh.x * w + nrm.x * 1.5, p.y + eh.y * w + nrm.y * 1.5, SH - .7), (p.x - eh.x * w + nrm.x * 1.5, p.y - eh.y * w + nrm.y * 1.5, SH - .7)],
+                       [(0, 0), (1, 0), (1, 1), (0, 1)], M(f'Awning{acol:06x}', acol, 0, .8, double=True))
+                for sx in (-1, 1):
+                    q = p + eh * sx * w + nrm * 1.5; b.beam((q.x, q.y, SH - .7), ((p + eh * sx * w).x, (p + eh * sx * w).y, SH - .05), (0, 0, 1), .03, .03, DARKM())
+        for k in range(nb):                           # lit blade signs sticking out over the pavement
+            if rnd.random() < .45: continue
+            p = a + eh * (bw * k + .6) + nrm * .75; col = rnd.choice(SIGNC)
+            b.box((p.x, p.y, 5.6), (.22, 1.0, 2.4), M(f'ShopSign{col:06x}', col, 0, .4, emit=col, emit_s=1.2), rz=rz)
+            q = p - nrm * .45; b.box((q.x, q.y, 6.9), (.08, .9, .08), STEEL(), rz=rz)
     return b.done(name, parent), top
 
 # ------------------------------------------------------------------ shared props (one mesh, many linked copies)

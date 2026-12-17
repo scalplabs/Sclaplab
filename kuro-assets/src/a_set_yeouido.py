@@ -525,7 +525,7 @@ def island(rt):
         bridge(rt, f'yd_saetgang_bridge_{x}', x, -720, -520, 20, 'girder', rnd, 4)
     print('BUILDINGS', ctr)
     for o in bpy.data.objects:      # dong numbers and signs: 4 curve steps per glyph segment is plenty at street distance
-        if o.type == 'FONT': o.data.resolution_u = 4
+        if o.type == 'FONT': o.data.resolution_u = 3 if '_dong' in o.name or '_brand' in o.name else 4
     import json
     with open(SPOTS_JSON, 'w') as f: json.dump(a_yd_kit.CAR_SPOTS, f)
     print('CAR SPOTS', len(a_yd_kit.CAR_SPOTS)); a_yd_kit.CAR_SPOTS = None

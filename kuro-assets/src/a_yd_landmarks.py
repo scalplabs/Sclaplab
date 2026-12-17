@@ -6,6 +6,7 @@ import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 from a_yd_kit import *
+from a_yd_kit import _edges
 from mathutils import Vector
 from a_hero_arch import node
 from lm_common import run
@@ -355,17 +356,51 @@ def bassembly(parent, x=0, y=0, rz=0):
 
 # ------------------------------------------------------------------ KBS
 def bkbs(parent, x=0, y=0, rz=0):
+    """KBS Yeouido: long main block on a dark glass podium with deep vertical concrete fins, the red-white mast and
+    uplink dishes on the roof, a satellite dish farm on the annex, an entrance canopy, a plaza and OB trucks"""
     n = _node(parent, 'yd_kbs', x, y, rz); rnd = random.Random(4)
-    _, zm = office(n, 'yd_kbs_main', rect(0, 0, 90, 34), 12, 'stone_beige', rnd, podium=('cw_dark', 2))
-    office(n, 'yd_kbs_annex', rect(80, 60, 56, 30), 16, 'cw_silver', rnd)
+    _, zm = office(n, 'yd_kbs_main', rect(0, 0, 90, 34), 12, 'stone_beige', rnd, podium=('cw_dark', 2), podium_base='lobby')
+    _, za = office(n, 'yd_kbs_annex', rect(80, 60, 56, 30), 16, 'cw_silver', rnd)
     b = B()
     b.box((-30, 0, zm + 9), (14, 14, 18), CONC(), sc=4)              # antenna base on the main roof
     for k in range(4): b.cyl((-30, 0, zm + 18 + k * 14), 2.4 - k * .5, 14, M('MastRedWhite' + str(k % 2), [0xd8d8d6, 0xd3402a][k % 2], .3, .5), 8)
     for k in range(6): b.box((-30, 0, zm + 18 + k * 9), (.4, .4, .4), RED())
+    for k, (zz, a) in enumerate(((zm + 30, 0), (zm + 36, 2.1), (zm + 42, 4.2))):      # microwave relay drums on the mast
+        b.cyl((-30 + 2.6 * math.cos(a), 2.6 * math.sin(a), zz), .9, .6, PAINTW(), 14)
+    for a in range(4):                                                               # guy lines
+        aa = a * math.pi / 2 + .785
+        b.beam((-30, 0, zm + 60), (-30 + 7 * math.cos(aa), 7 * math.sin(aa), zm + 18), (math.cos(aa + 1.57), math.sin(aa + 1.57), 0), .05, .05, STEEL())
+    FIN = M('KBSFin', 0xd9d4c8, 0, .6, tex='concrete_col.jpg')
+    z0 = 15.0
+    for a, c, eh, nrm, L in _edges(rect(0, 0, 90, 34)):               # deep concrete fins over the beige stone
+        rz_ = math.atan2(eh.y, eh.x); nb = int(L / 4.5)
+        for k in range(1, nb):
+            p = a + eh * (L * k / nb) + nrm * .6
+            b.box((p.x, p.y, (z0 + zm) / 2 + .6), (.5, 1.2, zm - z0 + 1.2), FIN, rz=rz_)
+        m = (a + c) / 2 + nrm * .7; b.box((m.x, m.y, zm + .6), (L + 1.4, 1.4, 1.2), FIN, rz=rz_)
+    # main entrance canopy on the south face of the podium, plaza, flagpoles
+    b.box((0, -27, 7.0), (30, 8, .6), M('CanopySteel', 0xb8bcc0, .85, .28), sc=2)
+    b.box((0, -27, 6.65), (29, 7.6, .05), LOBBYC())
+    for sx in (-1, 1): b.cyl((sx * 13.5, -30.2, 0), .35, 6.7, STEEL(), 12)
+    b.box((0, -42, .03), (120, 26, .06), M('PlazaPaving', 0x9d978d, 0, .6, tex='concrete_col.jpg'), sc=6)
+    for k in range(5):
+        fx = -20 + k * 10; b.cyl((fx, -52, 0), .1, 15, STEEL(), 8)
+    b.box((30, -42, 1.0), (6, 2.0, 2.0), M('SignStone', 0x2d2f31, 0, .35))
     b.done('yd_kbs_mast', n)
     for i, (dx, dy) in enumerate(((20, -5), (30, 6))):
         d = lathe(f'yd_kbs_dish{i}', [(0, 0), (3, .6), (5.5, 2.2), (5.6, 2.3)], (dx, dy, zm + 5), PAINTW(), n, 32, close_top=False)
         d.rotation_euler = (math.radians(-35), 0, math.radians(30 + i * 40))
+    for i in range(6):                                                    # satellite dish farm on the annex roof
+        r = rnd.choice([1.6, 2.2, 2.8]); dx, dy = 62 + (i % 3) * 13, 52 + (i // 3) * 13
+        d = lathe(f'yd_kbs_farm{i}', [(0, 0), (r * .55, r * .12), (r, r * .4), (r * 1.02, r * .42)], (dx, dy, za + r * .9 + .4), PAINTW(), n, 24, close_top=False)
+        d.rotation_euler = (math.radians(-48), 0, math.radians(200 + rnd.uniform(-10, 10)))
+    b2 = B()
+    for i in range(6):
+        dx, dy = 62 + (i % 3) * 13, 52 + (i // 3) * 13
+        b2.box((dx, dy, za + .6), (1.4, 1.4, 1.2), CONC()); b2.cyl((dx, dy, za + 1.2), .25, 1.4, STEEL(), 8)
+    for k, (vx, vy, vr) in enumerate(((-38, -40, 0), (-28, -40, 0), (44, -24, 1.57))):
+        obvan(b2, vx, vy, vr, rnd)
+    b2.done('yd_kbs_yard', n)
     text('yd_kbs_sign', 'KBS', 7, (35, -17.6, zm - 8), M('KBSSign', 0x16408f, 0, .4, emit=0x3f7fff, emit_s=2), n, .3)
     return n
 
@@ -478,10 +513,34 @@ def bgospel(parent, x=0, y=0, rz=0):
     WH = M('ChurchWhite', 0xece9e1, 0, .55)
     b = B()
     b.cyl((0, 0, 0), 46, 22, WH, 48, top=False)
-    for i in range(24):     # buttress ribs round the sanctuary
+    SL = M('ChurchSlit', 0x26323a, .4, .08, coat=.8, emit=0xffe2b0, emit_s=.4)
+    for i in range(24):     # buttress ribs round the sanctuary, a tall slit window between each pair
         a = i / 24 * 2 * math.pi; b.box((46.5 * math.cos(a), 46.5 * math.sin(a), 11), (1.6, 1.6, 22), WH, rz=a)
+        a2 = a + math.pi / 24
+        b.box((46.05 * math.cos(a2), 46.05 * math.sin(a2), 12.5), (.12, 2.2, 15), SL, rz=a2)
+        b.box((46.3 * math.cos(a2), 46.3 * math.sin(a2), 4.6), (.5, 3.4, .3), WH, rz=a2)          # sill
+    b.prism([(46.9 * math.cos(k * math.pi / 24), 46.9 * math.sin(k * math.pi / 24)) for k in range(48)], 20.5, 22.4, (WH, (6, 6)))   # cornice ring
+    b.prism([(46.6 * math.cos(k * math.pi / 24), 46.6 * math.sin(k * math.pi / 24)) for k in range(48)], 0, 1.2, (M('ChurchBase', 0x9e9a92, 0, .6), (4, 4)))
+    # entrance portico facing the plaza (-y): eight columns under a flat canopy, glass doors behind, steps
+    for k in range(8):
+        xx = -17.5 + k * 5
+        b.cyl((xx, -52, 0), .8, 13, WH, 16, top=False)
+    b.box((0, -51, 13.8), (42, 10, 1.6), WH, sc=3)
+    b.box((0, -45.6, 6.5), (36, .3, 12), M('ChurchDoors', 0x3a4048, .5, .1, coat=.8, emit=0xffe2b0, emit_s=.5))
+    for k in range(4): b.box((0, -57.5 + k * .9, .2 + k * .2), (40, 1.0, .4 + k * .4), M('ChurchStep', 0xcfc9be, 0, .55), sc=2)
+    # plaza in front
+    b.quad_uvm([(-60, -110, .04), (60, -110, .04), (60, -58, .04), (-60, -58, .04)], M('Paving', 0xa9a7a2, 0, .7, tex='paving_col.jpg', ntex='paving_nrm.jpg', nstr=.6), 4)
     b.done('yd_gospel_drum', n)
     lathe('yd_gospel_roof', [(47, 0), (44, 4), (36, 9), (24, 12.5), (10, 14), (0, 14.3)], (0, 0, 22), M('ChurchRoof', 0x8d9497, .4, .45), n, 64, close_bot=False)
+    r = B(); SEAM = M('ChurchRoofSeam', 0x737a7e, .5, .45)
+    prof = [(47, 0), (44, 4), (36, 9), (24, 12.5), (10, 14)]
+    for i in range(48):          # standing seams of the metal roof
+        a = i / 48 * 2 * math.pi
+        for (r0, z0), (r1, z1) in zip(prof[:-1], prof[1:]):
+            r.beam((r0 * math.cos(a), r0 * math.sin(a), 22 + z0), (r1 * math.cos(a), r1 * math.sin(a), 22 + z1), (math.cos(a), math.sin(a), .5), .18, .12, SEAM)
+    r.cyl((0, 0, 22 + 14), 3.5, 2.2, WH, 24)            # lantern on the crown with a cross
+    r.box((0, 0, 22 + 16.2 + 3), (.5, .5, 6), WH); r.box((0, 0, 22 + 16.2 + 4.2), (2.8, .5, .5), WH)
+    r.done('yd_gospel_roof_seams', n)
     c = B()
     c.box((60, -30, 25), (8, 8, 50), WH, sc=4, mtop=fmat('roof'))
     c.box((60, -34.1, 44), (1.2, .3, 10), M('CrossRed', 0xe02020, 0, .4, emit=0xff2020, emit_s=4))
@@ -491,11 +550,95 @@ def bgospel(parent, x=0, y=0, rz=0):
     return n
 
 # ------------------------------------------------------------------ KRX (Korea Exchange)
+def ell(b, c, r, m, n=12, rings=8, tilt=0.0):
+    """ellipsoid with radii r=(rx, ry, rz), pitched by tilt (radians, nose down when > 0) about the y axis"""
+    cx, cy, cz = c; rx, ry, rz_ = r; ct, st = math.cos(tilt), math.sin(tilt); rows = []
+    for i in range(rings + 1):
+        th = math.pi * i / rings; row = []
+        for j in range(n):
+            ph = 2 * math.pi * j / n
+            x, y, z = rx * math.sin(th) * math.cos(ph), ry * math.sin(th) * math.sin(ph), rz_ * math.cos(th)
+            row.append((cx + x * ct + z * st, cy + y, cz - x * st + z * ct))
+        rows.append(row)
+    for i in range(rings):
+        for j in range(n):
+            q = [rows[i][j], rows[i + 1][j], rows[i + 1][(j + 1) % n], rows[i][(j + 1) % n]]
+            b.face(q, [(j / n, i / rings), (j / n, (i + 1) / rings), ((j + 1) / n, (i + 1) / rings), ((j + 1) / n, i / rings)], m)
+
+def bull_bear(b, cx, cy, z0, rz=0.0, bs=None):
+    """stylised bronze bull and bear squaring off on one granite plinth (the pair KRX moved out to its forecourt in 2022)"""
+    BR = M('Bronze', 0x3f2a18, .92, .34); GR = M('PlinthGranite', 0x3a3a3c, 0, .28)
+    b.box((cx, cy, z0 + .45), (9.0, 3.6, .9), GR, rz=rz, sc=2)
+    b = bs or b                                 # the bronze goes in its own (smooth shaded) mesh when given
+    cr, sr = math.cos(rz), math.sin(rz); side = (sr, -cr, 0)
+    W = lambda x, y, z: (cx + x * cr - y * sr, cy + x * sr + y * cr, z0 + .9 + z)
+    E = lambda c, r, t=0.0: ell(b, W(*c), r, BR, 18, 12, tilt=t)
+    ox = -2.3                                   # bull, facing +x, head low in a charge
+    E((ox, 0, 1.25), (1.45, .7, .7))
+    E((ox + .8, 0, 1.45), (.85, .76, .82), -.15)                 # shoulder hump
+    E((ox - .95, 0, 1.25), (.6, .66, .66))                       # haunches
+    E((ox + 1.5, 0, 1.12), (.55, .5, .55), .4)                   # neck
+    E((ox + 2.0, 0, .9), (.55, .38, .42), .7)                    # lowered head
+    E((ox + 2.33, 0, .55), (.22, .26, .2))                       # muzzle
+    for sy in (-1, 1):
+        h0 = Vector(W(ox + 2.05, sy * .3, 1.2)); h1 = Vector(W(ox + 2.2, sy * .8, 1.45)); h2 = Vector(W(ox + 2.65, sy * .78, 1.75))
+        b.beam(h0, h1, (0, 0, 1), .16, .16, BR); b.beam(h1, h2, (0, 0, 1), .11, .11, BR)
+    for lx, ly, lean, w in ((ox + .95, .38, .45, .42), (ox + .95, -.38, .05, .42), (ox - 1.0, .36, -.35, .46), (ox - 1.0, -.36, -.05, .46)):
+        b.beam(Vector(W(lx, ly, .9)), Vector(W(lx + lean, ly, 0)), side, w, w, BR)
+        E((lx + lean, ly, .1), (.24, .22, .12))                   # hoof
+    b.beam(Vector(W(ox - 1.4, 0, 1.6)), Vector(W(ox - 2.0, 0, 2.05)), side, .1, .1, BR)       # tail flicked up
+    E((ox - 2.05, 0, 2.1), (.12, .1, .16))
+    ox = 2.4                                    # bear, facing -x, hunched and heavy
+    E((ox, 0, 1.05), (1.3, .82, .82), -.12)
+    E((ox + .7, 0, 1.0), (.75, .8, .78))
+    E((ox - 1.1, 0, .85), (.5, .44, .42), -.25)                  # head, low
+    E((ox - 1.55, 0, .76), (.24, .2, .18))                       # snout
+    for sy in (-1, 1): E((ox - .98, sy * .33, 1.22), (.11, .07, .13))   # ears
+    for lx, ly in ((ox - .7, .45), (ox - .7, -.45), (ox + .85, .48), (ox + .85, -.48)):
+        b.cyl(W(lx, ly, 0), .34, .62, BR, 12, r2=.3)
+
+def obvan(b, x, y, rz, rnd):
+    """broadcast OB truck: cab, white box body with a blue stripe, a folded uplink dish and a mast on the roof"""
+    WH = M('VanWhite', 0xeceeef, .2, .35, coat=.8); BL = M('VanBlue', 0x16408f, .1, .35, coat=.8)
+    cr, sr = math.cos(rz), math.sin(rz); W = lambda u, v, z: (x + u * cr - v * sr, y + u * sr + v * cr, z)
+    b.box(W(-1.4, 0, 1.95), (7.6, 2.5, 3.2), WH, rz=rz)
+    b.box(W(-1.4, 0, 1.4), (7.62, 2.52, .35), BL, rz=rz)
+    b.box(W(3.4, 0, 1.45), (2.0, 2.4, 2.2), WH, rz=rz)
+    b.box(W(4.25, 0, 2.0), (.3, 2.2, .9), M('CarGlass', 0x151a1f, 0, .05, coat=1), rz=rz)
+    for u in (3.6, -.4, -3.4):
+        for v in (-1.1, 1.1): b.box(W(u, v, .5), (1.0, .35, 1.0), M('Tyre', 0x18181a, 0, .8), rz=rz)
+    d = Vector(W(-2.4, 0, 3.75)); b.cyl(tuple(d), 1.3, .25, PAINTW(), 16, r2=1.0)
+    b.cyl(W(.8, 0, 3.55), .12, 2.8 + rnd.uniform(0, 3), STEEL(), 8)
+
 def bkrx(parent, x=0, y=0, rz=0):
-    """Korea Exchange: the renovated envelope in large amber limestone-look porcelain panels over a glass base"""
+    """Korea Exchange: the renovated envelope in large amber limestone-look porcelain panels over a glass base,
+    vertical panel fins, floor bands and a crown, and the forecourt with the bull and bear and flags"""
     n = _node(parent, 'yd_krx', x, y, rz); rnd = random.Random(10)
-    office(n, 'yd_krx_main', rect(0, 0, 64, 36), 22, 'stone_amber', rnd, podium=('cw_dark', 1))
+    _, zt = office(n, 'yd_krx_main', rect(0, 0, 64, 36), 22, 'stone_amber', rnd, podium=('cw_dark', 1), podium_base='lobby')
     text('yd_krx_sign', 'KRX', 4, (0, -24.2, 12), SIGNW(), n, .2)
+    b = B(); STN = M('KRXPanel', 0xc9a36a, 0, .45, tex='concrete_col.jpg'); z0 = 10.5
+    for a, c, eh, nrm, L in _edges(rect(0, 0, 64, 36)):
+        rz_ = math.atan2(eh.y, eh.x); nb = int(L / 3.2)
+        for k in range(1, nb):
+            p = a + eh * (L * k / nb) + nrm * .45
+            b.box((p.x, p.y, (z0 + zt) / 2), (.35, .9, zt - z0), STN, rz=rz_)
+        for zb in [z0 + 16 * i for i in range(1, int((zt - z0) / 16) + 1)] + [zt - 2]:
+            m = (a + c) / 2 + nrm * .5; b.box((m.x, m.y, zb), (L + 1.2, 1.0, .7), STN, rz=rz_)
+        m = (a + c) / 2 + nrm * .35; b.box((m.x, m.y, zt + 1.8), (L + .8, .7, 3.6), STN, rz=rz_)   # crown parapet
+    b.box((0, -36, .03), (92, 22, .06), M('PlazaPaving', 0x9d978d, 0, .6, tex='concrete_col.jpg'), sc=6)
+    bs = B(); bull_bear(b, 0, -38, 0, bs=bs)
+    o = bs.done('yd_krx_bull_bear', n)
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.002); bm.to_mesh(o.data); bm.free()
+    for pg in o.data.polygons: pg.use_smooth = True
+    for k in range(3):                                                         # flags
+        fx = -34 + k * 4; b.cyl((fx, -44, 0), .1, 14, STEEL(), 8)
+        col = [0xffffff, 0x16408f, 0xd3402a][k]; b.box((fx + 1.2, -44, 12.8), (2.2, .03, 1.5), M(f'Flag{col:06x}', col, 0, .7, double=True))
+    for sx in (-1, 1):                                                         # planters along the forecourt
+        for k in range(4):
+            px = sx * (18 + k * 6); b.box((px, -44, .45), (3.6, 1.4, .9), M('PlanterGranite', 0x5d5c59, 0, .4), sc=2)
+            b.box((px, -44, 1.05), (3.2, 1.0, .5), M('Hedge', 0x3f5a2e, 0, .9, tex='grass_col.jpg'), sc=2)
+    b.done('yd_krx_detail', n)
     return n
 
 LANDMARKS = {'ka_yd_63': b63, 'ka_yd_parc1': bparc1, 'ka_yd_ifc': bifc, 'ka_yd_assembly': bassembly, 'ka_yd_kbs': bkbs,

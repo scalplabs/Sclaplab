@@ -173,7 +173,11 @@ Seoul's Yeouido island, built from knowledge at real scale (1 unit = 1 m). Blend
   Hangang railway truss, three over Saetgang), about 110 office/low-rise blocks and about 170 apartment slabs with
   balconies, railings, AC units and lit entrance halls, street trees and lamps. The 9 landmarks below are placed in it.
   Office towers have 6 m deep glass lobbies (mullion grid, columns, steel entrance canopy, revolving door, sign monolith,
-  bollards) and tall ones carry a BMU crane, louvre screen and cooling towers on the roof.
+  bollards) and tall ones carry a BMU crane, louvre screen and cooling towers on the roof. Low-rise shop blocks have real
+  glazed shop fronts at street level (granite riser, mullions, glass doors, a lit 4 m deep shop with counters, shelves
+  and pendants), fabric awnings and lit blade signs (`storefront()` in `a_yd_kit.py`). Tower shop podiums keep the
+  painted shop band so the island GLB stays under 100 MB; `office(..., podium_base='shops')` gives a podium the real
+  shop fronts and `podium_base='lobby'` a glass office lobby (KBS, KRX).
 - `ka_set_yeouido_banks` is everything across the water: the Mapo and Yeongdeungpo banks (detailed first two rows,
   simple far blocks behind), Bamseom, Namsan with N Seoul Tower, Gwanaksan and a ring of horizon ridges.
 - `ka_set_yeouido_traffic` holds the moving parts: about 280 cars on the main roads and a cruise boat (clip `traffic`,
@@ -186,6 +190,9 @@ Seoul's Yeouido island, built from knowledge at real scale (1 unit = 1 m). Blend
 - Landmarks, each also its own GLB with its origin at the building's centre: `ka_yd_63` (63 Building), `ka_yd_parc1`
   (Parc1 towers and The Hyundai), `ka_yd_ifc` (IFC towers and mall), `ka_yd_assembly` (National Assembly),
   `ka_yd_kbs`, `ka_yd_lgtwin`, `ka_yd_fki`, `ka_yd_gospel` (Full Gospel Church), `ka_yd_krx` (Korea Exchange).
+  KRX has vertical panel fins, floor bands, a crown, a glass lobby and the bronze bull and bear on a plinth in its
+  forecourt (moved outdoors in 2022); KBS has deep concrete fins, the red-white mast with relay drums and guy lines,
+  a satellite dish farm on the annex roof, an entrance canopy, a plaza with flagpoles and three OB trucks.
 - Sources: `src/a_yd_kit.py` (facade materials, office/apartment/low-rise generators, rooftops, lobbies),
   `src/a_yd_landmarks.py`, `src/a_set_yeouido.py`, facade textures from `src/textures15.py` (`tex/yd_*`).
   Previews: `previews/yeouido/` in the shared project folder.
