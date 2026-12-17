@@ -202,6 +202,12 @@ Seoul's Yeouido island, built from knowledge at real scale (1 unit = 1 m). Blend
   for night shots, and `EXTRA_GLBS="ka_set_yeouido_banks@0,0,0,0;ka_set_yeouido_traffic@0,0,0,0;ka_set_yeouido_cars@0,0,0,0"` loads the other parts.
   `EXPO=-0.5` sets the exposure for outdoor shots, and `SUNEL=28 SUNAZ=100` set the sun's height and direction (a low side
   sun brings out the facade depth). Signs are in English (no Korean font in the build).
+- Photoreal pass (`src/photoreal.py`, render time only, the GLBs stay the same): `PHOTO=1` adds weathering to every
+  facade and kit material (rain streaks, dirt near the ground, grime in corners and worn edges; `WEATHER=1.6` is the
+  default strength, 0 turns it off, 2.5 is heavy), turns glass into clear reflective glass with slight waviness, adds a
+  real camera (36 mm sensor, depth of field focused on the target; `FSTOP=8` for wide shots, `FSTOP=4` for close ones),
+  bloom (`BLOOM=.25`), slight lens dispersion and a vignette, denoising and AgX colour. `HDRI=/path/sky.exr` (with
+  `HDRI_S` strength and `HDRI_ROT` degrees) lights the scene from a sky photo instead of the built-in sky.
 - Facades have real depth: glass towers carry 3D mullions, floor bands and fins on the painted window grid, stone
   towers carry piers and window sills (`SKIN` in `a_yd_kit.py`; `SKIN_ON[0] = False` builds the flat version).
 - Landmarks were checked against published facts (heights, floors, plan sizes, facade systems): the Assembly is

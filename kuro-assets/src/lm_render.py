@@ -100,6 +100,10 @@ if os.environ.get('SUNEL'):   # sun elevation / azimuth in degrees, for both the
     try: sky.sun_elevation = math.radians(el); sky.sun_rotation = math.radians(az)
     except Exception: pass
     sun.rotation_euler = (math.radians(90 - el), 0, math.radians(az - 180))
+if os.environ.get('PHOTO'):   # PHOTO=1: weathering, better glass, DOF (FSTOP=), bloom, lens, HDRI= (photoreal.py)
+    import photoreal
+    photoreal.apply(sc, focus=None if fly else tgt, fstop=float(os.environ['FSTOP']) if os.environ.get('FSTOP') else None,
+                    weather=float(os.environ.get('WEATHER', 1.6)), bloom=float(os.environ.get('BLOOM', .25)))
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
 sc.render.filepath = out
 bpy.ops.render.render(write_still=True)
