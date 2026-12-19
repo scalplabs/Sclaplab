@@ -43,9 +43,14 @@ window.renderAt=async t=>{
     const u=eio(tN/(SG.p02-.1));const pos=CRS([[1500,300,-1900],[1150,200,-1350],[780,140,-850],[560,115,-480]],u);
     const lk=lv([360,120,-100],[330,120,40],u);camW(camA,pos,lk,lerp(42,34,u),2,60000);sunAround([400,0,-200],700,L);f=2000;ap=0;
     const k=c01((t-WE('p01','르상티망이라는')+.1)/.5)*c01((SG.p02-.25-t)/.25);
-    html+=labC(675,520,'Ressentiment','르상티망',k,'#fff',0,96)}
+    const ki=c01((t-WE('p01','르상티망이라는')+.1)/.9),sc=lerp(1.18,1,eo(ki)),ls=lerp(34,10,eo(ki));
+    ov.fillStyle=`rgba(0,0,0,${.5*k})`;ov.fillRect(0,0,W,H);{const g=ov.createLinearGradient(0,330,0,700);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,`rgba(0,0,0,${.45*k})`);g.addColorStop(1,'rgba(0,0,0,0)');ov.fillStyle=g;ov.fillRect(0,330,W,370)}
+    html+=`<div style="position:absolute;left:0;width:${W}px;top:360px;text-align:center;opacity:${k};transform:scale(${sc});transform-origin:50% 120px;font-family:P,sans-serif">
+      <div style="font-size:150px;font-weight:900;letter-spacing:${ls}px;color:#fff;text-shadow:0 0 40px rgba(255,190,90,.55),0 6px 24px rgba(0,0,0,.95);line-height:1">Ressentiment</div>
+      <div style="margin:26px auto 22px;width:${lerp(0,560,eo(ki))}px;height:5px;background:#ffb347;box-shadow:0 0 18px #ffb347"></div>
+      <div style="font-size:64px;font-weight:700;letter-spacing:18px;color:#ffcf7a;text-shadow:0 4px 16px rgba(0,0,0,.95)">르상티망</div></div>`}
   else if(sh==='S2'){ // car-to-car: tracking a Lamborghini, then the camera stops and finds him on the kerb
-    const cx=228+15*tN;LAMBO.visible=true;LAMBO.position.set(cx,0,14.5);LAMBO.rotation.y=Math.PI/2;
+    const cx=228+15*tN;LAMBO.visible=true;LAMBO.position.set(cx,0,14.5);LAMBO.rotation.y=Number(Q.get('lr')||0);
     PORS.visible=true;PORS.position.set(cx-14,0,10.9);PORS.rotation.y=Math.PI/2;
     const T_TURN=WE('p02','깎아내리는')-.2;const kt=eio((t-T_TURN)/.9);
     const hl=[cx-HX,0,14.5-HZ];const n=Math.hypot(hl[0],hl[2]);
