@@ -393,8 +393,8 @@ def park_detail(rt, rnd):
     for k in range(40):     # lamps along the perimeter cycle track
         yy = y0 + 20 + k * 27
         for xx in (x0 + 9.5, x1 - 9.5): inst('parklamp', parklamp_fn, rt, (xx, yy, .1), 0)
-    c47(rt, -62, 300, math.radians(-25))
-    inst('board', board_fn, rt, (-40, 286, .1), math.radians(-25))
+    c47(rt, -55, -56, math.radians(-8))         # on the open lawn south of Uisadang-daero
+    inst('board', board_fn, rt, (-36, -76, .1), math.radians(-8))
     for (tx, ty) in ((60, -200), (-60, 450), (70, 560), (-70, -40)):
         inst('toilet', toilet_fn, rt, (tx, ty, .05), 0 if tx > 0 else math.pi)
         inst('fountain', fountain_fn, rt, (tx + 7, ty - 4, .05))

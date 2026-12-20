@@ -488,7 +488,8 @@ def island(rt):
     build_roads(rt, net, rnd)
     yeouido_park(rt, rnd)
     for o in list(rt.children):     # park trees that landed on Uisadang-daero (removed after the fact so the random layout stays put)
-        if o.name.startswith('tree_') and PARK_X[0] < o.location.x < PARK_X[1] and abs(o.location.y) < 27: bpy.data.objects.remove(o, do_unlink=True)
+        if o.name.startswith('tree_') and ((PARK_X[0] < o.location.x < PARK_X[1] and abs(o.location.y) < 27) or (-76 < o.location.x < -34 and -80 < o.location.y < -34)):
+            bpy.data.objects.remove(o, do_unlink=True)     # (the second box keeps the lawn clear for the C-47 in ka_set_yeouido_street)
     hangang_park(rt, outer, rnd)
     # landmarks
     avoid = []

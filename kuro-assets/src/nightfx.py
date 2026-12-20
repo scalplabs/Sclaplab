@@ -113,12 +113,12 @@ def uplights(scale=1.0):
             L.data.energy = 4.0e6 * k * scale * (h / 200) ** 2; n += 1
     print('NIGHTFX uplights', n)
 
-def streetlights(energy=12000):
+def streetlights(energy=5000):
     n = 0
     for o in list(bpy.data.objects):
         if o.type != 'MESH': continue
         if o.name.startswith('lamp_'): p, e, col = o.matrix_world @ Vector((2.2, 0, 8.6)), energy, (1, .84, .62)
-        elif o.name.startswith('parklamp'): p, e, col = o.matrix_world @ Vector((0, 0, 3.9)), energy * .12, (1, .86, .66)
+        elif o.name.startswith('parklamp'): p, e, col = o.matrix_world @ Vector((0, 0, 3.9)), energy * .04, (1, .86, .66)
         else: continue
         L = bpy.data.objects.new('nfx_lamp', bpy.data.lights.new('nfx_lamp', 'SPOT' if o.name.startswith('lamp_') else 'POINT'))
         bpy.context.scene.collection.objects.link(L); L.location = p; L.data.energy = e; L.data.color = col; L.data.shadow_soft_size = .25
@@ -174,8 +174,26 @@ def river_and_sky(scene):
     nt.links.new(sz.outputs['Z'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], bg.inputs['Color'])
     bg.inputs['Strength'].default_value = 1.0
 
+def gold63(strength=.42):
+    """the 63 Building's mirror-gold skin glows warm from the offices behind it at night, floor by floor"""
+    for mat in bpy.data.materials:
+        if not mat.name.startswith('YdGold63Glass'): continue
+        p = _principled(mat); nt = mat.node_tree; N = nt.nodes.new; L = nt.links.new
+        p.inputs['Metallic'].default_value = .55
+        tc = N('ShaderNodeTexCoord'); wv = N('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'Z'
+        wv.inputs['Scale'].default_value = 1.0; wv.inputs['Distortion'].default_value = 0.0
+        sc = N('ShaderNodeVectorMath'); sc.operation = 'SCALE'; sc.inputs['Scale'].default_value = .0805     # Blender's Z bands repeat every 2*pi/20 units: one band per 3.9 m floor
+        L(tc.outputs['Object'], sc.inputs[0]); L(sc.outputs['Vector'], wv.inputs['Vector'])
+        nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = .08; L(tc.outputs['Object'], nz.inputs['Vector'])
+        mx = N('ShaderNodeMath'); mx.operation = 'MULTIPLY'; L(wv.outputs['Fac'], mx.inputs[0]); L(nz.outputs['Fac'], mx.inputs[1])
+        mr = N('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = .1; mr.inputs['From Max'].default_value = .6
+        mr.inputs['To Min'].default_value = .25; mr.inputs['To Max'].default_value = 1.0; L(mx.outputs[0], mr.inputs['Value'])
+        p.inputs['Emission Color'].default_value = (1.0, .58, .22, 1); L(mr.outputs['Result'], p.inputs['Emission Strength'])
+        sm = N('ShaderNodeMath'); sm.operation = 'MULTIPLY'; sm.inputs[1].default_value = strength; L(mr.outputs['Result'], sm.inputs[0]); L(sm.outputs[0], p.inputs['Emission Strength'])
+    print('NIGHTFX 63 glow')
+
 def apply(scene):
     windows(float(os.environ.get('WINDOWS_ON', .45)))
-    aviation(); uplights(float(os.environ.get('UPLIGHT', 1.0))); streetlights()
+    aviation(); uplights(float(os.environ.get('UPLIGHT', 1.0))); streetlights(); gold63()
     if os.environ.get('TRAILS', '1') != '0': trails()
     river_and_sky(scene)
