@@ -476,10 +476,11 @@ def car_moving(rt, x0, y0, ux, uy, ox, oy, L, s0, sd, rnd):
 
 # ------------------------------------------------------------------ the island
 SPOTS_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yd_car_spots.json')
+BLDG_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yd_buildings.json')
 
 def island(rt):
     reset_protos(); rnd = random.Random(2026)
-    import a_yd_kit; a_yd_kit.CAR_SPOTS = []      # parked and queued cars go into ka_set_yeouido_cars (the island GLB is near GitHub's 100 MB cap)
+    import a_yd_kit; a_yd_kit.CAR_SPOTS = []; a_yd_kit.BLDG = []      # buildings are recorded for the signage GLB      # parked and queued cars go into ka_set_yeouido_cars (the island GLB is near GitHub's 100 MB cap)
     outer = chaikin(SHORE, 3)
     water(rt)
     island_ground(rt, outer)
@@ -546,6 +547,8 @@ def island(rt):
     import json
     with open(SPOTS_JSON, 'w') as f: json.dump(a_yd_kit.CAR_SPOTS, f)
     print('CAR SPOTS', len(a_yd_kit.CAR_SPOTS)); a_yd_kit.CAR_SPOTS = None
+    with open(BLDG_JSON, 'w') as f: json.dump(a_yd_kit.BLDG, f)
+    print('BUILDING SPOTS', len(a_yd_kit.BLDG)); a_yd_kit.BLDG = None
     rest(0)
 
 def street_cars(rt):

@@ -358,6 +358,9 @@ def office(parent, name, poly, floors, style, rnd, fh=4.0, podium=None, setbacks
         z = z1; f = nxt
     rooftop(b, cur, z, rnd, tall=z > 90, crown=crown)
     ob = b.done(name, parent)
+    if BLDG is not None and not name.startswith('yd_'):
+        BLDG.append({'k': 'office', 'name': name, 'poly': [list(p) for p in poly], 'top': [list(p) for p in cur], 'z': z,
+                     'podium': [list(p) for p in inset(poly, -6)] if podium else None, 'pz': 6.0 + podium[1] * 4.5 if podium else 0, 'sign': sign, 'style': style})
     if sign:
         t = text(name + '_sign', sign, 2.2, (poly[0][0] * .5 + poly[1][0] * .5, poly[0][1] * .5 + poly[1][1] * .5 - .3, z - 4), SIGNW(), parent, .2)
         e = Vector(poly[1]) - Vector(poly[0]); t.rotation_euler = (math.pi / 2, 0, math.atan2(e.y, e.x))
@@ -439,6 +442,7 @@ def apartment(parent, name, cx, cy, rz, L, floors, front='apt_white', back='apt_
             x, y = W(sx * (L / 2 - .2), -D / 2 + .2); b.box((x, y, H + 4), (.6, .6, 8.0), PAINTW(), rz=rz)
         x, y = W(0, -D / 2 + .2); b.box((x, y, H + 7.6), (L, .6, .8), PAINTW(), rz=rz)
     ob = b.done(name, parent)
+    if BLDG is not None: BLDG.append({'k': 'apt', 'name': name, 'cx': cx, 'cy': cy, 'rz': rz, 'L': L, 'D': D, 'H': H, 'brand': brand, 'dong': dong})
     # big dong number and brand on the end walls
     if dong:
         for sx in (-1, 1):
@@ -528,9 +532,11 @@ def lowrise(parent, name, poly, floors, upper, rnd, fh=3.6):
             p = a + eh * (bw * k + .6) + nrm * .75; col = rnd.choice(SIGNC)
             b.box((p.x, p.y, 5.6), (.22, 1.0, 2.4), M(f'ShopSign{col:06x}', col, 0, .4, emit=col, emit_s=1.2), rz=rz)
             q = p - nrm * .45; b.box((q.x, q.y, 6.9), (.08, .9, .08), STEEL(), rz=rz)
+    if BLDG is not None: BLDG.append({'k': 'low', 'name': name, 'poly': [list(p) for p in poly], 'z': top, 'floors': floors})
     return b.done(name, parent), top
 
 # ------------------------------------------------------------------ shared props (one mesh, many linked copies)
+BLDG = None      # when a list, office/lowrise/apartment record themselves here (signage pass, a_yd_signs.py)
 _PROTO = {}
 def reset_protos(): _PROTO.clear()
 def proto(key, fn):
