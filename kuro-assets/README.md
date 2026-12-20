@@ -202,6 +202,25 @@ Seoul's Yeouido island, built from knowledge at real scale (1 unit = 1 m). Blend
   for night shots, and `EXTRA_GLBS="ka_set_yeouido_banks@0,0,0,0;ka_set_yeouido_traffic@0,0,0,0;ka_set_yeouido_cars@0,0,0,0"` loads the other parts.
   `EXPO=-0.5` sets the exposure for outdoor shots, and `SUNEL=28 SUNAZ=100` set the sun's height and direction (a low side
   sun brings out the facade depth). Signs are in English (no Korean font in the build).
+- Street, park and river detail (`src/a_yd_street.py`, `ka_set_yeouido_street`, same origin as the island, 11 MB):
+  Korean horizontal 4-lamp signals on mast arms with blue road-name plates, pedestrian signals, yellow tactile paving
+  at every crosswalk and a guide line along the sidewalks, lane arrows, manholes, median guard fences on the 40 m+
+  roads, bus shelters with arrival screens, benches, twin bins, hydrants, cabinets, bollards, tree grates, glass metro
+  entrances with line-number posts (Yeouido 5/9, Yeouinaru 5, National Assembly 9), public-bike racks; in Yeouido Park
+  lamps and benches on the promenade, the C-47 transport plane on display, toilets, boards and fountains; on the river
+  a railing and lamps all round, stepped river stands, the Mulbit floating stage, convenience pavilions with parasols,
+  shade canopies and Seoul Marina with yachts. Road names on the plates are approximate.
+- Named buildings from the research (`src/a_yd_named.py`, `ka_set_yeouido_named`): Brighten Yeouido on the former MBC
+  site (two 49-floor apartment towers and a 46-floor officetel turned 45 degrees, glass-railing balconies on every
+  floor, uneven planted terraces low down, Anchor One 32-floor office with fins, the terraced Brighten Square podium
+  with a roof garden). In the island: West Yeouido kept to 12 floors (Assembly height limit), Sibeom Apartments at
+  12 floors in white, apartment names from the real complexes. Notes and sources: `research/yeouido_areas.md`.
+- Night look (`src/nightfx.py`, render time only): `NIGHTFX=1` with mode `night` breaks every facade's lit-window map
+  into single windows that are on or off (offices about 45 % on, homes more; `WINDOWS_ON=.45`) in warm, neutral or
+  cool white, adds red aviation lights on roofs over 90 m and white strobes over 200 m, uplights on the landmarks
+  (`UPLIGHT=1`), a light under every street and park lamp, long-exposure head and tail light trails in every lane
+  (`TRAILS=0` turns them off), mirror-dark water and a deep blue sky with a warm city glow at the horizon.
+  Example: `NIGHTFX=1 NOGROUND=1 CLIP=60000 EXPO=0.8 EXTRA_GLBS="ka_set_yeouido_banks@0,0,0,0;ka_set_yeouido_street@0,0,0,0" python3 lm_render.py ka_set_yeouido night out.jpg 1920 128 "-138,-430,9/-150,200,4/24"`
 - Photoreal pass (`src/photoreal.py`, render time only, the GLBs stay the same): `PHOTO=1` adds weathering to every
   facade and kit material (rain streaks, dirt near the ground, grime in corners and worn edges; `WEATHER=1.6` is the
   default strength, 0 turns it off, 2.5 is heavy), turns glass into clear reflective glass with slight waviness, adds a

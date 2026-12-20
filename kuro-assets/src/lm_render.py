@@ -100,6 +100,8 @@ if os.environ.get('SUNEL'):   # sun elevation / azimuth in degrees, for both the
     try: sky.sun_elevation = math.radians(el); sky.sun_rotation = math.radians(az)
     except Exception: pass
     sun.rotation_euler = (math.radians(90 - el), 0, math.radians(az - 180))
+if os.environ.get('NIGHTFX'):   # NIGHTFX=1: windows on and off, aviation lights, facade uplights, street lights, light trails (nightfx.py)
+    import nightfx; nightfx.apply(sc)
 if os.environ.get('PHOTO'):   # PHOTO=1: weathering, better glass, DOF (FSTOP=), bloom, lens, HDRI= (photoreal.py)
     import photoreal
     photoreal.apply(sc, focus=None if fly else tgt, fstop=float(os.environ['FSTOP']) if os.environ.get('FSTOP') else None,

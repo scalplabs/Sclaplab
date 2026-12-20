@@ -127,12 +127,13 @@ def build_roads(rt, net, rnd):
                 while t < L - 6:
                     cx, cy = x0 + ux * t + nx * sd * off, y0 + uy * t + ny * sd * off
                     flatmark(bm, (cx + ux * 2.5, cy + uy * 2.5, z + .011), (5, .15), LINEW(), math.atan2(dy, dx)); t += 15
-        for sd in (-1, 1):   # stop lines and crosswalks at both ends
-            for e, sg in ((0, 1), (L, -1)):
-                for k in range(-int(h / 1.8), int(h / 1.8) + 1):
-                    cx, cy = x0 + ux * (e + sg * 3.5) + nx * k * 1.8, y0 + uy * (e + sg * 3.5) + ny * k * 1.8
-                    flatmark(bm, (cx, cy, z + .012), (5.5, 1.0), LINEW(), math.atan2(dy, dx))
-                break
+        for e, sg in ((0, 1), (L, -1)):   # a crosswalk at both ends, each bar drawn once (two coincident quads shade black)
+            for k in range(-int(h / 1.8), int(h / 1.8) + 1):
+                cx, cy = x0 + ux * (e + sg * 3.5) + nx * k * 1.8, y0 + uy * (e + sg * 3.5) + ny * k * 1.8
+                flatmark(bm, (cx, cy, z + .012), (5.5, 1.0), LINEW(), math.atan2(dy, dx))
+            sx_, sy_ = x0 + ux * (e + sg * 7.0), y0 + uy * (e + sg * 7.0)          # stop line across the incoming half
+            sdi = -1 if sg < 0 else 1
+            flatmark(bm, (sx_ + nx * sdi * h / 2, sy_ + ny * sdi * h / 2, z + .011), (.45, h - .6), LINEW(), math.atan2(dy, dx))
         net.segs.append((x0, y0, x1, y1, w, kind))
 
     def cut(lo, hi, stops):
@@ -205,17 +206,19 @@ def water(rt):
 def yeouido_park(rt, rnd):
     x0, x1 = PARK_X; y0, y1 = -470, 620
     b = B()
-    b.face([(x0, y0, .05), (x1, y0, .05), (x1, y1, .05), (x0, y1, .05)], [(x0 / 6, y0 / 6), (x1 / 6, y0 / 6), (x1 / 6, y1 / 6), (x0 / 6, y1 / 6)], GRASS())
+    for ya, yb in ((y0, -25.0), (25.0, y1)):     # the lawn stops at Uisadang-daero, which crosses the park
+        b.face([(x0, ya, .05), (x1, ya, .05), (x1, yb, .05), (x0, yb, .05)], [(x0 / 6, ya / 6), (x1 / 6, ya / 6), (x1 / 6, yb / 6), (x0 / 6, yb / 6)], GRASS())
     # perimeter cycle track, a central promenade, and curving walks
     for xx in (x0 + 6, x1 - 6):
-        b.box((xx, (y0 + y1) / 2, .09), (5, y1 - y0 - 12, .06), BIKE(), sc=4)
+        for ya, yb in ((y0 + 6, -25.0), (25.0, y1 - 6)): b.box((xx, (ya + yb) / 2, .09), (5, yb - ya, .06), BIKE(), sc=4)
     for yy in (y0 + 6, y1 - 6):
         b.box(((x0 + x1) / 2, yy, .09), (x1 - x0 - 12, 5, .06), BIKE(), sc=4)
-    b.box((0, (y0 + y1) / 2, .1), (14, y1 - y0 - 12, .08), PATH(), sc=3)
+    for ya, yb in ((y0 + 6, -25.0), (25.0, y1 - 6)): b.box((0, (ya + yb) / 2, .1), (14, yb - ya, .08), PATH(), sc=3)
     for k in range(9):
         yb = y0 + 60 + k * 110; amp = rnd.uniform(25, 60)
         pts = [(x0 + 10 + t * (x1 - x0 - 20) / 20, yb + amp * math.sin(t / 20 * math.pi * 2 + k)) for t in range(21)]
         for (ax, ay), (cx, cy) in zip(pts, pts[1:]):
+            if min(abs(ay), abs(cy)) < 27: continue          # no walk across Uisadang-daero
             L = math.hypot(cx - ax, cy - ay)
             b.box(((ax + cx) / 2, (ay + cy) / 2, .09), (L + .6, 3.5, .06), PATH(), rz=math.atan2(cy - ay, cx - ax), sc=3)
     # the pond in the traditional forest (south end) with a pavilion
@@ -372,8 +375,11 @@ def fill_block(rt, inner, cell, zone, rnd, avoid, ctr):
                     ctr['dong'] += 1
                     fl = rnd.choice((12, 12, 13, 13, 15)) if rnd.random() < .85 else rnd.randint(18, 24)
                     fr = rnd.choice(['apt_white', 'apt_white', 'apt_cream', 'apt_grey'])
-                    apartment(rt, f'apt_{ctr["dong"]}', cx, cy, 0, Lx, fl, front=fr, back=rnd.choice(['apt_corr', 'apt_corr2']),
-                              side='apt_side_w' if fr != 'apt_cream' else 'apt_side_c', rnd=rnd, dong=100 + (ctr['dong'] % 20) + 1, brand=rnd.choice(['SIBEOM', 'SAMIK', 'DAEKYO', 'KONGJAK', 'MOKHWA', 'HANYANG']))
+                    sibeom = cx > 1150 and cy > 150     # Sibeom (1971): 24 blocks, 12 floors, white (research/yeouido_areas.md)
+                    back = rnd.choice(['apt_corr', 'apt_corr2']); brand = rnd.choice(['SAMIK', 'SAMBU', 'DAEKYO', 'GONGJAK', 'MOKHWA', 'HANYANG', 'EUNHA', 'GWANGJANG', 'MISEONG', 'JANGMI'])
+                    if sibeom: fl, fr, brand = 12, 'apt_white', 'SIBEOM'
+                    apartment(rt, f'apt_{ctr["dong"]}', cx, cy, 0, Lx, fl, front=fr, back=back,
+                              side='apt_side_w' if fr != 'apt_cream' else 'apt_side_c', rnd=rnd, dong=100 + (ctr['dong'] % 20) + 1, brand=brand)
                     avoid.append((cx - Lx / 2 - 3, cx + Lx / 2 + 3, cy - 10, cy + 10)); made += 1
                     for k in range(int(Lx // 10)):     # parked cars and trees between the rows
                         if rnd.random() < .6: car_mix(rt, (cx - Lx / 2 + 5 + k * 10, cy + 13, 0.0), 0, rnd.choice(CAR_COLORS))
@@ -392,6 +398,7 @@ def fill_block(rt, inner, cell, zone, rnd, avoid, ctr):
                 lowrise(rt, f'low_{ctr["b"]}', poly, rnd.randint(3, 6), rnd.choice(['stone_beige', 'stone_grey', 'stone_red', 'cw_dark']), rnd)
             else:
                 fl = rnd.randint(22, 52) if tall else rnd.randint(10, 26)
+                if cx < PARK_X[0]: fl = min(fl, 12)      # West Yeouido is kept low by the Assembly's height limit (research)
                 style = rnd.choice(['cw_blue', 'cw_silver', 'cw_dark', 'cw_green', 'cw_bronze', 'stone_beige', 'stone_grey'] if tall else
                                    ['stone_beige', 'stone_grey', 'stone_red', 'cw_dark', 'cw_silver', 'cw_blue'])
                 sb = ((int(fl * .7), rnd.uniform(1.5, 4)),) if (tall and rnd.random() < .5) else ()
@@ -480,6 +487,8 @@ def island(rt):
     ring_road(rt, outer, rnd, net)
     build_roads(rt, net, rnd)
     yeouido_park(rt, rnd)
+    for o in list(rt.children):     # park trees that landed on Uisadang-daero (removed after the fact so the random layout stays put)
+        if o.name.startswith('tree_') and PARK_X[0] < o.location.x < PARK_X[1] and abs(o.location.y) < 27: bpy.data.objects.remove(o, do_unlink=True)
     hangang_park(rt, outer, rnd)
     # landmarks
     avoid = []
@@ -490,6 +499,7 @@ def island(rt):
         f(rt, x, y, rz); avoid.append((x - r, x + r, y - r, y + r))
     avoid.append((PARK_X[0] - 20, PARK_X[1] + 20, -500, 650))
     avoid.append((1640 - 165, 1640 - 20, 10 - 30, 10 + 40))     # the 63 Building's long annex running west
+    avoid.append((518, 834, 27, 252))       # Brighten Yeouido on the former MBC site (ka_set_yeouido_named)
     # National Assembly campus extras: members' office building, library, Yunjung-ro cherry trees
     office(rt, 'assembly_members_office', rect(-1060, 330, 140, 30), 10, 'stone_grey', rnd)
     office(rt, 'assembly_library', rect(-1300, -150, 70, 50), 6, 'stone_beige', rnd)
