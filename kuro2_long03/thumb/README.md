@@ -25,3 +25,7 @@ python3 -I compose_vs.py bg/call_center.jpg C.png "인공지능이" "내 일자�
 - v4/C: AI가 뺏는 건 / 첫 직장이다 (bg/office_night2.jpg .42 .3 1.05 .74)
 - v4/D: 200년 전에도 / 기계를 부쉈다 (bg/notts_night.jpg .5 .4 1.0 .72)
 v3(cine_red.py)는 어두운 시네마 톤 시안.
+
+## v5 문구 시안 (yt_red.py, v4와 같은 틀)
+- A 「AI가 먼저 / 노리는 나이」 문 앞 줄 · B 「은행원은 살았고 / 말은 사라졌다」 말 · C 「잘리는 게 아니다 / 안 뽑는 거다」 야근 사무실
+- D 「20대 초반만 / 문이 닫혔다」 도시 · E 「베테랑은 멀쩡 / 신입만 위험」 콜센터
