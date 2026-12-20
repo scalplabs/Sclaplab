@@ -202,6 +202,13 @@ Seoul's Yeouido island, built from knowledge at real scale (1 unit = 1 m). Blend
   for night shots, and `EXTRA_GLBS="ka_set_yeouido_banks@0,0,0,0;ka_set_yeouido_traffic@0,0,0,0;ka_set_yeouido_cars@0,0,0,0"` loads the other parts.
   `EXPO=-0.5` sets the exposure for outdoor shots, and `SUNEL=28 SUNAZ=100` set the sun's height and direction (a low side
   sun brings out the facade depth). Signs are in English (no Korean font in the build).
+- `yeouido_full.blend` (87 MB, open straight in Blender 4.2+/5): the whole Yeouido set in one file with every texture
+  packed: island, landmarks, Brighten, streets, park, river, opposite banks, parked cars, the night look from
+  `nightfx.py` (window lights, aviation lights, uplights, street lights, light trails) and nine cameras named `CAM_*`
+  (night street, night skyline, night 63, street corner, crossing, Brighten, park C-47, river stage, main). Cycles is set
+  up; on a Mac pick Metal in Preferences > System for GPU rendering. The driving cars and the aerial flythrough are in
+  `yeouido_traffic.blend` (33 MB, same origin): File > Append its objects to add them. Made with
+  `SAVE_BLEND=... CAMS=... python3 lm_render.py` (see `src/lm_render.py`).
 - Street, park and river detail (`src/a_yd_street.py`, `ka_set_yeouido_street`, same origin as the island, 11 MB):
   Korean horizontal 4-lamp signals on mast arms with blue road-name plates, pedestrian signals, yellow tactile paving
   at every crosswalk and a guide line along the sidewalks, lane arrows, manholes, median guard fences on the 40 m+

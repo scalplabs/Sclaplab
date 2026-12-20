@@ -106,6 +106,19 @@ if os.environ.get('PHOTO'):   # PHOTO=1: weathering, better glass, DOF (FSTOP=),
     import photoreal
     photoreal.apply(sc, focus=None if fly else tgt, fstop=float(os.environ['FSTOP']) if os.environ.get('FSTOP') else None,
                     weather=float(os.environ.get('WEATHER', 1.6)), bloom=float(os.environ.get('BLOOM', .25)))
+if os.environ.get('SAVE_BLEND'):   # SAVE_BLEND=/path/x.blend: save the set-up scene (textures packed) instead of rendering
+    # extra named cameras: CAMS="name=x,y,z/tx,ty,tz/lens;name2=..."
+    for spec in filter(None, os.environ.get('CAMS', '').split(';')):
+        nm, cs = spec.split('='); pr = cs.split('/')
+        c = bpy.data.objects.new('CAM_' + nm, bpy.data.cameras.new('CAM_' + nm)); sc.collection.objects.link(c)
+        c.location = Vector(map(float, pr[0].split(','))); tg = Vector(map(float, pr[1].split(',')))
+        c.data.lens = float(pr[2]); c.data.clip_end = cam.data.clip_end; c.data.clip_start = .05
+        c.rotation_euler = (tg - c.location).to_track_quat('-Z', 'Y').to_euler()
+    cam.name = 'CAM_main'
+    sc.render.resolution_y = int(res * 9 / 16)
+    bpy.ops.file.pack_all()
+    bpy.ops.wm.save_as_mainfile(filepath=os.environ['SAVE_BLEND'], compress=True)
+    print('SAVED', os.environ['SAVE_BLEND']); sys.exit(0)
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
 sc.render.filepath = out
 bpy.ops.render.render(write_still=True)
