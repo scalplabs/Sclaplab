@@ -18,3 +18,10 @@ python3 -I compose_vs.py bg/call_center.jpg C.png "인공지능이" "내 일자�
 - v2/B: 말은 사라졌다 / 다음은 당신? (bg/horse_field2.jpg)
 - v2/C: AI가 뺏는 건 / 첫 직장이다 (bg/office_wide.jpg)
 - v2/D: 22~25세 일자리 -11% / 취업문 닫히는 중 (bg/city.jpg)
+
+## v4 (유튜브형: 고채도 선명 배경 + 중앙 빨간 극굵은 글씨, 검정 두꺼운 테두리 + 그림자) — yt_red.py
+- v4/A: AI 쓰는 회사 / 신입부터 안 뽑는다 (bg/door_queue3.jpg .62 .3 1.1 .72)
+- v4/B: 말은 사라졌다 / 다음은 당신? (bg/horse_farmer.jpg .4 .32 1.05 .74)
+- v4/C: AI가 뺏는 건 / 첫 직장이다 (bg/office_night2.jpg .42 .3 1.05 .74)
+- v4/D: 200년 전에도 / 기계를 부쉈다 (bg/notts_night.jpg .5 .4 1.0 .72)
+v3(cine_red.py)는 어두운 시네마 톤 시안.
