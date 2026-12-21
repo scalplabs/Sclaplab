@@ -13,7 +13,9 @@ buildings). On top of it:
     lit shop fascias, window lettering and vertical signs on the low blocks
   - night (with 'night'): the nightfx look plus window lights for the GPT blocks
 The GPT file is opened with its scripts disabled and is not changed on disk."""
-import sys, os, json, math, random
+import sys, os, json, math, random, time
+T0 = time.time()
+def T(msg): print(f'[{time.time() - T0:7.1f}s] {msg}', flush=True)
 SRC = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, SRC)
 import bpy
 from mathutils import Vector, Matrix
@@ -91,7 +93,7 @@ mine = {'63': (1700, 10), 'parc1': (308, 250), 'ifc': (330, -150), 'fki': (-560,
 gpts = {'63': c('63빌딩'), 'parc1': ((F['파크원 타워1']['cx'] + F['NH금융타워(타워2)']['cx']) / 2, (F['파크원 타워1']['cy'] + F['NH금융타워(타워2)']['cy']) / 2),
         'ifc': c('Three IFC'), 'fki': c('전경련회관'), 'assembly': (-3113.5, 1247.5)}
 GANG, _ = kabsch([mine[k] for k in mine], [gpts[k] for k in mine])
-gdeg = math.degrees(GANG); print('GLOBAL ROTATION', round(gdeg, 1))
+gdeg = math.degrees(GANG); T('x'); print('GLOBAL ROTATION', round(gdeg, 1))
 
 replaced = set()
 def fit_single(glb, fac, body_local, long_x=True):
@@ -176,7 +178,7 @@ for nm, f in F.items():
         a_yd_kit.BLDG[-1]['title'] = nm
     if o: bpy.data.objects.remove(o, do_unlink=True)
     made += 1
-print('REBUILT', made)
+T('x'); print('REBUILT', made)
 
 # ---- Brighten Yeouido at its real tower positions
 for nm, fl, fh, homes in (('101동', 49, 3.3, True), ('102동', 49, 3.3, True), ('103동', 46, 3.2, True), ('앵커원', 32, 4.85, False)):
@@ -194,15 +196,22 @@ for nm, fl, fh, homes in (('101동', 49, 3.3, True), ('102동', 49, 3.3, True), 
     o = bpy.data.objects.get(f['obj'])
     if o: bpy.data.objects.remove(o, do_unlink=True)
 
+# ---- West Yeouido (서여의도): every GPT footprint there rebuilt, the Assembly campus, KBS, the church, Yunjung-ro
+import a_yd_west
+west_feet = a_yd_west.west(root)
+bpy.context.view_layer.update()
+a_yd_west.yunjung(root, bpy.context.scene, bpy.context.evaluated_depsgraph_get())
+T('x'); print('WEST', len(west_feet))
+
 # ---- signage on everything rebuilt
 recs = a_yd_kit.BLDG; a_yd_kit.BLDG = None
 signs_root = bpy.data.objects.new('KURO_signs', None); bpy.context.scene.collection.objects.link(signs_root); signs_root.location = (0, 0, Z0)
-a_yd_signs.signs(signs_root, recs)
-print('SIGNED', len(recs))
+T('signs start'); a_yd_signs.signs(signs_root, recs)
+T('x'); print('SIGNED', len(recs))
 
 # ---- GPT's island-wide detail meshes (stone and metal fins, cladding, rooftop plant, the merged small blocks) still
 # hold parts of every building replaced above; cut what stands inside those footprints so no ghost cages remain
-removed_names = [nm for nm in F if bpy.data.objects.get(F[nm]['obj']) is None]
+T('strip start'); removed_names = [nm for nm in F if bpy.data.objects.get(F[nm]['obj']) is None]
 foot = []
 for nm in removed_names:
     if nm in F and len(F[nm]['hull']) >= 3: foot.append(grow(hull2d(F[nm]['hull']), 2.5))
@@ -212,6 +221,7 @@ for h in [o for o in bpy.data.objects if o.name.startswith('hold_')]:
         ws = [o.matrix_world @ v.co for v in o.data.vertices]
         if not ws or max(w.z for w in ws) - min(w.z for w in ws) < 6: continue
         foot.append(grow(hull2d([(w.x, w.y) for w in ws if w.z > Z0 + 1.5]), 1.5))
+for f in west_feet: foot.append(grow(hull2d(f), 2.0))
 foot = [f for f in foot if len(f) >= 3]
 fb = [(min(p[0] for p in f), max(p[0] for p in f), min(p[1] for p in f), max(p[1] for p in f)) for f in foot]
 cut = 0
@@ -235,7 +245,7 @@ for o in list(bpy.data.objects):
         bm = bmesh.new(); bm.from_mesh(me); bm.faces.ensure_lookup_table()
         bmesh.ops.delete(bm, geom=[bm.faces[i] for i in np.nonzero(kill)[0]], context='FACES')
         bm.to_mesh(me); bm.free(); cut += int(kill.sum())
-print('GHOST FACES CUT', cut, 'footprints', len(foot))
+T('x'); print('GHOST FACES CUT', cut, 'footprints', len(foot))
 
 # ---- night
 if NIGHT:
@@ -275,6 +285,6 @@ if NIGHT:
             if p: p.inputs['Roughness'].default_value = .03
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .8
 
-bpy.ops.file.pack_all()
+T('packing'); bpy.ops.file.pack_all(); T('saving')
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
-print('MERGED SAVED', OUT)
+T('x'); print('MERGED SAVED', OUT)

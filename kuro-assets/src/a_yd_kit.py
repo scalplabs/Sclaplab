@@ -227,20 +227,31 @@ def rooftop(b, poly, z, rnd, tall=False, crown=None):
     pin = inset(poly, .35)
     b.prism(pin, z, z + 1.1, (CONC(), (8, 8)))      # parapet inner face (outward-facing walls of the inset ring read as the inside)
     b.face([(x, y, z + .02) for x, y in pin], [(x / 6, y / 6) for x, y in pin], fmat('roof'))
-    xs = [p[0] for p in pin]; ys = [p[1] for p in pin]; cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
-    w, d = (max(xs) - min(xs)), (max(ys) - min(ys))
+    # everything on the roof is laid out square to the building's longest wall, so turned buildings keep their plant
+    # inside the parapet
+    ei = max(range(len(pin)), key=lambda i: (Vector(pin[(i + 1) % len(pin)]) - Vector(pin[i])).length)
+    ev = Vector(pin[(ei + 1) % len(pin)]) - Vector(pin[ei]); ang = math.atan2(ev.y, ev.x); ca, sa = math.cos(ang), math.sin(ang)
+    mx, my = sum(p[0] for p in pin) / len(pin), sum(p[1] for p in pin) / len(pin)
+    us = [(x - mx) * ca + (y - my) * sa for x, y in pin]; vs = [-(x - mx) * sa + (y - my) * ca for x, y in pin]
+    uc, vc = (max(us) + min(us)) / 2, (max(vs) + min(vs)) / 2
+    w, d = (max(us) - min(us)), (max(vs) - min(vs))
+    if len(pin) > 4: w, d = w * .8, d * .8                 # chamfered or many-sided plans: keep clear of the cut corners
+    def Wp(u, v): return (mx + (uc + u) * ca - (vc + v) * sa, my + (uc + u) * sa + (vc + v) * ca)
+    cx, cy = Wp(0, 0)
     # plant room in the middle
     pw, pd = w * rnd.uniform(.35, .55), d * rnd.uniform(.35, .55); ph = rnd.uniform(4, 7) if tall else rnd.uniform(3, 4.5)
-    b.box((cx, cy, z + ph / 2), (pw, pd, ph), CONC(), sc=4, mtop=fmat('roof'))
-    b.box((cx + pw * .25, cy, z + ph + .25), (pw * .3, pd * .5, .5), DARKM())
+    b.box((cx, cy, z + ph / 2), (pw, pd, ph), CONC(), sc=4, mtop=fmat('roof'), rz=ang)
+    px_, py_ = Wp(pw * .25, 0); b.box((px_, py_, z + ph + .25), (pw * .3, pd * .5, .5), DARKM(), rz=ang)
     for k in range(rnd.randint(2, 6)):   # HVAC units with fan grilles
-        hx = cx + rnd.uniform(-w * .4, w * .4); hy = cy + rnd.uniform(-d * .4, d * .4)
-        if abs(hx - cx) < pw / 2 + 1.5 and abs(hy - cy) < pd / 2 + 1.5: continue
-        b.box((hx, hy, z + .7), (rnd.uniform(1.8, 3.2), rnd.uniform(1.2, 2.0), 1.4), STEEL(), sc=2)
+        hu = rnd.uniform(-w * .4, w * .4); hv = rnd.uniform(-d * .4, d * .4)
+        if abs(hu) < pw / 2 + 1.5 and abs(hv) < pd / 2 + 1.5: continue
+        hx, hy = Wp(hu, hv)
+        b.box((hx, hy, z + .7), (rnd.uniform(1.8, 3.2), rnd.uniform(1.2, 2.0), 1.4), STEEL(), sc=2, rz=ang)
         b.cyl((hx, hy, z + 1.4), .45, .08, DARKM(), 10)
     if tall:
         for k in range(rnd.randint(1, 3)):
-            b.cyl((cx + rnd.uniform(-w * .3, w * .3), cy + rnd.uniform(-d * .3, d * .3), z + ph), .12, rnd.uniform(6, 16), STEEL(), 6, top=False)
+            ax_, ay_ = Wp(rnd.uniform(-w * .3, w * .3), rnd.uniform(-d * .3, d * .3))
+            b.cyl((ax_, ay_, z + ph), .12, rnd.uniform(6, 16), STEEL(), 6, top=False)
         for (x, y) in poly:   # red aviation lights on the corners
             b.box((x * .98 + cx * .02, y * .98 + cy * .02, z + 1.25), (.3, .3, .3), RED())
         # window-cleaning gantry rail round the roof edge, and the building maintenance unit (BMU) crane parked on it
@@ -248,19 +259,21 @@ def rooftop(b, poly, z, rnd, tall=False, crown=None):
         bx_, by_ = pin[0][0] * .8 + cx * .2, pin[0][1] * .8 + cy * .2
         BMU = M('BMUYellow', 0xd8d4c8, .3, .45)
         b.box((bx_, by_, z + 1.8), (3.2, 2.4, 2.2), BMU, sc=2); b.box((bx_, by_, z + 3.6), (1.0, 1.0, 1.6), BMU)
-        ang = math.atan2(cy - by_, cx - bx_) + math.pi
-        b.beam((bx_, by_, z + 4.3), (bx_ + math.cos(ang) * 9, by_ + math.sin(ang) * 9, z + 4.9), (0, 0, 1), .45, .55, BMU)
+        bang = math.atan2(cy - by_, cx - bx_) + math.pi
+        b.beam((bx_, by_, z + 4.3), (bx_ + math.cos(bang) * 9, by_ + math.sin(bang) * 9, z + 4.9), (0, 0, 1), .45, .55, BMU)
         # louvre screen round the plant room
         LOUV = M('Louvre', 0x7b8085, .7, .4)
         for kz in range(int(ph / .35)):
             zz = z + .4 + kz * .35
-            for (sx, sy, ww, dd) in ((0, -1, pw + 1.6, .06), (0, 1, pw + 1.6, .06), (-1, 0, .06, pd + 1.6), (1, 0, .06, pd + 1.6)):
-                b.box((cx + sx * (pw / 2 + .8), cy + sy * (pd / 2 + .8), zz), (ww, dd if dd > .1 else .18, .12) if sy else (.18, dd, .12), LOUV, top=kz == int(ph / .35) - 1)
+            for (su, sv, ww, dd) in ((0, -1, pw + 1.6, .18), (0, 1, pw + 1.6, .18), (-1, 0, .18, pd + 1.6), (1, 0, .18, pd + 1.6)):
+                lx, ly = Wp(su * (pw / 2 + .8), sv * (pd / 2 + .8))
+                b.box((lx, ly, zz), (ww, dd, .12), LOUV, top=kz == int(ph / .35) - 1, rz=ang)
         # cooling tower pair
         for sx in (-1, 1):
-            tx_, ty_ = cx + sx * (pw / 2 + 4.5), cy - pd / 2 + 2
-            if abs(tx_ - cx) < w / 2 - 2:
-                b.box((tx_, ty_, z + 1.5), (3.4, 3.4, 3.0), M('CoolingTower', 0xa9adb0, .3, .55), sc=2)
+            tu, tv = sx * (pw / 2 + 4.5), -pd / 2 + 2
+            if abs(tu) < w / 2 - 2:
+                tx_, ty_ = Wp(tu, tv)
+                b.box((tx_, ty_, z + 1.5), (3.4, 3.4, 3.0), M('CoolingTower', 0xa9adb0, .3, .55), sc=2, rz=ang)
                 b.cyl((tx_, ty_, z + 3.0), 1.3, .9, DARKM(), 12)
     if crown == 'frame':
         b.prism(poly, z + 1.1, z + 6.5, (M('CrownFin', 0xcfd3d6, .7, .3, double=True), (6, 6)))
@@ -370,13 +383,21 @@ def rooftop_small(b, poly, z, rnd):
     pin = inset(poly, .3)
     b.prism(pin, z, z + .9, (CONC(), (8, 8)))
     b.face([(x, y, z + .02) for x, y in pin], [(x / 6, y / 6) for x, y in pin], fmat('roof'))
-    xs = [p[0] for p in pin]; ys = [p[1] for p in pin]
+    ei = max(range(len(pin)), key=lambda i: (Vector(pin[(i + 1) % len(pin)]) - Vector(pin[i])).length)
+    ev = Vector(pin[(ei + 1) % len(pin)]) - Vector(pin[ei]); ang = math.atan2(ev.y, ev.x); ca, sa = math.cos(ang), math.sin(ang)
+    mx, my = sum(p[0] for p in pin) / len(pin), sum(p[1] for p in pin) / len(pin)
+    us = [(x - mx) * ca + (y - my) * sa for x, y in pin]; vs = [-(x - mx) * sa + (y - my) * ca for x, y in pin]
+    shrink = .8 if len(pin) > 4 else 1.0
+    u0, u1, v0, v1 = min(us) * shrink, max(us) * shrink, min(vs) * shrink, max(vs) * shrink
+    def Wp(u, v): return (mx + u * ca - v * sa, my + u * sa + v * ca)
     for k in range(rnd.randint(2, 5)):
-        b.box((rnd.uniform(min(xs) + 3, max(xs) - 3), rnd.uniform(min(ys) + 3, max(ys) - 3), z + .7), (rnd.uniform(2, 4), rnd.uniform(1.4, 2.4), 1.4), STEEL(), sc=2)
+        if u1 - u0 < 7 or v1 - v0 < 7: break
+        hx, hy = Wp(rnd.uniform(u0 + 3, u1 - 3), rnd.uniform(v0 + 3, v1 - 3))
+        b.box((hx, hy, z + .7), (rnd.uniform(2, 4), rnd.uniform(1.4, 2.4), 1.4), STEEL(), sc=2, rz=ang)
     # roof garden patch
     if rnd.random() < .5:
-        cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
-        b.box((cx, cy, z + .25), ((max(xs) - min(xs)) * .4, (max(ys) - min(ys)) * .3, .5), M('RoofLawn', 0xffffff, 0, .9, tex='grass_col.jpg'), sc=3)
+        cx, cy = Wp((u0 + u1) / 2, (v0 + v1) / 2)
+        b.box((cx, cy, z + .25), ((u1 - u0) * .4, (v1 - v0) * .3, .5), M('RoofLawn', 0xffffff, 0, .9, tex='grass_col.jpg'), sc=3, rz=ang)
 
 def apartment(parent, name, cx, cy, rz, L, floors, front='apt_white', back='apt_corr', side='apt_side_w', rnd=None,
               D=12.5, fh=2.8, dong=None, brand='KURO', piloti=True, crown=True, detail=True):

@@ -22,3 +22,7 @@ What the merge did (`src/merge_gpt.py`):
 - Korean signage on 60 buildings with the real company and building names
 - GPT parts that belonged to the replaced buildings (fins, cladding, rooftop plant, the Assembly dome) were cut out
 - the 63 Building site, which bulged up to 38 m in the GPT terrain, was flattened
+- West Yeouido (`src/a_yd_west.py`): all 118 GPT footprints there rebuilt: the Assembly Library with its granite
+  colonnade, the Members' Office Building, Sarangjae (hanok), KBS main building with its mast and letters, KBS new
+  building and KBS Hall, Yoido Full Gospel Church with its red neon cross, the office grid, and cherry trees with
+  lamps along Yunjung-ro

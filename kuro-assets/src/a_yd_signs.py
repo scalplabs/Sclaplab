@@ -51,8 +51,11 @@ def text_mesh(s, size, m):
     cu = bpy.data.curves.new('t', 'FONT'); cu.body = s; cu.size = size; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
     cu.resolution_u = 2; cu.extrude = 0.0; f = font()
     if f: cu.font = f
-    ob = bpy.data.objects.new('t', cu); bpy.context.scene.collection.objects.link(ob)
-    dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    # convert in a scratch scene of its own: evaluating the main scene once per string is very slow in a big city
+    sc = bpy.data.scenes.get('_textbake') or bpy.data.scenes.new('_textbake')
+    ob = bpy.data.objects.new('t', cu); sc.collection.objects.link(ob)
+    with bpy.context.temp_override(scene=sc, view_layer=sc.view_layers[0]):
+        dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
     bpy.data.objects.remove(ob, do_unlink=True); bpy.data.curves.remove(cu)
     me.materials.clear(); me.materials.append(m); me.name = 'sign_' + s[:12]
     _TXT[key] = me
@@ -131,6 +134,7 @@ def signs(rt, records=None):
                 face = (sx * cr, sx * sr)
                 put(rt, ko, 2.6, M('AptNameKo', 0x2b4f73, 0, .5), (x, y, bd['H'] - 15.0), face); n_txt += 1
     pan.done('yd_sign_panels', rt)
+    if bpy.data.scenes.get('_textbake'): bpy.data.scenes.remove(bpy.data.scenes['_textbake'])
     print('SIGN TEXTS', n_txt, 'UNIQUE MESHES', len(_TXT))
     rest(0)
 
