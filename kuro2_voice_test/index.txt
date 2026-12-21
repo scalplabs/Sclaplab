@@ -1,0 +1,198 @@
+# 르상티망 10초 대사, 한국어 남성 196명 (ssfm-v30, smart, tempo 1.0)
+# 번호  전체파일 시작시각  이름  voice_id  길이
+001  00:00.00  호성 (Hoseong)  tc_6b10f20be4467966f0f4780e  8.0s
+002  00:08.85  진헌 (Jinheon)  tc_6af54d77f4d336c400d1370d  7.2s
+003  00:16.83  준우 (Junwoo)  tc_6a98d65b0402016f616a7ac3  8.7s
+004  00:26.33  현준 (Hyunjun)  tc_6a6194d59eea84806aea652c  7.5s
+005  00:34.68  도윤 (Doyoon)  tc_6a3350f8e5a50a4abe948fa8  7.9s
+006  00:43.37  대진 (Daejin)  tc_6a0e85a97f7750959b970d5d  8.4s
+007  00:52.55  상현 (Sanghyun)  tc_69fc0cff784968297fb45daa  8.2s
+008  01:01.50  주완 (Juwan)  tc_69e0462f3e5413d26878521e  9.9s
+009  01:12.23  우니 (Woony)  tc_69c1f8e4f8842d80fbe7fa4f  7.5s
+010  01:20.50  병훈 (Byunghun)  tc_694395d43f2c8d9d43e9a897  8.8s
+011  01:30.05  민욱 (Minuk)  tc_68f0727fd62a5934102f7ec0  8.4s
+012  01:39.24  원우 (Wonwoo)  tc_686dc43ebd6351e06ee64d74  8.6s
+013  01:48.68  세헌 (Seheon)  tc_68662745779b66ba84fc4d84  8.2s
+014  01:57.66  철훈 (Cheolhoon)  tc_685cdfad4027aeec7d097a28  8.5s
+015  02:06.95  형진 (Hyeongjin)  tc_682e8798603b4e9ed84074f5  7.4s
+016  02:15.14  필재 (Piljae)  tc_68257f68bc6e3c161ab5078d  8.8s
+017  02:24.69  영목 (Youngmok)  tc_681c180fcc90c099ccc79aeb  8.2s
+018  02:33.67  태우 (Taewoo)  tc_6800a387534948f191cc952b  7.2s
+019  02:41.70  종대 (Jongdae)  tc_67e38d8c771b5511659c4534  8.5s
+020  02:50.99  이겸 (Igyeom)  tc_67bfd35fda120cfcc76b9cb9  7.0s
+021  02:58.80  로운 (Rowoon)  tc_67a447d3c983ca8cea9a78ed  7.2s
+022  03:06.78  승재 (Seungjae)  tc_67919fb54fd00e0217d2cff0  7.3s
+023  03:14.92  장운 (Jangwoon)  tc_678884b481dfbfa3e4075a18  7.8s
+024  03:23.56  한결 (Hangyeol)  tc_677f2aa4a854ddffa0ebda89  9.0s
+025  03:33.34  창희 (Changhee)  tc_677627eb0c63239147ab40a4  6.6s
+026  03:40.78  휘민 (Hwimin)  tc_6747f7d2398a837cb27616a1  7.0s
+027  03:48.60  진한 (Jinhan)  tc_673ecaa071c8f61f01459243  10.4s
+028  03:59.85  건석 (Gunseok)  tc_6731b2e0855f351b98d30c48  8.9s
+029  04:09.59  몽군 (Monggun)  tc_6731b32e075b04a9446441a0  9.5s
+030  04:19.92  현 (Hyun)  tc_6731b34b855f351b98d30ceb  8.5s
+031  04:29.26  재경 (Jaekyung)  tc_6731b38f075b04a944644218  8.3s
+032  04:38.34  한태성 캐스터 (Han Taesung Caster)  tc_66f4ecd1e386a91199bb0bf1  8.3s
+033  04:47.48  준성 (Junseong)  tc_66e26710ac44cf7c7ebfdb71  7.4s
+034  04:55.72  도현 (Dohyun)  tc_66d000ee0742c43c93a0ada1  6.9s
+035  05:03.47  태민 (Taemin)  tc_66c6ce224dadfe518fbbdef2  7.3s
+036  05:11.56  원호 (Wonho)  tc_66bf0dadd3f21fab24da6708  7.3s
+037  05:19.70  치호 (Chiho)  tc_66b4522ab64a74ebe486bc68  8.3s
+038  05:28.83  승호 (Seungho)  tc_66ab0dbe66aaff0a636eaace  7.3s
+039  05:36.97  왕권 (Wangkwon)  tc_66a1ea9420b813b5c36197f1  8.8s
+040  05:46.60  시우 (Siwoo)  tc_6699eb3849dfac016c29444c  6.9s
+041  05:54.35  우성 (Woosung)  tc_668f4f533ea5c6ce5e43fd48  6.5s
+042  06:01.68  정석 (Jungseok)  tc_66860d30b8d89a792aa89a51  6.2s
+043  06:08.72  덕환 (Deokhwan)  tc_66860d458ca8b2dc5f72b865  8.5s
+044  06:18.01  시오 (Sio)  tc_6673af2eb00e2565e6811c71  7.3s
+045  06:26.10  성훈 (Sunghoon)  tc_66627b3a554eb156f28b97a4  9.5s
+046  06:36.44  쿰보 (Koombo)  tc_6426f7dc0084e83b73bf625a  12.2s
+047  06:49.44  윤빈 (Yunbin)  tc_665047498447efe731ed7021  10.2s
+048  07:00.42  문수 (Munsu)  tc_66459a0194fba52219ade717  7.7s
+049  07:08.90  근석 (Geunseok)  tc_663c68c34652f4195ddea850  6.3s
+050  07:16.00  두만 (Duman)  tc_663343dd0d6c33caad78de6f  7.7s
+051  07:24.53  이준 (Ijun)  tc_662a05b17419f60500ac5630  7.1s
+052  07:32.41  공철 (Gongchul)  tc_660e46188b5f4761eb8e36d6  7.3s
+053  07:40.50  태지 (Taeji)  tc_660645fb8db3e2c06ff7070b  7.2s
+054  07:48.54  진웅 (Jinung)  tc_65fbe57d8d732097c7b577b9  7.1s
+055  07:56.47  문석 (Munseok)  tc_65e96af81c42d74c39e6a2f3  9.0s
+056  08:06.25  호선 (Hosun)  tc_65a0e1eb23a607b9906c0154  8.0s
+057  08:15.05  봉규 (Bonggyu)  tc_6596849ea3ecaa12a8b13989  8.2s
+058  08:24.08  정민 (Jungmin)  tc_658d1bc867f8ac8fa3cbbeec  7.5s
+059  08:32.42  주호 (Juho)  tc_658d1bea67f8ac8fa3cbbef9  7.8s
+060  08:41.01  중식 (Joongsik)  tc_6583e016e1060e8bebe9a695  8.2s
+061  08:49.99  호영 (Hoyoung)  tc_6583e03a2b34c151305ff09d  8.3s
+062  08:59.07  영걸 (Yeonggeol)  tc_657139d23be20e08b0e92bae  7.7s
+063  09:07.60  수호 (Suho)  tc_656825f6e05ddffee8b0ef5e  6.8s
+064  09:15.24  장호 (Jangho)  tc_656059db8edf4b53b4f35990  8.8s
+065  09:24.79  명주 (Myungjoo)  tc_656059fc4db338e38f77d0bc  8.8s
+066  09:34.42  재영 (Jaeyoung)  tc_65571d3fb22102b993a24350  7.6s
+067  09:42.82  석표 (Seokpyo)  tc_654c82dd5fa2797667b1c544  7.5s
+068  09:51.12  유성 (Yuseong)  tc_654c83085fa2797667b1c590  6.1s
+069  09:58.06  재준 (Jaejun)  tc_653220349ba8419521ae8a63  6.7s
+070  10:05.60  성현 (Sunghyun)  tc_6502c170032896b4d457fe01  6.2s
+071  10:12.64  남준 (Namjoon)  tc_64f047cb28a45e30b4b5bc74  8.3s
+072  10:21.72  평화 (Pyeonghwa)  tc_64d5cd4c35618dd3797c20ed  6.6s
+073  10:29.11  근영 (Geunyeong)  tc_64b8fa1ef1ff6f997055188e  9.0s
+074  10:38.89  근혁 (Geunhyeok)  tc_64b8fa40ef03762a5fc0e51d  11.8s
+075  10:51.53  근우 (Geunwoo)  tc_64b8fa538a31659e5e19db28  8.2s
+076  11:00.56  무열 (Mooyeol)  tc_648aaee9248bcd37dad435e6  7.7s
+077  11:09.04  태중 (Taejoong)  tc_6465b86608c85d41a7a61d15  8.2s
+078  11:17.99  승화 (Seunghwa)  tc_645b3ef82c2f52f412ede389  8.0s
+079  11:26.78  민준 (Minjoon)  tc_643fa086abd682c4af98e853  6.4s
+080  11:34.00  희준 (Heejoon)  tc_6426f7d00e18c1c9fede42d0  6.4s
+081  11:41.20  예준 (Yejoon)  tc_63edf3d68aab086d6b782a55  7.5s
+082  11:49.55  재호 (Jaeho)  tc_63edf3df06ab09dfc77193fc  7.9s
+083  11:58.30  승문 (Seungmoon)  tc_63d376fe4d2e3367877bab2d  7.5s
+084  12:06.64  제찬 (Jechan)  tc_63d377069bfe51d8955a201f  6.5s
+085  12:13.92  호식 (Hosik)  tc_63c76c6a1c6413ff949de534  7.7s
+086  12:22.46  도한 (Dohan)  tc_63c76c7f0a9ab6c54f4d36bd  6.7s
+087  12:29.94  진 (Jin)  tc_63be4f4f564199aab7aad258  7.4s
+088  12:38.19  서준 (Seojoon)  tc_63aaec04428dd87af3757d72  6.1s
+089  12:45.07  학철 (Hakchul)  tc_63a3d9d14b235ddd6541a78e  7.6s
+090  12:53.50  민수 (Minsu)  tc_63a3d9da4b235ddd6541a795  7.7s
+091  13:02.03  창민 (Changmin)  tc_63745dcb84d524d8b8478655  8.2s
+092  13:11.06  정봉 (Jungbong)  tc_636b1d81b58379d5c6b6aeeb  6.8s
+093  13:18.65  상훈 (Sanghoon)  tc_636b1d93b58379d5c6b6aef7  7.5s
+094  13:26.95  훈 (Hoon)  tc_6359e7dfb7cde4c3329bc9a5  7.8s
+095  13:35.54  준호 (Junho)  tc_632a7588e7c78a412f5a36cd  7.0s
+096  13:43.34  진우 (Jinwoo)  tc_632293f759d649937b97f323  6.6s
+097  13:50.72  해준 (Haejun)  tc_630494401f5003bebbfdafe3  6.9s
+098  13:58.47  태섭 (Taesub)  tc_62f223abb9d09c5b3131c7f2  6.8s
+099  14:06.11  정재 (Jungjae)  tc_62df8e2b761262eb5808fbd5  6.7s
+100  14:13.65  명일 (Myungil)  tc_62d66c2d1523be99355fda02  7.9s
+101  14:22.34  영환 (Younghwan)  tc_62ce545863c8ddd5a1566299  9.6s
+102  14:32.73  승원 (Seungwon)  tc_62c3de1d7d40f1da9a313332  8.2s
+103  14:41.70  대길 (Daegil)  tc_628d9dac4b8771d984874644  8.0s
+104  14:50.55  시원 (Siwon)  tc_62849c0bb958a8ed96096c1c  7.2s
+105  14:58.59  현민 (Hyunmin)  tc_627ae61ffdf53ef0bb6902cd  6.7s
+106  15:06.07  준희 (Junhee)  tc_625fb02d0aca058a0ca77ee9  7.0s
+107  15:13.90  성태 (Sungtae)  tc_625fb090f4a0787f18653516  6.9s
+108  15:21.60  건우 (Gunwoo)  tc_624cccbcadcd568510764d65  7.8s
+109  15:30.23  상우 (Sangwoo)  tc_6243facd089d0be613ffe643  7.3s
+110  15:38.37  현승 (Hyunseung)  tc_623145248d2f689cc9bad655  7.9s
+111  15:47.12  지훈 (Jihoon)  tc_61f0859907085fc68561c9a1  6.9s
+112  15:54.86  승헌 (Seungheon)  tc_61e7494d3cded5adfeab25b6  8.4s
+113  16:04.05  세진 (Sejin)  tc_61de29497924994f5abd68db  6.5s
+114  16:11.38  중현 (Joonghyun)  tc_61cd3cc126463f411925e8a6  7.3s
+115  16:19.47  일호 (Ilho)  tc_61945d9c2c11c2c9fd934340  10.8s
+116  16:31.11  한준 (Hanjun)  tc_618b1849ef7827cfea34ea1e  6.4s
+117  16:38.31  인성 (Inseong)  tc_618b18b0d3fbf96c644dbc0d  7.4s
+118  16:46.50  덕구 (Dukgu)  tc_618203826672d21ebf37748e  7.8s
+119  16:55.14  준기 (JunKi)  tc_612ee95a222d88906b0e1b5e  9.5s
+120  17:05.42  정진 (JeongJin)  tc_61250adfc84cd70ce86622d0  8.2s
+121  17:14.40  현우 (HyunWoo)  tc_611c3ef179a97a2c0d326a25  6.3s
+122  17:21.49  노을 (Noeul)  tc_60f7a2946f86ce86906f8a4d  7.7s
+123  17:29.97  하준 (Hajun)  tc_60db308484130840f23e6ca0  8.2s
+124  17:38.95  창배 (Changbae)  tc_60ad08c829e878c3c7d73965  8.8s
+125  17:48.58  호빈이 (Hobin)  tc_5ffda49bcba8f6d3d46fc447  8.0s
+126  17:57.42  용식이 (Yongsik)  tc_5feb2085cca1a479e73bac37  7.0s
+127  18:05.25  성호 (Sungho)  tc_5fe06471a9f79e8f959be96f  9.2s
+128  18:15.25  우주 (Wooju)  tc_5f8e95eae146f10007b85f45  8.7s
+129  18:24.74  성배 (Sungbae)  tc_5d01a52bbb04140008a23f37  7.8s
+130  18:33.33  영길 (Younggil)  tc_5ebea13564afaf00087fc2e7  9.1s
+131  18:43.27  민상 (Minsang)  tc_5c3c52ca5827e00008dd7f38  9.5s
+132  18:53.55  범수 (Bumsoo)  tc_5c3c52cb5827e00008dd7f3b  7.4s
+133  19:01.75  의찬이 (UiChan)  tc_5c547545fcfee90007fed456  9.4s
+134  19:11.92  정섭 (Jeongseob)  tc_5c789c32dabcfa0008b0a38e  8.0s
+135  19:20.72  주원 (Juwon)  tc_5c547545fcfee90007fed459  10.0s
+136  19:31.55  재훈 (Jaehun)  tc_5c789c32dabcfa0008b0a38d  7.2s
+137  19:39.59  성욱 (Sungwook)  tc_5d01a52b63338e00072b8c9e  7.3s
+138  19:47.67  찬혁 (Chanhyuk)  tc_5c547545fcfee90007fed458  9.9s
+139  19:58.40  찬구 (Chan-gu)  tc_5c547544fcfee90007fed455  11.0s
+140  20:10.25  상도 (Sangdo)  tc_5c789c337ad86500073a02ce  7.2s
+141  20:18.23  진혁 (Jinhyuk)  tc_5c3c52ca5827e00008dd7f36  7.7s
+142  20:26.77  지철 (Jicheol)  tc_5c789c33dabcfa0008b0a38f  6.8s
+143  20:34.36  윤성 (Yoonsung)  tc_5ecbbc696b7c780008be50c4  8.4s
+144  20:43.60  연우 (Yeonwoo)  tc_5eb55cf1f0b0a700071f89c7  7.3s
+145  20:51.74  성규 (Sunggyu)  tc_5ecbbc6099979700087711d8  7.9s
+146  21:00.48  준상 (Junsang)  tc_5ecbbc7399979700087711db  6.9s
+147  21:08.17  강일 (Kangil)  tc_68d4b115f0486108a7eefb37  7.2s
+148  21:16.21  규민 (Kyumin)  tc_6763bf176da2dac3b4a1e925  8.1s
+149  21:25.11  권일 (Kwonil)  tc_675a73eb789ff3ea6cc80235  7.2s
+150  21:33.14  클립 킴 (Klip Kim)  tc_64004d0d38436e7e4f15b2d4  5.7s
+151  21:39.69  김봉만 (Bongman Kim)  tc_661797310ae4c893f6a25353  8.4s
+152  21:48.88  지리산 (Risan Ji)  tc_65e02cd537dfdac4257ca957  7.6s
+153  21:57.28  송진섭 스토리텔러 (Storyteller Jinsub)  tc_65571d1aa52fc0f2872045fa  8.0s
+154  22:06.12  경수 (Kyungsoo)  tc_64e72df02909019ec5b8acdd  6.3s
+155  22:13.27  신욱 (Shinwook)  tc_6465b87a4ee2060b333caf80  7.3s
+156  22:21.36  준규 (Joonkyu)  tc_6436dbbb602bde66c6b39504  7.0s
+157  22:29.19  성권 (Sungkwon)  tc_6412c4222ff44c376498b271  7.2s
+158  22:37.22  김기장 (Kijang Kim)  tc_63da4298fec1d339dd0f4e65  8.2s
+159  22:46.17  산타 할아버지 (K-Santa)  tc_6386d6c8e47053047c6af4c5  11.0s
+160  22:57.97  기섭 (Kiseob)  tc_62a89759695ad26f7fb514d0  7.4s
+161  23:06.16  MC콩 (MC Kong)  tc_623145ec8d2f689cc9bad6d5  7.1s
+162  23:14.09  박찬 기자 (Reporter Parkchan)  tc_618b17e7ef7827cfea34e9c2  6.7s
+163  23:21.63  한석필 (SeokPil)  tc_61250b6622f4f8c50236dc71  11.3s
+164  23:33.72  영규 (Youngkyu)  tc_61130cd072f7b1a0c044b7f5  6.9s
+165  23:41.47  리철용 (Cheolyong)  tc_60b642cc895d04d712086748  7.7s
+166  23:49.95  박창수 (Changsu)  tc_6059dad0b83880769a50502f  6.5s
+167  23:57.22  홈쇼핑 성준 (Sungjun)  tc_6050bb4a630c0d0906e65d5d  7.0s
+168  24:05.05  삐뚤어진 찬구 (Salty Chan-gu)  tc_6010088f885570093ad24d53  10.4s
+169  24:16.30  VJ 싼타 (Santa Reporter)  tc_5fcf92faf3a7f2000799cc0c  8.8s
+170  24:25.93  덕춘 (Duckchun)  tc_5c3c52c95827e00008dd7f34  9.9s
+171  24:36.66  세우 (Sewoo)  tc_67d2346b8572120c4aa63e33  9.6s
+172  24:47.10  미스터 갑 (Mister Gop)  tc_62031fd83afcc3bfff06883d  7.8s
+173  24:55.73  머루 (Moru)  tc_619d7eb59233f1f0771197ed  7.7s
+174  25:04.26  강춘식 기자 (Chunsik Kang)  tc_6620d223b5347631a920ba83  10.1s
+175  25:15.15  송진섭 기자 (Reporter Jinsub)  tc_657139e985a2973e97eb60bb  7.0s
+176  25:22.95  송진섭 앵커 (News anchor Jinsub)  tc_6539f9a955c3de938ae20ed9  8.5s
+177  25:32.29  홍설록 (Sullock Hong)  tc_63da42a2dbbf266ceb0b0fb2  7.9s
+178  25:41.03  김반장 (Sheriff Kim)  tc_63aaebf1cef3e7d6ce6d3628  9.1s
+179  25:50.97  심호문 (Homun Sim)  tc_63622aaa4109052e8067e303  9.7s
+180  26:01.47  MBTI ET 남 (MBTI ET (M))  tc_6317255ba96fad352c4aebc8  8.0s
+181  26:10.31  MBTI EF 남 (MBTI EF (M))  tc_6317256f119db0dfe89a5ccd  6.1s
+182  26:17.20  MBTI IT 남 (MBTI IT (M))  tc_630ddadd236247454361ea05  6.0s
+183  26:23.98  MBTI IF 남 (MBTI IF (M))  tc_630ddaefd139b3219b28dd41  8.2s
+184  26:32.96  최석 (Seok Choi)  tc_62ce545fb130717df10ea37a  6.8s
+185  26:40.60  김진행 (Jinhang Kim)  tc_62031f928ddecaa631838f3f  7.6s
+186  26:49.03  김건 (Gunn Kim)  tc_61c2f7741330d213c238cba6  6.1s
+187  26:55.97  정의로 (Justice Roh)  tc_608820eb05b71bc949df989d  8.9s
+188  27:05.65  장태백 (Taebaek)  tc_606c6c155e38f609c6789d2b  6.8s
+189  27:13.24  곽두필 (Dupil)  tc_606c6c684085209e5555abb0  7.3s
+190  27:21.33  빠다가이 (Buttaguy)  tc_6063252471850cc8f04c7600  9.4s
+191  27:31.51  미스타 변사 (Classic Narrator)  tc_603fa172a669dfd23f450abd  7.2s
+192  27:39.54  MC 타캐 (MC TypeCast)  tc_603514551860484c4dcb6acd  9.0s
+193  27:49.38  이영광 캐스터 (Sportscaster Tony)  tc_60228e8775ecc9e7ab8ef334  6.8s
+194  27:57.03  한유격 교관 (Instructor Han)  tc_5faa3acfac283a00075d0d2e  10.6s
+195  28:08.40  이승주 기자 (Reporter Lee)  tc_5e4f7a5d716fd30009920721  7.2s
+196  28:16.39  김고트 (Goat Kim)  tc_6747f7c4b4470b54ab8a06bc  8.8s
