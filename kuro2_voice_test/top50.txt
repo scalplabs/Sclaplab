@@ -1,0 +1,52 @@
+# 50명 선별 기준: 다큐·오디오북·숏폼·팟캐스트 용도 가산, 애니·게임·랩 감점, 청년/중년만, 말 길이 6.3~9초 우대. 진헌·재경·유성·현승은 기존 후보라 포함
+# 번호  이름  나이  용도  길이  voice_id
+01  재경 (Jaekyung)  young_adult  Radio/Podcast  8.3s  tc_6731b38f075b04a944644218
+02  현승 (Hyunseung)  young_adult  Radio/Podcast  7.9s  tc_623145248d2f689cc9bad655
+03  진헌 (Jinheon)  young_adult  Voicemail/Voice Assistant  7.2s  tc_6af54d77f4d336c400d1370d
+04  유성 (Yuseong)  teenager  TikTok/Reels/Shorts  6.1s  tc_654c83085fa2797667b1c590
+05  태섭 (Taesub)  young_adult  Documentary, Audiobook/Storytelling, Radio/Podcast, E-learning/Explainer  6.8s  tc_62f223abb9d09c5b3131c7f2
+06  건석 (Gunseok)  middle_age  E-learning/Explainer, Documentary, Audiobook/Storytelling, Conversational  8.9s  tc_6731b2e0855f351b98d30c48
+07  진우 (Jinwoo)  young_adult  Documentary, Ads/Promotion, Audiobook/Storytelling, Radio/Podcast  6.6s  tc_632293f759d649937b97f323
+08  한준 (Hanjun)  young_adult  Documentary, Audiobook/Storytelling, Radio/Podcast  6.4s  tc_618b1849ef7827cfea34ea1e
+09  성호 (Sungho)  middle_age  Documentary, Audiobook/Storytelling, E-learning/Explainer  9.2s  tc_5fe06471a9f79e8f959be96f
+10  시원 (Siwon)  young_adult  Audiobook/Storytelling, Radio/Podcast, E-learning/Explainer, Voicemail/Voice Assistant  7.2s  tc_62849c0bb958a8ed96096c1c
+11  김건 (Gunn Kim)  young_adult  Audiobook/Storytelling, Documentary  6.1s  tc_61c2f7741330d213c238cba6
+12  정석 (Jungseok)  young_adult  TikTok/Reels/Shorts, Documentary, Voicemail/Voice Assistant  6.2s  tc_66860d30b8d89a792aa89a51
+13  대진 (Daejin)  middle_age  Conversational, Audiobook/Storytelling  8.4s  tc_6a0e85a97f7750959b970d5d
+14  태우 (Taewoo)  young_adult  E-learning/Explainer, Audiobook/Storytelling  7.2s  tc_6800a387534948f191cc952b
+15  도윤 (Doyoon)  young_adult  Conversational, TikTok/Reels/Shorts  7.9s  tc_6a3350f8e5a50a4abe948fa8
+16  상현 (Sanghyun)  middle_age  Conversational, TikTok/Reels/Shorts  8.2s  tc_69fc0cff784968297fb45daa
+17  병훈 (Byunghun)  middle_age  Conversational, TikTok/Reels/Shorts  8.8s  tc_694395d43f2c8d9d43e9a897
+18  민욱 (Minuk)  middle_age  Conversational, Radio/Podcast  8.4s  tc_68f0727fd62a5934102f7ec0
+19  원우 (Wonwoo)  young_adult  Conversational, Radio/Podcast  8.6s  tc_686dc43ebd6351e06ee64d74
+20  세헌 (Seheon)  young_adult  Conversational, Radio/Podcast  8.2s  tc_68662745779b66ba84fc4d84
+21  철훈 (Cheolhoon)  middle_age  Conversational, Radio/Podcast  8.5s  tc_685cdfad4027aeec7d097a28
+22  형진 (Hyeongjin)  young_adult  Conversational, Radio/Podcast  7.4s  tc_682e8798603b4e9ed84074f5
+23  필재 (Piljae)  middle_age  Conversational, Radio/Podcast  8.8s  tc_68257f68bc6e3c161ab5078d
+24  영목 (Youngmok)  middle_age  Conversational, Radio/Podcast  8.2s  tc_681c180fcc90c099ccc79aeb
+25  이겸 (Igyeom)  young_adult  Audiobook/Storytelling  7.0s  tc_67bfd35fda120cfcc76b9cb9
+26  한결 (Hangyeol)  young_adult  Documentary  9.0s  tc_677f2aa4a854ddffa0ebda89
+27  휘민 (Hwimin)  young_adult  Documentary  7.0s  tc_6747f7d2398a837cb27616a1
+28  준성 (Junseong)  middle_age  Documentary  7.4s  tc_66e26710ac44cf7c7ebfdb71
+29  원호 (Wonho)  young_adult  Audiobook/Storytelling  7.3s  tc_66bf0dadd3f21fab24da6708
+30  치호 (Chiho)  young_adult  Audiobook/Storytelling  8.3s  tc_66b4522ab64a74ebe486bc68
+31  왕권 (Wangkwon)  middle_age  Documentary  8.8s  tc_66a1ea9420b813b5c36197f1
+32  호선 (Hosun)  young_adult  Audiobook/Storytelling  8.0s  tc_65a0e1eb23a607b9906c0154
+33  정민 (Jungmin)  young_adult  Audiobook/Storytelling  7.5s  tc_658d1bc867f8ac8fa3cbbeec
+34  주호 (Juho)  young_adult  Audiobook/Storytelling  7.8s  tc_658d1bea67f8ac8fa3cbbef9
+35  호영 (Hoyoung)  young_adult  Audiobook/Storytelling  8.3s  tc_6583e03a2b34c151305ff09d
+36  수호 (Suho)  young_adult  Documentary  6.8s  tc_656825f6e05ddffee8b0ef5e
+37  명주 (Myungjoo)  middle_age  Audiobook/Storytelling  8.8s  tc_656059fc4db338e38f77d0bc
+38  석표 (Seokpyo)  middle_age  Documentary  7.5s  tc_654c82dd5fa2797667b1c544
+39  재준 (Jaejun)  middle_age  Documentary  6.7s  tc_653220349ba8419521ae8a63
+40  근영 (Geunyeong)  young_adult  Audiobook/Storytelling, Radio/Podcast, Ads/Promotion, Game  9.0s  tc_64b8fa1ef1ff6f997055188e
+41  근우 (Geunwoo)  young_adult  Audiobook/Storytelling  8.2s  tc_64b8fa538a31659e5e19db28
+42  민준 (Minjoon)  young_adult  Documentary  6.4s  tc_643fa086abd682c4af98e853
+43  재호 (Jaeho)  young_adult  Documentary  7.9s  tc_63edf3df06ab09dfc77193fc
+44  승문 (Seungmoon)  young_adult  Documentary  7.5s  tc_63d376fe4d2e3367877bab2d
+45  진 (Jin)  young_adult  Audiobook/Storytelling  7.4s  tc_63be4f4f564199aab7aad258
+46  현민 (Hyunmin)  young_adult  Audiobook/Storytelling  6.7s  tc_627ae61ffdf53ef0bb6902cd
+47  상우 (Sangwoo)  young_adult  Documentary  7.3s  tc_6243facd089d0be613ffe643
+48  세진 (Sejin)  young_adult  Audiobook/Storytelling, Ads/Promotion  6.5s  tc_61de29497924994f5abd68db
+49  노을 (Noeul)  young_adult  Audiobook/Storytelling  7.7s  tc_60f7a2946f86ce86906f8a4d
+50  용식이 (Yongsik)  young_adult  Conversational, Radio/Podcast, Game, TikTok/Reels/Shorts  7.0s  tc_5feb2085cca1a479e73bac37
