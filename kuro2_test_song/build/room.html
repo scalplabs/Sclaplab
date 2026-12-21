@@ -1,0 +1,110 @@
+<!doctype html>
+<html><head><base href="/"><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(px/Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(px/Pretendard-Bold.otf);font-weight:700}
+html,body{margin:0;background:#000;overflow:hidden;width:1080px;height:1440px;font-family:P}
+canvas{display:block;position:absolute;left:0;top:0;width:1080px;height:1440px}
+</style></head><body>
+<canvas id="ov" width="1080" height="1440"></canvas>
+<script type="importmap">{"imports":{"three":"./node/node_modules/three/build/three.module.js","three/addons/":"./node/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {mkSubs} from './ksong/subs.js';
+for(const f of ['600 46px P','700 70px P'])await document.fonts.load(f);
+const W=1080,H=1440,PR=1.6;
+const c01=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,k)=>a+(b-a)*k,lv=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
+const eio=x=>{x=c01(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+R.setPixelRatio(PR);R.setSize(W,H,false);R.domElement.style.width=W+'px';R.domElement.style.height=H+'px';
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.9;
+document.body.prepend(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0x020306);
+const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromEquirectangular(await new RGBELoader().loadAsync('t10/a/studio_small_09_2k.hdr')).texture;S.environmentIntensity=.015;
+const gl=new GLTFLoader();const TL_=new THREE.TextureLoader();
+const G={};async function A(n,p,ry=0,s=1){const g=await gl.loadAsync(`ksong/a/${n}.glb`);const o=g.scene;o.position.set(...p);o.rotation.y=ry;o.scale.setScalar(s);
+  o.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true}});S.add(o);G[n]={o,g};return G[n]}
+function TEX(name,rx,ry){const b=`k2e1/a/ph/textures/${name}/${name}_`;const ld=(s,srgb)=>{const t=TL_.load(b+s+'_1k.jpg');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=16;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t};
+  return new THREE.MeshStandardMaterial({map:ld('diff',1),normalMap:ld('nor_gl'),roughnessMap:ld('rough')})}
+const plane=(w,h,mat,p,rot=[0,0,0])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(...p);m.rotation.set(...rot);m.receiveShadow=true;S.add(m);return m};
+
+/* ---- the room: real-scale, one window wall looking out to a night city ---- */
+const WALL=TEX('beige_wall_001',2,1.4);WALL.color=new THREE.Color(0x3a3733);
+const FLOOR=TEX('brown_planks_05',2.5,2.5);
+plane(4.4,4.6,FLOOR,[0,0,.1],[-Math.PI/2,0,0]);
+plane(4.4,4.6,new THREE.MeshStandardMaterial({color:0x2a2826,roughness:.9}),[0,2.72,.1],[Math.PI/2,0,0]);
+plane(.6,2.72,WALL,[-1.9,1.36,-2.0]);plane(1.0,2.72,WALL,[1.7,1.36,-2.0]);plane(2.8,.12,WALL,[-.3,2.66,-2.0]);
+plane(4.6,2.72,WALL,[-2.2,1.36,.1],[0,Math.PI/2,0]);plane(4.6,2.72,WALL,[2.2,1.36,.1],[0,-Math.PI/2,0]);plane(4.4,2.72,WALL,[0,1.36,2.4],[0,Math.PI,0]);
+await A('ka_window_curtains',[-.3,0,-2.0]);
+G.ka_window_curtains.o.traverse(m=>{if(m.isMesh&&m.material.name==='DaySky')m.visible=false;if(m.isMesh&&m.material.name==='WinGlass'){m.material.transparent=true;m.material.opacity=.12;m.material.roughness=.05}});
+// outside: night skyline + sky dome
+const cityT=await TL_.loadAsync('ksong/a/city.jpg');cityT.colorSpace=THREE.SRGBColorSpace;
+const cityM=new THREE.MeshBasicMaterial({map:cityT,color:0xa0a0a0});const cityP=new THREE.Mesh(new THREE.PlaneGeometry(16,12.8),cityM);cityP.position.set(-.3,3.0,-16);S.add(cityP);const skyMix=null;
+// furniture
+await A('ka_desk',[-.3,0,-1.45]);
+await A('ka_record_player',[-.22,.75,-1.42],.05);
+await A('ka_desk_lamp',[.22,.75,-1.62],-2.35);
+await A('ka_smartphone_hero',[-.68,.755,-1.28],.4);G.ka_smartphone_hero.o.rotation.x=-Math.PI/2;
+G.ka_smartphone_hero.o.traverse(m=>{if(m.isMesh&&m.material.name==='Screen'){m.material=m.material.clone();m.material.emissiveIntensity=.05}});
+await A('ka_headphones',[.42,.75,-1.25],-.5);G.ka_headphones.o.rotation.x=0;
+await A('ka_mug',[-.85,.75,-1.6],.3);
+await A('ka_books_stack',[.5,.75,-1.68],.2);
+await A('ka_rug',[-.1,0,.1]);
+await A('ka_bed',[1.35,0,.55],-Math.PI/2);
+await A('ka_nightstand',[1.85,0,-.6],-Math.PI/2);
+await A('ka_armchair',[-1.45,0,.45],.7);
+await A('ka_plant_monstera',[-1.75,0,-1.55],.4,.8);
+await A('ka_bookshelf',[2.0,0,1.6],-Math.PI/2);
+// album sleeve: the real cover printed on a thin card, leaning on the window frame behind the player
+const coverT=await TL_.loadAsync('ksong/cover.jpg');coverT.colorSpace=THREE.SRGBColorSpace;coverT.anisotropy=16;
+{const w=.31,h=w*1195/929;const back=new THREE.MeshStandardMaterial({color:0x1a1a1c,roughness:.6});
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.004),[back,back,back,back,new THREE.MeshStandardMaterial({map:coverT,roughness:.5}),back]);
+ m.position.set(-.62,.75+h/2*Math.cos(.16),-1.74);m.rotation.set(-.16,.12,0);m.castShadow=m.receiveShadow=true;S.add(m)}
+// record player: play clip once (tonearm in), then the platter keeps turning
+const RP=G.ka_record_player;const rpMix=new THREE.AnimationMixer(RP.o);const rpAct=rpMix.clipAction(RP.g.animations[0]);rpAct.setLoop(THREE.LoopOnce);rpAct.clampWhenFinished=true;rpAct.play();
+const platter=RP.o.getObjectByName('platter');
+RP.o.traverse(m=>{if(m.isMesh&&/Vinyl|Groove/.test(m.material.name)){m.material=m.material.clone();m.material.color=new THREE.Color(0x0a0a0b);m.material.metalness=0;m.material.roughness=.32;m.material.envMapIntensity=.3}});
+G.ka_window_curtains.o.traverse(m=>{if(m.isMesh&&/Curtain/.test(m.material.name)){m.material=m.material.clone();m.material.color.multiplyScalar(.45)}if(m.isMesh&&/FrameWhite/.test(m.material.name)){m.material=m.material.clone();m.material.color.setHex(0x8a8884)}});
+// desk lamp: warm pool of light on the turntable (the only light in the room)
+const head=G.ka_desk_lamp.o.getObjectByName('lamp_head')||G.ka_desk_lamp.o;
+const lampP=new THREE.Vector3();head.getWorldPosition(lampP);
+const spot=new THREE.SpotLight(0xffb070,7,4,.62,.75,2);spot.position.copy(lampP).add(new THREE.Vector3(0,.02,0));spot.target.position.set(-.25,.75,-1.38);spot.castShadow=true;spot.shadow.mapSize.set(2048,2048);spot.shadow.bias=-.0004;spot.shadow.radius=6;S.add(spot,spot.target);
+const glow=new THREE.PointLight(0xffa060,.9,3.2,2);glow.position.copy(lampP).add(new THREE.Vector3(0,-.05,.05));S.add(glow);
+G.ka_desk_lamp.o.traverse(m=>{if(m.isMesh&&/Bulb/.test(m.material.name)){m.material=m.material.clone();m.material.emissive=new THREE.Color(0xffc27a);m.material.emissiveIntensity=4}});
+// city light through the window (cool), very low
+const city=new THREE.DirectionalLight(0x6f86c8,.12);city.position.set(-.3,3,-8);city.target.position.set(0,0,0);city.castShadow=true;city.shadow.mapSize.set(1024,1024);S.add(city,city.target);
+const phoneL=new THREE.PointLight(0x9fb4ff,0,1.2,2);phoneL.position.set(-.68,.85,-1.28);S.add(phoneL);
+
+const cam=new THREE.PerspectiveCamera(45,W/H,.02,2000);
+const comp=new EffectComposer(R);comp.setPixelRatio(PR);comp.setSize(W,H);comp.addPass(new RenderPass(S,cam));
+comp.addPass(new UnrealBloomPass(new THREE.Vector2(W*PR,H*PR),.35,.6,.92));comp.addPass(new OutputPass());
+const ov=document.getElementById('ov').getContext('2d');const SUB=await mkSubs();
+const CR=(p,u)=>{const n=p.length-1;const q=Math.min(n-1e-6,Math.max(0,u*n));const i=Math.floor(q),k=q-i;const P0=p[Math.max(0,i-1)],P1=p[i],P2=p[i+1],P3=p[Math.min(n,i+2)];return P1.map((_,j)=>.5*(2*P1[j]+(-P0[j]+P2[j])*k+(2*P0[j]-5*P1[j]+4*P2[j]-P3[j])*k*k+(-P0[j]+3*P1[j]-3*P2[j]+P3[j])*k*k*k))};
+// one continuous move: wide dark room -> slow push to the turntable -> close orbit -> rise past the lamp and out through the window
+const KP=[[1.55,1.55,2.05],[1.0,1.35,1.0],[.35,1.08,-.55],[.1,.98,-.92],[-.12,1.02,-.95],[-.5,1.32,-.8],[-.38,1.36,-.7],[-.32,1.36,-.6],[-.3,1.4,-.5]];
+const KL=[[-.25,.85,-1.45],[-.25,.82,-1.45],[-.22,.8,-1.42],[-.22,.79,-1.42],[-.22,.79,-1.42],[-.32,1.05,-1.7],[-.3,1.45,-6],[-.3,2.4,-16],[-.3,2.8,-16]];
+const KT=[0,2.6,5.0,6.8,8.2,9.8,11.0,12.4,13.4];
+function at(t){let i=0;while(i<KT.length-2&&t>KT[i+1])i++;const k=c01((t-KT[i])/(KT[i+1]-KT[i]));const u=(i+eio(k)*.0+k)/(KT.length-1);return u}
+window.renderAt=async t=>{
+  // time -> spline parameter, eased over the whole move
+  let i=0;while(i<KT.length-2&&t>KT[i+1])i++;const k=c01((t-KT[i])/(KT[i+1]-KT[i]));const u=(i+k)/(KT.length-1);
+  const br=[Math.sin(t*.8)*.006,Math.sin(t*.63+1)*.005,0];
+  const p=CR(KP,u),l=CR(KL,u);cam.position.set(p[0]+br[0],p[1]+br[1],p[2]);cam.lookAt(...l);cam.fov=lerp(42,34,c01(t/7))+lerp(0,10,c01((t-10.5)/3));cam.updateProjectionMatrix();
+  rpMix.setTime(c01((t-1.6)/1.83)*1.83);
+  if(t>3.43)platter.rotation.y=-(t-3.43)*3.49;
+  if(skyMix)skyMix.setTime(t);
+  phoneL.intensity=0;
+  comp.render();
+  ov.clearRect(0,0,W,H);
+  const vg=ov.createRadialGradient(W/2,H*.48,H*.3,W/2,H*.5,H*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');ov.fillStyle=vg;ov.fillRect(0,0,W,H);
+  const fi=1-c01(t/.8);if(fi>0){ov.fillStyle=`rgba(0,0,0,${fi.toFixed(3)})`;ov.fillRect(0,0,W,H)}
+  SUB(ov,W,H,t);
+};
+window.ready=true;
+</script></body></html>
