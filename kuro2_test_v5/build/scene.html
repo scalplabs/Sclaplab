@@ -1,0 +1,206 @@
+<!doctype html>
+<html><head><base href="/"><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(px/Pretendard-Regular.otf);font-weight:400}
+@font-face{font-family:P;src:url(px/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(px/Pretendard-Black.otf);font-weight:900}
+html,body{margin:0;background:#000;overflow:hidden;width:1350px;height:1080px;font-family:P}
+canvas{display:block}
+#gl{position:absolute;left:0;top:0}
+#ov{position:absolute;left:0;top:0;pointer-events:none}
+#labs{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;white-space:nowrap;text-align:center;transform:translate(-50%,-100%)}
+.lab .t{font-weight:700;font-size:36px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.85)}
+.lab .u{height:2px;margin:7px auto 6px;width:100%;background:#fff}
+.lab .s{font-weight:400;font-size:20px;color:#ddd;text-shadow:0 2px 6px rgba(0,0,0,.85)}
+#sub{position:absolute;left:0;right:0;top:880px;text-align:center;font-weight:700;font-size:56px;white-space:nowrap;letter-spacing:-.5px;color:#fff;-webkit-text-stroke:9px rgba(0,0,0,.85);paint-order:stroke fill}
+#logo{position:absolute;left:44px;top:44px;width:76px}
+</style></head><body>
+<canvas id="ov" width="1350" height="1080"></canvas>
+<div id="labs"></div><div id="sub"></div><img id="logo" src="px/g/logo_white.png">
+<script type="importmap">{"imports":{"three":"./node/node_modules/three/build/three.module.js","three/addons/":"./node/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+for(const f of ['700 30px P','900 60px P','400 20px P'])await document.fonts.load(f);
+const W=1350,H=1080;
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x),c01=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,k)=>a+(b-a)*k,lv=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
+const eo=x=>1-Math.pow(1-c01(x),3);
+const pop=k=>k<=0?0:k>=1?1:1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2);
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+R.setSize(W,H);R.setPixelRatio(1);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.domElement.id='gl';document.body.prepend(R.domElement);
+const S=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);
+const ENV=pm.fromEquirectangular(await new RGBELoader().loadAsync('t10/a/studio_small_09_2k.hdr')).texture;
+S.environment=ENV;
+const sun=new THREE.DirectionalLight(0xffffff,2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.5,far:60});sun.shadow.bias=-.0003;sun.shadow.normalBias=.02;S.add(sun,sun.target);
+const M=(c,r=.6,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const TL_=new THREE.TextureLoader();
+function TEX(name,rx=1,ry=rx){const b=`k2e1/a/ph/textures/${name}/${name}_`;const ld=(s,srgb)=>{const t=TL_.load(b+s+'_1k.jpg');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t};
+  return new THREE.MeshStandardMaterial({map:ld('diff',1),normalMap:ld('nor_gl'),roughnessMap:ld('rough')})}
+const ctex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+const gl=new GLTFLoader();
+async function fit(name,size,axis='y'){const g=await gl.loadAsync(`k2e1/a/ph/models/${name}/${name}_1k.gltf`);const o=g.scene;o.traverse(m=>{if(m.isMesh)m.castShadow=m.receiveShadow=true});
+  const b=new THREE.Box3().setFromObject(o),sz=b.getSize(new THREE.Vector3());const s=size/sz[axis];o.scale.setScalar(s);const w=new THREE.Group();o.position.set(-(b.min.x+b.max.x)/2*s,-b.min.y*s,-(b.min.z+b.max.z)/2*s);w.add(o);return w}
+const box=(w,h,d,mat,p,par)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(...p);m.castShadow=m.receiveShadow=true;par.add(m);return m};
+const cyl=(r1,r2,h,mat,p,par,seg=32)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),mat);m.position.set(...p);m.castShadow=m.receiveShadow=true;par.add(m);return m};
+const slab=(g,w,d,top,th=.4,side=0x2a221c)=>{const s=M(side,.8);const m=new THREE.Mesh(new THREE.BoxGeometry(w,th,d),[s,s,top,s,s,s]);m.position.y=-th/2;m.receiveShadow=m.castShadow=true;g.add(m);return m};
+const BRASS=M(0xb8925a,.32,.9);
+const nz=await TL_.loadAsync('k2e18/nietzsche.jpg');nz.colorSpace=THREE.SRGBColorSpace;
+const NZ=new Image();NZ.src='k2e18/nietzsche.jpg';await NZ.decode();
+
+/* ---------- balance scale (shared by both eras) ---------- */
+function mkScale(par){const g=new THREE.Group();par.add(g);
+  cyl(.62,.7,.1,BRASS,[0,.05,0],g);cyl(.07,.09,2.2,BRASS,[0,1.15,0],g);
+  const top=new THREE.Mesh(new THREE.SphereGeometry(.12,24,16),BRASS);top.position.y=2.3;g.add(top);
+  const beam=new THREE.Group();beam.position.y=2.2;g.add(beam);
+  const bm=new THREE.Mesh(new THREE.BoxGeometry(2.6,.07,.07),BRASS);bm.castShadow=true;beam.add(bm);
+  for(const x of[-1.3,1.3]){const e=new THREE.Mesh(new THREE.SphereGeometry(.06,16,12),BRASS);e.position.x=x;beam.add(e)}
+  const pans=[-1,1].map(sx=>{const p=new THREE.Group();g.add(p);
+    const dish=new THREE.Mesh(new THREE.CylinderGeometry(.52,.36,.09,40),BRASS);dish.castShadow=dish.receiveShadow=true;p.add(dish);
+    for(let i=0;i<3;i++){const a=i*Math.PI*2/3;const x0=Math.cos(a)*.47,z0=Math.sin(a)*.47;const L=Math.hypot(x0,1.0,z0);
+      const s=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,L,6),BRASS);s.position.set(x0/2,.5,z0/2);s.lookAt(0,1.0,0);s.rotateX(Math.PI/2);p.add(s)}
+    return p});
+  const stones=[];const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(11);
+  const SM=M(0x161616,.85);
+  const spots=[[0,0],[.2,.12],[-.2,.1],[.05,-.2],[-.15,-.16],[.22,-.1],[0,.0],[-.1,.15],[.12,.02],[0,-.05],[-.05,.05],[.06,.1]];
+  for(let i=0;i<spots.length;i++){const r=.12+rnd()*.06;const m=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),SM);m.scale.set(1,.7+rnd()*.3,.9);m.rotation.set(rnd()*3,rnd()*3,rnd()*3);m.castShadow=true;
+    const lay=i<6?0:i<10?1:2;m.userData={x:spots[i][0],z:spots[i][1],y:.08+lay*.17+r*.5};pans[0].add(m);m.visible=false;stones.push(m)}
+  const gold=new THREE.Mesh(new RoundedBoxGeometry(.42,.18,.24,3,.03),M(0xe2b24a,.2,1));gold.position.y=.14;gold.castShadow=true;pans[1].add(gold);
+  return {g,beam,pans,stones,gold}}
+// stone drop schedule: n drops between t0..t1; returns tilt and per-stone y
+function scaleAt(sc,t,drops){let tilt=0,n=0;
+  sc.stones.forEach((s,i)=>{const td=drops[i];if(td===undefined||t<td){s.visible=false;return}s.visible=true;const k=c01((t-td)/.22);
+    const u=s.userData;s.position.set(u.x,lerp(u.y+2.2,u.y,k*k),u.z);if(k>=1)n++});
+  // damped spring on each landing
+  let wob=0;for(const td of drops){const d=t-td-.22;if(d>0)wob+=.05*Math.exp(-d*5)*Math.sin(d*18)}
+  tilt=.30*(1-Math.exp(-n/5))+wob;
+  sc.beam.rotation.z=tilt;sc.pans.forEach((p,i)=>{const sx=i?1:-1;p.position.set(sx*1.3*Math.cos(tilt),2.2+sx*1.3*Math.sin(tilt)-1.0,0)});return tilt}
+
+/* ---------- SET A: 1880s philosopher's desk (B&W era) ---------- */
+const A=new THREE.Group();S.add(A);
+slab(A,8,5,TEX('wood_table_001',2,1.3),.45,0x1d1712);
+const scA=mkScale(A);
+const books=await fit('book_encyclopedia_set_01',1.3);books.position.set(-2.8,0,-1.2);books.rotation.y=.25;A.add(books);
+const specs=await fit('round_spectacles',.55,'x');specs.position.set(-1.0,.02,1.3);specs.rotation.y=.4;A.add(specs);
+// manuscript sheets
+const MS=ctex(512,700,(g,w,h)=>{g.fillStyle='#f1ead8';g.fillRect(0,0,w,h);g.strokeStyle='#3a3226';g.lineWidth=2.2;const r=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(5);
+  g.font='italic 700 34px serif';g.fillStyle='#2a241b';g.fillText('Zur Genealogie der Moral',40,70);
+  for(let y=120;y<h-40;y+=30){g.beginPath();let x=40;g.moveTo(x,y);while(x<w-50){x+=6+r()*10;g.lineTo(x,y+(r()-.5)*7)}g.stroke()}});
+for(const [x,z,ry,dy] of [[-1.7,.9,-.25,0],[-1.55,.75,.12,.004]]){const p=new THREE.Mesh(new THREE.PlaneGeometry(1.25,1.7),new THREE.MeshStandardMaterial({map:MS,roughness:.9}));p.rotation.set(-Math.PI/2,0,ry);p.position.set(x,.005+dy,z);p.receiveShadow=true;A.add(p)}
+const pen=cyl(.025,.018,1.0,M(0x111111,.3,.4),[-1.25,.03,.8],A);pen.rotation.set(Math.PI/2,0,.9);
+// inkwell
+cyl(.2,.24,.28,M(0x0c0c10,.15,.1),[-.4,.14,1.5],A);
+// candle + flicker light
+cyl(.13,.14,.7,M(0xf3efe6,.7),[1.7,.35,.8],A);cyl(.3,.34,.06,BRASS,[1.7,.03,.8],A);
+const flame=new THREE.Mesh(new THREE.ConeGeometry(.05,.18,16),new THREE.MeshBasicMaterial({color:0xffd27a}));flame.position.set(1.7,.82,.8);A.add(flame);
+const candle=new THREE.PointLight(0xffb15a,6,9,2);candle.position.set(1.7,1.0,.8);candle.castShadow=true;candle.shadow.mapSize.set(1024,1024);candle.shadow.bias=-.002;A.add(candle);
+// portrait frame on an easel (photo -> 3D bridge)
+const PF=new THREE.Group();PF.position.set(2.5,0,-1.3);PF.rotation.y=-.45;A.add(PF);
+const fw=1.15,fh=fw*1085/800;
+box(fw+.22,fh+.22,.08,M(0x2b2014,.45,.2),[0,fh/2+.5,0],PF);
+const ph=new THREE.Mesh(new THREE.PlaneGeometry(fw,fh),new THREE.MeshStandardMaterial({map:nz,roughness:.6}));ph.position.set(0,fh/2+.5,.045);PF.add(ph);
+PF.rotation.x=-.12;
+for(const sx of[-1,1]){const l=box(.06,2.3,.06,M(0x2b2014,.6),[sx*.4,1.1,-.35],PF);l.rotation.x=.25}
+// in-set 3D keyword plaque
+const KW=ctex(1024,320,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#fff';g.font='900 190px P';g.textAlign='center';g.fillText('르상티망',w/2,200);g.font='400 52px P';g.fillStyle='#cfcfcf';g.fillText('ressentiment',w/2,290)});
+const kw=new THREE.Mesh(new THREE.PlaneGeometry(3.2,1.0),new THREE.MeshBasicMaterial({map:KW,transparent:true,toneMapped:false}));kw.position.set(0,3.05,-1.9);A.add(kw);
+
+/* ---------- SET B: present-day Seoul miniature (color era) ---------- */
+const B=new THREE.Group();B.position.set(60,0,0);S.add(B);
+slab(B,11,8,M(0x8d9096,.9),.45,0x55575c);
+box(11,.012,1.6,M(0x3a3c41,.85),[0,.006,2.2],B);box(1.6,.012,8,M(0x3a3c41,.85),[-3.2,.007,0],B);
+for(let x=-5;x<5.4;x+=.9)box(.4,.014,.06,M(0xf2f2f2,.6),[x,.013,2.2],B);
+const WIN=(col,lit)=>ctex(256,512,(g,w,h)=>{g.fillStyle=col;g.fillRect(0,0,w,h);for(let y=14;y<h;y+=36)for(let x=12;x<w;x+=40){g.fillStyle=Math.random()<lit?'#ffe6a8':'rgba(20,40,60,.55)';g.fillRect(x,y,26,22)}});
+const rB=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(3);
+const BLD=[];
+for(const [x,z,w,d,h,col] of [[-4.4,-2.6,1.4,1.4,4.2,'#d9dde3'],[-2.2,-2.9,1.2,1.2,3.0,'#c9b9a5'],[2.0,-2.8,1.3,1.3,3.6,'#e8e4dc'],[4.3,-2.5,1.5,1.5,5.0,'#9fc3cf'],[4.4,.0,1.2,1.4,2.4,'#d3c7b4'],[-4.6,.2,1.0,1.4,2.0,'#ece8e0'],[3.0,3.4,1.4,1.0,1.6,'#d9dde3'],[-1.4,3.4,1.6,.9,1.3,'#c9b9a5']]){
+  const t=WIN(col,.25);t.repeat.set(1,h/3);t.wrapT=THREE.RepeatWrapping;const m=new THREE.MeshStandardMaterial({map:t,roughness:.55,metalness:.05});
+  BLD.push(box(w,h,d,m,[x,h/2,z],B))}
+// tall glass tower = "someone else's success"
+const tw=box(1.3,6.4,1.3,new THREE.MeshStandardMaterial({map:WIN('#6fa6c4',.5),roughness:.12,metalness:.6}),[1.0,3.2,-3.0],B);
+for(let i=0;i<14;i++){const x=-4.5+i*.75;if(Math.abs(x+3.2)<1)continue;const t=box(.05,.5,.05,M(0x333,.5),[x,.25,1.25],B);const h=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),new THREE.MeshBasicMaterial({color:0xfff2cc}));h.position.set(x,.52,1.25);B.add(h)}
+// little cars on the road
+for(const [x,c] of [[-1.5,0xc0182a],[1.2,0x1b1b1d],[3.4,0xf2f2f2]]){const car=new THREE.Group();car.position.set(x,0,2.05);B.add(car);box(.62,.16,.3,M(c,.3,.5),[0,.13,0],car);box(.34,.12,.26,M(0x111418,.1,.6),[-.03,.26,0],car)}
+const scB=mkScale(B);
+// red thread: pan -> tower
+const thread=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-1.3,1.6,0),new THREE.Vector3(-.4,3.8,-1.2),new THREE.Vector3(1.0,6.0,-2.4)]),40,.025,8),new THREE.MeshBasicMaterial({color:0xe0242f}));
+B.add(thread);thread.geometry.setDrawRange(0,0);
+
+/* ---------- cameras / post ---------- */
+const cam=new THREE.PerspectiveCamera(40,W/H,.05,400);
+const comp=new EffectComposer(R);comp.addPass(new RenderPass(S,cam));
+const gtao=new GTAOPass(S,cam,W,H);gtao.blendIntensity=.85;comp.addPass(gtao);
+comp.addPass(new UnrealBloomPass(new THREE.Vector2(W,H),.35,.5,.88));comp.addPass(new OutputPass());
+function camAt(g,pos,look,fov,roll=0){cam.fov=fov;cam.position.set(g.position.x+pos[0],pos[1],g.position.z+pos[2]);cam.lookAt(g.position.x+look[0],look[1],g.position.z+look[2]);cam.rotateZ(roll*Math.PI/180);cam.updateProjectionMatrix();cam.updateMatrixWorld(true)}
+const ov=document.getElementById('ov').getContext('2d'),labs=document.getElementById('labs'),sub=document.getElementById('sub'),logo=document.getElementById('logo');
+function proj(g,p){const v=new THREE.Vector3(g.position.x+p[0],p[1],g.position.z+p[2]).project(cam);return [(v.x*.5+.5)*W,(-v.y*.5+.5)*H]}
+function lab(g,p,t,s,a){if(a<=0)return'';const [x,y]=proj(g,p);return `<div class="lab" style="left:${x}px;top:${y}px;opacity:${a}"><div class="t">${t}</div><div class="u"></div><div class="s">${s}</div></div>`}
+const fade=(t,t0,t1)=>c01((t-t0)/.2)*c01((t1-t)/.15);
+const TLJ=await (await fetch('k2t10/timeline.json')).json();
+const SUBS=[[2.0,2.9,'니체는 이걸,'],[2.9,4.4,'약자가 강자에게 품는'],[4.4,5.72,'원한이라고 불렀습니다.']];
+const DROPS_A=[2.95,3.2,3.45,3.65,3.85,4.05,4.42,4.6,4.78,4.95,5.12,5.3];
+const DROPS_B=DROPS_A.map(()=>-1);   // already fully loaded in the present
+
+/* ---------- cold-open montage (0 - .82s): photo crops, 0.27s each, negative flash between ---------- */
+const CROPS=[[230,250,340],[120,120,560],[0,0,800]];   // [sx,sy,size-w]
+function montage(t){const i=Math.min(2,Math.floor(t/.27));const k=(t-i*.27)/.27;const [sx,sy,sw]=CROPS[i];const sh=sw*H/W;
+  const z=1+.06*k;const cw=sw/z,ch=sh/z;ov.save();ov.filter='grayscale(1) contrast(1.25) brightness(.92)';
+  ov.drawImage(NZ,sx+(sw-cw)/2,Math.max(0,sy+(sh-ch)/2),cw,Math.min(ch,1085-sy),0,0,W,H);ov.restore();
+  if(k<.12&&i>0){ov.save();ov.globalCompositeOperation='difference';ov.fillStyle='#fff';ov.fillRect(0,0,W,H);ov.restore()}
+  // vignette
+  const gr=ov.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.8);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.7)');ov.fillStyle=gr;ov.fillRect(0,0,W,H)}
+function bigTitle(t){const k=c01((t-.3)/.12);if(k<=0)return;const a=c01((1.0-t)/.15);if(a<=0)return;ov.save();ov.globalAlpha=a;ov.translate(W/2,H/2+20);ov.scale(lerp(1.25,1,eo(k)),lerp(1.25,1,eo(k)));
+  ov.font='900 210px P';ov.textAlign='center';ov.textBaseline='middle';ov.lineWidth=16;ov.strokeStyle='rgba(0,0,0,.8)';ov.strokeText('르상티망',0,0);ov.fillStyle='#fff';ov.fillText('르상티망',0,0);
+  ov.font='400 40px P';ov.fillStyle='#e8e8e8';ov.fillText('ressentiment',0,150);ov.restore()}
+function qcard(t){const k=c01((t-7.38)/.28);if(k<=0)return;const x=lerp(W*1.05,0,eo(k));ov.save();ov.translate(x,0);ov.rotate(lerp(.08,0,eo(k)));
+  ov.fillStyle='#f7f6f2';ov.fillRect(-40,-60,W+120,H+140);
+  ov.fillStyle='#111';ov.textAlign='left';ov.textBaseline='alphabetic';
+  const L=[[7.49,'그럼 우리는,'],[8.36,'왜 남을'],[8.82,'미워할까요?']];let y=360;
+  for(const [t0,s] of L){const a=c01((t-t0)/.12);if(a>0){ov.globalAlpha=a;ov.font='900 128px P';ov.fillText(s,150,y+lerp(30,0,eo(a)))}y+=175}
+  ov.globalAlpha=1;const u=c01((t-9.0)/.35);if(u>0){ov.fillStyle='#111';ov.fillRect(150,y-150,lerp(0,640,eo(u)),12)}
+  ov.restore()}
+
+window.renderAt=t=>{ov.clearRect(0,0,W,H);let html='';const C=R.domElement;C.style.filter='';sub.textContent='';logo.style.opacity=1;
+  if(t<.82){montage(t);bigTitle(t);labs.innerHTML='';C.style.visibility='hidden';
+    const a=c01((t-.05)/.15);ov.save();ov.globalAlpha=a;ov.font='700 30px P';ov.fillStyle='#fff';ov.textAlign='left';ov.fillText('프리드리히 니체  1844–1900',70,1010);ov.restore();return}
+  C.style.visibility='visible';
+  if(t<5.78){ // ---- B&W desk era ----
+    C.style.filter='grayscale(1) contrast(1.12)';S.background=new THREE.Color(0x0b0b0d);S.environmentIntensity=.35;
+    sun.position.set(-4,9,5);sun.target.position.set(0,0,0);sun.intensity=1.5;
+    candle.intensity=6*(1+.18*Math.sin(t*23)+.12*Math.sin(t*37+1)+.08*Math.sin(t*61));flame.scale.y=1+.15*Math.sin(t*29);
+    scaleAt(scA,t,DROPS_A);kw.scale.setScalar(Math.max(.001,pop(c01((t-1.05)/.35))));
+    // camera: photo -> 3D pull-back (roll 12->0), wide push, dive to the heavy pan
+    if(t<2.0){const k=eo((t-.82)/1.18);const f=PF.position;
+      camAt(A,lv([f.x-.35,1.35,f.z+.62],[1.2,2.7,5.2],k),lv([f.x,1.3,f.z],[0.3,1.7,-.4],k),lerp(30,40,k),lerp(14,0,k))}
+    else if(t<3.3){const k=ease((t-2.0)/1.3);camAt(A,lv([1.2,2.7,5.2],[.2,2.3,4.4],k),lv([0.3,1.7,-.4],[-.3,1.5,0],k),40,lerp(0,-2,k))}
+    else{const k=ease((t-3.3)/2.45);camAt(A,lv([.2,2.3,4.4],[-.75,1.55,2.0],k),lv([-.3,1.5,0],[-1.3,.95,0],k),lerp(40,36,k),lerp(-2,-9,k))}
+    html+=lab(A,[-1.3,1.45,0],'약자','the weak',fade(t,2.91,5.78)*(t<4.4?1:0));
+    html+=lab(A,[1.3,2.0,0],'강자','the strong',fade(t,3.46,4.4));
+    html+=lab(A,[-1.3,1.25,0],'원한','ressentiment',fade(t,4.42,5.78));
+    const sb=SUBS.find(s=>t>=s[0]&&t<s[1]);if(sb)sub.textContent=sb[2];
+  }else if(t<7.38){ // ---- colour, present-day Seoul ----
+    S.background=new THREE.Color(0xe6e7ea);S.environmentIntensity=.9;sun.position.set(60-5,12,6);sun.target.position.set(60,0,0);sun.intensity=2.4;
+    scaleAt(scB,t,DROPS_B);candle.intensity=0;
+    const k=eo((t-5.78)/1.6),ang=lerp(-1.25,.15,k),r=lerp(9.5,7.6,k);
+    camAt(B,[Math.sin(ang)*r,lerp(5.6,3.9,k),Math.cos(ang)*r],[0,lerp(2.4,3.0,k),-.9],40,lerp(-18,-3,k));
+    const n=Math.floor(c01((t-6.25)/.6)*thread.geometry.index.count/3)*3;thread.geometry.setDrawRange(0,n);
+    html+=lab(B,[1.0,5.0,-2.3],'남의 성공','2026 서울',fade(t,6.4,7.4));
+    html+=lab(B,[-1.3,1.3,0],'나의 원한','',fade(t,6.0,7.4));
+  }else{logo.style.opacity=0;C.style.visibility='hidden'}
+  labs.innerHTML=html;
+  if(C.style.visibility!=='hidden')comp.render();
+  // white flash into the present
+  const fk=t-5.78;if(fk>=-.08&&fk<.32){ov.fillStyle=`rgba(255,255,255,${(fk<0?(fk+.08)/.08:1-fk/.32).toFixed(3)})`;ov.fillRect(0,0,W,H)}
+  qcard(t);
+};
+window.ready=true;
+</script></body></html>
