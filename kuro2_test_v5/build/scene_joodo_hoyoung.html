@@ -1,0 +1,222 @@
+<!doctype html>
+<html><head><base href="/"><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(px/Pretendard-Regular.otf);font-weight:400}
+@font-face{font-family:P;src:url(px/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(px/Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(px/Pretendard-Black.otf);font-weight:900}
+html,body{margin:0;background:#000;overflow:hidden;width:1350px;height:1080px;font-family:P}
+canvas{display:block}
+#gl{position:absolute;left:0;top:0}
+#ov{position:absolute;left:0;top:0;pointer-events:none}
+#labs{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;white-space:nowrap}
+.lab .t{font-weight:600;font-size:25px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.lab .s{font-weight:400;font-size:17px;color:#e4e4e4;margin-top:3px;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+#sub{position:absolute;left:0;right:0;top:930px;text-align:center;font-weight:600;font-size:36px;white-space:nowrap;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.9);word-spacing:18px}
+#logo{position:absolute;left:44px;top:44px;width:76px}
+</style></head><body>
+<canvas id="ov" width="1350" height="1080"></canvas>
+<div id="labs"></div><div id="sub"></div><img id="logo" src="px/g/logo_white.png">
+<script type="importmap">{"imports":{"three":"./node/node_modules/three/build/three.module.js","three/addons/":"./node/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+for(const f of ['700 30px P','900 60px P','400 20px P','600 30px P'])await document.fonts.load(f);
+const W=1350,H=1080;
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x),c01=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,k)=>a+(b-a)*k,lv=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
+const eo=x=>1-Math.pow(1-c01(x),3);
+const pop=k=>k<=0?0:k>=1?1:1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2);
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+R.setSize(W,H);R.setPixelRatio(1);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.domElement.id='gl';document.body.prepend(R.domElement);
+const S=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);
+const ENV=pm.fromEquirectangular(await new RGBELoader().loadAsync('t10/a/studio_small_09_2k.hdr')).texture;
+S.environment=ENV;
+const sun=new THREE.DirectionalLight(0xffffff,2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.5,far:60});sun.shadow.bias=-.0003;sun.shadow.normalBias=.02;S.add(sun,sun.target);
+const M=(c,r=.6,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const TL_=new THREE.TextureLoader();
+function TEX(name,rx=1,ry=rx){const b=`k2e1/a/ph/textures/${name}/${name}_`;const ld=(s,srgb)=>{const t=TL_.load(b+s+'_1k.jpg');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t};
+  return new THREE.MeshStandardMaterial({map:ld('diff',1),normalMap:ld('nor_gl'),roughnessMap:ld('rough')})}
+const ctex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+const gl=new GLTFLoader();
+async function fit(name,size,axis='y'){const g=await gl.loadAsync(`k2e1/a/ph/models/${name}/${name}_1k.gltf`);const o=g.scene;o.traverse(m=>{if(m.isMesh)m.castShadow=m.receiveShadow=true});
+  const b=new THREE.Box3().setFromObject(o),sz=b.getSize(new THREE.Vector3());const s=size/sz[axis];o.scale.setScalar(s);const w=new THREE.Group();o.position.set(-(b.min.x+b.max.x)/2*s,-b.min.y*s,-(b.min.z+b.max.z)/2*s);w.add(o);return w}
+const box=(w,h,d,mat,p,par)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(...p);m.castShadow=m.receiveShadow=true;par.add(m);return m};
+const cyl=(r1,r2,h,mat,p,par,seg=32)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),mat);m.position.set(...p);m.castShadow=m.receiveShadow=true;par.add(m);return m};
+const slab=(g,w,d,top,th=.4,side=0x2a221c)=>{const s=M(side,.8);const m=new THREE.Mesh(new THREE.BoxGeometry(w,th,d),[s,s,top,s,s,s]);m.position.y=-th/2;m.receiveShadow=m.castShadow=true;g.add(m);return m};
+const BRASS=M(0xb8925a,.32,.9);
+const nz=await TL_.loadAsync('k2e18/nietzsche.jpg');nz.colorSpace=THREE.SRGBColorSpace;
+const NZ=new Image();NZ.src='k2e18/nietzsche.jpg';await NZ.decode();
+
+/* ---------- balance scale (shared by both eras) ---------- */
+function mkScale(par){const g=new THREE.Group();par.add(g);
+  cyl(.62,.7,.1,BRASS,[0,.05,0],g);cyl(.07,.09,2.2,BRASS,[0,1.15,0],g);
+  const top=new THREE.Mesh(new THREE.SphereGeometry(.12,24,16),BRASS);top.position.y=2.3;g.add(top);
+  const beam=new THREE.Group();beam.position.y=2.2;g.add(beam);
+  const bm=new THREE.Mesh(new THREE.BoxGeometry(2.6,.07,.07),BRASS);bm.castShadow=true;beam.add(bm);
+  for(const x of[-1.3,1.3]){const e=new THREE.Mesh(new THREE.SphereGeometry(.06,16,12),BRASS);e.position.x=x;beam.add(e)}
+  const pans=[-1,1].map(sx=>{const p=new THREE.Group();g.add(p);
+    const dish=new THREE.Mesh(new THREE.CylinderGeometry(.52,.36,.09,40),BRASS);dish.castShadow=dish.receiveShadow=true;p.add(dish);
+    for(let i=0;i<3;i++){const a=i*Math.PI*2/3;const x0=Math.cos(a)*.47,z0=Math.sin(a)*.47;const L=Math.hypot(x0,1.0,z0);
+      const s=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,L,6),BRASS);s.position.set(x0/2,.5,z0/2);s.lookAt(0,1.0,0);s.rotateX(Math.PI/2);p.add(s)}
+    return p});
+  const stones=[];const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(11);
+  const SM=M(0x161616,.85);
+  const spots=[[0,0],[.2,.12],[-.2,.1],[.05,-.2],[-.15,-.16],[.22,-.1],[0,.0],[-.1,.15],[.12,.02],[0,-.05],[-.05,.05],[.06,.1]];
+  for(let i=0;i<spots.length;i++){const r=.12+rnd()*.06;const m=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),SM);m.scale.set(1,.7+rnd()*.3,.9);m.rotation.set(rnd()*3,rnd()*3,rnd()*3);m.castShadow=true;
+    const lay=i<6?0:i<10?1:2;m.userData={x:spots[i][0],z:spots[i][1],y:.08+lay*.17+r*.5};pans[0].add(m);m.visible=false;stones.push(m)}
+  const gold=new THREE.Mesh(new RoundedBoxGeometry(.42,.18,.24,3,.03),M(0xe2b24a,.2,1));gold.position.y=.14;gold.castShadow=true;pans[1].add(gold);
+  return {g,beam,pans,stones,gold}}
+// stone drop schedule: n drops between t0..t1; returns tilt and per-stone y
+function scaleAt(sc,t,drops){let tilt=0,n=0;
+  sc.stones.forEach((s,i)=>{const td=drops[i];if(td===undefined||t<td){s.visible=false;return}s.visible=true;const k=c01((t-td)/.22);
+    const u=s.userData;s.position.set(u.x,lerp(u.y+2.2,u.y,k*k),u.z);if(k>=1)n++});
+  // damped spring on each landing
+  let wob=0;for(const td of drops){const d=t-td-.22;if(d>0)wob+=.05*Math.exp(-d*5)*Math.sin(d*18)}
+  tilt=.30*(1-Math.exp(-n/5))+wob;
+  sc.beam.rotation.z=tilt;sc.pans.forEach((p,i)=>{const sx=i?1:-1;p.position.set(sx*1.3*Math.cos(tilt),2.2+sx*1.3*Math.sin(tilt)-1.0,0)});return tilt}
+
+/* ---------- SET A: 1880s philosopher's desk (B&W era) ---------- */
+const A=new THREE.Group();S.add(A);
+slab(A,8,5,TEX('wood_table_001',2,1.3),.45,0x1d1712);
+const scA=mkScale(A);
+const books=await fit('book_encyclopedia_set_01',1.3);books.position.set(-2.8,0,-1.2);books.rotation.y=.25;A.add(books);
+const specs=await fit('round_spectacles',.55,'x');specs.position.set(-1.0,.02,1.3);specs.rotation.y=.4;A.add(specs);
+// manuscript sheets
+const MS=ctex(512,700,(g,w,h)=>{g.fillStyle='#f1ead8';g.fillRect(0,0,w,h);g.strokeStyle='#3a3226';g.lineWidth=2.2;const r=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(5);
+  g.font='italic 700 34px serif';g.fillStyle='#2a241b';g.fillText('Zur Genealogie der Moral',40,70);
+  for(let y=120;y<h-40;y+=30){g.beginPath();let x=40;g.moveTo(x,y);while(x<w-50){x+=6+r()*10;g.lineTo(x,y+(r()-.5)*7)}g.stroke()}});
+for(const [x,z,ry,dy] of [[-1.7,.9,-.25,0],[-1.55,.75,.12,.004]]){const p=new THREE.Mesh(new THREE.PlaneGeometry(1.25,1.7),new THREE.MeshStandardMaterial({map:MS,roughness:.9}));p.rotation.set(-Math.PI/2,0,ry);p.position.set(x,.005+dy,z);p.receiveShadow=true;A.add(p)}
+const pen=cyl(.025,.018,1.0,M(0x111111,.3,.4),[-1.25,.03,.8],A);pen.rotation.set(Math.PI/2,0,.9);
+// inkwell
+cyl(.2,.24,.28,M(0x0c0c10,.15,.1),[-.4,.14,1.5],A);
+// candle + flicker light
+cyl(.13,.14,.7,M(0xf3efe6,.7),[1.7,.35,.8],A);cyl(.3,.34,.06,BRASS,[1.7,.03,.8],A);
+const flame=new THREE.Mesh(new THREE.ConeGeometry(.05,.18,16),new THREE.MeshBasicMaterial({color:0xffd27a}));flame.position.set(1.7,.82,.8);A.add(flame);
+const candle=new THREE.PointLight(0xffb15a,6,9,2);candle.position.set(1.7,1.0,.8);candle.castShadow=true;candle.shadow.mapSize.set(1024,1024);candle.shadow.bias=-.002;A.add(candle);
+// portrait frame on an easel (photo -> 3D bridge)
+const PF=new THREE.Group();PF.position.set(2.5,0,-1.3);PF.rotation.y=-.45;A.add(PF);
+const fw=1.15,fh=fw*1085/800;
+box(fw+.22,fh+.22,.08,M(0x2b2014,.45,.2),[0,fh/2+.5,0],PF);
+const ph=new THREE.Mesh(new THREE.PlaneGeometry(fw,fh),new THREE.MeshStandardMaterial({map:nz,roughness:.6}));ph.position.set(0,fh/2+.5,.045);PF.add(ph);
+PF.rotation.x=-.12;
+for(const sx of[-1,1]){const l=box(.06,2.3,.06,M(0x2b2014,.6),[sx*.4,1.1,-.35],PF);l.rotation.x=.25}
+// in-set 3D keyword plaque
+const KW=ctex(1024,320,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#fff';g.font='900 190px P';g.textAlign='center';g.fillText('르상티망',w/2,200);g.font='400 52px P';g.fillStyle='#cfcfcf';g.fillText('ressentiment',w/2,290)});
+const kw=new THREE.Mesh(new THREE.PlaneGeometry(3.2,1.0),new THREE.MeshBasicMaterial({map:KW,transparent:true,toneMapped:false}));kw.position.set(0,3.05,-1.9);A.add(kw);
+
+/* ---------- room around the desk: no empty void (joodo sets fill the frame) ---------- */
+const WALL=TEX('beige_wall_001',3,2);
+const back=new THREE.Mesh(new THREE.PlaneGeometry(14,9),WALL);back.position.set(0,3.3,-2.55);back.receiveShadow=true;A.add(back);
+const side=new THREE.Mesh(new THREE.PlaneGeometry(8,9),WALL);side.rotation.y=Math.PI/2;side.position.set(-4.05,3.3,1.2);side.receiveShadow=true;A.add(side);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(16,12),TEX('brown_planks_05',4,3));floor.rotation.x=-Math.PI/2;floor.position.y=-2.6;floor.receiveShadow=true;A.add(floor);
+box(8,2.1,.2,M(0x2a1f16,.7),[0,-1.5,2.3],A);   // desk front panel (desk body under the top)
+// window on the back wall (moonlight in the past, daylight in the present)
+const winMat=new THREE.MeshBasicMaterial({color:0x9fb4d6,toneMapped:false});
+const win=new THREE.Mesh(new THREE.PlaneGeometry(1.8,2.2),winMat);win.position.set(-2.2,3.6,-2.53);A.add(win);
+for(const [w,h,x,y] of [[2.0,.1,-2.2,4.75],[2.0,.1,-2.2,2.45],[.1,2.4,-3.2,3.6],[.1,2.4,-1.2,3.6],[.06,2.3,-2.2,3.6],[1.9,.06,-2.2,3.6]])box(w,h,.08,M(0x3a2a1c,.6),[x,y,-2.5],A);
+const moon=new THREE.SpotLight(0xa8c0ff,30,22,.5,.6,1.5);moon.position.set(-2.2,4.4,-4);moon.target.position.set(-.5,0,1);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);A.add(moon,moon.target);
+const shelf=await fit('wooden_bookshelf_worn',5.2);shelf.position.set(5.1,-2.6,-1.6);A.add(shelf);
+// small framed pictures on the wall
+for(const [x,y,w,h] of [[.6,4.6,.7,.9],[1.45,4.4,.55,.7]])box(w,h,.05,M(0x1d1712,.5),[x,y,-2.5],A);
+
+/* ---------- present-day props on the SAME desk (color era) ---------- */
+const NOW=new THREE.Group();A.add(NOW);NOW.visible=false;
+const FEED=ctex(512,1040,(g,w,h)=>{g.fillStyle='#0f0f12';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='700 34px P';g.fillText('instagram',28,70);
+  const gr=g.createLinearGradient(0,110,w,620);gr.addColorStop(0,'#f6c66a');gr.addColorStop(1,'#d94c6a');g.fillStyle=gr;g.fillRect(0,110,w,520);
+  g.fillStyle='rgba(255,255,255,.92)';g.font='900 64px P';g.fillText('퇴사 1년,',40,330);g.fillText('월 3천',40,410);
+  g.fillStyle='#fff';g.font='600 30px P';g.fillText('♥ 12.4만',28,690);g.fillStyle='#bbb';g.font='400 26px P';g.fillText('동기 김OO님이 게시물을 올렸습니다',28,740);
+  g.fillStyle='#2a2a30';g.fillRect(0,790,w,250);g.fillStyle='#fff';g.font='900 46px P';g.fillText('신차 출고 완료',40,900)});
+const phone=new THREE.Group();phone.position.set(1.15,.03,1.25);phone.rotation.y=-.35;NOW.add(phone);
+box(.62,.05,1.25,M(0x111114,.25,.6),[0,.025,0],phone);
+const scr=new THREE.Mesh(new THREE.PlaneGeometry(.56,1.17),new THREE.MeshBasicMaterial({map:FEED,toneMapped:false}));scr.rotation.x=-Math.PI/2;scr.position.y=.052;phone.add(scr);
+const phLight=new THREE.PointLight(0xffc6a0,2.5,3,2);phLight.position.set(1.15,.5,1.25);NOW.add(phLight);
+const coffee=cyl(.16,.13,.36,M(0xf4f1ea,.4),[2.1,.18,.3],NOW);
+// red thread (connecting motif): stones -> phone
+const threadCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-1.3,1.0,0),new THREE.Vector3(-.4,1.6,.9),new THREE.Vector3(.6,.9,1.3),new THREE.Vector3(1.1,.1,1.25)]);
+const thread=new THREE.Mesh(new THREE.TubeGeometry(threadCurve,60,.018,8),new THREE.MeshBasicMaterial({color:0xe0242f}));NOW.add(thread);
+
+/* ---------- real-person photo card: white glow outline + name label (joodo rule) ---------- */
+const PH=['k2t10/ph/m3.jpg','k2t10/ph/m1.jpg','k2t10/ph/m5.jpg','k2t10/ph/m2.jpg','k2t10/ph/m1.jpg','k2e18/nietzsche.jpg'];
+const IMG={};for(const p of new Set(PH)){const i=new Image();i.src=p;await i.decode();IMG[p]=i}
+const m1t=await TL_.loadAsync('k2t10/ph/m1.jpg');m1t.colorSpace=THREE.SRGBColorSpace;
+const card=new THREE.Group();A.add(card);card.position.set(-2.0,2.55,-.4);
+const cw2=1.15,ch2=cw2*1400/1049;
+const glow=new THREE.Mesh(new THREE.PlaneGeometry(cw2+.12,ch2+.12),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false,transparent:true,opacity:.95}));glow.position.z=-.006;card.add(glow);
+card.add(new THREE.Mesh(new THREE.PlaneGeometry(cw2,ch2),new THREE.MeshBasicMaterial({map:m1t,toneMapped:false})));
+
+/* ---------- cameras / post (no CRT: joodo look) ---------- */
+const cam=new THREE.PerspectiveCamera(40,W/H,.05,400);
+const comp=new EffectComposer(R);comp.addPass(new RenderPass(S,cam));
+const gtao=new GTAOPass(S,cam,W,H);gtao.blendIntensity=.85;comp.addPass(gtao);
+comp.addPass(new UnrealBloomPass(new THREE.Vector2(W,H),.3,.5,.9));comp.addPass(new OutputPass());
+function camAt(g,pos,look,fov,roll=0){cam.fov=fov;cam.position.set(g.position.x+pos[0],pos[1],g.position.z+pos[2]);cam.lookAt(g.position.x+look[0],look[1],g.position.z+look[2]);cam.rotateZ(roll*Math.PI/180);cam.updateProjectionMatrix();cam.updateMatrixWorld(true)}
+const ov=document.getElementById('ov').getContext('2d'),labs=document.getElementById('labs'),sub=document.getElementById('sub'),logo=document.getElementById('logo');
+function proj(p){const v=new THREE.Vector3(...p).project(cam);return [(v.x*.5+.5)*W,(-v.y*.5+.5)*H]}
+// joodo label: small white text + thin leader line + date/source line
+const LEAD=[];function lab(p,t,s,a,dx=70,dy=-90){if(a<=0)return'';const [x,y]=proj(p);LEAD.push([x,y,x+dx,y+dy,a]);
+  return `<div class="lab" style="left:${x+dx+(dx>0?8:-8)}px;top:${y+dy-18}px;opacity:${a};${dx<0?'transform:translateX(-100%);text-align:right':''}"><div class="t">${t}</div><div class="s">${s}</div></div>`}
+function leaders(){for(const [x,y,x2,y2,a] of LEAD){ov.save();ov.globalAlpha=a;ov.strokeStyle='#fff';ov.lineWidth=1.6;ov.beginPath();ov.moveTo(x,y);ov.lineTo(x2,y2);ov.stroke();ov.beginPath();ov.arc(x,y,4,0,7);ov.fillStyle='#fff';ov.fill();ov.restore()}LEAD.length=0}
+const fade=(t,t0,t1)=>c01((t-t0)/.2)*c01((t1-t)/.15);
+const TLJ=await (await fetch('k2t10/timeline_hy.json')).json();
+const WORDS=TLJ.segments.filter(s=>s.id==='b')[0].words;   // joodo: subtitle builds up word by word
+const DROPS_A=[2.8,3.05,3.31,3.55,3.8,4.05,4.38,4.6,4.85,5.1,5.35,5.6];
+
+/* ---------- cold open: real photo montage, 6 cuts x 0.25s, negative flash on cuts 2 & 4 ---------- */
+const CROP=[[.5,.45,.9],[.55,.3,.42],[.6,.45,.8],[.5,.32,.55],[.3,.75,.5],[.5,.5,1]];   // cx,cy,(fraction of width)
+function montage(t){const i=Math.min(5,Math.floor(t/.25)),k=(t-i*.25)/.25,im=IMG[PH[i]];const [cx,cy,f]=CROP[i];
+  const sw=im.width*f/(1+.08*k),sh=sw*H/W;const sx=Math.max(0,Math.min(im.width-sw,im.width*cx-sw/2)),sy=Math.max(0,Math.min(im.height-sh,im.height*cy-sh/2));
+  ov.save();ov.filter='grayscale(1) contrast(1.15)';ov.drawImage(im,sx,sy,sw,Math.min(sh,im.height),0,0,W,H*Math.min(1,im.height/sh));ov.restore();
+  if((i===2||i===4)&&k<.25){ov.save();ov.globalCompositeOperation='difference';ov.fillStyle='#fff';ov.fillRect(0,0,W,H);ov.restore()}}
+// original word as big white kinetic type with blur-in (joodo 16 "rich")
+function kinetic(t){const k=c01((t-.34)/.22);if(k<=0||t>1.55)return;const a=k*c01((1.55-t)/.12);ov.save();ov.globalAlpha=a;ov.filter=`blur(${((1-k)*14).toFixed(1)}px)`;
+  ov.fillStyle='rgba(0,0,0,.35)';ov.fillRect(0,0,W,H);ov.font='900 230px P';ov.textAlign='center';ov.textBaseline='middle';ov.fillStyle='#fff';ov.fillText('르상티망',W/2,H/2-10);
+  ov.font='600 40px P';ov.fillText('Ressentiment',W/2,H/2+130);ov.restore()}
+// question card: solid black, bold gothic centered lines, blur-in per line
+function qcard(t){if(t<7.7)return;ov.fillStyle='#0a0a0a';ov.fillRect(0,0,W,H);
+  const L=[[7.79,'그럼 우리는'],[8.84,'왜 남을'],[9.44,'미워할까요?']];ov.textAlign='center';ov.textBaseline='middle';
+  L.forEach(([t0,s],i)=>{const a=c01((t-t0)/.25);if(a<=0)return;ov.save();ov.globalAlpha=a;ov.filter=`blur(${((1-a)*16).toFixed(1)}px)`;ov.font='900 120px P';ov.fillStyle=i===2?'#e0242f':'#fff';ov.fillText(s,W/2,H/2-150+i*150);ov.restore()})}
+
+window.renderAt=t=>{ov.clearRect(0,0,W,H);let html='';const C=R.domElement;C.style.filter='';sub.textContent='';logo.style.opacity=1;
+  if(t<1.5){montage(t);kinetic(t);labs.innerHTML='';C.style.visibility='hidden';return}
+  C.style.visibility='visible';const past=t<6.1;
+  scaleAt(scA,t,DROPS_A);kw.scale.setScalar(Math.max(.001,pop(c01((t-1.6)/.35))));
+  NOW.visible=!past;candle.visible=flame.visible=past;card.visible=false;
+  if(past){C.style.filter='grayscale(1) contrast(1.1)';S.background=new THREE.Color(0x0b0b0d);S.environmentIntensity=.3;
+    sun.position.set(-4,9,5);sun.intensity=.9;winMat.color.setHex(0x8fa4c8);moon.intensity=30;
+    candle.intensity=6*(1+.18*Math.sin(t*23)+.12*Math.sin(t*37+1)+.08*Math.sin(t*61));flame.scale.y=1+.15*Math.sin(t*29);
+    // photo -> 3D: last montage photo is the portrait in the frame; pull back with roll 12 -> 0
+    if(t<2.6){const k=eo((t-1.5)/1.1),f=PF.position;camAt(A,lv([f.x-.33,1.36,f.z+.6],[.9,2.9,6.0],k),lv([f.x,1.3,f.z],[0,1.6,-.6],k),lerp(30,42,k),lerp(12,0,k))}
+    else{const k=ease((t-2.6)/3.5);camAt(A,lv([.9,2.9,6.0],[-.8,1.55,2.0],k),lv([0,1.6,-.6],[-1.3,.95,0],k),lerp(42,36,k),lerp(0,-8,k))}
+    // real photo card with white glow outline + name label at "니체는"
+    const ck=c01((t-1.65)/.3);if(ck>0&&t<3.2){card.visible=true;card.scale.setScalar(Math.max(.001,pop(ck)*c01((3.2-t)/.2)));card.lookAt(cam.position);
+      html+=lab([card.position.x+.55,card.position.y-.2,card.position.z],'프리드리히 니체','1844–1900, 독일 철학자',c01((t-1.8)/.2)*c01((3.15-t)/.15),80,40)}
+    html+=lab([-1.3,1.05,0],'약자','der Schwache',fade(t,2.77,4.38),-70,-110);
+    html+=lab([1.3,1.6,0],'강자','der Starke',fade(t,3.31,4.38),70,-110);
+    html+=lab([-1.3,1.0,0],'원한','Ressentiment ·『도덕의 계보』 1887',fade(t,4.38,6.1),90,-130);
+    const ws=WORDS.filter(w=>t>=w.s-.05);if(ws.length)sub.textContent=ws.map(w=>w.w).join(' ');
+  }else{ // same desk, present day, color
+    S.background=new THREE.Color(0x1a1a1e);S.environmentIntensity=.75;sun.position.set(-5,8,4);sun.intensity=1.8;winMat.color.setHex(0xfff1d6);moon.intensity=0;
+    // big rotation whip in (+44 deg roll settling), then slow push to the phone
+    const k=eo((t-6.1)/1.6);camAt(A,lv([-2.6,3.6,4.6],[.1,2.7,4.2],k),lv([-.6,1.0,.2],[-.1,.85,.5],k),40,lerp(44,4,eo((t-6.1)/.6)));
+    const n=Math.floor(c01((t-6.38)/.7)*thread.geometry.index.count/3)*3;thread.geometry.setDrawRange(0,n);
+    html+=lab([1.15,.1,1.25],'남의 성공','2026, 서울 · 인스타그램 피드',fade(t,6.8,7.7),60,-120);
+    html+=lab([-1.3,1.0,0],'나의 원한','',fade(t,6.4,7.7),-70,-120);
+  }
+  labs.innerHTML=html;comp.render();leaders();
+  // white flash at the era change (0.25s)
+  const fk=t-6.1;if(fk>=-.06&&fk<.25){ov.fillStyle=`rgba(255,255,255,${(fk<0?(fk+.06)/.06:1-fk/.25).toFixed(3)})`;ov.fillRect(0,0,W,H)}
+  if(t>=7.7){C.style.visibility='hidden';labs.innerHTML='';logo.style.opacity=0}
+  qcard(t);
+};
+window.ready=true;
+</script></body></html>

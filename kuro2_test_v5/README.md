@@ -45,3 +45,12 @@ Photos (Wikimedia Commons, public domain):
 - Nietzsche187a.jpg
 - Friedrich_Nietzsche-1872.jpg
 - Nietzsche_Olde_04.JPG
+
+## v3: Hoyoung voice (`kuro2_v5_test_hoyoung.mp4`, 11s)
+
+- **Voice:** Typecast Hoyoung (호영), `tc_6583e03a2b34c151305ff09d`. ssfm-v30, smart mode, tempo 1.0. The user picked it from the top-50 list.
+- **Timing:** Hoyoung reads about 1s longer, so the video was stretched to 11s:
+  - The era change moved to 6.1s.
+  - The question card moved to 7.7s.
+  - The stone drops and labels now follow the spoken words.
+- **Audio:** -14.0 LUFS.
