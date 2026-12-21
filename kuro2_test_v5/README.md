@@ -15,3 +15,33 @@ This is a 10-second test made against `joodo_lib/joodo_style_spec_v5.md`. It run
 - **Voice:** Typecast Jinheon `tc_6af54d77f4d336c400d1370d`, smart mode, tempo 1.0.
 - **BGM:** M01. SFX: shutter, whoosh, stamp, riser. Sidechain ducking.
 - **3D models:** Poly Haven book_encyclopedia_set_01 and round_spectacles (CC0). Everything else is procedural.
+
+## v2: joodo-only rebuild (`kuro2_v5_test10s_joodo.mp4`, `build/scene_joodo.html`)
+
+This version was rebuilt following only the joodo v5 spec, then reviewed with Letmewatch against joodo 04 and 09.
+
+Old KURO techniques removed:
+- CRT post
+- Underlined big labels
+- Thick-outline phrase subtitles
+- Empty black space
+- Box-city switch
+
+joodo rules applied:
+- **Cold open:** a montage of real Nietzsche photos, 6 cuts at 0.25s each, with a negative flash. The original word gets white kinetic type with a blur-in.
+- **Photo to 3D:** the last photo becomes the portrait frame on the desk.
+- **Full room set:** walls, a window with moonlight, a bookshelf and a desk. The desk is the home base.
+- **Era change on the same set:** the past is in black and white. After a white flash, the same desk turns color in the present, with a smartphone feed and coffee added.
+- **Labels on things:**
+  - A real-person photo card with a white glow outline and a name label.
+  - Labels in small white text with a thin leader line and a source line.
+- **Subtitles:** white, about 3% of frame height, no box, building up word by word.
+- **Connecting motif:** a red thread from the stones to the phone.
+- **Camera:** a dive with -8° roll. The era change uses a +44° roll whip.
+- **Question card:** black background, bold gothic, blur-in per line, last line in red.
+
+Photos (Wikimedia Commons, public domain):
+- Nietzsche1882.jpg
+- Nietzsche187a.jpg
+- Friedrich_Nietzsche-1872.jpg
+- Nietzsche_Olde_04.JPG
