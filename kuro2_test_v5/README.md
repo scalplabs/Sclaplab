@@ -54,3 +54,9 @@ Photos (Wikimedia Commons, public domain):
   - The question card moved to 7.7s.
   - The stone drops and labels now follow the spoken words.
 - **Audio:** -14.0 LUFS.
+
+## v4: Hoyoung at 1.1x speed (`kuro2_v5_test_hoyoung_x1.1.mp4`, 10.5s)
+
+- Same Hoyoung takes, sped up with ffmpeg `atempo=1.1`. No extra credits were used.
+- Timing is back to the v2 cut (era change at 5.72s, question card at 7.38s). The stone drops, labels and question lines follow the new word times.
+- Audio: -14.0 LUFS.
