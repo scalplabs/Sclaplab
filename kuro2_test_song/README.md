@@ -2,7 +2,8 @@
 
 에피소드 번호 없는 테스트. 30fps.
 
-- `kuro2_test_song_min_v4.mp4` — **v4 해설 영상**, 66.4초. 1080×1920(숏츠 비율): 가운데 3:4(1080×1440) 화면 + 위아래 검은 여백 240px
+- `kuro2_test_song_min_v5.mp4` — **v5 (최신)**: v4에서 효과음 전부 제거(보이스만, -14 LUFS), 화면 위 라벨·태그·칩(친구/마약상/민의 집/빈손 카운터/PUSHER MAN 등) 전부 제거, 0.9–11.7초는 방·턴테이블 영상만, 전화 장면(14.5–18.6초)은 가로등 아래 서서 휴대폰으로 통화하는 남자로 교체
+- `kuro2_test_song_min_v4.mp4` — v4 해설 영상, 66.4초. 1080×1920(숏츠 비율): 가운데 3:4(1080×1440) 화면 + 위아래 검은 여백 240px
 - `kuro2_test_song_min.mp4` — 이전 v3(감성 버전, 49.7초: 방 → 여의도 드론)
 - 내레이션 + 효과음만 (노래·BGM·가사 없음). 노래는 인스타 업로드 시 직접 추가: **노래 0:29.5 지점을 영상 0초에 맞춤**
 - 보이스: Typecast 유성, ssfm-v30 smart, 음높이 -2, 1.0배속 (607자)
@@ -49,9 +50,10 @@
 - 실사 3D 인물 (Sketchfab, **CC BY 4.0 — 게시 시 캡션에 크레딧 필요**)
   - "Eric", "Claudia", "Carla" — Renderpeople
   - "MAX 2.0" — vrcityphoto
+  - "Man In Black With Phone" — suasanakreasi (v5 통화 장면)
 - 앨범 커버: 사용자 제공 이미지
 - 방 / 여의도 드론: v3에서 렌더한 프레임(자막 없는 버전) 재사용, kuro2 EP18 여의도 세트
 - 빌드 파일: `build/` (scene.html, subs.js, mix.py, timeline.json, s8.html)
 
 ### 게시 캡션용 크레딧 예시
-3D models: "Eric", "Claudia", "Carla" by Renderpeople, "MAX 2.0" by vrcityphoto — Sketchfab, CC BY 4.0
+3D models: "Eric", "Claudia", "Carla" by Renderpeople, "MAX 2.0" by vrcityphoto, "Man In Black With Phone" by suasanakreasi — Sketchfab, CC BY 4.0
