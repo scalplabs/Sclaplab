@@ -57,3 +57,5 @@
 
 ### 게시 캡션용 크레딧 예시
 3D models: "Eric", "Claudia", "Carla" by Renderpeople, "MAX 2.0" by vrcityphoto, "Man In Black With Phone" by suasanakreasi — Sketchfab, CC BY 4.0
+
+썸네일 폰트: 픽셀꽉찬체13 © Hajin Yoon, SIL OFL 1.1 (눈누 noonnu.cc/font_page/2061), 출처 표기 의무 없음. 파일: build/thumb/PixelKkwakchan13.ttf
