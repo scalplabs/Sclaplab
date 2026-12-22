@@ -141,6 +141,19 @@ Every rigged person has these 27 clips:
 The `sit_*` clips assume a seat about 0.45 m high under the hips (desk about 0.75 m for `sit_type` / `sit_sleep`).
 Crowds (`ka_crowd_*`) are low-poly and unrigged, with one `sway` clip for background life.
 
+### HQ human (`ka_human_hq`)
+
+A higher-detail, smoothly skinned young man (white crewneck sweatshirt, navy chinos, white sneakers), about 1.78 m.
+It is one armature with skinned meshes (clothes/body, head and neck, two hands with five-finger bones each) plus hair,
+brows, eyes, moving upper eyelids and teeth. Built by `src/a_human_hq.py` (smooth signed-distance modelling in `src/sdfmesh.py`).
+
+- Bones: the shared names above (`hips, spine, chest, neck, head, upper_arm.L/R, forearm, hand, thigh, shin, foot`) plus
+  `shoulder.L/R, toe.L/R, jaw, eye.L/R, lid.L/R` and `f_{thumb,index,middle,ring,pinky}{1,2,3}.L/R`.
+- Rest pose is an A-pose (arms about 36 degrees from vertical), so the older 17-bone clips do not line up on it; use its own clips.
+- Clips (in place, play the model yourself for travel): `idle` (breathing, blinks), `walk`, `sit_down`, `sit_idle`, `stand_up`
+  (seat about 0.45 m high, 0.16 m behind the heels), `talk` (jaw + hand gestures), `turn_head` (eyes lead), `wave`, `nod`, `think`.
+- Face: `jaw` rotation X opens the mouth; `lid.L/R` rotation X about -0.95 closes the eyes; `eye.L/R` Z looks left/right, X up/down.
+
 ### Mechanisms
 
 Moving parts are separate named nodes with their pivot at the hinge, so you can also drive them directly
