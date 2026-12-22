@@ -1,0 +1,304 @@
+<!doctype html>
+<html><head><base href="/"><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(px/Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(px/Pretendard-Bold.otf);font-weight:700}
+html,body{margin:0;background:#000;overflow:hidden;width:1080px;height:1440px;font-family:P}
+canvas{display:block;position:absolute;left:0;top:0;width:1080px;height:1440px}
+</style></head><body>
+<canvas id="ov" width="1080" height="1440"></canvas>
+<script type="importmap">{"imports":{"three":"./node/node_modules/three/build/three.module.js","three/addons/":"./node/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+/* "Min (미는 남자)" explainer — every narration line gets its own little set.
+   Image segments (room, drone) are pre-rendered frames drawn on the 2D overlay; 3D segments are rendered live. */
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
+import * as SU from 'three/addons/utils/SkeletonUtils.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {mkSubs} from './ksong/subs.js';
+for(const f of ['600 46px P','700 70px P','600 28px P','700 120px P'])await document.fonts.load(f);
+const Q=new URLSearchParams(location.search);
+const W=1080,H=1440,PR=1.3,D=Math.PI/180;
+const c01=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,k)=>a+(b-a)*k,lv=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
+const eio=x=>{x=c01(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},eo=x=>1-Math.pow(1-c01(x),3),ei=x=>Math.pow(c01(x),3);
+const back=x=>{x=c01(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const ramp=(t,a,b)=>c01((t-a)/(b-a));
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+R.setPixelRatio(PR);R.setSize(W,H,false);R.domElement.style.width=W+'px';R.domElement.style.height=H+'px';
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1;
+document.body.prepend(R.domElement);
+const ov=document.getElementById('ov').getContext('2d');
+const SUB=await mkSubs({tl:'ksong2/timeline.json',q:[[60.51,'당신에게도,'],[61.39,'빈손으로는 한 번도'],[62.27,'만나본 적 없는'],[62.94,'사람이 있나요?']],qStart:60.25,qSize:66,qGap:92});
+const pm=new THREE.PMREMGenerator(R);const ENV=pm.fromEquirectangular(await new RGBELoader().loadAsync('t10/a/studio_small_09_2k.hdr')).texture;
+const gl=new GLTFLoader();const TL_=new THREE.TextureLoader();const GC={};
+async function glb(n){if(!GC[n])GC[n]=await gl.loadAsync(n.includes('/')?n:`ksong2/a/${n}.glb`);return GC[n]}
+async function A(S,n,p=[0,0,0],ry=0,s=1){const g=await glb(n);const o=g.animations.length?SU.clone(g.scene):g.scene.clone(true);o.position.set(...p);o.rotation.y=ry*D;o.scale.setScalar(s);
+  o.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true;if(Array.isArray(m.material))return;m.material=m.material.clone()}});S.add(o);
+  let mix=null;if(g.animations.length){mix=new THREE.AnimationMixer(o);for(const c of g.animations)mix.clipAction(c).play()}return {o,mix,clips:g.animations}}
+function TEX(name,rx,ry,tint){const b=`k2e1/a/ph/textures/${name}/${name}_`;const ld=(s,srgb)=>{const t=TL_.load(b+s+'_1k.jpg');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=16;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t};
+  const m=new THREE.MeshStandardMaterial({map:ld('diff',1),normalMap:ld('nor_gl'),roughnessMap:ld('rough')});if(tint)m.color=new THREE.Color(tint);return m}
+const plane=(S,w,h,mat,p,rot=[0,0,0])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(...p);m.rotation.set(...rot);m.receiveShadow=true;S.add(m);return m};
+const mats=(o,fn)=>o.traverse(m=>{if(m.isMesh&&!Array.isArray(m.material))fn(m.material,m)});
+const cam=new THREE.PerspectiveCamera(40,W/H,.02,400);
+function look(p,l,fov=40,roll=0){cam.fov=fov;cam.position.set(...p);cam.up.set(0,1,0);cam.lookAt(...l);if(roll)cam.rotateZ(roll*D);cam.updateProjectionMatrix();cam.updateMatrixWorld(true)}
+function proj(v){const p=new THREE.Vector3(...v).project(cam);return [(p.x*.5+.5)*W,(-p.y*.5+.5)*H]}
+const CRS=(P,u)=>{const n=P.length-1,x=c01(u)*n,i=Math.min(n-1,Math.floor(x)),f=x-i;const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(n,i+2)];
+  return p1.map((_,k)=>.5*((2*p1[k])+(-p0[k]+p2[k])*f+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*f*f+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*f*f*f))};
+/* post: bloom + optional "only amber keeps colour" desaturation */
+const DESAT={uniforms:{tDiffuse:{value:null},amt:{value:0},keep:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`uniform sampler2D tDiffuse;uniform float amt,keep;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);float l=dot(c.rgb,vec3(.299,.587,.114));
+  float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));float sat=(mx-mn)/max(mx,1e-4);float warm=step(c.b*1.25,c.r)*smoothstep(.45,.75,sat)*smoothstep(.55,.8,mx);
+  float k=amt*(1.-keep*warm);gl_FragColor=vec4(mix(c.rgb,vec3(l),k),c.a);}`};
+const composer=new EffectComposer(R);const RP=new RenderPass(new THREE.Scene(),cam);composer.addPass(RP);
+const BLOOM=new UnrealBloomPass(new THREE.Vector2(W,H),.3,.5,.9);composer.addPass(BLOOM);
+const DS=new ShaderPass(DESAT);composer.addPass(DS);composer.addPass(new OutputPass());
+function shoot(S,bloom=.3,desat=0,keep=0){RP.scene=S;BLOOM.strength=bloom;DS.uniforms.amt.value=desat;DS.uniforms.keep.value=keep;composer.render()}
+
+/* ---------- 2D overlay helpers ---------- */
+const COL={amber:'#ffb070',red:'#ff5a5f',white:'#ffffff'};
+function lab(ax,ay,lx,ly,t,s,k,col='#fff',big=34){ // leader line grows, then text fades in
+  if(k<=0)return;const a=eo(k/.35),b=c01((k-.3)/.4);ov.save();ov.strokeStyle=col;ov.fillStyle=col;ov.lineWidth=2;ov.shadowColor='rgba(0,0,0,.8)';ov.shadowBlur=8;
+  ov.beginPath();ov.arc(ax,ay,5,0,7);ov.fill();ov.beginPath();ov.moveTo(ax,ay);ov.lineTo(lerp(ax,lx,a),lerp(ay,ly,a));ov.stroke();
+  ov.globalAlpha=b;ov.textBaseline='bottom';ov.textAlign=lx<ax?'right':'left';const dx=lx<ax?-10:10;ov.font=`700 ${big}px P`;ov.fillText(t,lx+dx,ly-4);
+  if(s){ov.font='600 24px P';ov.fillStyle='rgba(230,230,230,.9)';ov.textBaseline='top';ov.fillText(s,lx+dx,ly+6)}ov.restore()}
+function tag(x,y,t,col,a,sc=1){if(a<=0)return;ov.save();ov.globalAlpha=c01(a);ov.translate(x,y);ov.scale(sc,sc);ov.font='700 40px P';const w=ov.measureText(t).width+44;
+  ov.fillStyle='rgba(8,8,12,.55)';ov.strokeStyle=col;ov.lineWidth=3;ov.beginPath();ov.roundRect(-w/2,-34,w,68,34);ov.fill();ov.stroke();
+  ov.fillStyle=col;ov.textAlign='center';ov.textBaseline='middle';ov.fillText(t,0,2);ov.restore()}
+function chip(x,y,t,a,col='#fff',fs=30){if(a<=0)return;ov.save();ov.globalAlpha=c01(a);ov.font=`700 ${fs}px P`;const w=ov.measureText(t).width+30;ov.fillStyle='rgba(10,10,14,.6)';ov.beginPath();ov.roundRect(x-w/2,y-fs*.9,w,fs*1.8,8);ov.fill();
+  ov.fillStyle=col;ov.textAlign='center';ov.textBaseline='middle';ov.fillText(t,x,y+1);ov.restore()}
+function flash(t,at,len=.22){const k=1-Math.abs(t-at)/(len/2);if(k>0){ov.fillStyle=`rgba(255,255,255,${(k*.95).toFixed(3)})`;ov.fillRect(0,0,W,H)}}
+function vign(a=.5){const g=ov.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.82);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${a})`);ov.fillStyle=g;ov.fillRect(0,0,W,H)}
+const IMC={};async function img(u){if(IMC[u])return IMC[u];const i=new Image();i.src=u;await i.decode();if(Object.keys(IMC).length>40)for(const k in IMC)delete IMC[k];IMC[u]=i;return i}
+const blank=new THREE.Scene();blank.background=new THREE.Color(0);
+
+/* ================= D/E: the house at night, the phone, the window ================= */
+const SD=new THREE.Scene();SD.background=new THREE.Color(0x05070d);SD.fog=new THREE.Fog(0x05070d,18,60);SD.environment=ENV;SD.environmentIntensity=.05;
+plane(SD,120,120,TEX('forrest_ground_01',30,30,0x3a4636),[0,0,0],[-Math.PI/2,0,0]);
+plane(SD,4,30,TEX('asphalt_02',1,8,0x55524e),[0,.005,16],[-Math.PI/2,0,0]);
+const house=(await A(SD,'ka_house_modern',[0,0,0],0,1)).o;
+let winBox=new THREE.Box3();house.updateMatrixWorld(true);mats(house,(m,me)=>{if(m.name==='stucco_white')m.color=new THREE.Color(0x8c8a86);if(m.name==='WinLit'){m.emissive=new THREE.Color(0xffa04a);m.emissiveIntensity=.9;m.color=new THREE.Color(0x553311);winBox.expandByObject(me)}});
+const WIN=winBox.getCenter(new THREE.Vector3()).toArray();window.WIN=WIN;window.WINB=[winBox.min.toArray(),winBox.max.toArray()];
+await A(SD,'ka_street_lamp_vintage',[-3.2,0,9],0,1);
+await A(SD,'ka_maple_tree',[8.5,0,4],40,1);await A(SD,'ka_maple_tree',[-9,0,2],0,1.1);
+for(const x of [-6.2,-2.1,6.2,2.1+2])await A(SD,'ka_fence_wood',[x,0,7.8],0,1);
+const car=(await A(SD,'ka_car',[4.2,0,11],90,1)).o;
+SD.add(new THREE.HemisphereLight(0x3a4a78,0x0a0c10,.18));
+const moon=new THREE.DirectionalLight(0x8fa6ff,.28);moon.position.set(-20,30,25);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);Object.assign(moon.shadow.camera,{left:-20,right:20,top:20,bottom:-20,near:1,far:90});SD.add(moon);
+const lampL=new THREE.PointLight(0xffc47a,6,14,1.6);lampL.position.set(-3.2,3.6,9);lampL.castShadow=true;SD.add(lampL);
+const WP=[-3.3,4.6,2.92];const winL=new THREE.PointLight(0xffa050,4,10,1.8);winL.position.set(WP[0],WP[1],WP[2]+1.2);SD.add(winL);
+/* phone lying on the doorstep path, screen = canvas */
+const ph=(await A(SD,'ka_smartphone_hero',[.4,.02,9.4],-15,1)).o;
+const phC=document.createElement('canvas');phC.width=360;phC.height=720;const phG=phC.getContext('2d');const phT=new THREE.CanvasTexture(phC);phT.colorSpace=THREE.SRGBColorSpace;phT.flipY=(Q.get('pf')||'0')==='1';
+mats(ph,m=>{if(m.name==='Screen'){m.map=phT;m.emissiveMap=phT;m.emissive=new THREE.Color(1,1,1);m.emissiveIntensity=1.1;m.color=new THREE.Color(1,1,1)}});
+function drawPhone(state,t){const g=phG;g.fillStyle='#0b0d12';g.fillRect(0,0,360,720);g.textAlign='center';
+  if(state===0)return;g.fillStyle='#fff';g.font='600 26px P';g.fillText(state===1?'발신 중…':'통화 실패',180,170);g.font='700 74px P';g.fillText('Min',180,270);
+  if(state===1){for(let i=0;i<3;i++){g.globalAlpha=.25+.75*((Math.floor(t*3)+i)%3===0);g.beginPath();g.arc(150+i*30,330,7,0,7);g.fill()}g.globalAlpha=1;
+    g.fillStyle='#ff3b30';g.beginPath();g.arc(180,600,44,0,7);g.fill()}
+  else{g.fillStyle='#ff5a5f';g.font='600 30px P';g.fillText('연결할 수 없습니다',180,350);g.fillStyle='#3a3d44';g.beginPath();g.arc(180,600,44,0,7);g.fill()}
+  phT.needsUpdate=true}
+function segHouse(t){
+  // 11.7–15.4 wide establishing; 15.4–18.6 phone close; 18.6–21.15 dive to the lit window + knocks
+  let st=0;if(t>=16.1&&t<17.95)st=1;else if(t>=17.95)st=2;drawPhone(st,t);
+  if(t<15.4){const u=ramp(t,11.7,15.4);look(lv([14,9,34],[8,6,24],eio(u)),lv([0,2.4,0],[0,2.6,2],eio(u)),34,lerp(-4,0,eio(u)))}
+  else if(t<18.6){const u=ramp(t,15.4,18.6);look(lv([.62,.36,9.78],[.5,.26,9.58],eio(u)),[.4,.02,9.4],30,lerp(6,2,u))}
+  else{const u=ramp(t,18.6,20.0);const e=eio(u);const tgt=WP;look(lv([.5,.26,9.58],[-2.6,4.3,9.8],e),lv([.4,.02,9.4],tgt,eio(c01(u*1.3))),lerp(30,34,e),lerp(2,-7,e)+Math.sin(t*1.3)*.5)}
+  lampL.intensity=6;winL.intensity=4+Math.sin(t*7)*.2;
+  shoot(SD,.45);
+  // overlay
+  if(t<15.4){const k=t-13.0;['① 전화','② 창문','③ 발소리'].forEach((s,i)=>chip(W/2+(i-1)*230,250,s,ramp(k,i*.22,i*.22+.3),i===0?COL.amber:'#fff',32));
+    if(t>13.4)chip(W/2,170,'그렇게 보면 → 하나로 이어지는 행동',ramp(t,13.4,13.8),'#fff',26);
+    const g=ramp(t,14.39,14.6),lvl=1-.93*eio(ramp(t,14.6,15.3));if(g>0){ov.save();ov.globalAlpha=g;ov.fillStyle='rgba(10,10,14,.6)';ov.fillRect(90,1080,40,220);ov.fillStyle=lvl<.2?COL.red:COL.amber;ov.fillRect(96,1086+208*(1-lvl),28,208*lvl);
+      ov.font='700 30px P';ov.fillStyle='#fff';ov.textBaseline='middle';ov.fillText('남은 약',150,1110);ov.font='600 24px P';ov.fillStyle='rgba(230,230,230,.9)';ov.fillText(Math.round(lvl*100)+'%',150,1150);ov.restore()}}
+  else if(t<18.6){const [x,y]=proj([.4,.03,9.4]);lab(x+40,y-40,x+170,y-240,'① 다 떨어질 때쯤 → 전화','민에게',ramp(t,16.2,17.2),COL.amber,32);
+    if(t>17.95)lab(x-30,y-20,x-150,y-330,'연락이 닿지 않으면','',ramp(t,17.95,18.6),COL.red,32)}
+  else{const [x,y]=proj(WP);lab(x,y,x+120,y-330,'② 연락 두절 → 창문','무작정 그 집까지',ramp(t,19.42,20.2),'#fff',32);
+    for(let i=0;i<3;i++){const k0=t-(20.14+i*.2);if(k0>0&&k0<.9){ov.save();ov.strokeStyle=`rgba(255,220,170,${(1-k0/.9).toFixed(3)})`;ov.lineWidth=4;ov.beginPath();ov.arc(...proj(WP),40+k0*420,0,7);ov.stroke();ov.restore()}}}
+}
+
+/* ================= F: behind the door — footsteps, the swelling heart ================= */
+const SF=new THREE.Scene();SF.background=new THREE.Color(0x040406);SF.environment=ENV;SF.environmentIntensity=.03;
+plane(SF,8,8,TEX('brown_planks_05',3,3,0x6a5a4a),[0,0,0],[-Math.PI/2,0,0]);
+const WALLM=TEX('beige_wall_001',2,1.5,0x2e2b28);
+plane(SF,2.5,2.8,WALLM,[-1.73,1.4,0]);plane(SF,2.5,2.8,WALLM,[1.73,1.4,0]);plane(SF,.96,.68,WALLM,[0,2.46,0]);
+const door=(await A(SF,'ka_door',[0,.025,0],0,1)).o;mats(door,m=>{if(m.name==='DoorPaint')m.color=new THREE.Color(0x77726b)});
+const hall=new THREE.PointLight(0xffb066,0,6,1.5);hall.position.set(0,.5,-1.2);hall.castShadow=true;hall.shadow.mapSize.set(1024,1024);hall.shadow.bias=-.003;SF.add(hall);  // light behind the door, leaks under it
+plane(SF,6,6,new THREE.MeshStandardMaterial({color:0x8a7660,roughness:.9}),[0,.001,-3.2],[-Math.PI/2,0,0]);
+const fillF=new THREE.SpotLight(0xffd2a0,.7,8,.45,.7,1.5);fillF.position.set(.8,2.4,2.6);fillF.target.position.set(0,1.1,0);fillF.castShadow=true;SF.add(fillF,fillF.target);
+const heart=(await A(SF,'ka_icon_heart',[0,1.05,1.1],0,1)).o;mats(heart,m=>{m.emissive=new THREE.Color(0xff3050);m.emissiveIntensity=.25;m.metalness=.2;m.roughness=.25});
+const pill=(await A(SF,'ka_pill_bottle',[0,1.0,1.1],0,1.4)).o;
+function segDoor(t){
+  const steps=[22.37,22.62,22.87,23.12];let dim=0;for(const s of steps){const k=t-s;if(k>0&&k<.22)dim=Math.max(dim,Math.sin(k/.22*Math.PI))}
+  hall.intensity=(t<21.42?lerp(0,14,ramp(t,21.15,21.42)):14)*(1-.85*dim);
+  const hs=t<23.3?0:(t<23.61?back(ramp(t,23.3,23.6))*.4:.4+.45*eio(ramp(t,23.61,24.4)));heart.scale.setScalar(Math.max(.001,hs));heart.rotation.y=Math.sin(t*1.4)*.25;
+  heart.position.y=1.05+Math.sin(t*2)*.02;const red=ramp(t,24.8,25.6);mats(heart,m=>{m.emissiveIntensity=.25+.5*red;m.color.setRGB(1,lerp(.35,.08,red),lerp(.45,.12,red))});
+  const pk=ramp(t,25.1,25.6);pill.visible=pk>0;pill.scale.setScalar(1.4*back(pk));pill.position.set(.55,lerp(1.6,1.0,eo(pk)),1.25);pill.rotation.y=t*.8;
+  if(t<23.2){const u=ramp(t,21.15,23.2);look(lv([.6,.35,3.2],[.4,.22,2.3],eio(u)),[0,.25,0],38,4)}
+  else{const u=ramp(t,23.2,27.1);look(lv([.2,1.0,4.4],[.05,1.1,3.7],eio(u)),[0,1.15,1.1],36,lerp(-3,2,u))}
+  shoot(SF,.35);
+  if(t<23.2){const [gx,gy]=proj([0,.02,.05]);lab(gx,gy,gx+220,gy-330,'발소리','= 민이 온다',ramp(t,22.4,23.1),COL.amber,34)}
+  else{const [x,y]=proj([.16,1.3,1.1]);lab(x,y,x+150,y-250,'설렘?','마음이 부풀어 오른다',ramp(t,23.7,24.6),'#fff',34);
+    const [px,py]=proj([.55,1.05,1.25]);lab(px,py,px+40,py+260,'결국, 약을 기다리는 마음','이라는 해석',ramp(t,25.2,26.0),COL.red,34)}
+}
+
+/* ================= G: the long day — a slow clock on a dim wall ================= */
+const SG=new THREE.Scene();SG.background=new THREE.Color(0x050506);SG.environment=ENV;SG.environmentIntensity=.04;
+plane(SG,6,4,TEX('beige_wall_001',2,1.4,0x47413b),[0,1.6,0]);plane(SG,6,4,TEX('brown_planks_05',2,2,0x5a4a3c),[0,0,1.5],[-Math.PI/2,0,0]);
+const clk=await A(SG,'ka_wall_clock',[0,1.45,.06],0,2.2);for(const c of clk.clips)if(c.name!=='timelapse')clk.mix.clipAction(c).stop();const clkAct=clk.mix.clipAction(clk.clips.find(c=>c.name==='timelapse'));
+const winSun=new THREE.SpotLight(0xffd7a8,9,9,.35,.8,1.4);winSun.position.set(-2.2,2.6,2.4);winSun.target.position.set(.1,1.5,0);winSun.castShadow=true;SG.add(winSun,winSun.target);
+await A(SG,'ka_desk_lamp',[1.15,0,.35],-140,1.6);
+function segClock(t){{clk.mix.setTime((t-27.1)*.12+lerp(0,.5,ramp(t,28.77,31.5)))}
+  const u=ramp(t,27.1,31.6);look(lv([.7,1.3,2.3],[.25,1.5,1.5],eio(u)),[0,1.78,0],36,lerp(-6,-1,u));
+  winSun.intensity=9*(1-.45*ramp(t,29.6,31.3));shoot(SG,.25,lerp(0,.85,ramp(t,29.4,31.2)),0);
+  chip(W/2,300,'약이 전부였다면?',ramp(t,27.77,28.2),COL.red,40);
+  const [x,y]=proj([.33,1.95,.07]);lab(x,y,x+120,y-260,'민이 없는 하루','길고, 지루하다',ramp(t,28.8,29.7),'#fff',36)}
+
+/* ================= H: New Jersey — a quiet suburban street, black & white; one amber window ================= */
+const SH=new THREE.Scene();SH.background=new THREE.Color(0x0b0c10);SH.fog=new THREE.Fog(0x0b0c10,25,90);SH.environment=ENV;SH.environmentIntensity=.06;
+plane(SH,200,200,TEX('forrest_ground_01',50,50,0x55604c),[0,0,0],[-Math.PI/2,0,0]);
+plane(SH,200,7,TEX('asphalt_02',40,2,0x6a6560),[0,.006,14],[-Math.PI/2,0,0]);
+let minHouse=null;const HX=[-42,-21,0,21,42];
+for(const x of HX){const h=(await A(SH,'ka_house_modern',[x,0,0],0,1)).o;if(x===21){minHouse=h}else mats(h,m=>{if(m.name==='WinLit'){m.emissive=new THREE.Color(0);m.color=new THREE.Color(0x15171c)}});
+  if(x===21)mats(h,m=>{if(m.name==='WinLit'){m.emissive=new THREE.Color(0xff8a2a);m.emissiveIntensity=1.3;m.color=new THREE.Color(0x401a00)}});
+  await A(SH,'ka_mailbox'.replace('mailbox','street_lamp_vintage'),[x+7.5,0,10],0,1);await A(SH,'ka_maple_tree',[x-8,0,8],x*7,1);
+  for(const fx of [-4.2,0,4.2])await A(SH,'ka_fence_wood',[x+fx,0,7.6],0,1)}
+await A(SH,'ka_car',[-14,0,15.5],90,1);
+SH.add(new THREE.HemisphereLight(0x9aa6c0,0x101010,.55));const sunH=new THREE.DirectionalLight(0xdfe6ff,.9);sunH.position.set(-30,40,30);sunH.castShadow=true;sunH.shadow.mapSize.set(2048,2048);
+Object.assign(sunH.shadow.camera,{left:-60,right:60,top:40,bottom:-40,near:1,far:150});SH.add(sunH);
+let mhBox=new THREE.Box3();minHouse.updateMatrixWorld(true);mats(minHouse,(m,me)=>{if(m.name==='WinLit')mhBox.expandByObject(me)});const MW=mhBox.getCenter(new THREE.Vector3()).toArray();
+const mhL=new THREE.PointLight(0xffa050,6,12,1.8);mhL.position.set(MW[0],MW[1],MW[2]+1.2);SH.add(mhL);
+function segNJ(t){const u=ramp(t,31.6,37.0);look(lv([-46,4.5,22],[-14,5,25],eio(u)),lv([0,2.5,0],[21,3,0],eio(u)),36,2);
+  shoot(SH,.4,1,1);
+  ov.save();ov.globalAlpha=ramp(t,32.3,32.9);ov.font='700 64px P';ov.fillStyle='#fff';ov.textAlign='left';ov.shadowColor='rgba(0,0,0,.8)';ov.shadowBlur=12;ov.fillText('New Jersey',80,260);
+  ov.font='600 26px P';ov.fillStyle='rgba(230,230,230,.9)';ov.fillText('할 것 없는, 조용한 교외',84,305);ov.restore();
+  const [x,y]=proj(MW);lab(x,y,x+60,y-300,'민의 집','그와 시간을 보내주던 몇 안 되는 사람',ramp(t,33.95,34.9),COL.amber,36)}
+
+/* ================= I: the desk — the empty-handed circle, the money, the pills ================= */
+const SI=new THREE.Scene();SI.background=new THREE.Color(0x030305);SI.environment=ENV;SI.environmentIntensity=.02;
+plane(SI,6,6,TEX('brown_planks_05',2,2,0x403630),[0,0,0],[-Math.PI/2,0,0]);
+await A(SI,'ka_desk',[0,0,0],0,1);
+const DT=.75;const money=(await A(SI,'ka_money_bills',[-.12,DT,.06],-18,1.2)).o;const pb=(await A(SI,'ka_pill_bottle',[.2,DT,-.02],0,1.3)).o;
+await A(SI,'ksong/a/ka_record_player.glb',[.55,DT,-.15],-20,1);
+const lampI=new THREE.SpotLight(0xffc48a,5,3,.5,.75,1.6);lampI.position.set(.05,1.65,.15);lampI.target.position.set(0,DT,0);lampI.castShadow=true;lampI.shadow.mapSize.set(2048,2048);SI.add(lampI,lampI.target);
+function segDesk(t){const mk=ramp(t,40.5,40.85),pk=ramp(t,40.7,41.05);
+  money.visible=mk>0;money.position.y=DT+lerp(.45,0,ei(mk))+(mk>=1?Math.max(0,Math.sin((t-40.85)*14))*.02*Math.exp(-(t-40.85)*6):0);
+  pb.visible=pk>0;pb.position.y=DT+lerp(.5,0,ei(pk));pb.rotation.y=t*.3;
+  const u=ramp(t,37.0,44.3);look(lv([.1,1.5,1.25],[.04,1.32,.95],eio(u)),[.05,DT,-.02],38,lerp(-5,3,u));
+  shoot(SI,.3);
+  const [cx,cy]=proj([.02,DT,.02]);const ca=ramp(t,38.9,39.4);if(ca>0&&t<40.6){ov.save();ov.globalAlpha=ca;ov.setLineDash([14,12]);ov.strokeStyle='#fff';ov.lineWidth=3;ov.beginPath();ov.ellipse(cx,cy,190,110,0,0,7);ov.stroke();ov.restore();
+    lab(cx+150,cy-80,cx+260,cy-330,'빈손','만날 수 있었다',ca,'#fff',38)}
+  if(t>40.9){ov.save();ov.globalAlpha=ramp(t,40.95,41.3);ov.fillStyle='rgba(10,10,14,.6)';ov.beginPath();ov.roundRect(W/2-250,180,500,150,14);ov.fill();ov.fillStyle='#fff';ov.textAlign='center';ov.font='600 28px P';ov.fillText('빈손으로 만난 날',W/2,232);
+    ov.font='700 84px P';ov.fillStyle=COL.red;ov.fillText('0',W/2,312);ov.restore()}
+  if(t>41.9){const [px,py]=proj([.2,DT+.12,-.02]);lab(px,py,px+120,py+300,'약 = 찾아갈 이유','약 없이 찾아갈 이유는 끝내 못 찾았다',ramp(t,41.95,42.8),COL.red,34)}}
+
+/* ================= J1: Min's room — the pile of junk; J2: the bulb ================= */
+const SJ=new THREE.Scene();SJ.background=new THREE.Color(0x020203);SJ.environment=ENV;SJ.environmentIntensity=.03;
+plane(SJ,8,8,TEX('brown_planks_09',3,3,0x3a332c),[0,0,0],[-Math.PI/2,0,0]);plane(SJ,8,4,TEX('beige_wall_001',2,1.2,0x2a2826),[0,2,-1.6]);
+const junk=[];const JN=[['ka_moving_boxes',[-.9,0,-.9],10,1],['ka_moving_boxes',[1.0,0,-1.0],-15,1],['ka_laundry_pile',[1.4,0,.1],30,1.2],['ka_paper_piles',[-1.5,0,.2],0,1.4],['ka_trash_bin',[-.6,0,.5],0,1.1],
+  ['ka_shopping_bag',[.6,0,.55],20,1],['ka_cardboard_box',[-1.2,0,-.2],35,1],['ka_cardboard_box',[1.6,0,-.6],-20,.9],['ka_shopping_bag',[-1.9,0,-.5],-30,1.1]];
+for(const [n,p,r,s] of JN)junk.push((await A(SJ,n,p,r,s)).o);
+const big=(await A(SJ,'ka_cardboard_box',[0,0,-.25],8,2.3)).o;mats(big,m=>{m.color=new THREE.Color(0x7a6a55);m.roughness=1});
+const fall=[];for(let i=0;i<6;i++){const n=['ka_cardboard_box','ka_shopping_bag','ka_paper_piles','ka_cardboard_box','ka_laundry_pile','ka_shopping_bag'][i];const o=(await A(SJ,n,[0,0,0],i*47,.8)).o;fall.push(o)}
+const FP=[[-.5,.68,-.6],[.5,.72,-.5],[-.2,1.0,-.75],[.9,.8,-.8],[-.95,.75,-.75],[.15,1.4,-.6]];
+const coldJ=new THREE.SpotLight(0xa9bfd6,12,8,.6,.7,1.5);coldJ.position.set(.3,3.2,1.6);coldJ.target.position.set(0,.4,-.4);coldJ.castShadow=true;coldJ.shadow.mapSize.set(2048,2048);SJ.add(coldJ,coldJ.target);
+const rimJ=new THREE.PointLight(0xffb070,0,3,1.6);rimJ.position.set(0,1.4,.9);SJ.add(rimJ);
+function segJunk(t){fall.forEach((o,i)=>{const t0=45.41+i*.17,k=ramp(t,t0,t0+.35);o.visible=k>0;const p=FP[i];o.position.set(p[0],lerp(p[1]+2.2,p[1],ei(k)),p[2]);o.rotation.x=(1-k)*.8});
+  rimJ.intensity=lerp(0,3,ramp(t,46.9,47.5));
+  let p,l,fov=38,roll=0;if(t<48.8){const u=ramp(t,44.3,48.8);p=lv([.5,1.0,5.2],[.3,1.7,3.6],eio(u));l=lv([0,.6,-.5],[0,.7,-.4],u);roll=lerp(-4,2,u)}
+  else{const u=ramp(t,48.8,49.4);p=lv([.3,1.7,3.6],[.02,.55,.05],ei(u));l=[0,.45,-.6];fov=lerp(38,70,ei(u));roll=lerp(2,-14,ei(u))}
+  look(p,l,fov,roll);R.domElement.style.filter=t>48.9?`blur(${(ramp(t,48.9,49.35)*14).toFixed(1)}px) brightness(${(1-ramp(t,49.1,49.4)).toFixed(3)})`:'';
+  shoot(SJ,.3);
+  if(t<48.9){const [x,y]=proj([0,.9,-.2]);lab(x,y,x-60,y-320,'제일 크고 오래된 것',t>48.27?'= 자기 자신':'민의 방, 온갖 쓰레기 속',ramp(t,46.95,47.7),COL.amber,36)}
+  if(t>49.1){ov.fillStyle=`rgba(0,0,0,${ramp(t,49.1,49.4).toFixed(3)})`;ov.fillRect(0,0,W,H)}}
+
+/* J2: bulb, man on the bench, the bodies */
+const SB=new THREE.Scene();SB.background=new THREE.Color(0);SB.environment=ENV;SB.environmentIntensity=0;
+{const fm=TEX('asphalt_02',4,4,0x6a6560);plane(SB,16,16,fm,[0,0,0],[-Math.PI/2,0,0])}
+const BY=2.35;const bulb=(await A(SB,'ka_light_bulb',[0,BY,0],0,1)).o;bulb.rotation.z=Math.PI;{const bb=new THREE.Box3().setFromObject(bulb);bulb.scale.setScalar(.14/(bb.max.y-bb.min.y));bulb.position.y=BY+.07}
+const filM=[];mats(bulb,(m,me)=>{if(/Ray|Halo/.test(m.name))me.visible=false;if(m.name==='Filament'){m.emissive=new THREE.Color(0xff8a30);filM.push(m)}if(m.name==='BulbGlass'){m.transparent=true;m.opacity=.5;m.emissive=new THREE.Color(0xffc080);filM.push(m)}});
+{const w=new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,4,6),new THREE.MeshStandardMaterial({color:0x111111,roughness:.6}));w.position.set(0,BY+2.1,0);SB.add(w)}
+const bL=new THREE.PointLight(0xffc48a,0,9,2);bL.position.set(0,BY-.04,0);bL.castShadow=true;bL.shadow.mapSize.set(2048,2048);bL.shadow.bias=-.002;bL.shadow.radius=4;SB.add(bL);
+const glowS=new THREE.Mesh(new THREE.SphereGeometry(.03,16,12),new THREE.MeshBasicMaterial({color:0}));glowS.position.set(0,BY-.04,0);SB.add(glowS);
+{const mx=(await glb('ksong/h/max.glb')).scene;let b=new THREE.Box3().setFromObject(mx);const ms=1.32/(b.max.y-b.min.y);mx.scale.setScalar(ms);mx.updateMatrixWorld(true);
+ b=new THREE.Box3().setFromObject(mx);const c=b.getCenter(new THREE.Vector3());mx.position.set(-c.x,-b.min.y-.05,-c.z);
+ mx.traverse(m=>{if(!m.isMesh)return;m.castShadow=m.receiveShadow=true;m.material.roughness=.85;m.material.metalness=0;m.material.onBeforeCompile=sh=>{
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>','#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('void main() {','void main() {\n if(vWP.y<0.075 && length(vWP.xz-vec2(0.,.3))>.22) discard;')
+   .replace('#include <map_fragment>','#include <map_fragment>\n { vec3 cc=diffuseColor.rgb; float a_=max(cc.r,max(cc.g,cc.b)),b_=min(cc.r,min(cc.g,cc.b)); if(vWP.y<0.06 && (a_-b_)<0.06) discard; }')};m.material.needsUpdate=true});SB.add(mx)}
+const HS={};for(const n of ['eric','claudia','carla'])HS[n]=await glb(`ksong/h/${n}.glb`);
+const LAY=[['eric',-1.45,.55,25,{aL:50,aR:44,hd:14}],['claudia',1.55,.45,-70,{aL:46,aR:55,hd:-22}],['carla',-.15,1.85,92,{aL:53,aR:47,hd:24}],['eric',1.35,-1.25,155,{aL:48,aR:56,hd:18}],
+ ['claudia',-1.55,-1.0,215,{aL:55,aR:45,hd:-24}],['carla',2.55,1.75,35,{aL:47,aR:52,hd:16}],['eric',-2.85,0,-95,{aL:52,aR:48,hd:-12}],['claudia',.25,-2.45,80,{aL:49,aR:54,hd:20}],
+ ['carla',-1.35,-2.75,300,{aL:56,aR:46,hd:-18}],['eric',2.95,-.7,115,{aL:45,aR:51,hd:-15}],['claudia',-2.6,2.3,5,{aL:51,aR:47,hd:12}],
+ // a heap: two lying across others
+ ['carla',-1.5,.62,-62,{aL:40,aR:58,hd:20},.2],['eric',1.4,-1.2,70,{aL:58,aR:40,hd:-20},.2]];
+const blobC=document.createElement('canvas');blobC.width=blobC.height=128;{const x=blobC.getContext('2d');const gr=x.createRadialGradient(64,64,4,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.85)');gr.addColorStop(.55,'rgba(0,0,0,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,128,128)}
+const blobT=new THREE.CanvasTexture(blobC);const vv=new THREE.Vector3();
+for(const [n,x,z,hd,o,lift] of LAY){const ob=SU.clone(HS[n].scene);const B={};ob.traverse(q=>{if(q.isBone)B[q.name.replace(/_\d+$/,'').toLowerCase()]=q;if(q.isMesh){q.castShadow=q.receiveShadow=true;q.frustumCulled=false}});
+  ob.scale.setScalar(.01);const rb=(nm,ax,d)=>{if(B[nm]&&d)B[nm].rotateOnAxis(new THREE.Vector3(...ax),d*D)};
+  rb('upperarm_l',[0,1,0],o.aL);rb('upperarm_r',[0,1,0],o.aR);rb('head',[0,0,1],o.hd);
+  const g=new THREE.Group();ob.rotation.x=-Math.PI/2;g.add(ob);g.rotation.y=hd*D;g.position.set(x,0,z);SB.add(g);g.updateMatrixWorld(true);
+  let mn=1e9;g.traverse(m=>{if(!m.isSkinnedMesh)return;m.skeleton.update();const c=m.geometry.attributes.position.count;for(let i=0;i<c;i+=5){m.getVertexPosition(i,vv);vv.applyMatrix4(m.matrixWorld);if(vv.y<mn)mn=vv.y}});
+  g.position.y-=mn-.002-(lift||0);if(lift)g.rotation.z=.08;
+  if(!lift){const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:blobT,transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.rotation.z=-hd*D+Math.PI/2;
+   const bb=new THREE.Box3().setFromObject(g);const ct=bb.getCenter(new THREE.Vector3());sh.position.set(ct.x,.003,ct.z);sh.scale.set(1.95,.62,1);SB.add(sh)}}
+function segBulb(t){R.domElement.style.filter='';
+  const warm=ramp(t,49.55,50.5),spread=eio(ramp(t,49.9,51.1));let fl=1;if(t>53.25&&t<53.55)fl=.25+.75*Math.abs(Math.sin((t-53.25)*40));
+  filM.forEach(m=>m.emissiveIntensity=lerp(0,m.name==='Filament'?6:1.2,warm)*fl);glowS.material.color.setRGB(warm*fl,warm*.75*fl,warm*.5*fl);
+  bL.intensity=lerp(0,17,spread)*fl;bL.distance=lerp(1.2,10,spread);
+  const u=ramp(t,49.4,54.0);look(lv([0,1.25,2.7],[0,.95,4.6],eio(u)),lv([0,2.2,0],[.15,1.0,0],eio(ramp(t,49.7,51.2))),lerp(36,40,u),lerp(-3,0,u));
+  shoot(SB,.5);
+  const [x,y]=proj([0,1.15,0]);lab(x+60,y,x+220,y-330,'가장 오래 남은 손님','= 자기 자신',ramp(t,51.2,52.0),COL.amber,38);
+  ov.fillStyle=`rgba(0,0,0,${(1-ramp(t,49.4,49.6)).toFixed(3)})`;ov.fillRect(0,0,W,H)}
+
+/* ================= C: the title, taken apart ================= */
+function segType(t){ov.fillStyle='#07070a';ov.fillRect(0,0,W,H);
+  // vinyl grooves turning in the background (the connecting motif)
+  ov.save();ov.translate(W/2,H*.47);ov.rotate(t*.9);for(let r=120;r<760;r+=9){ov.strokeStyle=`rgba(255,255,255,${(.035+.025*Math.sin(r*.7)).toFixed(3)})`;ov.lineWidth=1.4;ov.beginPath();ov.arc(0,0,r,0,7);ov.stroke()}
+  ov.fillStyle='rgba(255,70,110,.10)';ov.beginPath();ov.arc(0,0,110,0,7);ov.fill();ov.restore();
+  const cx=W/2,cy=H*.44;const a1=eo(ramp(t,6.55,7.1));ov.save();ov.textAlign='center';ov.textBaseline='middle';
+  ov.filter=`blur(${((1-a1)*12).toFixed(1)}px)`;ov.globalAlpha=a1;ov.font='700 120px P';ov.fillStyle='#fff';ov.fillText('미는',cx-150,cy);ov.fillText('남자',cx+150,cy);ov.filter='none';
+  // translation: lines up to PUSH / MAN, then they merge
+  const k=ramp(t,8.48,9.0),m=eio(ramp(t,9.05,9.45));
+  if(k>0){ov.strokeStyle=COL.amber;ov.lineWidth=2;for(const [dx,w] of [[-150,'PUSH'],[150,'MAN']]){ov.beginPath();ov.moveTo(cx+dx,cy-70);ov.lineTo(cx+dx,cy-70-150*eo(k));ov.stroke()}
+    ov.font='700 84px P';ov.fillStyle=COL.amber;ov.globalAlpha=c01((k-.4)/.4)*(1-m);ov.fillText('PUSH',cx-150,cy-280);ov.fillText('MAN',cx+150,cy-280);
+    ov.globalAlpha=m;ov.font='700 96px P';ov.fillText('PUSHER MAN',cx,cy-280);ov.font='600 26px P';ov.fillStyle='rgba(230,230,230,.9)';ov.fillText('미는 = push   ·   남자 = man',cx,cy-210)}
+  const r=ramp(t,9.64,10.3);if(r>0){ov.globalAlpha=1;ov.strokeStyle=COL.red;ov.lineWidth=2;ov.beginPath();ov.moveTo(cx,cy+80);ov.lineTo(cx,cy+80+160*eo(r));ov.stroke();
+    ov.globalAlpha=c01((r-.3)/.5);ov.font='700 46px P';ov.fillStyle=COL.red;ov.fillText('pusher',cx,cy+290);ov.font='600 30px P';ov.fillStyle='#fff';ov.fillText('약을 대주는 사람을 뜻하는 은어',cx,cy+345);
+    ov.font='600 22px P';ov.fillStyle='rgba(200,200,200,.8)';ov.fillText('영어 속어',cx,cy+390)}
+  ov.restore();chip(W/2,250,'근거 = 제목',ramp(t,6.6,7.1),'#fff',34)}
+
+/* ================= A/B/K: image-based segments ================= */
+const LP=[[1.8,555,696],[3.9,510,645],[5.3,450,549],[6.4,415,460]];
+const lpAt=t=>{let i=0;while(i<LP.length-2&&t>LP[i+1][0])i++;const [a,b]=[LP[i],LP[i+1]];const k=c01((t-a[0])/(b[0]-a[0]));return [lerp(a[1],b[1],k),lerp(a[2],b[2],k)]};
+async function segRoom(t){const f=Math.min(398,Math.round(t*30));ov.drawImage(await img(`ksong/rns/f_${String(f).padStart(5,'0')}.jpg`),0,0,W,H);
+  const [x,y]=lpAt(t);const big=ramp(t,3.91,4.4);
+  tag(x-260,y-210,'친구',COL.amber,ramp(t,1.84,2.15),lerp(1,.85,big));tag(x+270,y-210,'마약상',COL.red,ramp(t,3.91,4.2),lerp(.6,1.12,back(big)));
+  if(t>2.0){ov.save();ov.globalAlpha=ramp(t,2,2.4)*.8;ov.strokeStyle='rgba(255,255,255,.7)';ov.lineWidth=2;ov.setLineDash([6,8]);ov.beginPath();ov.moveTo(x-200,y-180);ov.lineTo(x-30,y-20);ov.stroke();
+    if(t>3.95){ov.beginPath();ov.moveTo(x+200,y-180);ov.lineTo(x+30,y-20);ov.stroke()}ov.restore()}
+  lab(x+20,y+60,x+200,y+330,'검정치마 — Min (미는 남자)','해석: 마약상에게 부르는 노래',ramp(t,5.2,5.9),'#fff',32)}
+async function segCover(t){const im=await img('ksong/cover.jpg');const crops=[[.05,.18,.4],[.45,.08,.35],[.55,.4,.3],[.1,.55,.45]];const i=Math.min(3,Math.floor(t/.22));const [cx,cy,s]=crops[i];
+  const iw=im.naturalWidth,ih=im.naturalHeight,sw=iw*s,sh=sw*H/W;const z=1+.06*((t%.22)/.22);ov.drawImage(im,cx*iw+sw*(z-1)/2,cy*ih,sw/z,Math.min(sh/z,ih-cy*ih),0,0,W,H);
+  ov.fillStyle=`rgba(255,255,255,${(Math.max(0,1-(t%.22)/.06)*.35).toFixed(3)})`;ov.fillRect(0,0,W,H)}
+const DR0=600;
+async function segDrone(t){const f=Math.min(990,DR0+Math.round((t-54.0)*30));ov.drawImage(await img(`k2e18/sdclean/f_${String(f).padStart(5,'0')}.jpg`),0,0,W,H);
+  const a1=ramp(t,54.16,54.5),a2=ramp(t,54.99,55.3),fade=1-ramp(t,57.6,58.3);const y=H*.3;
+  tag(200,y,'친구',COL.amber,a1*fade);tag(W-200,y,'마약상',COL.red,a2*fade);
+  const lk=ramp(t,56.15,56.6)*fade;if(lk>0){ov.save();ov.globalAlpha=lk;ov.strokeStyle='#fff';ov.lineWidth=2;ov.beginPath();ov.moveTo(290,y);ov.lineTo(W-310,y);ov.stroke();
+    const s=ramp(t,56.4,57.3);const px=W/2+Math.sin(s*Math.PI*3)*(1-s)*300;ov.fillStyle='#fff';ov.beginPath();ov.arc(px,y,11,0,7);ov.fill();
+    ov.globalAlpha=lk*ramp(t,56.69,57.1);ov.font='700 36px P';ov.textAlign='center';ov.fillText('그 사이 어딘가',W/2,y+70);ov.restore()}
+  const rk=ramp(t,58.55,59.1)*(1-ramp(t,60.0,60.4));if(rk>0)lab(W*.62,H*.6,W*.8,H*.43,'내일 또','오겠다는 약속',rk,COL.amber,36)}
+
+/* ================= timeline ================= */
+const SEG=[[0,.9,segCover],[.9,6.4,segRoom],[6.4,11.7,segType],[11.7,21.15,segHouse],[21.15,27.1,segDoor],[27.1,31.6,segClock],[31.6,37.0,segNJ],[37.0,44.3,segDesk],[44.3,49.4,segJunk],[49.4,54.0,segBulb],[54.0,99,segDrone]];
+const FLASH=[6.4,11.7,21.15,27.1,31.6,37.0,44.3,54.0];
+window.renderAt=async t=>{ov.clearRect(0,0,W,H);ov.setLineDash([]);R.domElement.style.filter='';
+  const sg=SEG.find(s=>t>=s[0]&&t<s[1]);const fn=sg[2];
+  if(fn===segRoom||fn===segCover||fn===segDrone||fn===segType){R.setClearColor(0);R.clear();await fn(t)}else fn(t);
+  vign(.45);for(const f of FLASH)flash(t,f);
+  SUB(ov,W,H,t)};
+window.ready=true;
+</script></body></html>

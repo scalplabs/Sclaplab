@@ -1,0 +1,100 @@
+<!doctype html>
+<html><head><base href="/"><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden;width:1080px;height:1440px}
+canvas{display:block;position:absolute;left:0;top:0;width:1080px;height:1440px}</style></head><body>
+<script type="importmap">{"imports":{"three":"./node/node_modules/three/build/three.module.js","three/addons/":"./node/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import * as SU from 'three/addons/utils/SkeletonUtils.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const Q=new URLSearchParams(location.search);
+const W=1080,H=1440,PR=1.3;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+R.setPixelRatio(PR);R.setSize(W,H,false);R.domElement.style.width=W+'px';R.domElement.style.height=H+'px';
+R.shadowMap.enabled=true;R.localClippingEnabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
+document.body.prepend(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0x000000);
+const gl=new GLTFLoader();const TL_=new THREE.TextureLoader();
+function TEX(name,rx,ry){const b=`k2e1/a/ph/textures/${name}/${name}_`;const ld=(s,srgb)=>{const t=TL_.load(b+s+'_1k.jpg');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=16;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t};
+  return new THREE.MeshStandardMaterial({map:ld('diff',1),normalMap:ld('nor_gl'),roughnessMap:ld('rough')})}
+const FL=TEX('asphalt_02',4,4);FL.color=new THREE.Color(0x6a6560);
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(14,14),FL);fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;S.add(fl);
+/* bulb on a wire */
+const BY=2.35;
+const bulb=(await gl.loadAsync('ksong/a/ka_light_bulb.glb')).scene;window.BULB=[];
+bulb.traverse(m=>{if(m.isMesh){window.BULB.push(m.name+':'+(m.material.name||''))}});
+const bb=new THREE.Box3().setFromObject(bulb);const bs=.13/(bb.max.y-bb.min.y);bulb.scale.setScalar(bs);
+bulb.rotation.z=Math.PI;bulb.position.set(0,BY,0);S.add(bulb);
+const rayM=[],glassM=[];bulb.traverse(m=>{if(!m.isMesh)return;const n=(m.name+(m.material.name||'')).toLowerCase();
+  if(/ray|glow|spark|line/.test(n)){m.visible=false}else if(/glass|bulb/.test(n)){glassM.push(m.material)}});
+const wire=new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,4,6),new THREE.MeshStandardMaterial({color:0x111111,roughness:.6}));wire.position.set(0,BY+.07+2,0);S.add(wire);
+const fil=new THREE.PointLight(0xffc48a,0,12,2);fil.position.set(0,BY-.05,0);fil.castShadow=true;fil.shadow.mapSize.set(2048,2048);fil.shadow.bias=-.002;fil.shadow.radius=4;S.add(fil);
+const glow=new THREE.Mesh(new THREE.SphereGeometry(.035,16,12),new THREE.MeshBasicMaterial({color:0xffc080}));glow.position.set(0,BY-.05,0);S.add(glow);
+/* seated man (photoscan) */
+const mx=(await gl.loadAsync('ksong/h/max.glb')).scene;mx.updateMatrixWorld(true);
+let b=new THREE.Box3().setFromObject(mx);window.MXB=[b.min.toArray(),b.max.toArray()];
+const MX=new THREE.Group();MX.add(mx);
+const MR=(Q.get('mr')||'0,0,0').split(',').map(v=>+v*Math.PI/180);mx.rotation.set(...MR);mx.updateMatrixWorld(true);
+b=new THREE.Box3().setFromObject(mx);const ms=1.32/(b.max.y-b.min.y);mx.scale.setScalar(ms);mx.updateMatrixWorld(true);
+b=new THREE.Box3().setFromObject(mx);const c=b.getCenter(new THREE.Vector3());mx.position.set(-c.x,-b.min.y-.05,-c.z);
+const CLP=[new THREE.Plane(new THREE.Vector3(0,1,0),-.015)];mx.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true;if(m.material){m.material.clippingPlanes=CLP;m.material.clipShadows=true;m.material.roughness=.85;m.material.metalness=0}}});
+MX.rotation.y=+(Q.get('my')||0)*Math.PI/180;S.add(MX);
+const FC=(Q.get('fc')||'0,.3,.22').split(',').map(Number);
+mx.traverse(m=>{if(!m.isMesh)return;m.material.clippingPlanes=null;m.material.onBeforeCompile=sh=>{
+ sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>','#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;');
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('void main() {','void main() {\n if(vWP.y<0.075 && length(vWP.xz-vec2(%f,%f))>%f) discard;'.replace('%f',FC[0].toFixed(3)).replace('%f',FC[1].toFixed(3)).replace('%f',FC[2].toFixed(3))).replace('#include <map_fragment>','#include <map_fragment>\n { vec3 cc=diffuseColor.rgb; float a_=max(cc.r,max(cc.g,cc.b)),b_=min(cc.r,min(cc.g,cc.b)); if(vWP.y<0.06 && (a_-b_)<0.06) discard; }');};m.material.needsUpdate=true});
+/* lying bodies (rigged photoscans) */
+const SRC={};for(const n of ['eric','claudia','carla','xander']){SRC[n]=await gl.loadAsync(`ksong/h/${n}.glb`)}
+function body(n){const o=SU.clone(SRC[n].scene);const B={};o.traverse(x=>{if(x.isBone)B[x.name.replace(/_\d+$/,'').toLowerCase()]=x;if(x.isMesh){x.castShadow=x.receiveShadow=true;x.frustumCulled=false}});
+  const s=n==='xander'?1:.01;o.scale.setScalar(s);const g=new THREE.Group();g.add(o);S.add(g);return {g,o,B}}
+const rotB=(B,name,ax,deg)=>{const bn=B[name];if(!bn)return;bn.rotateOnAxis(new THREE.Vector3(...ax).normalize(),deg*Math.PI/180)};
+
+window.body=body;
+const D=Math.PI/180;
+function pose(B,o){const r=(n,ax,d)=>d&&rotB(B,n,ax,d);
+  r('upperarm_l',[0,1,0],o.aL??50);r('upperarm_r',[0,1,0],o.aR??50);
+  r('upperarm_l',[0,0,1],o.fL||0);r('upperarm_r',[0,0,1],o.fR||0);
+  r('lowerarm_l',[0,1,0],o.eL||0);r('lowerarm_r',[0,1,0],o.eR||0);
+  r('upperleg_l',[0,0,1],o.hL||0);r('upperleg_r',[0,0,1],o.hR||0);
+  r('lowerleg_l',[0,0,1],o.kL||0);r('lowerleg_r',[0,0,1],o.kR||0);
+  r('upperleg_l',[0,1,0],o.sL||0);r('upperleg_r',[0,1,0],o.sR||0);
+  r('spine_02',[0,0,1],o.sp||0);r('neck',[1,0,0],o.nt||0);r('head',[0,0,1],o.hd||0)}
+const LAY=[ // model, x,z, heading(deg), mode, pose   - everyone on their back, arms slack, head rolled aside
+ ['eric',   -1.45, .55,  25,'back',{aL:50,aR:44,hd:14}],
+ ['claudia', 1.55, .45, -70,'back',{aL:46,aR:55,hd:-22}],
+ ['carla',  -.15, 1.85,  92,'back',{aL:53,aR:47,hd:24}],
+ ['eric',   1.35,-1.25, 155,'back',{aL:48,aR:56,hd:18}],
+ ['claudia',-1.55,-1.0, 215,'back',{aL:55,aR:45,hd:-24}],
+ ['carla',  2.55, 1.75,  35,'back',{aL:47,aR:52,hd:16}],
+ ['eric',  -2.85,  .0, -95,'back',{aL:52,aR:48,hd:-12}],
+ ['claudia', .25,-2.45,  80,'back',{aL:49,aR:54,hd:20}],
+ ['carla', -1.35,-2.75, 300,'back',{aL:56,aR:46,hd:-18}],
+ ['eric',   2.95, -.7, 115,'back',{aL:45,aR:51,hd:-15}],
+ ['claudia',-2.6, 2.3,   5,'back',{aL:51,aR:47,hd:12}],
+];
+window._pose=pose;if(Q.get('axtest')){MX.visible=false;const T=[{aL:50,aR:50},{aL:-50,aR:-50},{aL:0,aR:0}];T.forEach((o,i)=>{const {g,B}=body('eric');g.position.set(-1.3+i*1.3,0,0);pose(B,o)})}window.BODIES=[];if(!Q.get('axtest')&&!Q.get('nobody'))for(const [n,x,z,hd,mode,o] of LAY){const {g,O,B}=body(n);pose(B,o);
+  const inner=g.children[0];
+  if(mode==='back'){inner.rotation.x=-Math.PI/2;inner.position.y=.13}
+  else if(mode==='front'){inner.rotation.x=Math.PI/2;inner.position.y=.2}
+  else {inner.rotation.z=Math.PI/2;inner.position.y=.22}
+  g.rotation.y=hd*D;g.position.set(x,0,z);g.updateMatrixWorld(true);let mn=1e9;const v=new THREE.Vector3();g.traverse(m=>{if(!m.isSkinnedMesh)return;m.skeleton.update();const n=m.geometry.attributes.position.count;for(let i=0;i<n;i+=5){m.getVertexPosition(i,v);v.applyMatrix4(m.matrixWorld);if(v.y<mn)mn=v.y}});g.position.y-=mn-.002;BODIES.push(g);
+  {const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const gr=x.createRadialGradient(64,64,4,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.85)');gr.addColorStop(.55,'rgba(0,0,0,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);
+   const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));
+   const bb=new THREE.Box3();g.traverse(m=>{if(!m.isSkinnedMesh)return;const n=m.geometry.attributes.position.count;for(let i=0;i<n;i+=9){m.getVertexPosition(i,v);v.applyMatrix4(m.matrixWorld);if(v.y<.12)bb.expandByPoint(v)}});
+   const ctr=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3());
+   // orient the blob along the body: body long axis follows its heading
+   sh.rotation.x=-Math.PI/2;sh.rotation.z=-hd*D+(mode==='side'?0:Math.PI/2);sh.position.set(ctr.x,.003,ctr.z);sh.scale.set(1.95,.62,1);sh.renderOrder=1;S.add(sh)}}
+
+setTimeout(()=>{},0);if(false){const T=[{aL:50,aR:50},{aL:-50,aR:-50},{aL:0,aR:0}];T.forEach((o,i)=>{const {g,B}=body('eric');g.position.set(-1.8+i*1.2,0,0);window._pose(B,o)})}
+window.rotB=rotB;window.S=S;window.THREE=THREE;
+const cam=new THREE.PerspectiveCamera(38,W/H,.05,100);
+const composer=new EffectComposer(R);composer.addPass(new RenderPass(S,cam));composer.addPass(new UnrealBloomPass(new THREE.Vector2(W,H),.35,.4,.97));composer.addPass(new OutputPass());
+window.renderAt=async t=>{const k=+(Q.get('lit')||1);fil.intensity=26*k;glow.material.color.setScalar(k).multiply(new THREE.Color(0xffc080));
+  const cp=(Q.get('cp')||'0,1.6,4.2').split(',').map(Number),cl=(Q.get('cl')||'0,.7,0').split(',').map(Number);
+  cam.position.set(...cp);cam.lookAt(...cl);composer.render()};
+window.ready=true;
+</script></body></html>
