@@ -111,6 +111,7 @@ fit_single('ka_yd_krx', 'KRX한국거래소서울사무소', (0, 4))
 a, t = kabsch([(-22.1, 79.8), (79.4, 19.4), (-15.6, -62.5)], [gpts['parc1'], c('페어몬트 앰배서더 서울'), c('더현대 서울')])
 place_glb('ka_yd_parc1', a, t); replaced |= {'파크원 타워1', 'NH금융타워(타워2)', '페어몬트 앰배서더 서울', '더현대 서울'}
 a, t = kabsch([(-70, 30), (5, 75), (75, 40), (70, -55)], [c('Three IFC'), c('One IFC'), c('Two IFC'), c('Conrad Seoul')])
+replaced |= {'하나증권빌딩', '여의도우체국'}      # rebuilt in detail by a_yd_batch1 (TP Tower, Post Tower)
 place_glb('ka_yd_ifc', a, t); replaced |= {'Three IFC', 'One IFC', 'Two IFC', 'Conrad Seoul', 'IFC mall (North Gate)', 'IFC mall (South Gate)'}
 # the Assembly sits square to the street grid, its front facing down the island (south-east) like GPT's
 a = math.radians(38.0); ca, sa = math.cos(a), math.sin(a)
@@ -202,6 +203,8 @@ west_feet = a_yd_west.west(root)
 bpy.context.view_layer.update()
 a_yd_west.yunjung(root, bpy.context.scene, bpy.context.evaluated_depsgraph_get())
 T('x'); print('WEST', len(west_feet))
+import a_yd_batch1
+west_feet += a_yd_batch1.build(root, F)
 
 # ---- signage on everything rebuilt
 recs = a_yd_kit.BLDG; a_yd_kit.BLDG = None
