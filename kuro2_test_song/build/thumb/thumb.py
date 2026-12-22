@@ -23,7 +23,7 @@ def make(W, H, name, ty, s1, s2):
     t1 = 'Min (미는 남자)'; w1 = d.textlength(t1, font=f1); x1 = (W - w1) / 2
     d.text((x1, ty), t1, font=f1, fill='white', stroke_width=0)
     t2 = '해  석'; w2 = d.textlength(t2, font=f2)
-    d.text((x1 + w1 - w2, ty + s1 * 1.22), t2, font=f2, fill='#ff5a5f')
+    d.text(((W - w2) / 2, ty + s1 * 1.22), t2, font=f2, fill='#ff5a5f')
     im.save(f'{od}/{name}', quality=95)
 make(1080, 1920, 'kuro2_test_song_cover_feed_9x16.png', 1330, 118, 92)
 make(1350, 1080, 'kuro2_test_song_thumb_5x4.png', 760, 104, 80)
