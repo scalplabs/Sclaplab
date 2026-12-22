@@ -1,0 +1,329 @@
+# 실내 세트·방 / Rooms & walk-in sets (205)
+
+[← 전체 목록 / all categories](INDEX.md)
+
+![sets 1](../index/sheets/sets_1.jpg)
+![sets 2](../index/sheets/sets_2.jpg)
+![sets 3](../index/sheets/sets_3.jpg)
+![sets 4](../index/sheets/sets_4.jpg)
+![sets 5](../index/sheets/sets_5.jpg)
+
+## Rooms (cutaway interiors) (10)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_room_oneroom` | 4.36 x 5.14 x 2.56 | open | [jpg](../preview/ka_room_oneroom.jpg) |
+| `ka_room_meeting` | 7.09 x 5.29 x 2.86 | - | [jpg](../preview/ka_room_meeting.jpg) |
+| `ka_room_classroom` | 8.24 x 7.07 x 3.06 | open | [jpg](../preview/ka_room_classroom.jpg) |
+| `ka_staircase` | 2.85 x 5.62 x 5.86 | - | [jpg](../preview/ka_staircase.jpg) |
+| `ka_hallway_victorian` | 2.64 x 9.12 x 3.26 | open_end, open_l0, open_l1, open_r0, open_r1 | [jpg](../preview/ka_hallway_victorian.jpg) |
+| `ka_cafe_interior` | 7.21 x 6.07 x 3.06 | - | [jpg](../preview/ka_cafe_interior.jpg) |
+| `ka_subway_car` | 2.98 x 12.10 x 2.44 | doors_open, sway | [jpg](../preview/ka_subway_car.jpg) |
+| `ka_room_living` | 6.17 x 5.14 x 2.66 | open | [jpg](../preview/ka_room_living.jpg) |
+| `ka_cyclorama` | 12.00 x 9.03 x 5.03 | - | [jpg](../preview/ka_cyclorama.jpg) |
+| `ka_stage` | 10.20 x 5.91 x 7.00 | open, sweep | [jpg](../preview/ka_stage.jpg) |
+
+## Episode dioramas (12)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_tent` | 2.30 x 4.42 x 1.65 | - | [jpg](../preview/ka_tent.jpg) |
+| `ka_log_bench` | 1.80 x 0.40 x 0.45 | - | [jpg](../preview/ka_log_bench.jpg) |
+| `ka_olive_tree` | 4.80 x 4.84 x 4.24 | - | [jpg](../preview/ka_olive_tree.jpg) |
+| `ka_palm_tree` | 4.82 x 4.78 x 6.19 | - | [jpg](../preview/ka_palm_tree.jpg) |
+| `ka_clay_jar` | 0.36 x 0.36 x 0.47 | - | [jpg](../preview/ka_clay_jar.jpg) |
+| `ka_reed_mat` | 1.02 x 1.90 x 0.02 | - | [jpg](../preview/ka_reed_mat.jpg) |
+| `ka_basket` | 0.45 x 0.45 x 0.24 | - | [jpg](../preview/ka_basket.jpg) |
+| `ka_keyhole_door` | 4.00 x 3.16 x 2.84 | - | [jpg](../preview/ka_keyhole_door.jpg) |
+| `ka_diorama_rousseau_camp` | 20.96 x 20.76 x 11.91 | flicker, twinkle | [jpg](../preview/ka_diorama_rousseau_camp.jpg) |
+| `ka_diorama_desert_monastery` | 24.00 x 24.00 x 6.79 | open | [jpg](../preview/ka_diorama_desert_monastery.jpg) |
+| `ka_diorama_greek_school` | 16.40 x 13.20 x 5.44 | - | [jpg](../preview/ka_diorama_greek_school.jpg) |
+| `ka_diorama_rooftop_night` | 10.00 x 8.00 x 3.60 | open, flicker, twinkle | [jpg](../preview/ka_diorama_rooftop_night.jpg) |
+
+## Korean everyday rooms (5)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_room_reading_hall` | 6.56 x 6.06 x 2.66 | open | [jpg](../preview/ka_room_reading_hall.jpg) |
+| `ka_room_pcbang` | 7.72 x 6.06 x 2.76 | - | [jpg](../preview/ka_room_pcbang.jpg) |
+| `ka_room_noraebang` | 4.36 x 3.93 x 2.56 | open, spin, party | [jpg](../preview/ka_room_noraebang.jpg) |
+| `ka_room_bedroom` | 3.96 x 4.14 x 2.46 | open | [jpg](../preview/ka_room_bedroom.jpg) |
+| `ka_room_gosiwon` | 2.00 x 3.14 x 2.36 | - | [jpg](../preview/ka_room_gosiwon.jpg) |
+
+## Korean everyday rooms 2 (5)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_room_conv_store` | 6.60 x 5.26 x 2.86 | - | [jpg](../preview/ka_room_conv_store.jpg) |
+| `ka_room_subway_platform` | 12.15 x 7.07 x 4.12 | doors | [jpg](../preview/ka_room_subway_platform.jpg) |
+| `ka_room_elevator` | 3.00 x 3.72 x 2.48 | doors | [jpg](../preview/ka_room_elevator.jpg) |
+| `ka_room_hospital` | 5.25 x 4.14 x 2.76 | raise, open | [jpg](../preview/ka_room_hospital.jpg) |
+| `ka_room_laundromat` | 5.80 x 4.06 x 2.76 | spin | [jpg](../preview/ka_room_laundromat.jpg) |
+
+## Idea interiors (gallery, court, cell, library, bath, lecture) (6)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_room_gallery` | 8.15 x 5.34 x 3.71 | - | [jpg](../preview/ka_room_gallery.jpg) |
+| `ka_room_courtroom` | 9.21 x 7.30 x 4.26 | gavel | [jpg](../preview/ka_room_courtroom.jpg) |
+| `ka_room_prison_cell` | 3.20 x 3.61 x 2.86 | door | [jpg](../preview/ka_room_prison_cell.jpg) |
+| `ka_room_library` | 8.21 x 6.07 x 4.46 | ladder | [jpg](../preview/ka_room_library.jpg) |
+| `ka_room_bathroom` | 2.74 x 2.46 x 2.46 | open, shower, lid | [jpg](../preview/ka_room_bathroom.jpg) |
+| `ka_room_lecture_hall` | 10.21 x 8.07 x 4.06 | write | [jpg](../preview/ka_room_lecture_hall.jpg) |
+
+## Surreal mind-space sets (10)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_penrose_stairs` | 2.96 x 2.96 x 4.34 | climb | [jpg](../preview/ka_penrose_stairs.jpg) |
+| `ka_floating_doors` | 5.92 x 3.45 x 2.18 | open | [jpg](../preview/ka_floating_doors.jpg) |
+| `ka_melting_clock` | 2.40 x 2.40 x 1.44 | tick | [jpg](../preview/ka_melting_clock.jpg) |
+| `ka_tightrope` | 8.00 x 8.00 x 5.10 | walk | [jpg](../preview/ka_tightrope.jpg) |
+| `ka_floating_islands` | 4.67 x 2.08 x 3.59 | bob | [jpg](../preview/ka_floating_islands.jpg) |
+| `ka_mirror_hall` | 6.00 x 6.00 x 3.22 | turn | [jpg](../preview/ka_mirror_hall.jpg) |
+| `ka_endless_corridor` | 2.60 x 23.97 x 3.55 | walk | [jpg](../preview/ka_endless_corridor.jpg) |
+| `ka_void_chair` | 3.20 x 3.20 x 4.30 | flicker | [jpg](../preview/ka_void_chair.jpg) |
+| `ka_marionette` | 0.50 x 0.46 x 2.06 | dance | [jpg](../preview/ka_marionette.jpg) |
+| `ka_ladder_to_sky` | 3.30 x 2.44 x 5.44 | climb | [jpg](../preview/ka_ladder_to_sky.jpg) |
+
+## Museum / grand-interior props (10)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_winged_statue` | 2.60 x 3.06 x 5.32 | glint | [jpg](../preview/ka_winged_statue.jpg) |
+| `ka_grand_chandelier` | 2.20 x 2.20 x 5.04 | sway, flicker | [jpg](../preview/ka_grand_chandelier.jpg) |
+| `ka_display_case` | 0.95 x 0.95 x 1.78 | spin | [jpg](../preview/ka_display_case.jpg) |
+| `ka_museum_bench` | 1.90 x 0.55 x 0.50 | - | [jpg](../preview/ka_museum_bench.jpg) |
+| `ka_rope_barrier` | 2.72 x 0.32 x 1.02 | sway | [jpg](../preview/ka_rope_barrier.jpg) |
+| `ka_framed_painting` | 2.72 x 0.48 x 2.07 | light | [jpg](../preview/ka_framed_painting.jpg) |
+| `ka_reception_desk` | 3.32 x 2.00 x 1.53 | ring | [jpg](../preview/ka_reception_desk.jpg) |
+| `ka_wall_sconce` | 0.60 x 0.30 x 0.43 | flicker | [jpg](../preview/ka_wall_sconce.jpg) |
+| `ka_potted_palm` | 2.38 x 2.42 x 1.97 | sway | [jpg](../preview/ka_potted_palm.jpg) |
+| `ka_hanging_banner` | 2.02 x 0.89 x 6.51 | sway | [jpg](../preview/ka_hanging_banner.jpg) |
+
+## Walk-in set: amusement park (9)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_themepark` | 190.00 x 190.00 x 41.06 | flythrough, bob, spin, illuminate, ride, sway | [jpg](../preview/ka_set_themepark.jpg) |
+| `ka_carousel` | 20.50 x 20.34 x 11.00 | spin, illuminate | [jpg](../preview/ka_carousel.jpg) |
+| `ka_carousel_horse` | 0.68 x 2.33 x 2.40 | - | [jpg](../preview/ka_carousel_horse.jpg) |
+| `ka_ferris_wheel_giant` | 12.00 x 33.93 x 35.37 | spin, illuminate | [jpg](../preview/ka_ferris_wheel_giant.jpg) |
+| `ka_roller_coaster` | 33.26 x 98.01 x 23.42 | illuminate, ride | [jpg](../preview/ka_roller_coaster.jpg) |
+| `ka_park_gate` | 26.53 x 5.61 x 12.20 | illuminate | [jpg](../preview/ka_park_gate.jpg) |
+| `ka_balloon_cart` | 1.83 x 1.62 x 4.26 | bob | [jpg](../preview/ka_balloon_cart.jpg) |
+| `ka_snack_stall` | 3.30 x 1.87 x 3.65 | illuminate | [jpg](../preview/ka_snack_stall.jpg) |
+| `ka_ticket_booth` | 4.53 x 4.53 x 4.05 | illuminate | [jpg](../preview/ka_ticket_booth.jpg) |
+
+## Walk-in set: aquarium (12)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_aquarium` | 90.00 x 104.65 x 13.26 | open, flythrough, spray, pulse, sway, swim, illuminate | [jpg](../preview/ka_set_aquarium.jpg) |
+| `ka_shark` | 2.18 x 4.18 x 1.50 | swim | [jpg](../preview/ka_shark.jpg) |
+| `ka_manta_ray` | 4.00 x 3.72 x 0.48 | swim | [jpg](../preview/ka_manta_ray.jpg) |
+| `ka_sea_turtle` | 1.83 x 1.36 x 0.36 | swim | [jpg](../preview/ka_sea_turtle.jpg) |
+| `ka_fish_school` | 4.88 x 4.89 x 0.90 | swim | [jpg](../preview/ka_fish_school.jpg) |
+| `ka_jellyfish` | 0.50 x 0.50 x 1.05 | pulse | [jpg](../preview/ka_jellyfish.jpg) |
+| `ka_clownfish` | 0.06 x 0.13 x 0.08 | - | [jpg](../preview/ka_clownfish.jpg) |
+| `ka_reef_patch` | 4.80 x 4.80 x 1.25 | - | [jpg](../preview/ka_reef_patch.jpg) |
+| `ka_kelp` | 1.23 x 1.04 x 4.58 | sway | [jpg](../preview/ka_kelp.jpg) |
+| `ka_jellyfish_column` | 3.00 x 3.00 x 4.00 | illuminate, pulse | [jpg](../preview/ka_jellyfish_column.jpg) |
+| `ka_whale_sculpture` | 7.20 x 10.95 x 5.26 | - | [jpg](../preview/ka_whale_sculpture.jpg) |
+| `ka_reef_tank` | 3.40 x 2.36 x 2.98 | swim | [jpg](../preview/ka_reef_tank.jpg) |
+
+## Walk-in set: airport gate + airliner (9)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_airport` | 180.00 x 175.00 x 16.52 | illuminate, pushback, open, flythrough, board, spin, drive | [jpg](../preview/ka_set_airport.jpg) |
+| `ka_jet_bridge` | 7.63 x 13.95 x 5.93 | illuminate | [jpg](../preview/ka_jet_bridge.jpg) |
+| `ka_departure_board` | 9.00 x 0.45 x 8.00 | illuminate | [jpg](../preview/ka_departure_board.jpg) |
+| `ka_checkin_counter` | 9.40 x 4.20 x 3.20 | illuminate | [jpg](../preview/ka_checkin_counter.jpg) |
+| `ka_gate_seats` | 4.80 x 0.58 x 1.03 | - | [jpg](../preview/ka_gate_seats.jpg) |
+| `ka_baggage_tug` | 2.09 x 9.15 x 2.16 | - | [jpg](../preview/ka_baggage_tug.jpg) |
+| `ka_luggage_trolley` | 1.29 x 1.14 x 1.49 | - | [jpg](../preview/ka_luggage_trolley.jpg) |
+| `ka_suitcase_set` | 2.19 x 0.42 x 1.33 | - | [jpg](../preview/ka_suitcase_set.jpg) |
+| `ka_airline_seat_row` | 3.45 x 0.54 x 1.13 | - | [jpg](../preview/ka_airline_seat_row.jpg) |
+
+## Walk-in set: football stadium (8)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_stadium` | 320.00 x 300.00 x 68.04 | flythrough, sway, illuminate, goal | [jpg](../preview/ka_set_stadium.jpg) |
+| `ka_stadium_goal` | 17.69 x 7.44 x 2.53 | goal | [jpg](../preview/ka_stadium_goal.jpg) |
+| `ka_stadium_screen` | 24.80 x 1.20 x 23.15 | illuminate, goal | [jpg](../preview/ka_stadium_screen.jpg) |
+| `ka_dugout` | 7.00 x 2.60 x 2.34 | - | [jpg](../preview/ka_dugout.jpg) |
+| `ka_corner_flag` | 0.47 x 0.05 x 1.50 | sway | [jpg](../preview/ka_corner_flag.jpg) |
+| `ka_floodlight_mast` | 6.40 x 2.24 x 33.06 | illuminate | [jpg](../preview/ka_floodlight_mast.jpg) |
+| `ka_firework_burst` | 24.02 x 4.02 x 4.02 | goal | [jpg](../preview/ka_firework_burst.jpg) |
+| `ka_stand_block` | 18.60 x 6.93 x 4.16 | - | [jpg](../preview/ka_stand_block.jpg) |
+
+## Walk-in set: rail terminus + bullet train (11)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_station` | 220.00 x 420.00 x 41.06 | flythrough, illuminate, open, tick, drive, depart, doors | [jpg](../preview/ka_set_station.jpg) |
+| `ka_kuro_express` | 3.43 x 104.40 x 5.15 | depart, doors, illuminate | [jpg](../preview/ka_kuro_express.jpg) |
+| `ka_station_clock` | 1.91 x 1.91 x 6.55 | tick | [jpg](../preview/ka_station_clock.jpg) |
+| `ka_ticket_gates` | 5.01 x 1.75 x 1.06 | open, illuminate | [jpg](../preview/ka_ticket_gates.jpg) |
+| `ka_rail_board` | 12.00 x 0.45 x 8.30 | illuminate | [jpg](../preview/ka_rail_board.jpg) |
+| `ka_buffer_stop` | 2.40 x 2.71 x 1.81 | - | [jpg](../preview/ka_buffer_stop.jpg) |
+| `ka_platform_lamp` | 1.64 x 0.90 x 4.70 | illuminate | [jpg](../preview/ka_platform_lamp.jpg) |
+| `ka_platform_bench` | 1.90 x 0.58 x 0.90 | - | [jpg](../preview/ka_platform_bench.jpg) |
+| `ka_train_seat_row` | 3.29 x 0.66 x 1.20 | - | [jpg](../preview/ka_train_seat_row.jpg) |
+| `ka_station_kiosk` | 6.20 x 4.20 x 3.50 | illuminate | [jpg](../preview/ka_station_kiosk.jpg) |
+| `ka_track_section` | 3.30 x 20.00 x 0.43 | - | [jpg](../preview/ka_track_section.jpg) |
+
+## Walk-in set: arena concert (10)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_concert` | 110.00 x 106.00 x 33.10 | illuminate, show, flythrough, confetti, pump, beat | [jpg](../preview/ka_set_concert.jpg) |
+| `ka_concert_stage` | 84.62 x 84.17 x 27.29 | pump, show, beat, illuminate | [jpg](../preview/ka_concert_stage.jpg) |
+| `ka_moving_head` | 2.37 x 2.35 x 3.29 | sweep | [jpg](../preview/ka_moving_head.jpg) |
+| `ka_truss_section` | 6.01 x 0.50 x 0.49 | - | [jpg](../preview/ka_truss_section.jpg) |
+| `ka_line_array` | 1.50 x 0.80 x 7.76 | - | [jpg](../preview/ka_line_array.jpg) |
+| `ka_flame_jet` | 0.60 x 0.60 x 0.55 | show | [jpg](../preview/ka_flame_jet.jpg) |
+| `ka_laser_fan` | 17.42 x 20.16 x 3.39 | show, illuminate | [jpg](../preview/ka_laser_fan.jpg) |
+| `ka_concert_crowd` | 12.38 x 8.43 x 2.43 | show, illuminate | [jpg](../preview/ka_concert_crowd.jpg) |
+| `ka_confetti_burst` | 1.49 x 1.82 x 0.01 | confetti | [jpg](../preview/ka_confetti_burst.jpg) |
+| `ka_foh_desk` | 6.40 x 4.40 x 3.70 | illuminate | [jpg](../preview/ka_foh_desk.jpg) |
+
+## Walk-in set: space station (9)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_orbital` | 3597.30 x 3599.83 x 3598.42 | open, illuminate, float, wave, flythrough, spin, pods | [jpg](../preview/ka_set_orbital.jpg) |
+| `ka_orbital_bridge_console` | 1.60 x 0.71 x 1.25 | illuminate | [jpg](../preview/ka_orbital_bridge_console.jpg) |
+| `ka_holo_table` | 1.60 x 1.60 x 0.88 | illuminate, spin | [jpg](../preview/ka_holo_table.jpg) |
+| `ka_cryo_pod` | 2.30 x 1.00 x 1.34 | illuminate, pods | [jpg](../preview/ka_cryo_pod.jpg) |
+| `ka_hydro_rack` | 3.04 x 0.65 x 2.20 | illuminate | [jpg](../preview/ka_hydro_rack.jpg) |
+| `ka_scifi_door` | 5.20 x 0.30 x 5.20 | illuminate, open | [jpg](../preview/ka_scifi_door.jpg) |
+| `ka_solar_wing` | 13.90 x 10.05 x 0.16 | - | [jpg](../preview/ka_solar_wing.jpg) |
+| `ka_habitat_ring` | 26.03 x 2.00 x 26.03 | spin, illuminate | [jpg](../preview/ka_habitat_ring.jpg) |
+| `ka_orbital_planet` | 18.18 x 18.67 x 14.21 | spin | [jpg](../preview/ka_orbital_planet.jpg) |
+
+## Walk-in set: data centre (8)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_datacenter` | 110.00 x 110.00 x 9.49 | flythrough, illuminate, spin, blink, open | [jpg](../preview/ka_set_datacenter.jpg) |
+| `ka_rack_row` | 1.24 x 5.98 x 2.79 | blink, illuminate | [jpg](../preview/ka_rack_row.jpg) |
+| `ka_noc_desk` | 3.20 x 1.56 x 1.26 | illuminate | [jpg](../preview/ka_noc_desk.jpg) |
+| `ka_crah_unit` | 2.60 x 0.92 x 2.20 | illuminate | [jpg](../preview/ka_crah_unit.jpg) |
+| `ka_exhaust_fan` | 2.10 x 0.40 x 2.10 | spin | [jpg](../preview/ka_exhaust_fan.jpg) |
+| `ka_rooftop_chiller` | 4.00 x 2.24 x 2.05 | spin | [jpg](../preview/ka_rooftop_chiller.jpg) |
+| `ka_generator_set` | 12.00 x 2.53 x 4.50 | - | [jpg](../preview/ka_generator_set.jpg) |
+| `ka_turnstile_gate` | 1.35 x 1.20 x 1.00 | illuminate, open | [jpg](../preview/ka_turnstile_gate.jpg) |
+
+## Walk-in set: stock exchange (7)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_exchange` | 90.00 x 97.80 x 23.80 | flythrough, confetti, bell, illuminate, open, scroll, trade | [jpg](../preview/ka_set_exchange.jpg) |
+| `ka_trading_post` | 5.04 x 5.04 x 4.75 | illuminate, scroll | [jpg](../preview/ka_trading_post.jpg) |
+| `ka_trader_crowd` | 6.67 x 6.65 x 2.32 | trade | [jpg](../preview/ka_trader_crowd.jpg) |
+| `ka_trading_desk` | 3.20 x 1.56 x 1.26 | illuminate | [jpg](../preview/ka_trading_desk.jpg) |
+| `ka_opening_bell` | 0.90 x 0.64 x 1.73 | bell | [jpg](../preview/ka_opening_bell.jpg) |
+| `ka_market_wall` | 24.60 x 0.40 x 9.60 | illuminate | [jpg](../preview/ka_market_wall.jpg) |
+| `ka_exchange_facade` | 53.56 x 13.25 x 23.70 | open, illuminate | [jpg](../preview/ka_exchange_facade.jpg) |
+
+## Walk-in set: hillside villa (9)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_mansion` | 416.95 x 367.13 x 49.81 | flythrough, light, illuminate, drive, sway, flicker, play, open | [jpg](../preview/ka_set_mansion.jpg) |
+| `ka_cascade_chandelier` | 3.40 x 3.40 x 3.26 | sway, illuminate | [jpg](../preview/ka_cascade_chandelier.jpg) |
+| `ka_floating_stair` | 1.60 x 11.00 x 4.84 | illuminate | [jpg](../preview/ka_floating_stair.jpg) |
+| `ka_lounge_sofa_set` | 7.20 x 5.80 x 2.00 | illuminate | [jpg](../preview/ka_lounge_sofa_set.jpg) |
+| `ka_banquet_dining` | 5.20 x 2.56 x 3.30 | illuminate | [jpg](../preview/ka_banquet_dining.jpg) |
+| `ka_wine_wall` | 6.04 x 0.86 x 3.40 | illuminate | [jpg](../preview/ka_wine_wall.jpg) |
+| `ka_media_fireplace` | 9.00 x 0.80 x 3.40 | flicker, illuminate | [jpg](../preview/ka_media_fireplace.jpg) |
+| `ka_infinity_pool` | 29.40 x 10.00 x 1.68 | illuminate | [jpg](../preview/ka_infinity_pool.jpg) |
+| `ka_pool_lounger` | 2.64 x 2.72 x 2.50 | - | [jpg](../preview/ka_pool_lounger.jpg) |
+
+## Walk-in set: wedding hall (8)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_wedding` | 29.20 x 51.20 x 9.30 | flythrough, confetti, illuminate, sway, open, twinkle | [jpg](../preview/ka_set_wedding.jpg) |
+| `ka_flower_pillar` | 0.93 x 0.94 x 1.89 | - | [jpg](../preview/ka_flower_pillar.jpg) |
+| `ka_flower_arch` | 6.77 x 0.82 x 4.63 | - | [jpg](../preview/ka_flower_arch.jpg) |
+| `ka_guest_round_table` | 3.34 x 3.26 x 1.57 | - | [jpg](../preview/ka_guest_round_table.jpg) |
+| `ka_wedding_cake` | 0.72 x 0.72 x 2.03 | - | [jpg](../preview/ka_wedding_cake.jpg) |
+| `ka_starlight_curtain` | 8.02 x 0.16 x 4.01 | twinkle, illuminate | [jpg](../preview/ka_starlight_curtain.jpg) |
+| `ka_wedding_runway` | 3.20 x 10.00 x 0.27 | illuminate | [jpg](../preview/ka_wedding_runway.jpg) |
+| `ka_officiant_lectern` | 0.60 x 0.60 x 1.40 | - | [jpg](../preview/ka_officiant_lectern.jpg) |
+
+## Walk-in set: chairman floor (8)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_hq` | 1282.07 x 1208.40 x 263.02 | flythrough, light, turn, illuminate, twinkle, open, spin, sway | [jpg](../preview/ka_set_hq.jpg) |
+| `ka_boardroom_table` | 3.42 x 6.92 x 1.68 | - | [jpg](../preview/ka_boardroom_table.jpg) |
+| `ka_chairman_desk` | 3.40 x 2.11 x 1.68 | illuminate, turn | [jpg](../preview/ka_chairman_desk.jpg) |
+| `ka_executive_chair` | 0.78 x 0.77 x 1.68 | turn | [jpg](../preview/ka_executive_chair.jpg) |
+| `ka_elevator_doors` | 2.00 x 0.36 x 3.05 | illuminate, open | [jpg](../preview/ka_elevator_doors.jpg) |
+| `ka_whisky_cart` | 0.80 x 0.48 x 1.08 | - | [jpg](../preview/ka_whisky_cart.jpg) |
+| `ka_logo_reception` | 6.00 x 3.40 x 3.60 | illuminate | [jpg](../preview/ka_logo_reception.jpg) |
+| `ka_city_night_towers` | 1000.00 x 1000.00 x 263.02 | twinkle | [jpg](../preview/ka_city_night_towers.jpg) |
+
+## Walk-in set: rooftop restaurant (10)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_restaurant` | 1288.75 x 1284.23 x 263.17 | flythrough, flambe, illuminate, twinkle, reveal, open, splash, flicker, light, sway, spin | [jpg](../preview/ka_set_restaurant.jpg) |
+| `ka_fine_dining_table` | 1.02 x 2.74 x 1.57 | flicker, illuminate | [jpg](../preview/ka_fine_dining_table.jpg) |
+| `ka_water_splash` | 0.10 x 0.19 x 0.13 | splash | [jpg](../preview/ka_water_splash.jpg) |
+| `ka_cloche_reveal` | 0.60 x 0.60 x 0.31 | reveal | [jpg](../preview/ka_cloche_reveal.jpg) |
+| `ka_ring_box_open` | 0.07 x 0.07 x 0.07 | open | [jpg](../preview/ka_ring_box_open.jpg) |
+| `ka_open_kitchen` | 10.32 x 4.99 x 4.00 | flambe, illuminate | [jpg](../preview/ka_open_kitchen.jpg) |
+| `ka_onyx_bar` | 5.80 x 3.22 x 3.26 | flambe, illuminate | [jpg](../preview/ka_onyx_bar.jpg) |
+| `ka_vip_round_table` | 3.52 x 3.52 x 1.57 | spin | [jpg](../preview/ka_vip_round_table.jpg) |
+| `ka_terrace_string_lights` | 10.08 x 6.05 x 3.30 | illuminate, twinkle | [jpg](../preview/ka_terrace_string_lights.jpg) |
+| `ka_maitre_d_stand` | 0.80 x 0.55 x 1.40 | illuminate | [jpg](../preview/ka_maitre_d_stand.jpg) |
+
+## Walk-in set: VIP hospital floor (9)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_hospital` | 1113.86 x 1129.80 x 262.36 | flythrough, illuminate, twinkle, roll, raise, breathe, drip, beep, trade, open, on, swivel, drop | [jpg](../preview/ka_set_hospital.jpg) |
+| `ka_nurse_station` | 5.40 x 1.96 x 2.22 | illuminate, trade | [jpg](../preview/ka_nurse_station.jpg) |
+| `ka_surgery_sign` | 1.40 x 0.16 x 0.36 | on | [jpg](../preview/ka_surgery_sign.jpg) |
+| `ka_operating_table` | 2.63 x 2.15 x 2.18 | breathe, trade | [jpg](../preview/ka_operating_table.jpg) |
+| `ka_icu_bay` | 3.68 x 4.15 x 2.60 | raise, breathe, drip, illuminate, beep | [jpg](../preview/ka_icu_bay.jpg) |
+| `ka_waiting_seats` | 3.10 x 2.19 x 1.55 | - | [jpg](../preview/ka_waiting_seats.jpg) |
+| `ka_lying_patient` | 0.96 x 2.06 x 0.95 | breathe, raise | [jpg](../preview/ka_lying_patient.jpg) |
+| `ka_get_well_flowers` | 0.62 x 0.60 x 0.67 | - | [jpg](../preview/ka_get_well_flowers.jpg) |
+| `ka_fruit_basket` | 0.50 x 0.50 x 0.30 | - | [jpg](../preview/ka_fruit_basket.jpg) |
+
+## Walk-in set: underground car park (9)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_garage` | 40.80 x 40.66 x 4.48 | flythrough, pan, drive, illuminate, open, lights, flicker | [jpg](../preview/ka_set_garage.jpg) |
+| `ka_parking_column` | 0.75 x 0.75 x 3.00 | - | [jpg](../preview/ka_parking_column.jpg) |
+| `ka_flicker_tube_light` | 0.14 x 1.30 x 0.08 | flicker | [jpg](../preview/ka_flicker_tube_light.jpg) |
+| `ka_dome_cctv` | 0.30 x 0.30 x 0.16 | pan | [jpg](../preview/ka_dome_cctv.jpg) |
+| `ka_exit_sign_glow` | 0.42 x 0.10 x 0.20 | illuminate | [jpg](../preview/ka_exit_sign_glow.jpg) |
+| `ka_hero_sedan` | 4.60 x 14.22 x 3.73 | drive, lights | [jpg](../preview/ka_hero_sedan.jpg) |
+| `ka_garage_ramp` | 6.50 x 14.56 x 4.00 | - | [jpg](../preview/ka_garage_ramp.jpg) |
+| `ka_lift_vestibule` | 4.06 x 3.15 x 2.91 | illuminate, open | [jpg](../preview/ka_lift_vestibule.jpg) |
+| `ka_fire_hose_cabinet` | 1.00 x 0.27 x 1.50 | - | [jpg](../preview/ka_fire_hose_cabinet.jpg) |
+
+## Walk-in set: hanok head house (11)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_hanok` | 355.00 x 200.00 x 76.00 | flythrough, bow, flicker, illuminate, smoke, sway, open, drive, leaves, peek, swim, place | [jpg](../preview/ka_set_hanok.jpg) |
+| `ka_soseul_gate` | 6.98 x 3.10 x 6.73 | open | [jpg](../preview/ka_soseul_gate.jpg) |
+| `ka_jesa_table` | 2.40 x 1.46 x 1.45 | flicker, illuminate, smoke | [jpg](../preview/ka_jesa_table.jpg) |
+| `ka_peony_screen` | 4.79 x 0.19 x 1.80 | - | [jpg](../preview/ka_peony_screen.jpg) |
+| `ka_najeon_wardrobe` | 1.36 x 0.58 x 1.76 | open | [jpg](../preview/ka_najeon_wardrobe.jpg) |
+| `ka_jeol_bow` | 1.80 x 1.23 x 1.05 | bow | [jpg](../preview/ka_jeol_bow.jpg) |
+| `ka_pond_pavilion` | 12.93 x 15.08 x 7.12 | swim, sway, illuminate | [jpg](../preview/ka_pond_pavilion.jpg) |
+| `ka_giwa_wall` | 6.14 x 1.13 x 2.92 | - | [jpg](../preview/ka_giwa_wall.jpg) |
+| `ka_sarang_desk` | 1.12 x 1.07 x 0.60 | - | [jpg](../preview/ka_sarang_desk.jpg) |
+| `ka_hanok_main_hall` | 21.45 x 9.37 x 8.53 | illuminate, open | [jpg](../preview/ka_hanok_main_hall.jpg) |
+| `ka_hanji_lamp` | 0.30 x 0.30 x 0.68 | illuminate | [jpg](../preview/ka_hanji_lamp.jpg) |

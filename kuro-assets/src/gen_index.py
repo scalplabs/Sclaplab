@@ -1,0 +1,170 @@
+"""Builds the category index for KURO scenes (no files are moved; glb/ and preview/ paths stay the same):
+  index/assets.json            every asset: name, category, group, glb path, preview path, size (m), clips, swappable materials
+  index/INDEX.md               bilingual category overview + how to load
+  index/<category>.md          one page per category with contact sheets and a table
+  index/sheets/<category>_N.jpg  contact sheets (48 thumbnails each)
+  by_category/<category>/<name>.glb   symlinks into glb/ (browse by folder; the real files stay in glb/)
+run after gen_catalog.py:  python3 gen_index.py
+"""
+import os, re, ast, json, shutil
+from PIL import Image, ImageDraw, ImageFont
+
+SRC = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(SRC)
+IDX = os.path.join(ROOT, 'index'); SHEETS = os.path.join(IDX, 'sheets'); BYC = os.path.join(ROOT, 'by_category')
+
+CATS = [  # id, Korean, English
+    ('people', '사람·캐릭터', 'People & characters'),
+    ('animals', '동물', 'Animals'),
+    ('food', '음식·음료·요리', 'Food, drink & cooking'),
+    ('home', '집·가구·생활', 'Home, furniture & daily life'),
+    ('office_school', '사무실·학교·공부', 'Office, school & study'),
+    ('korean', '한국 문화·전통', 'Korean culture & heritage'),
+    ('vehicles', '탈것·건설', 'Vehicles & construction'),
+    ('city', '도시·거리·가게', 'City, street & shopfronts'),
+    ('buildings', '건물·랜드마크', 'Buildings & landmarks'),
+    ('sets', '실내 세트·방', 'Rooms & walk-in sets'),
+    ('yeouido', '여의도', 'Yeouido city set'),
+    ('nature', '자연·날씨·우주', 'Nature, weather & space'),
+    ('fx', '연출 효과·전환·인포그래픽', 'FX, transitions & infographics'),
+    ('story', '드라마·코미디·사건', 'Drama, comedy & story props'),
+    ('fun', '행사·놀이·스포츠·음악', 'Events, play, sports & music'),
+    ('science', '과학·기술·의료', 'Science, tech & medical'),
+    ('hero', '고퀄 일상 소품', 'HD everyday hero props'),
+    ('misc', '기타', 'Other'),
+]
+MODCAT = {
+    'a_study': 'office_school', 'a_money': 'story', 'a_office': 'office_school', 'a_outdoor': 'city', 'a_buildings': 'buildings',
+    'a_characters': 'people', 'a_rooms': 'sets', 'a_home': 'home', 'a_meta': 'fx', 'a_light': 'fx', 'a_ground': 'nature', 'a_people': 'people',
+    'a_diorama': 'sets', 'a_hero': 'hero', 'a_icons': 'fx', 'a_school': 'office_school', 'a_city2': 'vehicles', 'a_food': 'food', 'a_hero2': 'hero',
+    'a_homekr': 'home', 'a_nature2': 'nature', 'a_rooms2': 'sets', 'a_meta2': 'fx', 'a_fx': 'fx', 'a_rooms3': 'sets', 'a_hero3': 'hero',
+    'a_philo': 'story', 'a_landmarks': 'buildings', 'a_rooms4': 'sets', 'a_pov': 'fx', 'a_thinkers': 'people', 'a_info': 'fx', 'a_animals': 'animals',
+    'a_clutter': 'city', 'a_historic': 'korean', 'a_mindscape': 'sets', 'a_transitions': 'fx', 'a_shopfronts': 'city', 'a_hands': 'people',
+    'a_space': 'nature', 'a_water': 'nature', 'a_games': 'fun', 'a_science': 'science', 'a_works': 'vehicles', 'a_hanguk': 'korean', 'a_events': 'fun',
+    'a_animals2': 'animals', 'a_sports': 'fun', 'a_music': 'fun', 'a_cooking': 'food', 'a_weather': 'nature', 'a_medical': 'science',
+    'a_gadgets': 'science', 'a_playground': 'fun', 'a_office2': 'office_school', 'a_home2': 'home', 'a_hero_arch': 'buildings', 'a_museum': 'sets',
+    'a_atmo': 'fx', 'a_wx': 'nature', 'a_wear': 'fx', 'a_tr2': 'fx', 'a_yd_landmarks': 'yeouido', 'a_set_yeouido': 'yeouido', 'a_human_hq': 'people',
+    'a_props_hd1': 'hero', 'a_props_hd2': 'hero', 'a_props_hd3': 'hero', 'a_props_hd4': 'hero', 'a_props_hd5': 'hero', 'a_props_hd6': 'vehicles',
+    'a_props_hd7': 'home', 'a_props_hd8': 'food', 'a_props_hd9': 'hero', 'a_props_hd10': 'korean', 'a_props_hd11': 'office_school',
+    'a_props_hd12': 'home', 'a_props_hd13': 'story', 'a_props_hd14': 'fun', 'a_props_hd15': 'animals', 'a_props_hd16': 'animals',
+    'a_props_hd17': 'hero', 'a_props_hd18': 'story', 'a_props_hd19': 'food', 'a_props_hd20': 'vehicles', 'a_props_hd21': 'fun',
+    'a_props_hd22': 'fun', 'a_props_hd23': 'story', 'a_props_hd24': 'story', 'a_props_hd25': 'korean', 'a_props_hd26': 'fun',
+    'a_props_hd27': 'korean', 'a_props_hd28': 'fun', 'a_props_hd29': 'science', 'a_props_hd30': 'science', 'a_props_hd31': 'animals',
+    'a_props_hd32': 'food', 'a_props_hd33': 'nature', 'a_props_hd34': 'fun', 'a_props_hd35': 'home', 'a_props_hd36': 'fun', 'a_props_hd37': 'story',
+}
+def modcat(mod):
+    if mod in MODCAT: return MODCAT[mod]
+    if mod.startswith('a_lm_'): return 'buildings'
+    if mod.startswith('a_set_'): return 'sets'
+    return 'misc'
+
+def groups():
+    t = open(os.path.join(SRC, 'gen_catalog.py')).read()
+    m = re.search(r'^GROUPS = (\[.*?\])\n', t, re.S | re.M)
+    return ast.literal_eval(m.group(1))
+
+def parse_catalog():
+    title2mod = {title: mod for mod, title in groups()}
+    out = []; cur = None
+    for line in open(os.path.join(ROOT, 'CATALOG.md')):
+        m = re.match(r'^## (.*) \((\d+)\)\s*$', line)
+        if m: cur = m.group(1); continue
+        m = re.match(r'^\| `([^`]+)` \| ([\d.]+) x ([\d.]+) x ([\d.]+) \| (.*?) \| (.*?) \|', line)
+        if m and cur:
+            n = m.group(1)
+            clips = [] if m.group(5).strip() == '-' else [c.strip() for c in m.group(5).split(',')]
+            swap = [] if m.group(6).strip() == '-' else [c.strip() for c in m.group(6).split(',')]
+            mod = title2mod.get(cur, '')
+            out.append(dict(name=n, group=cur, module=mod, size_m=[float(m.group(2)), float(m.group(3)), float(m.group(4))], clips=clips, swappable=swap))
+            continue
+        m = re.match(r'^- `([^`]+)`', line)
+        if m and cur == 'Other':
+            out.append(dict(name=m.group(1), group='Other', module='', size_m=None, clips=[], swappable=[]))
+    return out
+
+def sheet(cat, items, k):
+    cw, ch, cols, rows = 180, 200, 8, 6
+    im = Image.new('RGB', (cols * cw, rows * ch), (24, 24, 27)); d = ImageDraw.Draw(im)
+    try: font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 11)
+    except Exception: font = None
+    for i, a in enumerate(items):
+        x, y = (i % cols) * cw, (i // cols) * ch
+        p = os.path.join(ROOT, a['preview'])
+        if os.path.exists(p):
+            t = Image.open(p).convert('RGB'); t.thumbnail((cw - 6, ch - 24)); im.paste(t, (x + (cw - t.width) // 2, y + 3))
+        d.text((x + 4, y + ch - 18), a['name'][3:][:26], fill=(235, 235, 235), font=font)
+    p = os.path.join(SHEETS, f'{cat}_{k}.jpg'); im.save(p, quality=78); return os.path.relpath(p, ROOT)
+
+def main():
+    seen = set(); assets = []
+    for a in parse_catalog():
+        if a['name'] in seen: continue
+        seen.add(a['name']); assets.append(a)
+    os.makedirs(SHEETS, exist_ok=True)
+    for f in os.listdir(SHEETS): os.remove(os.path.join(SHEETS, f))
+    names = {c[0]: (c[1], c[2]) for c in CATS}
+    for a in assets:
+        a['category'] = modcat(a['module'])
+        if a['name'].startswith('ka_yd_') or 'yeouido' in a['name']: a['category'] = 'yeouido'
+        if a['name'] in ('ka_cat', 'ka_dog', 'ka_bird', 'ka_fish'): a['category'] = 'animals'
+        a['category_ko'], a['category_en'] = names[a['category']]
+        a['glb'] = f"glb/{a['name']}.glb"; a['preview'] = f"preview/{a['name']}.jpg"
+        a['has_preview'] = os.path.exists(os.path.join(ROOT, a['preview']))
+        a['size_mb'] = round(os.path.getsize(os.path.join(ROOT, a['glb'])) / 1e6, 2) if os.path.exists(os.path.join(ROOT, a['glb'])) else None
+    by = {c[0]: [a for a in assets if a['category'] == c[0]] for c in CATS}
+    # symlink folders
+    if os.path.isdir(BYC): shutil.rmtree(BYC)
+    for c, items in by.items():
+        if not items: continue
+        os.makedirs(os.path.join(BYC, c))
+        for a in items:
+            if os.path.exists(os.path.join(ROOT, a['glb'])): os.symlink(f"../../{a['glb']}", os.path.join(BYC, c, a['name'] + '.glb'))
+    # json
+    cats_json = [dict(id=c, ko=ko, en=en, count=len(by[c]), page=f'index/{c}.md') for c, ko, en in CATS if by[c]]
+    json.dump(dict(total=len(assets), categories=cats_json, assets=assets), open(os.path.join(IDX, 'assets.json'), 'w'), ensure_ascii=False, indent=1)
+    # category pages
+    for c, ko, en in CATS:
+        items = by[c]
+        if not items: continue
+        sheets = [sheet(c, items[i:i + 48], i // 48 + 1) for i in range(0, len(items), 48)]
+        L = [f'# {ko} / {en} ({len(items)})', '', '[← 전체 목록 / all categories](INDEX.md)', '']
+        L += [f'![{c} {i + 1}](../{s})' for i, s in enumerate(sheets)] + ['']
+        grp = {}
+        for a in items: grp.setdefault(a['group'], []).append(a)
+        for g, its in grp.items():
+            L += [f'## {g} ({len(its)})', '', '| asset | size w x d x h (m) | clips | preview |', '|---|---|---|---|']
+            for a in its:
+                sz = ' x '.join(f'{v:.2f}' for v in a['size_m']) if a['size_m'] else '-'
+                pv = f"[jpg](../{a['preview']})" if a['has_preview'] else '-'
+                L.append(f"| `{a['name']}` | {sz} | {', '.join(a['clips']) or '-'} | {pv} |")
+            L.append('')
+        open(os.path.join(IDX, f'{c}.md'), 'w').write('\n'.join(L))
+    # overview
+    L = ['# KURO 에셋 카테고리 색인 / asset index', '',
+         f'모델 **{len(assets)}개**를 {len(cats_json)}개 카테고리로 나눴어요. 파일 위치(`glb/`, `preview/`)는 그대로라서 기존 장면 코드는 바뀌지 않아요.',
+         f'**{len(assets)} assets** in {len(cats_json)} categories. Files stay in `glb/` and `preview/`, so existing scene paths keep working.', '',
+         '| 카테고리 | category | id | 개수 | page |', '|---|---|---|---|---|']
+    for cj in cats_json: L.append(f"| {cj['ko']} | {cj['en']} | `{cj['id']}` | {cj['count']} | [{cj['id']}.md]({cj['id']}.md) |")
+    L += ['', '## 찾기 / finding an asset', '',
+          '- 사진으로 고르기: 카테고리 페이지의 미리보기 시트 (`index/sheets/<id>_N.jpg`).',
+          '- 폴더로 보기: `by_category/<id>/` (실제 파일 `glb/`를 가리키는 링크).',
+          '- 코드로 찾기: `index/assets.json` (name, category, glb, preview, size_m, clips, swappable).',
+          '- Browse visually with the sheets, by folder with `by_category/<id>/`, or in code with `index/assets.json`.', '',
+          '## KURO 장면에 넣기 / loading into a KURO scene', '',
+          'three.js (episode code): copy the GLB into the episode asset folder as before, then load and play a clip.', '',
+          '```js', "import { KuroAssets } from './kuro_assets.js';            // kuro-assets/index/kuro_assets.js",
+          "const lib = await KuroAssets.open('../kuro-assets');      // folder that holds index/assets.json and glb/",
+          "lib.list('animals').map(a => a.name);                    // names in a category",
+          "const { scene, play } = await lib.load('ka_human_hq');   // GLTF scene + clip helper",
+          "scene.position.set(0, 0, -3); world.add(scene);",
+          "play('walk');                                           // loops; play('wave', { once: true }) holds the last frame",
+          "// in your render loop: lib.update(dt)", '```', '',
+          'Blender (kuro2 renders):', '', '```python', 'import sys; sys.path.insert(0, "kuro-assets/index")',
+          'import kuro_assets as ka', 'ka.list("yeouido")                          # names', 'ob = ka.load("ka_human_hq", loc=(0, 0, 0))     # imports the GLB, returns its root',
+          'ka.play(ob, "talk")                         # sets that clip as the active action', '```', '',
+          '규칙: 단위는 미터, 원점은 바닥 중앙, 정면은 three.js +Z(카메라 쪽). 자세한 내용은 [README](../README.md)와 [CATALOG](../CATALOG.md).']
+    open(os.path.join(IDX, 'INDEX.md'), 'w').write('\n'.join(L))
+    for cj in cats_json: print(f"{cj['id']:14s} {cj['count']:4d}  {cj['ko']}")
+    print('total', len(assets))
+
+if __name__ == '__main__':
+    main()

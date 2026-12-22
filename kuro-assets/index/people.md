@@ -1,0 +1,72 @@
+# 사람·캐릭터 / People & characters (42)
+
+[← 전체 목록 / all categories](INDEX.md)
+
+![people 1](../index/sheets/people_1.jpg)
+
+## Characters (rigged) (7)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_person_man` | 0.62 x 0.28 x 1.81 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_man.jpg) |
+| `ka_person_woman` | 0.59 x 0.29 x 1.72 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_woman.jpg) |
+| `ka_person_child` | 0.42 x 0.22 x 1.27 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_child.jpg) |
+| `ka_office_worker` | 0.62 x 0.28 x 1.81 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_office_worker.jpg) |
+| `ka_mannequin` | 0.62 x 0.28 x 1.79 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_mannequin.jpg) |
+| `ka_silhouette` | 0.62 x 0.28 x 1.81 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_silhouette.jpg) |
+| `ka_philosopher` | 0.62 x 0.43 x 1.81 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_philosopher.jpg) |
+
+## More people & crowds (14)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_person_student` | 0.60 x 0.38 x 1.76 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_student.jpg) |
+| `ka_person_schoolgirl` | 0.57 x 0.38 x 1.68 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_schoolgirl.jpg) |
+| `ka_person_businesswoman` | 0.59 x 0.30 x 1.77 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_businesswoman.jpg) |
+| `ka_person_elder` | 0.59 x 0.27 x 1.72 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_elder.jpg) |
+| `ka_person_jogger` | 0.62 x 0.28 x 1.81 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_jogger.jpg) |
+| `ka_person_winter` | 0.62 x 0.43 x 1.82 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_winter.jpg) |
+| `ka_person_chef` | 0.62 x 0.36 x 1.99 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_chef.jpg) |
+| `ka_person_delivery` | 0.62 x 0.50 x 1.84 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_delivery.jpg) |
+| `ka_person_desert_monk` | 0.64 x 0.49 x 1.77 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_desert_monk.jpg) |
+| `ka_person_rousseau` | 0.65 x 0.49 x 1.81 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_rousseau.jpg) |
+| `ka_person_greek_youth` | 0.60 x 0.41 x 1.76 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_greek_youth.jpg) |
+| `ka_crowd_street` | 16.27 x 6.40 x 1.87 | sway | [jpg](../preview/ka_crowd_street.jpg) |
+| `ka_crowd_audience` | 10.00 x 5.00 x 3.32 | sway | [jpg](../preview/ka_crowd_audience.jpg) |
+| `ka_crowd_queue` | 6.57 x 0.70 x 1.86 | sway | [jpg](../preview/ka_crowd_queue.jpg) |
+
+## Rigged thinkers (philosophers) (10)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_person_socrates` | 0.59 x 0.40 x 1.70 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_socrates.jpg) |
+| `ka_person_plato` | 0.64 x 0.44 x 1.86 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_plato.jpg) |
+| `ka_person_aristotle` | 0.65 x 0.43 x 1.81 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_aristotle.jpg) |
+| `ka_person_diogenes` | 0.63 x 0.41 x 1.76 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_diogenes.jpg) |
+| `ka_person_confucius` | 0.80 x 0.52 x 1.86 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_confucius.jpg) |
+| `ka_person_seonbi` | 0.77 x 0.50 x 1.91 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_seonbi.jpg) |
+| `ka_person_descartes` | 0.65 x 0.49 x 1.81 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_descartes.jpg) |
+| `ka_person_kant` | 0.56 x 0.41 x 1.63 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_kant.jpg) |
+| `ka_person_nietzsche` | 0.62 x 0.43 x 1.81 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_nietzsche.jpg) |
+| `ka_person_beauvoir` | 0.59 x 0.36 x 1.76 | idle, walk, run, wave, raise_hand, point, nod, cheer, slump, stand_phone, sit, sit_phone, clap, think, shrug, facepalm, bow, jump, laugh, cry, surprised, head_shake, look_around, dance, sit_type, sit_sleep, sit_think | [jpg](../preview/ka_person_beauvoir.jpg) |
+
+## Rigged hands & hand-held close-ups (10)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_hand_r` | 0.13 x 0.10 x 0.45 | fist, point, peace, thumbs_up, ok, grab, wave, count | [jpg](../preview/ka_hand_r.jpg) |
+| `ka_hand_l` | 0.13 x 0.10 x 0.45 | fist, point, peace, thumbs_up, ok, grab, wave, count | [jpg](../preview/ka_hand_l.jpg) |
+| `ka_glove_r` | 0.16 x 0.12 x 0.49 | fist, point, peace, thumbs_up, ok, grab, wave, count | [jpg](../preview/ka_glove_r.jpg) |
+| `ka_hand_pointer_sleeve` | 1.76 x 0.56 x 0.38 | poke, wag | [jpg](../preview/ka_hand_pointer_sleeve.jpg) |
+| `ka_hand_phone` | 0.12 x 0.14 x 0.42 | scroll | [jpg](../preview/ka_hand_phone.jpg) |
+| `ka_hand_pen` | 0.60 x 0.62 x 0.17 | write | [jpg](../preview/ka_hand_pen.jpg) |
+| `ka_hand_coin` | 0.37 x 0.13 x 0.10 | flip | [jpg](../preview/ka_hand_coin.jpg) |
+| `ka_hands_clap` | 0.35 x 0.13 x 0.46 | clap | [jpg](../preview/ka_hands_clap.jpg) |
+| `ka_handshake` | 0.63 x 0.15 x 0.13 | shake | [jpg](../preview/ka_handshake.jpg) |
+| `ka_hand_mouse` | 0.26 x 0.44 x 0.18 | move, click | [jpg](../preview/ka_hand_mouse.jpg) |
+
+## HQ rigged human (1)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq` | 0.55 x 0.33 x 1.78 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq.jpg) |

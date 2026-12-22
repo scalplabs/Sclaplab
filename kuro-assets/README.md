@@ -3,6 +3,8 @@
 Hand-modelled 3D assets for the KURO episodes, built in code with Blender Python (no AI generation, no paid tools).
 Every asset is one self-contained `.glb` in `glb/` (textures embedded), with a preview render in `preview/`.
 The full list with sizes, clip names and swappable materials is in **[CATALOG.md](CATALOG.md)**.
+**Browse by category (사람·동물·음식·여의도 ... 17 categories, Korean/English) in [index/INDEX.md](index/INDEX.md)**: contact sheets,
+`index/assets.json` for code, `by_category/<id>/` folders (links to `glb/`), and loaders `index/kuro_assets.js` (three.js) / `index/kuro_assets.py` (Blender).
 
 Branch: `claude/project-thread-tv17b9`. Nothing here touches the episode code; copy what you need.
 
