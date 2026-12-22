@@ -205,6 +205,8 @@ a_yd_west.yunjung(root, bpy.context.scene, bpy.context.evaluated_depsgraph_get()
 T('x'); print('WEST', len(west_feet))
 import a_yd_batch1
 west_feet += a_yd_batch1.build(root, F)
+import a_yd_batch2
+west_feet += a_yd_batch2.build(root)
 
 # ---- signage on everything rebuilt
 recs = a_yd_kit.BLDG; a_yd_kit.BLDG = None
