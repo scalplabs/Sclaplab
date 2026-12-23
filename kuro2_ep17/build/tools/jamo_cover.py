@@ -34,6 +34,7 @@ def thick(p, q):
     d.line([p, q], fill=col, width=T)
 J = {}
 J['ㄱ'] = lambda x, y, w, h: (R(x, y, w, T), R(x + w - T, y, T, h))
+J['ㅋ'] = lambda x, y, w, h: (R(x, y, w, T), R(x + w - T, y, T, h), R(x, y + int(h * .46), w - T, T))
 J['ㄲ'] = lambda x, y, w, h: (J['ㄱ'](x, y, (w - G) // 2, h), J['ㄱ'](x + (w + G) // 2, y, (w - G) // 2, h))
 J['ㄴ'] = lambda x, y, w, h: (R(x, y, T, h), R(x, y + h - T, w, T))
 J['ㅁ'] = lambda x, y, w, h: (R(x, y, w, h), d.rectangle([x + T, y + T, x + w - T - 1, y + h - T - 1], fill=bg))
@@ -67,6 +68,7 @@ J['ㅌ'] = lambda x, y, w, h: (R(x, y, w, T), R(x, y, T, h), R(x, y + (h - T) //
 J['ㅊ'] = lambda x, y, w, h: (R(x + (w - T) / 2, y, T, max(int(h * .14), T // 2)), jieut(x, y + max(int(h * .14), T // 2) + int(G * .5), w, h - max(int(h * .14), T // 2) - int(G * .5)))
 J['ㅍ'] = lambda x, y, w, h: (R(x, y, w, T), R(x, y + h - T, w, T), R(x + int(w * .2), y, T, h), R(x + int(w * .8) - T, y, T, h))
 J['ㅂ'] = lambda x, y, w, h: (R(x, y, T, h), R(x + w - T, y, T, h), R(x, y + int(h * .45), w, T), R(x, y + h - T, w, T))
+J['ㅆ'] = lambda x, y, w, h: (J['ㅅ'](x, y, (w - G) // 2, h), J['ㅅ'](x + (w + G) // 2, y, (w - G) // 2, h))
 J['ㅄ'] = lambda x, y, w, h: (J['ㅂ'](x, y, (w - G) // 2, h), J['ㅅ'](x + (w + G) // 2, y, (w - G) // 2, h))
 # vowels: (draw, kind, size) kind V = right column of width size(T); H = bottom band of height size(T)
 def v_i(x, y, w, h): R(x + w - T, y, T, h)
@@ -102,6 +104,8 @@ def syl(ch, x, y, w, h):
         lw = w - T - G; oh = int(max(T * 2.6, th * .3)); J[ci](x, y, lw, th - oh - G); R(x, y + th - oh + (oh - T) * .45, lw, T); R(x + w - T, y, T, th)
     elif mi == 'ㅙ':                                        # initial over ㅗ, ㅐ on the right
         ew = int(T * 2.55) + G; lw = w - ew - G; oh = int(max(T * 2.6, th * .3)); J[ci](x, y, lw, th - oh - G); v_o(x, y + th - oh, lw, oh); v_ae(x + w - ew, y, ew, th)
+    elif mi == 'ㅘ':                                        # initial over ㅗ, ㅏ on the right
+        ew = int(T * 2.0); lw = w - ew - G; oh = int(max(T * 2.6, th * .3)); J[ci](x, y, lw, th - oh - G); v_o(x, y + th - oh, lw, oh); v_a(x + w - ew, y, ew, th)
     elif mi == 'ㅝ':                                        # initial over ㅜ, ㅓ on the right
         ew = int(T * 2.0); lw = w - ew - G; oh = int(max(T * 2.6, th * .34)); J[ci](x, y, lw, th - oh - G)
         R(x, y + th - oh, lw, T); R(x + (lw - T) / 2, y + th - oh, T, oh); v_eo(x + w - ew, y, ew, th)
@@ -118,6 +122,7 @@ def cwt(ch):                     # cell width weight: syllables with more vertic
     k = 1.0
     if mi in 'ㅔㅐ': k += .3
     if mi == 'ㅙ': k += .45
+    if mi == 'ㅘ': k += .3
     if ci in 'ㄲㄸㅃㅆㅉ': k += .25
     if mi in 'ㅡㅗㅜㅛ': k -= .12
     return k
