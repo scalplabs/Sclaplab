@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><base href="/"><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(px/Pretendard-Regular.otf);font-weight:400}
+@font-face{font-family:P;src:url(px/Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(px/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(px/Pretendard-Black.otf);font-weight:900}
+html,body{margin:0;background:#000;overflow:hidden;width:1350px;height:1080px;font-family:P}
+canvas{display:block;position:absolute;left:0;top:0;width:1350px;height:1080px}
+</style></head><body>
+<canvas id="ov" width="1350" height="1080"></canvas>
+<script type="importmap">{"imports":{"three":"./node/node_modules/three/build/three.module.js","three/addons/":"./node/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+/* KURO2 EP19 파스칼 — "방 안에 혼자 조용히 있지 못하는 우리" (joodo v5 style)
+   home base = night one-room (B/W 17c study at the open), bus stop / elevator inserts, white lab (Wilson 2014), mirror. */
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
+import * as SU from 'three/addons/utils/SkeletonUtils.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {Reflector} from 'three/addons/objects/Reflector.js';
+for(const f of ['400 20px P','700 30px P','700 40px P','900 66px P'])await document.fonts.load(f);
+const Q=new URLSearchParams(location.search);
+const W=1350,H=1080,PR=1.3,D=Math.PI/180;
+const c01=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,k)=>a+(b-a)*k,lv=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
+const eio=x=>{x=c01(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},eo=x=>1-Math.pow(1-c01(x),3),ei=x=>Math.pow(c01(x),3);
+const back=x=>{x=c01(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const ramp=(t,a,b)=>c01((t-a)/(b-a));const V=(...a)=>new THREE.Vector3(...a);
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+R.setPixelRatio(PR);R.setSize(W,H,false);R.domElement.style.width=W+'px';R.domElement.style.height=H+'px';
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.9;R.localClippingEnabled=true;
+document.body.prepend(R.domElement);
+const ov=document.getElementById('ov').getContext('2d');
+const TL=await (await fetch('k2e19/timeline.json')).json();
+const WT=(id,w,n=0)=>{const s=TL.segments[id-1];const c=x=>x.replace(/[,.?]/g,'');return s.words.filter(x=>c(x.w)===w)[n].s};
+const SEGS=id=>TL.segments[id-1].start,SEGE=id=>TL.segments[id-1].end;
+const IMC={};const img=src=>IMC[src]||(IMC[src]=new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=src}));

@@ -1,0 +1,190 @@
+/* ---------- shared loaders ---------- */
+const ENVT=pm.fromEquirectangular(await new RGBELoader().loadAsync('t10/a/studio_small_09_2k.hdr')).texture;
+async function M(S,path,h,p=[0,0,0],ry=0){const g=await gl.loadAsync(path);const o=g.animations.length?SU.clone(g.scene):g.scene;const b=new THREE.Box3().setFromObject(o);const sz=b.getSize(V());const s=h/sz.y;
+  const wrap=new THREE.Group();o.position.set(-(b.min.x+b.max.x)/2*s,-b.min.y*s,-(b.min.z+b.max.z)/2*s);o.scale.setScalar(s);wrap.add(o);wrap.position.set(...p);wrap.rotation.y=ry*D;
+  o.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true;if(!Array.isArray(m.material))m.material=m.material.clone()}});S.add(wrap);
+  wrap.userData.mix=g.animations.length?new THREE.AnimationMixer(o):null;wrap.userData.clips=g.animations;return wrap}
+const mats=(o,fn)=>o.traverse(m=>{if(m.isMesh&&!Array.isArray(m.material))fn(m.material,m)});
+
+/* ================= HOME BASE: the room (study in B/W at the open) ================= */
+G.ka_record_player.o.visible=true;
+const HOME={chair:V(-.85,0,.55),phone:V(0,.012,.95),mirror:V(.95,0,.45)};
+G.ka_bed.o.visible=false;
+// the chair: alone in the middle of the room, turned to face the mirror (+x)
+G.ka_armchair.o.position.copy(HOME.chair);G.ka_armchair.o.rotation.y=Math.PI/2;
+// phone face up on the floor in front of the chair (the linking motif: its blue glow)
+const PH=G.ka_smartphone_hero.o;PH.position.copy(HOME.phone);PH.rotation.set(-Math.PI/2,0,.35);
+let phoneScreen=null;PH.traverse(m=>{if(m.isMesh&&m.material.name==='Screen'){m.material=m.material.clone();phoneScreen=m.material;m.material.emissive=new THREE.Color(0x8fb2ff)}});
+phoneL.position.copy(HOME.phone).add(V(0,.18,0));phoneL.distance=3.2;phoneL.decay=1.6;
+// 17th-century props (study mode)
+const STUDY=[];
+for(const [n,p,ry] of [['ka_candle',[-.62,.75,-1.38],.3],['ka_inkwell_quill',[.02,.75,-1.32],-.4],['ka_book_open',[-.28,.75,-1.3],.08],['ka_globe',[.42,.75,-1.55],.5]]){const o=await M(S,`k2e19/a/${n}.glb`,{ka_candle:.2,ka_inkwell_quill:.3,ka_book_open:.06,ka_globe:.42}[n],p,ry*57.3);STUDY.push(o)}
+const candleL=new THREE.PointLight(0xffa64d,0,4,1.7);candleL.position.set(-.62,1.0,-1.38);candleL.castShadow=true;S.add(candleL);
+// Pascal portrait on the back wall (right of the window), gilt frame
+const pasT=await TL_.loadAsync('k2e19/a/pascal.jpg');pasT.colorSpace=THREE.SRGBColorSpace;
+const PORT=new THREE.Group();{const w=.4,h=w*314/300;const pic=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:pasT,roughness:.8}));PORT.add(pic);
+ const fm=new THREE.MeshStandardMaterial({color:0x9a7a3a,metalness:.7,roughness:.35});for(const [x,y,ww,hh] of [[0,h/2+.025,w+.1,.05],[0,-h/2-.025,w+.1,.05],[-w/2-.025,0,.05,h],[w/2+.025,0,.05,h]]){const b=new THREE.Mesh(new THREE.BoxGeometry(ww,hh,.04),fm);b.position.set(x,y,.01);b.castShadow=true;PORT.add(b)}
+ PORT.position.set(1.7,1.62,-1.97);S.add(PORT);PORT.userData.h=h;PORT.userData.w=w}
+const portL=new THREE.SpotLight(0xffd9a8,0,3,.45,.7,1.5);portL.position.set(1.2,2.3,-1.0);portL.target=PORT;S.add(portL);
+// desk clutter for "바쁜 게" (sticky notes + calendar), popped away one by one
+const NOTES=[];{let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};const cols=[0xffe066,0xff9fb2,0x9fe0ff,0xb8f28a,0xffc27a];
+ for(let i=0;i<16;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.075,.0025,.075),new THREE.MeshStandardMaterial({color:cols[i%5],roughness:.85}));
+  m.position.set(lerp(-.95,.35,rnd()),.752+i*.0026,lerp(-1.62,-1.22,rnd()));m.rotation.y=(rnd()-.5)*1.2;m.castShadow=true;m.visible=false;S.add(m);NOTES.push(m)}}
+const CAL=await M(S,'k2e19/a/ka_wall_calendar.glb',.42,[.12,.75,-1.62],-15);CAL.visible=false;NOTES.push(CAL);
+// the mirror, opposite the chair, real reflection
+const MIR=await M(S,'k2e19/a/ka_mirror.glb',1.55,[HOME.mirror.x,0,HOME.mirror.z],-90);
+const mb=new THREE.Box3().setFromObject(MIR);const MC=mb.getCenter(V());const MSZ=mb.getSize(V());
+MIR.traverse(m=>{if(m.isMesh&&m.material.name==='Mirror')m.visible=false});
+const refl=new Reflector(new THREE.CircleGeometry(.5,64),{textureWidth:1024,textureHeight:1024,color:0xb0b0b0});refl.scale.set(.6,1.1,1);refl.position.set(0,.953,.226);MIR.children[0].add(refl);
+const MIRC=V(HOME.mirror.x-.23,.96,HOME.mirror.z);
+// the noise: horn, dice, speech bubble
+const HORN=await M(S,'k2e19/h/posthorn.glb',.42,[0,0,0],0);const DICE=await M(S,'k2e19/a/ka_dice.glb',.16,[0,0,0],0);const BUB=await M(S,'k2e19/a/ka_fx_speech_bubble.glb',.34,[0,0,0],0);
+const NOISE=[[HORN,V(.55,1.25,.95),V(.86,1.25,.62)],[DICE,V(.6,.95,.0),V(.84,.92,.3)],[BUB,V(.5,1.62,.2),V(.84,1.5,.4)]];
+for(const [o] of NOISE){o.visible=false;o.rotation.y=-Math.PI/2}
+// the woman (line 14): stands facing the mirror, phone dark in her hands
+const WOM=await M(S,'k2e19/h/hoodie_phone.glb',1.62,[.2,0,.48],90);WOM.visible=false;
+
+/* ================= BUS STOP (night) ================= */
+const SB=new THREE.Scene();SB.background=new THREE.Color(0x070b14);SB.environment=ENVT;SB.environmentIntensity=.06;SB.fog=new THREE.Fog(0x070b14,6,22);
+const ASP=TEX('asphalt_02',8,8);ASP.color=new THREE.Color(0x777777);{const m=new THREE.Mesh(new THREE.PlaneGeometry(30,30),ASP);m.rotation.x=-Math.PI/2;m.receiveShadow=true;SB.add(m)}
+await M(SB,'k2e19/a/ka_bus_stop.glb',3.25,[0,0,-.5],0);
+const W1=await M(SB,'k2e19/h/hoodie_phone.glb',1.62,[.6,0,.55],-15);
+const busL=new THREE.SpotLight(0xffd7a0,5,9,.6,.6,1.6);busL.position.set(-.4,3.2,1.6);busL.target.position.set(.2,0,.2);busL.castShadow=true;busL.shadow.mapSize.set(2048,2048);SB.add(busL,busL.target);
+SB.add(new THREE.HemisphereLight(0x5a6a9a,0x101010,.35));
+const bPh=new THREE.PointLight(0x9fbaff,0,1.6,1.8);SB.add(bPh);
+
+/* ================= ELEVATOR ================= */
+const SE=new THREE.Scene();SE.background=new THREE.Color(0x050505);SE.environment=ENVT;SE.environmentIntensity=.08;
+const ELV=await M(SE,'k2e19/a/ka_room_elevator.glb',2.48,[0,0,0],0);
+const W2=await M(SE,'k2e19/h/hoodie_phone.glb',1.62,[0,0,1.15],180);
+SE.add(new THREE.HemisphereLight(0xfff3e0,0x202020,.5));const eTop=new THREE.PointLight(0xfff1dd,1.1,4,1.5);eTop.position.set(0,2.3,1.0);eTop.castShadow=true;SE.add(eTop);
+const ePh=new THREE.PointLight(0x9fbaff,0,1.4,1.8);SE.add(ePh);
+const eMix=null;
+
+/* ================= LAB (white, Wilson et al. 2014) ================= */
+const SL=new THREE.Scene();SL.background=new THREE.Color(0xf1f0ed);SL.environment=ENVT;SL.environmentIntensity=.55;SL.fog=new THREE.Fog(0xf1f0ed,9,26);
+{const wm=new THREE.MeshStandardMaterial({color:0xf4f3f0,roughness:.95});const f=new THREE.Mesh(new THREE.PlaneGeometry(60,60),wm);f.rotation.x=-Math.PI/2;f.receiveShadow=true;SL.add(f);
+ const bw=new THREE.Mesh(new THREE.PlaneGeometry(7,3.2),wm);bw.position.set(0,1.6,-1.6);bw.receiveShadow=true;SL.add(bw);
+ const sw=new THREE.Mesh(new THREE.PlaneGeometry(4,3.2),wm);sw.position.set(-3.5,1.6,.4);sw.rotation.y=Math.PI/2;sw.receiveShadow=true;SL.add(sw)}
+const MAN=await M(SL,'ksong/h/max.glb',1.36,[-.25,0,-.35],18);
+{const clip=new THREE.Plane(V(0,1,0),-.035);mats(MAN,m=>{m.clippingPlanes=[clip];m.clipShadows=true})}
+const CLK=await M(SL,'k2e19/a/ka_wall_clock.glb',.42,[.55,2.05,-1.57],0);const cMix=CLK.userData.mix;if(cMix)for(const c of CLK.userData.clips)cMix.clipAction(c).play();
+// the button: white plinth, dark box, red mushroom cap
+const BTN=new THREE.Group();{const wh=new THREE.MeshStandardMaterial({color:0xfafafa,roughness:.6});const plinth=new THREE.Mesh(new THREE.CylinderGeometry(.17,.2,.72,48),wh);plinth.position.y=.36;plinth.castShadow=plinth.receiveShadow=true;BTN.add(plinth);
+ const box=new THREE.Mesh(new THREE.BoxGeometry(.2,.07,.2),new THREE.MeshStandardMaterial({color:0x26272b,roughness:.4,metalness:.3}));box.position.y=.755;box.castShadow=true;BTN.add(box);
+ const ring=new THREE.Mesh(new THREE.CylinderGeometry(.062,.062,.02,48),new THREE.MeshStandardMaterial({color:0xd8d8d8,metalness:.9,roughness:.25}));ring.position.y=.8;BTN.add(ring);
+ const cap=new THREE.Mesh(new THREE.SphereGeometry(.055,48,24,0,Math.PI*2,0,Math.PI/2),new THREE.MeshPhysicalMaterial({color:0xd2121c,roughness:.25,clearcoat:1,clearcoatRoughness:.1,emissive:0xff1020,emissiveIntensity:0}));cap.scale.y=.75;cap.position.y=.81;cap.castShadow=true;BTN.add(cap);BTN.userData.cap=cap}
+BTN.position.set(.62,0,-.15);SL.add(BTN);
+const sparkT=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.3,'rgba(170,210,255,.9)');r.addColorStop(1,'rgba(90,140,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const SPK=[];for(let i=0;i<26;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:sparkT,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));s.visible=false;s.userData.d=V(Math.cos(i*2.4),.6+((i*7)%10)/10,Math.sin(i*2.4)).normalize();SL.add(s);SPK.push(s)}
+const zapL=new THREE.PointLight(0x9cc4ff,0,3,1.5);zapL.position.set(.62,1.0,-.15);SL.add(zapL);
+const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(2.5,6,4);sun.target.position.set(0,.6,-.3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4});sun.shadow.radius=6;sun.shadow.bias=-.0004;SL.add(sun,sun.target);
+SL.add(new THREE.HemisphereLight(0xffffff,0xdedad2,.9));
+
+/* ================= post ================= */
+const DESAT={uniforms:{tDiffuse:{value:null},amt:{value:0},tm:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`uniform sampler2D tDiffuse;uniform float amt,tm;varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+  void main(){vec4 c=texture2D(tDiffuse,vUv);float l=dot(c.rgb,vec3(.299,.587,.114));vec3 r=mix(c.rgb,vec3(l)*vec3(1.02,1.,.96),amt);r+=(h(vUv*vec2(1350.,1080.)+tm)-.5)*.045*amt;gl_FragColor=vec4(r,c.a);}`};
+const cam=new THREE.PerspectiveCamera(40,W/H,.02,200);
+const comp=new EffectComposer(R);const RPs=new RenderPass(S,cam);comp.addPass(RPs);
+const BL=new UnrealBloomPass(new THREE.Vector2(W,H),.35,.55,.85);comp.addPass(BL);const DS=new ShaderPass(DESAT);comp.addPass(DS);comp.addPass(new OutputPass());
+function shoot(sc,{bloom=.35,bw=0,exp=.9,t=0}={}){RPs.scene=sc;BL.strength=bloom;DS.uniforms.amt.value=bw;DS.uniforms.tm.value=(t*37.3)%100;R.toneMappingExposure=exp;comp.render()}
+function look(p,l,fov=40,roll=0){cam.fov=fov;cam.up.set(0,1,0);cam.position.copy(p);cam.lookAt(l);if(roll)cam.rotateZ(roll*D);cam.updateProjectionMatrix();cam.updateMatrixWorld(true)}
+function proj(v){const p=v.clone().project(cam);return [(p.x*.5+.5)*W,(-p.y*.5+.5)*H,p.z<1]}
+const path=(K,t)=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1];const k=eio((t-a[0])/(b[0]-a[0]));return [V(...a[1]).lerp(V(...b[1]),k),V(...a[2]).lerp(V(...b[2]),k),lerp(a[3],b[3],k),lerp(a[4]||0,b[4]||0,k)]};
+
+/* ================= overlay helpers ================= */
+// joodo label: small white text, thin leader line, one source line under it
+function label(ax,ay,txt,src,a,dx=0,dy=-120,big=false,dark=false){if(a<=0)return;const g=ov;g.save();g.globalAlpha=a;const x=ax+dx,y=ay+dy;const fg=dark?'#141414':'#fff';
+  g.strokeStyle=dark?'rgba(20,20,20,.9)':'rgba(255,255,255,.9)';g.lineWidth=1.6;g.shadowColor=dark?'rgba(255,255,255,0)':'rgba(0,0,0,.6)';g.shadowBlur=6;g.beginPath();g.moveTo(ax,ay);g.lineTo(x,y+8);g.stroke();
+  g.beginPath();g.arc(ax,ay,3.5,0,7);g.fillStyle=fg;g.fill();
+  g.textAlign='center';g.textBaseline='bottom';g.font=`700 ${big?40:30}px P`;g.fillStyle=fg;g.fillText(txt,x,y);
+  if(src){g.font='400 19px P';g.fillStyle=dark?'rgba(20,20,20,.8)':'rgba(255,255,255,.85)';g.textBaseline='top';g.fillText(src,x,y+14)}g.restore()}
+// subtitles: words accumulate within a phrase, bottom centre, white, no box
+const CH=[];for(const s of TL.segments){let cur=[],n=0;for(const w of s.words){const len=w.w.length;if(cur.length&&n+len>17){CH.push(cur);cur=[];n=0}cur.push(w);n+=len+1;if(/[,.?]$/.test(w.w)&&n>=7){CH.push(cur);cur=[];n=0}}if(cur.length)CH.push(cur)}
+function subs(t){let cur=null,next=null;for(let i=0;i<CH.length;i++)if(t>=CH[i][0].s-.05){cur=CH[i];next=CH[i+1]}if(!cur)return;
+  const end=Math.min(next?next[0].s-.05:99,cur[cur.length-1].e+.5);if(t>end)return;
+  const ws=cur.filter(w=>t>=w.s-.05).map(w=>w.w.replace(/[,.]$/,''));if(!ws.length)return;const txt=ws.join(' ');
+  const g=ov;g.save();g.textAlign='center';g.textBaseline='middle';g.font='700 40px P';g.lineJoin='round';g.strokeStyle='rgba(0,0,0,.55)';g.lineWidth=6;g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=14;
+  g.strokeText(txt,W/2,968);g.shadowBlur=0;g.fillStyle='#fff';g.fillText(txt,W/2,968);g.restore()}
+function vign(a){const g=ov.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.85);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${a})`);ov.fillStyle=g;ov.fillRect(0,0,W,H)}
+function flash(t,t0,d=.25,col='255,255,255'){const a=1-Math.abs(t-t0)/d;if(a>0){ov.fillStyle=`rgba(${col},${(a*.9).toFixed(3)})`;ov.fillRect(0,0,W,H)}}
+function cover(im,z=1,cx=.5,cy=.5,a=1){const s=Math.max(W/im.naturalWidth,H/im.naturalHeight)*z;const w=im.naturalWidth*s,h=im.naturalHeight*s;ov.globalAlpha=a;ov.drawImage(im,W*cx-w*cx,H*cy-h*cy,w,h);ov.globalAlpha=1}
+
+/* ================= segments ================= */
+const PHOTOS=[9826329,6912566,9134043,410320,7205976,845532,2594600,2600578,1390679,2013929];
+async function segOpen(t){const i=Math.min(9,Math.floor(t/.25));const im=await img(`k2e19/a/photo/p_${PHOTOS[i]}.jpg`);
+  if(i<9)cover(im,1.04+.05*((t%.25)/.25));else{const k=ramp(t,2.25,2.9);cover(im,1.05+ei(k)*2.6,.5,.58)}}
+function roomMode(t){const col=ramp(t,6.35,6.75);const study=col<1;   // B/W study until the colour flash at line 3
+  for(const o of STUDY)o.visible=study;PORT.visible=t<9;
+  for(const n of ['ka_record_player','ka_desk_lamp','ka_mug','ka_headphones'])if(G[n])G[n].o.visible=!study;
+  cityP.visible=!study;spot.intensity=study?0:7;glow.intensity=study?0:.9;
+  candleL.intensity=study?2.2+Math.sin(t*13)*.25+Math.sin(t*29)*.12:0;portL.intensity=study?ramp(t,3.9,4.6)*5:0;
+  return 1-col}
+function phoneGlow(t,k){if(phoneScreen)phoneScreen.emissiveIntensity=k*2.2;phoneL.intensity=k*1.1}
+function segStudy(t){const bw=roomMode(t);PH.visible=t>6.55;phoneGlow(t,t>6.55?1:0);MIR.visible=false;WOM.visible=false;for(const n of NOTES)n.visible=false;
+  const K=[[2.4,[1.3,1.65,3.0],[-.4,.85,-.9],42,-6],[3.9,[.6,1.35,1.4],[-.5,.85,-1.2],36,-3],[4.4,[.35,1.35,1.0],[1.55,1.55,-1.95],34,0],[5.9,[.9,1.5,.2],[1.7,1.6,-1.97],28,4],
+          [6.6,[1.0,1.5,2.3],[-.2,.6,.3],38,6],[8.4,[.3,.62,1.65],[0,.03,.95],36,10]];
+  const [p,l,f,r]=path(K,Math.max(2.4,t));look(p,l,f,r);shoot(S,{bloom:.45,bw,exp:1.05,t});
+  if(t>4.1&&t<6.3){const h=PORT.userData.h/2+.05,w=PORT.userData.w/2+.05;const cs=[[-w,h],[w,h],[w,-h],[-w,-h]].map(([x,y])=>proj(PORT.localToWorld(V(x,y,.03))));const a=ramp(t,4.15,4.5)*(1-ramp(t,6.0,6.3));
+    ov.save();ov.globalAlpha=a;ov.strokeStyle='#fff';ov.lineWidth=3;ov.shadowColor='#fff';ov.shadowBlur=18;ov.beginPath();cs.forEach(([x,y],i)=>i?ov.lineTo(x,y):ov.moveTo(x,y));ov.closePath();ov.stroke();ov.restore();
+    const [x,y]=proj(PORT.localToWorld(V(-w,0,.03)));label(x-6,y,'블레즈 파스칼 (1623–1662)','『팡세』 · 1670',a,-190,-40)}}
+async function segBus(t){W1.visible=true;const k=ramp(t,8.4,10.05);const p=V(lerp(2.6,1.7,eo(k)),lerp(1.35,1.45,k),lerp(3.4,2.4,eo(k)));
+  const ph=W1.localToWorld(V(0,1.16,.2));bPh.position.copy(ph).add(V(0,.05,.12));bPh.intensity=.12;look(p,V(.4,1.05,.3),38,-5);shoot(SB,{bloom:.25,exp:.72,t});
+  const [x,y]=proj(ph);label(x,y,'3분','버스 기다리는 시간',ramp(t,9.25,9.55),150,-170,true)}
+function segElev(t){if(eMix)eMix.setTime(1.6+ramp(t,10.0,10.9)*.5);const ph=W2.localToWorld(V(0,1.16,.2));
+  if(t<11.25){const k=ramp(t,10.0,11.25);look(V(lerp(.3,.2,k),1.5,lerp(-1.6,-1.2,k)),V(0,1.2,1.15),40,4);ePh.intensity=.12}
+  else{const k=eio(ramp(t,11.25,12.6));look(V(lerp(.2,.08,k),lerp(1.5,1.32,k),lerp(-1.2,ph.z-.42,k)),V(0,1.2,1.15).lerp(ph,k),lerp(40,32,k),lerp(4,-8,k));ePh.intensity=lerp(.12,.3,k)}
+  ePh.position.copy(ph).add(V(0,.06,-.1));shoot(SE,{bloom:lerp(.25,.45,ramp(t,11.4,12.8)),exp:.75,t});
+  const [x,y]=proj(V(0,2.3,.22));label(x,y,'10초','엘리베이터',ramp(t,10.6,10.9)*(1-ramp(t,11.2,11.4)),-220,60,true)}
+function segLab(t){if(cMix)cMix.setTime(ramp(t,15.9,17.0)*6);const cap=BTN.userData.cap;const tp=WT(7,'눌렀어요');const press=ramp(t,tp-.05,tp+.08)*(1-ramp(t,tp+.35,tp+.6));
+  cap.position.y=.81-.022*press;cap.material.emissiveIntensity=t>tp?lerp(1.6,.3,ramp(t,tp,tp+1.2)):0;
+  const zt=t-tp;SPK.forEach((s,i)=>{const on=zt>0&&zt<.7;s.visible=on;if(on){const r=zt*(.6+(i%5)*.2);s.position.set(.62,.86,-.15).addScaledVector(s.userData.d,r);const sc=.08*(1-zt/.7);s.scale.set(sc,sc,1)}});
+  zapL.intensity=zt>0&&zt<.5?(1-zt/.5)*8*(Math.sin(zt*90)>0?1:.4):0;
+  const K=[[13.0,[2.6,1.9,3.6],[0,.7,-.6],40,-4],[17.6,[2.0,1.55,2.8],[.2,.75,-.5],38,-2],[19.9,[1.6,1.35,1.9],[.45,.85,-.3],34,3],
+           [tp-.05,[1.05,1.08,.5],[.62,.8,-.15],30,8],[tp+.9,[.98,1.04,.42],[.62,.8,-.15],30,10],[26.6,[3.0,2.0,4.2],[-.05,.7,-.6],42,-3]];
+  let [p,l,f,r]=path(K,t);if(zt>0&&zt<.45){const s=(1-zt/.45)*.02;p.add(V(Math.sin(zt*97)*s,Math.cos(zt*83)*s,0))}look(p,l,f,r);
+  shoot(SL,{bloom:.25,exp:.95,t});
+  const [bx,by]=proj(V(.62,.86,-.15));label(bx,by,'전기 충격 버튼','Wilson et al., Science, 2014',ramp(t,WT(6,'버튼'),WT(6,'버튼')+.3)*(1-ramp(t,tp-.6,tp-.3)),170,-150,false,true);
+  label(bx,by,'남성 18명 중 12명','버튼을 누른 사람',ramp(t,tp+.25,tp+.55)*(1-ramp(t,25.9,26.3)),-210,-170,true,true);
+  const [cx,cy]=proj(V(.55,2.05,-1.55));label(cx,cy,'15분','혼자, 아무것도 없이',ramp(t,WT(6,'15분'),WT(6,'15분')+.3)*(1-ramp(t,17.4,17.7)),-170,-40,false,true)}
+function segHome(t){roomMode(99);PH.visible=true;MIR.visible=t>=30.0;WOM.visible=false;
+  // 9: desk clutter pops away word by word
+  const t9=WT(9,'할');NOTES.forEach((n,i)=>{const k=1-back(ramp(t,t9+.12*i,t9+.12*i+.35));n.visible=k>0.01;n.scale.setScalar(Math.max(.001,k))});
+  // 10: the mirror rises out of the floor
+  const mr=eo(ramp(t,30.0,31.0));MIR.position.y=lerp(-1.7,0,mr);
+  // 12: noise props fly in and crowd the mirror; 13: sucked into the phone
+  const ts=[WT(12,'사냥도'),WT(12,'도박도'),WT(12,'수다도')],t13=WT(13,'소음이')-.25;
+  NOISE.forEach(([o,a,b],i)=>{const k=back(ramp(t,ts[i]-.1,ts[i]+.35));const s=ramp(t,t13+i*.12,t13+i*.12+.7);o.visible=ramp(t,ts[i]-.1,ts[i]+.35)>0&&s<1;
+    const P=a.clone().lerp(b,k);const Ps=P.clone().lerp(HOME.phone.clone().add(V(0,.05,0)),ei(s));o.position.copy(Ps);o.scale.setScalar(Math.max(.001,1-ei(s)));o.rotation.y=-Math.PI/2+Math.sin(t*1.3+i)*.2+s*6;o.rotation.z=Math.sin(t*.9+i*2)*.12});
+  const flare=ramp(t,t13+.4,t13+1.1)*(1-ramp(t,43.2,43.55));phoneGlow(t,t<43.55?1+flare*2.5:0);
+  const dark=ramp(t,43.5,43.7);spot.intensity=7*(1-dark*.85);glow.intensity=.9*(1-dark*.8);
+  const K=[[26.6,[.1,1.8,3.4],[-.1,.55,-.1],42,-14],[27.4,[.15,1.75,3.0],[-.1,.6,-.3],40,-4],[29.9,[-.1,1.45,1.7],[-.3,.85,-1.4],36,3],
+           [31.6,[-1.5,1.5,.85],[MIRC.x,MIRC.y,MIRC.z],36,0],[35.8,[-1.25,1.45,.72],[MIRC.x,MIRC.y,MIRC.z],33,-3],
+           [36.4,[-.9,1.55,2.2],[.5,1.15,.35],40,-5],[40.6,[-.8,1.6,2.5],[.5,1.1,.35],40,-7],[42.4,[-.05,1.0,1.85],[0,.1,.95],38,6],[43.6,[0,.85,1.6],[0,.05,.95],36,9]];
+  const [p,l,f,r]=path(K,t);look(p,l,f,r);shoot(S,{bloom:lerp(.45,1.1,flare),exp:1.05,t});
+  // 11: the two questions surface on the glass
+  const [mx,my]=proj(MIRC);const q1=ramp(t,WT(11,'행복한지')-.3,WT(11,'행복한지'))*(1-ramp(t,35.4,35.9)),q2=ramp(t,WT(11,'괜찮은지')-.3,WT(11,'괜찮은지'))*(1-ramp(t,35.4,35.9));
+  for(const [s,a,dy] of [['지금 행복한가',q1,-34],['이대로 괜찮은가',q2,30]]){if(a<=0)continue;ov.save();ov.globalAlpha=a*.92;ov.filter=`blur(${((1-a)*6).toFixed(1)}px)`;ov.font='600 32px P';ov.textAlign='center';ov.textBaseline='middle';ov.fillStyle='#fff';ov.shadowColor='rgba(0,0,0,.6)';ov.shadowBlur=10;ov.fillText(s,mx,my+dy+Math.sin(t*3+dy)*2);ov.restore()}
+  NOISE.forEach(([o],i)=>{if(!o.visible||t>t13)return;const [x,y]=proj(o.position);label(x,y,['사냥','도박','수다'][i],null,ramp(t,ts[i]+.15,ts[i]+.4),[-120,-140,110][i],[-70,90,-80][i])})}
+function segMirror(t){roomMode(99);PH.visible=true;phoneGlow(t,0);MIR.visible=true;MIR.position.y=0;WOM.visible=true;for(const n of NOTES)n.visible=false;for(const [o] of NOISE)o.visible=false;
+  spot.intensity=1.0;glow.intensity=.18;const k=eio(ramp(t,43.7,46.9));
+  look(V(lerp(-1.4,-1.05,k),lerp(1.72,1.66,k),lerp(1.35,1.05,k)),V(MIRC.x,MIRC.y+.05,MIRC.z),lerp(40,34,k),-3+k*2);shoot(S,{bloom:.35,exp:1.1,t})}
+function segCard(t){ov.fillStyle='#0b0b0c';ov.fillRect(0,0,W,H);const L=[['오늘 핸드폰을 내려놓으면,',47.0],['당신은 어떤 질문을',48.4],['마주하게 될까요?',49.4]];const out=1-ramp(t,51.9,52.3);
+  L.forEach(([s,t0],i)=>{const a=ramp(t,t0,t0+.45)*out;if(a<=0)return;ov.save();ov.globalAlpha=a;ov.filter=`blur(${((1-a)*14).toFixed(1)}px)`;ov.font='900 66px P';ov.textAlign='center';ov.textBaseline='middle';
+    if(i===1){const a1='당신은 어떤 ',a2='질문',a3='을';const w1=ov.measureText(a1).width,w2=ov.measureText(a2).width,w3=ov.measureText(a3).width;let x=W/2-(w1+w2+w3)/2;ov.textAlign='left';ov.fillStyle='#fff';ov.fillText(a1,x,H/2);ov.fillStyle='#ff4d4d';ov.fillText(a2,x+w1,H/2);ov.fillStyle='#fff';ov.fillText(a3,x+w1+w2,H/2)}
+    else{ov.fillStyle='#fff';ov.fillText(s,W/2,H/2+(i-1)*96)}ov.restore()});
+  const e=ramp(t,52.35,52.8);if(e>0){ov.save();ov.globalAlpha=e;const lg=await_logo;if(lg)ov.drawImage(lg,W/2-90,H/2-130,180,180*lg.naturalHeight/lg.naturalWidth);ov.font='400 24px P';ov.fillStyle='#ddd';ov.textAlign='center';ov.fillText('자세한 내용과 출처는 캡션에서',W/2,H/2+110);ov.restore()}}
+const await_logo=await img('px/g/logo_white.png').catch(()=>null);
+const SEG=[[0,2.6,'open'],[2.6,8.4,segStudy],[8.4,10.0,segBus],[10.0,12.95,segElev],[12.95,26.6,segLab],[26.6,43.7,segHome],[43.7,46.9,segMirror],[46.9,99,segCard]];
+window.renderAt=async t=>{ov.clearRect(0,0,W,H);ov.filter='none';
+  const sg=SEG.find(s=>t>=s[0]&&t<s[1]);
+  if(sg[2]==='open'){R.setClearColor(0);R.clear();await segOpen(t)}else if(sg[2]===segCard){R.setClearColor(0);R.clear();segCard(t)}else await sg[2](t);
+  if(t>=2.4&&t<2.9){const im=await img('k2e19/a/photo/p_2013929.jpg');const k=ramp(t,2.25,2.9);ov.save();cover(im,1.05+ei(k)*2.6,.5,.58,1-ramp(t,2.6,2.9));ov.restore()}
+  if(t<46.9)vign(.4);
+  for(const f of [6.5,12.95])flash(t,f,.22);flash(t,26.6,.25);flash(t,43.65,.2,'0,0,0');
+  if(t<2.5){const k=(t%.25)/.25;if(k<.15){ov.fillStyle=`rgba(255,255,255,${(.35*(1-k/.15)).toFixed(3)})`;ov.fillRect(0,0,W,H)}}
+  if(t<46.9)subs(t);
+  if(t<46.9){const lg=await_logo;if(lg){ov.globalAlpha=.9;ov.drawImage(lg,44,44,72,72*lg.naturalHeight/lg.naturalWidth);ov.globalAlpha=1}}};
+window.ready=true;
+</script></body></html>
