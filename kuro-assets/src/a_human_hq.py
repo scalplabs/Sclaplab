@@ -13,6 +13,7 @@ from mathutils import Vector, Matrix
 from PIL import Image, ImageDraw
 from a_props_hd1 import stick
 import sdfmesh as S
+import human_parts2 as P2
 
 PI = math.pi
 def V(*a): return np.array(a, float)
@@ -89,7 +90,8 @@ def body_field():
     f.add(S.ellipsoid(V(0, -.006, 1.09), (.155, .102, .15)), .05)
     f.add(S.ellipsoid(V(0, .0, .99), (.158, .104, .08)), .04)
     f.add(S.ellipsoid(V(0, .0, .922), (.172, .118, .03)), .016)                                       # hem rib
-    f.add(S.torus(V(0, .01, 1.448), .063, .011, (.1, 0, 0)), .01)                                   # collar rib
+    f.add(S.torus(V(0, .012, 1.462), .058, .012, (.12, 0, 0)), .012)                                  # collar rib (higher crew neck)
+    f.add(S.rcone(V(0, .012, 1.43), V(0, .012, 1.462), .062, .058), .015)
     # pants
     f.add(S.ellipsoid(V(0, .006, .93), (.158, .104, .1)), .04)
     for s in (1, -1):
@@ -105,6 +107,26 @@ def body_field():
         f.add(S.ellipsoid(M_((.104, -.125, .046), s), (.041, .055, .034)), .015)
         f.add(S.rcone(M_((.1, .035, .07), s), M_((.1, .025, .115), s), .046, .043), .015)
         f.add(S.ellipsoid(M_((.101, .062, .06), s), (.038, .02, .045)), .01)                               # heel counter
+    # ---- cloth folds (soft ridges/creases so the clothes read as fabric, not tubes)
+    def ax_rot(d):
+        q = Vector((0, 0, 1)).rotation_difference(Vector(tuple(d))); e = q.to_euler(); return (e.x, e.y, e.z)
+    for s in (1, -1):
+        fo = M_(A_FO, s); up = M_(A_UP, s)
+        for k, (t, rr) in enumerate(((.03, .036), (.055, .038), (.085, .04))):          # sleeve bunching above the cuff
+            f.add(S.torus(M_(WR, s) - fo * t + V(0, 0, 0) * 0, rr, .0042, ax_rot(fo)), .006)
+        for k in range(3):                                                                # elbow crook folds
+            c = M_(EL - .012 * A_UP + V(0, -.034, .004 * k - .004), s)
+            f.add(S.ellipsoid(c + V(s * .004 * k, 0, 0), (.022, .006, .0045), (0, s * (.5 + .25 * k), 0)), .008)
+        for k in range(2):                                                                # armpit drape
+            f.add(S.ellipsoid(M_((.15 - .015 * k, -.01 + .02 * k, 1.29 - .03 * k), s), (.006, .03, .05), (0, s * -.35, 0)), .015)
+        f.add(S.ellipsoid(M_((.07, -.1, 1.36), s), (.035, .006, .006), (0, s * .5, 0)), .015)  # chest pull from the shoulder
+        # pants: crotch whiskers, knee back, ankle stacking
+        for k in range(2):
+            f.add(S.ellipsoid(M_(KNEE + V(0, .045, .02 - .025 * k), s), (.04, .008, .006)), .01)
+        for k, z in enumerate((.135, .158)):
+            f.add(S.torus(M_(ANK + V(0, -.006, 0), s) + V(0, 0, z - ANK[2]), .05 - .002 * k, .0045, (0, 0, 0)), .006)
+    for k, (z, w) in enumerate(((.948, .15), (.975, .146), (1.01, .14))):                # blousing above the rib hem
+        f.add(S.ellipsoid(V(0, -.002, z), (w + .012, .108 - .004 * k, .006)), .014)
     f.inter(S.plane((0, 0, -1), 0.0), .002)
     return f
 
@@ -345,7 +367,7 @@ def eye_and_lid(rt, s, eye_m, skin_m, lash_m, arm):
             co = l.vert.co; l[uvl].uv = (.5 + co.x / (2 * EYE_R), .5 + co.z / (2 * EYE_R))
     bmesh.ops.translate(bm, verts=bm.verts, vec=c)
     e = from_bm(f'eye_{sd}', bm, eye_m, rt); shade(e, True, 0)
-    bm = bmesh.new(); rows = 10; seg = 32; th1 = math.radians(70); R = EYE_R + .0009
+    bm = bmesh.new(); rows = 10; seg = 32; th1 = math.radians(74); R = EYE_R + .0009
     vs = []
     for i in range(rows + 1):
         th = th1 * i / rows; row = []
@@ -364,14 +386,15 @@ def eye_and_lid(rt, s, eye_m, skin_m, lash_m, arm):
     return e, ld, lash
 
 def human_hq(rt):
-    skin_m = mat('HQ_Skin', SKIN, 0, .5)
+    skin_m = P2.use_vcol(mat('HQ_Skin', 0xffffff, 0, .46))
     bsdf = skin_m.node_tree.nodes['Principled BSDF']
-    bsdf.inputs['Subsurface Weight'].default_value = .06; bsdf.inputs['Subsurface Radius'].default_value = (1.0, .35, .2)
-    lip_m = mat('HQ_Lip', LIP, 0, .45)
-    shirt_m = mat('HQ_Sweat', 0xf1f0ec, 0, .92, ntex='fabric_red_nrm.jpg', nstr=.45)
-    pants_m = mat('HQ_Chino', 0x1d2638, 0, .82, ntex='fabric_red_nrm.jpg', nstr=.6)
-    shoe_m = mat('HQ_Sneaker', 0xf4f4f2, 0, .42, coat=.2)
-    sole_m = mat('HQ_Sole', 0xe6e1d6, 0, .7)
+    bsdf.inputs['Subsurface Weight'].default_value = .08; bsdf.inputs['Subsurface Radius'].default_value = (1.0, .4, .25)
+    lidskin_m = mat('HQ_SkinLid', 0xc8916e, 0, .46)
+    shirt_m = P2.use_vcol(mat('HQ_Sweat', 0xf1f0ec, 0, .92, ntex='fabric_red_nrm.jpg', nstr=.45))
+    pants_m = P2.use_vcol(mat('HQ_Chino', 0x1d2638, 0, .82, ntex='fabric_red_nrm.jpg', nstr=.6))
+    shoe_m = P2.use_vcol(mat('HQ_Sneaker', 0xf4f4f2, 0, .42, coat=.2))
+    sole_m = P2.use_vcol(mat('HQ_Sole', 0xe6e1d6, 0, .7))
+    nail_m = mat('HQ_Nail', 0xe2b2a2, 0, .25, coat=.6)
     hp = os.path.join(TEX, 'hq_hair_streak.jpg')
     if not os.path.exists(hp):
         import random
@@ -413,12 +436,8 @@ def human_hq(rt):
             if bn == 'neck': W[:, j] *= .3
         return W
     skin(body, arm, B, body_b, extra=body_extra)
-    # ---- head + neck
-    head = sdf_obj('head', head_field(), .00165, rt, [skin_m, lip_m], target=36000, bbox=(V(-.1, -.13, 1.4), V(.1, .125, 1.78)), coarse=.008)
-    def head_mat(c):
-        x, y, z = c
-        return 1 if is_lip(c) else 0
-    assign(head, head_mat)
+    # ---- head + neck (v2 anatomy, one skin material; lips and skin tone are vertex colours)
+    head = sdf_obj('head', P2.head_field(), .0012, rt, [skin_m], target=70000, bbox=(V(-.1, -.13, 1.4), V(.1, .125, 1.775)), coarse=.006)
     def head_extra(P, W, names, D):
         x, y, z = P[:, 0], P[:, 1], P[:, 2]
         jw = np.clip((1.566 - z) / .012, 0, 1) * np.clip((-.02 - y) / .03, 0, 1) * np.clip((.072 - np.abs(x)) / .02, 0, 1)
@@ -439,13 +458,19 @@ def human_hq(rt):
         hd = sdf_obj(f'hand_{sd}', hand_field(s), .00125, rt, [skin_m], target=16000, bbox=(lo, hi), coarse=.006)
         hbn = [f'forearm.{sd}', f'hand.{sd}'] + [f'f_{n}{i}.{sd}' for n in ('index', 'middle', 'ring', 'pinky', 'thumb') for i in (1, 2, 3)]
         skin(hd, arm, B, hbn, power=6, keep=3)
-    # ---- hair + brows
-    hr = sdf_obj('hair', hair_field(), .0018, rt, [hair_m], target=16000, bbox=(V(-.1, -.12, 1.55), V(.1, .14, 1.8)), coarse=.008)
-    uv_box(hr, .03); rigid(hr, arm, 'head')
-    br = sdf_obj('brows', brow_field(), .0009, rt, [hair_m], target=3000, bbox=(V(-.07, -.11, 1.65), V(.07, -.07, 1.68)), coarse=.004, smooth_it=1)
-    rigid(br, arm, 'head')
+    # ---- hair: thin cap that follows the skull + combed hair cards; brows and lashes are cards too
+    capm = mat('HQ_HairCap', 0xffffff, 0, .62, tex='hq_hair_streak.jpg')
+    cap = sdf_obj('hair_cap', P2.hair_cap_field(), .0018, rt, [capm], target=12000, bbox=(V(-.1, -.12, 1.55), V(.1, .13, 1.78)), coarse=.008)
+    uv_box(cap, .03)
+    cardm = P2.M_card('HQ_HairCard', P2.hair_card_tex(), 0xb0b0b0, .58)
+    hc = P2.hair_cards(rt, cardm, cap)
+    rigid(cap, arm, 'head'); rigid(hc, arm, 'head')
+    br = P2.brow_cards(rt, P2.M_card('HQ_Brow', P2.brow_tex(), 0xffffff, .6), head); rigid(br, arm, 'head')
+    lashm = P2.M_card('HQ_Lash2', P2.lash_tex(), 0xffffff, .6)
+    for s, sd in ((1, 'L'), (-1, 'R')):
+        ls = P2.lash_strip(rt, lashm, s, EYE_R + .0009, math.radians(74), Vector(tuple(M_(EYE, s)))); rigid(ls, arm, f'lid.{sd}')
     # ---- eyes, lids, lashes, mouth, teeth
-    for s in (1, -1): eye_and_lid(rt, s, eye_m, skin_m, lash_m, arm)
+    for s in (1, -1): eye_and_lid(rt, s, eye_m, lidskin_m, lash_m, arm)
     ms = sphere('mouth_in', .022, (0, -.072, 1.566), mouth_m, rt, 24, 14, (1, .8, .55)); rigid(ms, arm, 'head')
     for k in range(8):
         a = (k - 3.5) * .17
@@ -457,6 +482,41 @@ def human_hq(rt):
             y = -.075 + k * .022; z = .093 - k * .0 + (.006 * k)
             lc = stick(f'lace_{sd}{k}', tuple(M_((.085, y, .098 + k * .004), s)), tuple(M_((.117, y - .006, .098 + k * .004), s)), .0022, shoe_m, rt, 6); rigid(lc, arm, f'foot.{sd}')
         lg = torus(f'logo_{sd}', .018, .0016, tuple(M_((.149, -.03, .06), s)), mat('HQ_Logo', 0x1d2638, 0, .5), rt, 32, 6, (0, PI / 2, 0)); lg.scale = (1, 1.8, .6); rigid(lg, arm, f'foot.{sd}')
+    # ---- nails
+    hands = [o for o in rt.children_recursive if o.name.startswith('hand_')]
+    for s, sd in ((1, 'L'), (-1, 'R')):
+        for name, base, splay, segs, r0, r1 in FINGERS:
+            pts = finger_pts(base, splay, segs); tip = H(*pts[3], s); pre = H(*pts[2], s)
+            d = (tip - pre) / np.linalg.norm(tip - pre); n = -M_(HN, s); side = np.cross(n, d)
+            c = tip - d * .0085 + n * r1 * .72
+            nl = sphere(f'nail_{name}_{sd}', 1.0, tuple(c), nail_m, rt, 16, 8, (r1 * .72, .0058, .0011))
+            R = Matrix([list(side), list(d), list(n)]).transposed(); nl.rotation_euler = R.to_euler()
+            rigid(nl, arm, f'f_{name}3.{sd}')
+        tp = thumb_pts(); tip = H(*tp[3], s); pre = H(*tp[2], s)
+        d = (tip - pre) / np.linalg.norm(tip - pre); n = -M_(nrm(HN - .45 * HV), s); side = np.cross(n, d)
+        nl = sphere(f'nail_thumb_{sd}', 1.0, tuple(tip - d * .009 + n * .0065), nail_m, rt, 16, 8, (.0062, .0068, .0012))
+        nl.rotation_euler = Matrix([list(side), list(d), list(n)]).transposed().to_euler(); rigid(nl, arm, f'f_thumb3.{sd}')
+    # ---- contact shading (AO) baked into vertex colours, times the skin tone
+    bpy.context.view_layer.update()
+    ao = P2.bake_ao([body, head] + hands, samples=32, dist=.07)
+    Pv = np.array([v.co for v in head.data.vertices])
+    P2.set_vcol(head, P2.skin_colors_head(Pv) * (.35 + .65 * ao['head'][:, None]))
+    for hd in hands:
+        Pv = np.array([v.co for v in hd.data.vertices]); P2.set_vcol(hd, P2.skin_colors_hand(Pv, 1) * (.35 + .65 * ao[hd.name][:, None]))
+    # clothes: base colour of each material times AO, per face corner so the colour edges stay sharp
+    me = body.data; a = .3 + .7 * ao['body'] ** 1.2
+    mc = np.array([list(m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value)[:3] for m in me.materials])
+    li = np.zeros(len(me.loops), int); me.loops.foreach_get('vertex_index', li)
+    pm = np.zeros(len(me.polygons), int); me.polygons.foreach_get('material_index', pm)
+    ls = np.zeros(len(me.polygons), int); me.polygons.foreach_get('loop_total', ls)
+    cols = mc[np.repeat(pm, ls)] * a[li][:, None]
+    if 'Col' in me.color_attributes: me.color_attributes.remove(me.color_attributes['Col'])
+    ca = me.color_attributes.new('Col', 'FLOAT_COLOR', 'CORNER')
+    ca.data.foreach_set('color', np.concatenate([cols, np.ones((len(cols), 1))], 1).astype(np.float32).ravel())
+    for m in me.materials: m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (1, 1, 1, 1)
+    # ---- smoother joint weights
+    P2.smooth_weights(body, 3); P2.smooth_weights(head, 2)
+    for hd in hands: P2.smooth_weights(hd, 1)
     human_clips(arm)
     rest(0)
 
