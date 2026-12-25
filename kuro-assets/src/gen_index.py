@@ -49,7 +49,7 @@ MODCAT = {
     'a_props_hd17': 'hero', 'a_props_hd18': 'story', 'a_props_hd19': 'food', 'a_props_hd20': 'vehicles', 'a_props_hd21': 'fun',
     'a_props_hd22': 'fun', 'a_props_hd23': 'story', 'a_props_hd24': 'story', 'a_props_hd25': 'korean', 'a_props_hd26': 'fun',
     'a_props_hd27': 'korean', 'a_props_hd28': 'fun', 'a_props_hd29': 'science', 'a_props_hd30': 'science', 'a_props_hd31': 'animals',
-    'a_props_hd32': 'food', 'a_props_hd33': 'nature', 'a_props_hd34': 'fun', 'a_props_hd35': 'home', 'a_props_hd36': 'fun', 'a_props_hd37': 'story', 'a_props_hd38': 'food', 'a_props_hd39': 'science', 'a_props_hd40': 'office_school', 'a_props_hd41': 'city', 'a_human_hq4': 'people', 'a_props_hd42': 'fun', 'a_props_hd43': 'vehicles', 'a_props_hd44': 'food', 'a_props_hd45': 'food', 'a_props_hd46': 'buildings', 'a_set_aptunit': 'sets', 'a_set_police': 'sets',
+    'a_props_hd32': 'food', 'a_props_hd33': 'nature', 'a_props_hd34': 'fun', 'a_props_hd35': 'home', 'a_props_hd36': 'fun', 'a_props_hd37': 'story', 'a_props_hd38': 'food', 'a_props_hd39': 'science', 'a_props_hd40': 'office_school', 'a_props_hd41': 'city', 'a_human_hq4': 'people', 'a_props_hd42': 'fun', 'a_props_hd43': 'vehicles', 'a_props_hd44': 'food', 'a_props_hd45': 'food', 'a_props_hd46': 'buildings', 'a_set_aptunit': 'sets', 'a_set_police': 'sets', 'a_set_office_floor': 'sets',
 }
 def modcat(mod):
     if mod in MODCAT: return MODCAT[mod]
