@@ -161,6 +161,9 @@ on their root node, so read heights from the glTF scene, not the bones.
 Work and school outfits on the same skeleton: `ka_human_hq_schoolgirl` (1.60 m, white blouse, red bow, pleated navy skirt that
 follows the hips and thighs, knee socks, loafers), `ka_human_hq_schoolboy` (navy blazer, red tie, grey trousers),
 `ka_human_hq_chef` (white chef jacket, long apron, toque) and `ka_human_hq_rider` (delivery rider, mint top, helmet with visor).
+More jobs: `ka_human_hq_doctor` (knee-length white coat, blue shirt, tie), `ka_human_hq_nurse` (blue scrubs, white sneakers),
+`ka_human_hq_police` (navy uniform, peaked cap with badge), `ka_human_hq_grandma` (short grey hair, cardigan, long skirt) and
+`ka_human_hq_office_woman` (navy jacket, white blouse, pencil skirt).
 
 Versions 1-2 (`src/a_human_hq.py`, Dec 23) were sculpted with signed-distance shapes; their notes follow.
 

@@ -45,6 +45,31 @@ VARIANTS2 = {
 }
 VARIANTS.update(VARIANTS2)
 
+VARIANTS3 = {
+    'ka_human_hq_doctor': dict(height=1.76, outfit='suit', buttons=True, laces=False, coat=.56,
+                               col={'HQ_Sweat': (.93, .93, .92), 'HQ_Chino': (.14, .15, .17), 'HQ_Sneaker': (.012, .012, .012), 'HQ_Sole': (.02, .015, .012),
+                                    'HQ_Shirt': (.62, .74, .88), 'HQ_Tie': (.03, .05, .16)}),
+    'ka_human_hq_nurse': dict(mix={'macrodetails_asian-female-young': .78, 'macrodetails_caucasian-female-young': .22, 'macrodetails_proportions_female-young-averagemuscle-averageweight-idealproportions': .6, 'macrodetails_universal-female-young-averagemuscle-minweight': .25}, height=1.62, hair='bob', hair_col=0xc89870, cap_col=0x3a2a22, brows=40, brow_w=.0026, skin=1.03, laces=True,
+                              col={'HQ_Sweat': (.32, .55, .78), 'HQ_Chino': (.32, .55, .78), 'HQ_Sneaker': (.93, .93, .92), 'HQ_Sole': (.9, .9, .88),
+                                   'HQ_Shirt': (.9, .9, .9), 'HQ_Tie': (.25, .02, .04)}),
+    'ka_human_hq_police': dict(height=1.78, outfit='suit', buttons=True, laces=False, hat='police', dress_shoes=True,
+                               col={'HQ_Sweat': (.025, .04, .09), 'HQ_Chino': (.025, .04, .09), 'HQ_Sneaker': (.008, .008, .008), 'HQ_Sole': (.02, .015, .012),
+                                    'HQ_Shirt': (.6, .72, .86), 'HQ_Tie': (.02, .03, .08)}),
+    'ka_human_hq_grandma': dict(mix={'macrodetails_asian-female-young': .15, 'macrodetails_asian-female-old': .65, 'macrodetails_caucasian-female-old': .2,
+                                     'macrodetails_proportions_female-old-averagemuscle-averageweight-idealproportions': .4,
+                                     'macrodetails_universal-female-old-averagemuscle-maxweight': .25},
+                                height=1.55, hair='short', hair_col=0xb0aeaa, cap_col=0x9a9894, brows=36, brow_w=.0026, skin=.96, gray=True, buttons=True,
+                                bottom='skirt', skirt=(1.03, .36, .026, .05, 0, (.18, .14, .2)), hem=.985, socks=(.3, (.6, .55, .5)), laces=False, dress_shoes=True,
+                                col={'HQ_Sweat': (.55, .2, .25), 'HQ_Chino': (.18, .14, .2), 'HQ_Sneaker': (.05, .04, .035), 'HQ_Sole': (.03, .025, .02),
+                                     'HQ_Shirt': (.9, .9, .9), 'HQ_Tie': (.25, .02, .04)}),
+    'ka_human_hq_office_woman': dict(mix={'macrodetails_asian-female-young': .78, 'macrodetails_caucasian-female-young': .22, 'macrodetails_proportions_female-young-averagemuscle-averageweight-idealproportions': .6, 'macrodetails_universal-female-young-averagemuscle-minweight': .25}, height=1.65, hair='bob', hair_col=0x8a6048, cap_col=0x2a1e18, brows=40, brow_w=.0026, skin=1.03,
+                                     outfit='suit', tie=False, buttons=True, laces=False, dress_shoes=True,
+                                     bottom='skirt', skirt=(1.03, .58, .02, .0, 0, (.04, .05, .09)), hem=.985,
+                                     col={'HQ_Sweat': (.04, .05, .09), 'HQ_Chino': (.04, .05, .09), 'HQ_Sneaker': (.012, .012, .012), 'HQ_Sole': (.02, .015, .012),
+                                          'HQ_Shirt': (.94, .94, .95), 'HQ_Tie': (.25, .02, .04)}),
+}
+VARIANTS.update(VARIANTS3)
+
 def gray_textures():
     from PIL import Image
     import human_parts2 as P2, kit
@@ -63,7 +88,7 @@ def gray_textures():
 def make(name):
     def fn(rt):
         H3.CFG.clear(); H3.CFG.update(copy.deepcopy(BASE)); H3.CFG.update(copy.deepcopy(VARIANTS[name]))
-        if name == 'ka_human_hq_senior': H3.CFG['card_tex'] = gray_textures(); H3.CFG['cap_tex'] = 'hq_hair_streak_gray.jpg'
+        if name == 'ka_human_hq_senior' or H3.CFG.get('gray'): H3.CFG['card_tex'] = gray_textures(); H3.CFG['cap_tex'] = 'hq_hair_streak_gray.jpg'
         H3.human_hq3(rt)
     fn.keep_origin = False
     return fn

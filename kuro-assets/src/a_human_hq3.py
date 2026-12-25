@@ -452,6 +452,7 @@ def human_hq3(rt):
         extra_cloth.append(dshirt)
         # tie: knot + blade following the shirt front
         from mathutils.bvhtree import BVHTree
+    if SUIT and CFG.get('tie', True):
         bvh = BVHTree.FromObject(dshirt, bpy.context.evaluated_depsgraph_get())
         tm = P2.use_vcol(mat('HQ_Tie', 0xffffff, 0, .4, coat=.3))
         bm = bmesh.new(); prev = None; N = 22
@@ -499,7 +500,7 @@ def human_hq3(rt):
             tm_ = P2.use_vcol(mat('HQ_' + key.capitalize(), 0xffffff, 0, .8, ntex='fabric_red_nrm.jpg', nstr=.5, double=True)); COL['HQ_' + key.capitalize()] = np.array(scol); CFG['col']['HQ_' + key.capitalize()] = scol
             extra_cloth.append(tail_cloth(key, rt, P, dom, zt, zb, off, flare, pleats, tm_, front_only))
     if SUIT:
-        extra_cloth.append(tail_cloth('jacket_tail', rt, P, dom, .955, .775, .024, .012, 0, shirt_m, False))
+        extra_cloth.append(tail_cloth('jacket_tail', rt, P, dom, .955, CFG.get('coat') or .775, .024, .012 if not CFG.get('coat') else .05, 0, shirt_m, False))
     if CFG['buttons']:
         from mathutils.bvhtree import BVHTree
         bvh = BVHTree.FromObject(shirt, bpy.context.evaluated_depsgraph_get())
@@ -615,7 +616,17 @@ def human_hq3(rt):
         set_verts(o, to_mh(verts(o))); A.rigid(o, arm, 'head')
     if CFG['hat']:
         ht = bd['head']; top = Vector(tuple(ht[1])); hz = float(PJ['head-2'][2])
-        if CFG['hat'] == 'chef':
+        if CFG['hat'] == 'police':
+            from a_props_hd2 import sculpt, E
+            hm = mat('HQ_PoliceCap', 0x101a30, 0, .6, ntex='fabric_red_nrm.jpg', nstr=.3)
+            y0 = float(PJ['head-2'][1]) + .004
+            o = lathe('police_cap', [(0, -.012), (.094, -.012), (.096, .02), (.098, .03), (.12, .06), (.118, .075), (.06, .085), (0, .086)], (0, y0, hz - .045), hm, rt, 48)
+            band = torus('cap_band', .095, .007, (0, y0, hz - .03), mat('HQ_CapBand', 0x080808, 0, .4), rt, 48, 8)
+            vis = sculpt('cap_visor', [E((0, y0 - .095, hz - .05), 1, (.085, .055, .008))], rt, mat('HQ_CapVisor', 0x050505, 0, .15, coat=1), res=.003)
+            vis.rotation_euler = (0, 0, 0)
+            badge = sphere('cap_badge', .016, (0, y0 - .118, hz + .005), mat('HQ_CapBadge', 0xd8b040, 1, .25), rt, 16, 10, (1, .35, 1.2))
+            for ob_ in (band, vis, badge): A.rigid(ob_, arm, 'head')
+        elif CFG['hat'] == 'chef':
             hm = mat('HQ_ChefHat', 0xf6f6f4, 0, .8, ntex='fabric_red_nrm.jpg', nstr=.4)
             o = lathe('chef_hat', [(0, -.01), (.088, -.01), (.09, .07), (.115, .15), (.11, .2), (.07, .225), (0, .23)], (0, float(PJ['head-2'][1]) + .005, hz - .045), hm, rt, 48)
         else:
