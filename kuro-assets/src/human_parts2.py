@@ -205,12 +205,12 @@ def hair_cards(rt, m, cap, n=1700, seed=5):
     ob = from_bm('hair_cards', bm, m, rt); shade(ob, True, 0)
     return ob
 
-def brow_cards(rt, m, head):
+def brow_cards(rt, m, head, n=52, w=.0032):
     from mathutils.bvhtree import BVHTree
     dg = bpy.context.evaluated_depsgraph_get(); bvh = BVHTree.FromObject(head, dg)
     bm = bmesh.new(); uvl = bm.loops.layers.uv.verify(); rnd = random.Random(3)
     for s in (1, -1):
-        for k in range(52):
+        for k in range(n):
             t = rnd.uniform(0, 1)
             x = .011 + .047 * t
             z = 1.6665 + .0058 * math.sin(PI * min(t * 1.2, 1)) - .0025 * t + rnd.uniform(-.0022, .0022) * (1 - .6 * t)
@@ -219,7 +219,7 @@ def brow_cards(rt, m, head):
             root = np.array(hit[0]); nrm = np.array(hit[1]); nrm /= np.linalg.norm(nrm)
             ang = math.radians(75 - 70 * min(t / .3, 1)) if t < .3 else math.radians(8 - 12 * t)
             d = np.array([s * math.cos(ang), 0, math.sin(ang)]); d = d - (d @ nrm) * nrm; d /= np.linalg.norm(d)
-            L = .0075 + .0035 * (1 - t); w = .0032
+            L = .0075 + .0035 * (1 - t)
             side = np.cross(nrm, d); side /= np.linalg.norm(side)
             r0 = root + nrm * .0004
             pts = (r0 - side * w / 2, r0 + side * w / 2, r0 + side * w / 2 + d * L + nrm * .0006, r0 - side * w / 2 + d * L + nrm * .0006)

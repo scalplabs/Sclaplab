@@ -154,6 +154,11 @@ sneakers are sculpted separately. Hair is about 2,600 combed alpha cards over a 
 and contact shading are in vertex colours (glTF `COLOR_0`). Bone names and the 10 clips are the same as v1/v2.
 About 180k triangles, 9 MB.
 
+More people on the same pipeline and skeleton (`src/a_human_hq4.py`, same 10 clips): `ka_human_hq_woman` (young woman, 1.63 m,
+chin-length bob, sweater and jeans), `ka_human_hq_suit` (office man, charcoal suit with shirt and tie, dress shoes) and
+`ka_human_hq_senior` (middle-aged man, 1.70 m, salt-and-pepper hair, cardigan and slacks). The woman and the senior are scaled
+on their root node, so read heights from the glTF scene, not the bones.
+
 Versions 1-2 (`src/a_human_hq.py`, Dec 23) were sculpted with signed-distance shapes; their notes follow.
 
 A higher-detail, smoothly skinned young man (white crewneck sweatshirt, navy chinos, white sneakers), about 1.78 m.

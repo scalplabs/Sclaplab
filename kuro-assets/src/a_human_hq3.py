@@ -14,6 +14,11 @@ import human_parts2 as P2
 import a_human_hq as A
 
 PI = math.pi
+# variant settings (a_human_hq4.py builds other people by changing these)
+CFG = dict(mix=None, height=1.78, outfit='casual', hair='short', hair_col=0xb0b0b0, cap_col=0x6a6a6a, brows=52, brow_w=.0032, skin=1.0,
+           col={'HQ_Sweat': (.87, .865, .85), 'HQ_Chino': (.012, .019, .04), 'HQ_Sneaker': (.9, .9, .89), 'HQ_Sole': (.52, .48, .41),
+                'HQ_Shirt': (.9, .9, .9), 'HQ_Tie': (.25, .02, .04)},
+           buttons=False, laces=True, card_tex=None, cap_tex='hq_hair_streak.jpg')
 def V(*a): return np.array(a, float)
 def nrm(v): v = np.asarray(v, float); return v / np.linalg.norm(v)
 def vec(a): return Vector(tuple(float(x) for x in a))
@@ -148,7 +153,7 @@ def smoothstep(e0, e1, x):
 
 # ---------------------------------------------------------------- stage 1: shape + re-pose to the KURO A-pose
 def load_posed(rt):
-    Bv, UV, G, s = MH.morphed()
+    Bv, UV, G, s = MH.morphed(CFG['mix'] or MH.MIX)
     J = {k[6:]: MH.centre(Bv, G, k) for k in G if k.startswith('joint-')}
     body, used = mesh_from('mh_body', Bv, UV, G, ['body'], rt)
     # temporary armature at MakeHuman joints
@@ -230,7 +235,10 @@ def bones_from(PJ, body):
     def cy(z, w=.12):
         m = (np.abs(P[:, 2] - z) < .012) & (np.abs(P[:, 0]) < w); return float(P[m, 1].mean())
     def cy2(z):  # centre between front and back
-        m = (np.abs(P[:, 2] - z) < .01) & (np.abs(P[:, 0]) < .03); return float((P[m, 1].min() + P[m, 1].max()) / 2)
+        for tz, tx in ((.01, .03), (.02, .05), (.04, .08), (.08, .15)):
+            m = (np.abs(P[:, 2] - z) < tz) & (np.abs(P[:, 0]) < tx)
+            if m.sum() > 4: return float((P[m, 1].min() + P[m, 1].max()) / 2)
+        return 0.0
     pel = PJ['pelvis'][2]
     zs = [pel, 1.07, 1.21, 1.445]
     neck_top = PJ['head'][2] - .012
@@ -347,8 +355,16 @@ def human_hq3(rt):
         zl = 1.487 - .034 * np.maximum(c, 0) - .006 * np.maximum(-c, 0)
         A_, B_ = zl - Q[:, 2], (r - .1) * .6
         return (A_ + B_ + np.sqrt((A_ - B_) ** 2 + .006 ** 2)) / 2
-    below_collar = neckF(P) > -.012
-    HEM = .895
+    SUIT = CFG['outfit'] == 'suit'
+    neckF0 = neckF
+    if SUIT:
+        def neckF(Q):
+            a = neckF0(Q)
+            dy = Q[:, 1] - yC
+            v = (np.abs(Q[:, 0]) - np.clip(Q[:, 2] - 1.12, 0, None) * .32) * 3 + np.clip(dy + .02, 0, None) * 8 + np.clip(1.12 - Q[:, 2], 0, None) * 8
+            return (a + v - np.sqrt((a - v) ** 2 + .004 ** 2)) / 2
+    below_collar = neckF(P) > (-.25 if SUIT else -.012)
+    HEM = .79 if SUIT else .895
     shirt_v = (~is_hand) & (~is_head) & (~is_foot) & (z > HEM - .03) & below_collar & ((~is_arm) | (fa_t < .97) | (z > 1.2))
     pants_v = (z < 1.0) & (~is_hand) & (~is_foot) & (z > PJ['l-ankle'][2] + .0) & ~(is_arm & (z > .9))
     ank_z = PJ['l-ankle'][2]
@@ -378,6 +394,7 @@ def human_hq3(rt):
         return ob
     def shirt_off(Q):
         x, y, z = Q[:, 0], Q[:, 1], Q[:, 2]
+        if SUIT: return .015 + .004 * smoothstep(1.0, .85, z) + .005 * smoothstep(1.3, 1.42, z) * (y > 0)
         o = .009 + .009 * smoothstep(1.3, 1.05, z) * smoothstep(.86, .98, z) + .004 * smoothstep(.95, .89, z)
         o += .006 * smoothstep(1.25, 1.36, z) * (y > 0)           # loose across the back
         return o
@@ -388,8 +405,7 @@ def human_hq3(rt):
     pants_m = P2.use_vcol(mat('HQ_Chino', 0xffffff, 0, .82, ntex='fabric_red_nrm.jpg', nstr=.6))
     shoe_m = P2.use_vcol(mat('HQ_Sneaker', 0xffffff, 0, .42, coat=.2))
     sole_m = P2.use_vcol(mat('HQ_Sole', 0xffffff, 0, .7))
-    COL = {'HQ_Sweat': np.array([.87, .865, .85]), 'HQ_Chino': np.array([.012, .019, .04]),
-           'HQ_Sneaker': np.array([.9, .9, .89]), 'HQ_Sole': np.array([.52, .48, .41])}
+    COL = {k: np.array(v) for k, v in CFG['col'].items()}
 
     def shirt_after(ob):
         Q = verts(ob); Nn = vnormals(ob); x, y, z = Q[:, 0], Q[:, 1], Q[:, 2]
@@ -420,6 +436,36 @@ def human_hq3(rt):
         a, b = bd[f'forearm.{sd}']; co = a + .9 * (b - a)
         shirt_cuts.append((tuple(co), tuple(nrm(b - a)), 'below', near_seg(a + .5 * (b - a), b + .1 * (b - a), .08)))
     shirt = grow('sweatshirt', shirt_v, shirt_off, [shirt_m], after=shirt_after, cuts=shirt_cuts, trim_fn=neckF)
+    extra_cloth = []
+    if SUIT:
+        dsm = P2.use_vcol(mat('HQ_Shirt', 0xffffff, 0, .6))
+        ds_v = (~is_hand) & (~is_head) & (z > 1.0) & (z < 1.56) & (np.abs(x) < .14)
+        def ds_off(Q): return np.full(len(Q), .0065)
+        def ds_trim(Q):
+            dy = Q[:, 1] - yC; r = np.hypot(Q[:, 0], dy) + 1e-9; c = -dy / r
+            zl = 1.522 - .022 * np.maximum(c, 0) - .002 * np.maximum(-c, 0)
+            A_, B_ = zl - Q[:, 2], (r - .1) * .6
+            return (A_ + B_ + np.sqrt((A_ - B_) ** 2 + .006 ** 2)) / 2
+        dshirt = grow('dress_shirt', ds_v, ds_off, [dsm], cuts=[((0, 0, 1.02), (0, 0, 1), 'above')], trim_fn=ds_trim)
+        extra_cloth.append(dshirt)
+        # tie: knot + blade following the shirt front
+        from mathutils.bvhtree import BVHTree
+        bvh = BVHTree.FromObject(dshirt, bpy.context.evaluated_depsgraph_get())
+        tm = P2.use_vcol(mat('HQ_Tie', 0xffffff, 0, .4, coat=.3))
+        bm = bmesh.new(); prev = None; N = 22
+        for i in range(N + 1):
+            zz = 1.455 - (1.455 - 1.06) * i / N
+            hit = bvh.ray_cast(Vector((0, -.4, zz)), Vector((0, 1, 0)))
+            yy = (hit[0].y if hit[0] is not None else yF) - .004
+            w = .018 + .03 * (i / N) ** 1.2 if i > 2 else .02
+            row = [bm.verts.new((-w, yy, zz)), bm.verts.new((0, yy - .004, zz)), bm.verts.new((w, yy, zz))]
+            if prev:
+                for j in range(2): bm.faces.new((prev[j], prev[j + 1], row[j + 1], row[j]))
+            prev = row
+        tip = bm.verts.new((0, prev[1].co.y, prev[1].co.z - .03)); bm.faces.new((prev[0], prev[1], tip)); bm.faces.new((prev[1], prev[2], tip))
+        tie = from_bm('tie', bm, tm, rt); solidify(tie, .003, 1); shade(tie, True, 50)
+        apply_mod(tie, tie.modifiers[-1])
+        extra_cloth.append(tie)
     def pants_after(ob):
         Q = verts(ob); Nn = vnormals(ob); x, y, z = Q[:, 0], Q[:, 1], Q[:, 2]
         sl = x > 0
@@ -439,6 +485,14 @@ def human_hq3(rt):
         d += .003 * smoothstep(.86, .9, st)                                          # hem
         set_verts(ob, Q + Nn * d[:, None])
     pants = grow('chinos', pants_v, pants_off, [pants_m], after=pants_after, cuts=[((0, 0, ANKC), (0, 0, 1), 'above'), ((0, 0, .99), (0, 0, 1), 'below')])
+    if CFG['buttons']:
+        from mathutils.bvhtree import BVHTree
+        bvh = BVHTree.FromObject(shirt, bpy.context.evaluated_depsgraph_get())
+        bm_ = mat('HQ_Button', 0x2a2420, 0, .3, coat=.6)
+        for k, zz in enumerate((.95, 1.06) if SUIT else (.96, 1.05, 1.14, 1.23, 1.32)):
+            hit = bvh.ray_cast(Vector((0, -.4, zz)), Vector((0, 1, 0)))
+            if hit[0] is None: continue
+            b = cyl(f'button{k}', .009, .004, (0, hit[0].y - .003, zz), bm_, rt, 16, rot=(PI / 2, 0, 0)); extra_cloth.append(b)
     # sneakers: smooth sculpted last per foot (signed distance), rigid to foot/toe
     import sdfmesh as S
     shoes = []
@@ -450,7 +504,8 @@ def human_hq3(rt):
         heel_back = P_(Aj, -.055); toe_tip = P_(Tj, .012)
         mid = (heel_back + toe_tip) / 2; L = np.linalg.norm(toe_tip - heel_back)
         F = S.Field()
-        F.add(S.ellipsoid(mid + V(0, 0, .03) + side * sg * .004, (.044, L / 2, .036), (0, 0, yaw)), .016)
+        hs = .82 if CFG['outfit'] == 'suit' else 1.0
+        F.add(S.ellipsoid(mid + V(0, 0, .03 * hs) + side * sg * .004, (.042, L / 2, .036 * hs), (0, 0, yaw)), .016)
         F.add(S.ellipsoid(P_(Bj, .04, .003, .02), (.047, .065, .024), (0, 0, yaw)), .016)
         F.add(S.ellipsoid(P_(Aj, -.025, 0, .05), (.04, .052, .052), (0, 0, yaw)), .018)
         F.add(S.ellipsoid(P_(Aj, .035, 0, .058), (.036, .06, .034), (0, 0, yaw)), .018)        # instep / tongue
@@ -477,7 +532,7 @@ def human_hq3(rt):
         from mathutils.bvhtree import BVHTree
         shb = [o for o in shoes if o.name.startswith(f'sneaker_{sd}')][0]
         bvh = BVHTree.FromObject(shb, bpy.context.evaluated_depsgraph_get())
-        for k in range(5):
+        for k in range(5 if CFG['laces'] else 0):
             c = V(Aj[0], Aj[1], .25) + f * (.03 + .019 * k)
             ends = []
             for u in (-.016, .016):
@@ -530,11 +585,11 @@ def human_hq3(rt):
     trim(capo, lambda Q: Q[:, 2] - (P2.hairline_h(np.abs(Q[:, 0]), Q[:, 1]) + .016 * np.clip((-.04 - Q[:, 1]) / .03, 0, 1)))
     Pc = verts(capo); Nc = vnormals(capo); set_verts(capo, Pc + Nc * .0042)
     capo.name = 'hair_cap'
-    capm = mat('HQ_HairCap', 0x6a6a6a, 0, .78, tex='hq_hair_streak.jpg'); capo.data.materials.clear(); capo.data.materials.append(capm)
+    capm = mat('HQ_HairCap', CFG['cap_col'], 0, .78, tex=CFG['cap_tex']); capo.data.materials.clear(); capo.data.materials.append(capm)
     uv_box(capo, .03)
-    cardm = P2.M_card('HQ_HairCard', P2.hair_card_tex(), 0xb0b0b0, .58)
-    cards = P2.hair_cards(rt, cardm, capo, n=2600)
-    brows = P2.brow_cards(rt, P2.M_card('HQ_Brow', P2.brow_tex(), 0xc8beb4, .6), hc)
+    cardm = P2.M_card('HQ_HairCard', CFG['card_tex'] or P2.hair_card_tex(), CFG['hair_col'], .58)
+    cards = bob_cards(rt, cardm, capo, hc) if CFG['hair'] == 'bob' else P2.hair_cards(rt, cardm, capo, n=2600)
+    brows = P2.brow_cards(rt, P2.M_card('HQ_Brow', P2.brow_tex(), 0xc8beb4, .6), hc, n=CFG['brows'], w=CFG['brow_w'])
     bpy.data.objects.remove(hc)
     for o in (capo, cards, brows):
         set_verts(o, to_mh(verts(o))); A.rigid(o, arm, 'head')
@@ -547,11 +602,12 @@ def human_hq3(rt):
             A.rigid(o, arm, bn)
     # ---- vertex colours: skin tone x AO, clothes colour x AO
     bpy.context.view_layer.update()
-    ao = P2.bake_ao([body, shirt, pants] + shoes, samples=32, dist=.07)
+    cloth_all = [shirt, pants] + shoes + [o for o in extra_cloth if o.type == 'MESH' and o.data.materials and o.data.materials[0].name.split('.')[0] in CFG['col']]
+    ao = P2.bake_ao([body] + cloth_all, samples=32, dist=.07)
     Pb = verts(body)
-    tone = P2.skin_colors_head(to_v2(Pb))
+    tone = P2.skin_colors_head(to_v2(Pb)) * CFG['skin']
     P2.set_vcol(body, tone * (.4 + .6 * ao[body.name][:, None]))
-    for ob in [shirt, pants] + shoes:
+    for ob in cloth_all:
         me = ob.data; a = .35 + .65 * ao[ob.name] ** 1.2
         mc = np.array([COL[m.name.split('.')[0]] for m in me.materials])
         li = np.zeros(len(me.loops), int); me.loops.foreach_get('vertex_index', li)
@@ -562,11 +618,63 @@ def human_hq3(rt):
         ca.data.foreach_set('color', np.concatenate([cols, np.ones((len(cols), 1))], 1).astype(np.float32).ravel())
     # ---- skin the body + clothes
     md = body.modifiers.get('Armature') or body.modifiers.new('arm', 'ARMATURE'); md.object = arm; body.parent = arm
+    for ob in extra_cloth:
+        if ob.name.startswith('button') or ob.name == 'tie':
+            for vg in list(ob.vertex_groups): ob.vertex_groups.remove(vg)
+            A.rigid(ob, arm, 'chest')
+        else:
+            ob.modifiers.clear(); md = ob.modifiers.new('arm', 'ARMATURE'); md.object = arm; ob.parent = arm
     for ob in [shirt, pants] + shoes:
         ob.modifiers.clear(); md = ob.modifiers.new('arm', 'ARMATURE'); md.object = arm; ob.parent = arm
     P2.smooth_weights(shirt, 2); P2.smooth_weights(pants, 2)
     clips(arm)
     rest(0)
+    sc_ = CFG['height'] / 1.78
+    if abs(sc_ - 1) > 1e-3: rt.scale = (sc_, sc_, sc_)
+
+def bob_cards(rt, m, cap, head, n=2200, seed=7, hem=1.54):
+    """chin-length bob in the v2 head frame: cards follow the skull from the crown, bangs stop above the brows,
+    sides and back hang straight to the hem with the ends turned in"""
+    from mathutils.bvhtree import BVHTree
+    import random as _r
+    dg = bpy.context.evaluated_depsgraph_get()
+    hb = BVHTree.FromObject(head, dg); cb = BVHTree.FromObject(cap, dg)
+    rnd = _r.Random(seed); c0 = Vector((0, .012, 1.655))
+    bm = bmesh.new(); uvl = bm.loops.layers.uv.verify()
+    for k in range(n):
+        th = rnd.uniform(-PI, PI); ph0 = rnd.uniform(.02, .5)
+        front = abs(th) < .72
+        ph_end = 1.22 + rnd.uniform(-.07, .04) if front else 1.6
+        steps = 12; pts = []
+        for i in range(steps + 1):
+            ph = ph0 + (ph_end - ph0) * i / steps
+            d = Vector((math.sin(ph) * math.sin(th), -math.sin(ph) * math.cos(th), math.cos(ph)))
+            hit = cb.ray_cast(c0, d)
+            if hit[0] is None: hit = hb.ray_cast(c0, d)
+            if hit[0] is None: break
+            off = .0045 + .011 * (ph / 1.6) ** 1.6 + rnd.uniform(0, .0025)
+            pts.append(np.array(hit[0]) + np.array(d) * off)
+        if len(pts) < 5: continue
+        if not front:
+            p = pts[-1].copy(); h = hem + rnd.uniform(-.008, .008) + (.012 if abs(th) < 1.4 else 0)
+            while p[2] > h:
+                p = p + np.array([0, 0, -.011]); pts.append(p.copy())
+            for j in (1, 2):
+                q = pts[-j]; ax = np.array([0, .012, q[2]]); pts[-j] = q + (ax - q) * (.05 / j)
+        P = np.array(pts); w = rnd.uniform(.011, .016)
+        vs = []
+        for i in range(len(P)):
+            t = P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]; t /= (np.linalg.norm(t) + 1e-9)
+            nr = P[i] - np.array([0, .012, min(P[i][2], 1.655)]); nr /= (np.linalg.norm(nr) + 1e-9)
+            sd = np.cross(nr, t); sd /= (np.linalg.norm(sd) + 1e-9)
+            ww = w * (1 - .35 * i / len(P))
+            vs.append((bm.verts.new(Vector(P[i] - sd * ww / 2)), bm.verts.new(Vector(P[i] + sd * ww / 2))))
+        u0 = rnd.choice((0, .5)); L = len(P) - 1
+        for i in range(L):
+            fc = bm.faces.new((vs[i][0], vs[i][1], vs[i + 1][1], vs[i + 1][0]))
+            for l, uv in zip(fc.loops, ((u0, i / L), (u0 + .5, i / L), (u0 + .5, (i + 1) / L), (u0, (i + 1) / L))): l[uvl].uv = uv
+    ob = from_bm('hair_cards', bm, m, rt); shade(ob, True, 0)
+    return ob
 
 def clips(arm):
     """same clips as v1/v2; blink amplitude adjusted for skin eyelids"""
