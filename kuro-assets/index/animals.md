@@ -1,4 +1,4 @@
-# 동물 / Animals (74)
+# 동물 / Animals (78)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -123,3 +123,12 @@
 | `ka_hq_bird_magpie` | 0.15 x 0.49 x 0.34 | idle, walk, peck, fly, glide | [jpg](../preview/ka_hq_bird_magpie.jpg) |
 | `ka_hq_bird_sparrow` | 0.07 x 0.20 x 0.17 | idle, walk, peck, fly, glide | [jpg](../preview/ka_hq_bird_sparrow.jpg) |
 | `ka_hq_bird_crow` | 0.20 x 0.55 x 0.45 | idle, walk, peck, fly, glide | [jpg](../preview/ka_hq_bird_crow.jpg) |
+
+## HQ rigged cats 2 (black, white, tuxedo, calico) (4)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_hq_cat_black` | 0.18 x 0.80 x 0.43 | idle, walk, sit, tail, stretch, groom | [jpg](../preview/ka_hq_cat_black.jpg) |
+| `ka_hq_cat_white` | 0.18 x 0.80 x 0.43 | idle, walk, sit, tail, stretch, groom | [jpg](../preview/ka_hq_cat_white.jpg) |
+| `ka_hq_cat_tuxedo` | 0.18 x 0.80 x 0.43 | idle, walk, sit, tail, stretch, groom | [jpg](../preview/ka_hq_cat_tuxedo.jpg) |
+| `ka_hq_cat_calico` | 0.18 x 0.80 x 0.43 | idle, walk, sit, tail, stretch, groom | [jpg](../preview/ka_hq_cat_calico.jpg) |

@@ -1,18 +1,18 @@
 {
- "total": 1573,
+ "total": 1574,
  "categories": [
   {
    "id": "people",
    "ko": "사람·캐릭터",
    "en": "People & characters",
-   "count": 61,
+   "count": 67,
    "page": "index/people.md"
   },
   {
    "id": "animals",
    "ko": "동물",
    "en": "Animals",
-   "count": 74,
+   "count": 78,
    "page": "index/animals.md"
   },
   {
@@ -119,13 +119,6 @@
    "en": "HD everyday hero props",
    "count": 102,
    "page": "index/hero.md"
-  },
-  {
-   "id": "misc",
-   "ko": "기타",
-   "en": "Other",
-   "count": 9,
-   "page": "index/misc.md"
   }
  ],
  "assets": [
@@ -33823,138 +33816,287 @@
   },
   {
    "name": "ka_hq_cat_black",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "group": "HQ rigged cats 2 (black, white, tuxedo, calico)",
+   "module": "a_hq_pets3",
+   "size_m": [
+    0.18,
+    0.8,
+    0.43
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit",
+    "tail",
+    "stretch",
+    "groom"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "animals",
+   "category_ko": "동물",
+   "category_en": "Animals",
    "glb": "glb/ka_hq_cat_black.glb",
    "preview": "preview/ka_hq_cat_black.jpg",
    "has_preview": true,
    "size_mb": 1.45
   },
   {
-   "name": "ka_hq_cat_calico",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_hq_cat_calico.glb",
-   "preview": "preview/ka_hq_cat_calico.jpg",
-   "has_preview": true,
-   "size_mb": 1.45
-  },
-  {
-   "name": "ka_hq_cat_tuxedo",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_hq_cat_tuxedo.glb",
-   "preview": "preview/ka_hq_cat_tuxedo.jpg",
-   "has_preview": true,
-   "size_mb": 1.44
-  },
-  {
    "name": "ka_hq_cat_white",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "group": "HQ rigged cats 2 (black, white, tuxedo, calico)",
+   "module": "a_hq_pets3",
+   "size_m": [
+    0.18,
+    0.8,
+    0.43
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit",
+    "tail",
+    "stretch",
+    "groom"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "animals",
+   "category_ko": "동물",
+   "category_en": "Animals",
    "glb": "glb/ka_hq_cat_white.glb",
    "preview": "preview/ka_hq_cat_white.jpg",
    "has_preview": true,
    "size_mb": 1.44
   },
   {
-   "name": "ka_human_hq_chaebol",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "name": "ka_hq_cat_tuxedo",
+   "group": "HQ rigged cats 2 (black, white, tuxedo, calico)",
+   "module": "a_hq_pets3",
+   "size_m": [
+    0.18,
+    0.8,
+    0.43
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit",
+    "tail",
+    "stretch",
+    "groom"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "animals",
+   "category_ko": "동물",
+   "category_en": "Animals",
+   "glb": "glb/ka_hq_cat_tuxedo.glb",
+   "preview": "preview/ka_hq_cat_tuxedo.jpg",
+   "has_preview": true,
+   "size_mb": 1.44
+  },
+  {
+   "name": "ka_hq_cat_calico",
+   "group": "HQ rigged cats 2 (black, white, tuxedo, calico)",
+   "module": "a_hq_pets3",
+   "size_m": [
+    0.18,
+    0.8,
+    0.43
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit",
+    "tail",
+    "stretch",
+    "groom"
+   ],
+   "swappable": [],
+   "category": "animals",
+   "category_ko": "동물",
+   "category_en": "Animals",
+   "glb": "glb/ka_hq_cat_calico.glb",
+   "preview": "preview/ka_hq_cat_calico.jpg",
+   "has_preview": true,
+   "size_mb": 1.45
+  },
+  {
+   "name": "ka_human_hq_teen_boy",
+   "group": "HQ rigged drama cast (teen boy, teen girl, chaebol heir, gangster boss, rich madam, young mom)",
+   "module": "a_human_hq6",
+   "size_m": [
+    0.53,
+    0.34,
+    1.67
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
+   "swappable": [],
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
+   "glb": "glb/ka_human_hq_teen_boy.glb",
+   "preview": "preview/ka_human_hq_teen_boy.jpg",
+   "has_preview": true,
+   "size_mb": 9.38
+  },
+  {
+   "name": "ka_human_hq_teen_girl",
+   "group": "HQ rigged drama cast (teen boy, teen girl, chaebol heir, gangster boss, rich madam, young mom)",
+   "module": "a_human_hq6",
+   "size_m": [
+    0.47,
+    0.32,
+    1.59
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
+   "swappable": [],
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
+   "glb": "glb/ka_human_hq_teen_girl.glb",
+   "preview": "preview/ka_human_hq_teen_girl.jpg",
+   "has_preview": true,
+   "size_mb": 13.15
+  },
+  {
+   "name": "ka_human_hq_chaebol",
+   "group": "HQ rigged drama cast (teen boy, teen girl, chaebol heir, gangster boss, rich madam, young mom)",
+   "module": "a_human_hq6",
+   "size_m": [
+    0.62,
+    0.39,
+    1.83
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
+   "swappable": [],
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
    "glb": "glb/ka_human_hq_chaebol.glb",
    "preview": "preview/ka_human_hq_chaebol.jpg",
-   "has_preview": false,
-   "size_mb": 9.9
+   "has_preview": true,
+   "size_mb": 9.92
   },
   {
    "name": "ka_human_hq_gangster",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "group": "HQ rigged drama cast (teen boy, teen girl, chaebol heir, gangster boss, rich madam, young mom)",
+   "module": "a_human_hq6",
+   "size_m": [
+    0.59,
+    0.39,
+    1.85
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
    "glb": "glb/ka_human_hq_gangster.glb",
    "preview": "preview/ka_human_hq_gangster.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 9.89
   },
   {
    "name": "ka_human_hq_madam",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "group": "HQ rigged drama cast (teen boy, teen girl, chaebol heir, gangster boss, rich madam, young mom)",
+   "module": "a_human_hq6",
+   "size_m": [
+    0.48,
+    0.41,
+    1.64
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
    "glb": "glb/ka_human_hq_madam.glb",
    "preview": "preview/ka_human_hq_madam.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 13.32
   },
   {
-   "name": "ka_human_hq_teen_boy",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "name": "ka_human_hq_young_mom",
+   "group": "HQ rigged drama cast (teen boy, teen girl, chaebol heir, gangster boss, rich madam, young mom)",
+   "module": "a_human_hq6",
+   "size_m": [
+    0.48,
+    0.33,
+    1.63
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_human_hq_teen_boy.glb",
-   "preview": "preview/ka_human_hq_teen_boy.jpg",
-   "has_preview": false,
-   "size_mb": 9.36
-  },
-  {
-   "name": "ka_human_hq_teen_girl",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_human_hq_teen_girl.glb",
-   "preview": "preview/ka_human_hq_teen_girl.jpg",
-   "has_preview": false,
-   "size_mb": 13.13
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
+   "glb": "glb/ka_human_hq_young_mom.glb",
+   "preview": "preview/ka_human_hq_young_mom.jpg",
+   "has_preview": true,
+   "size_mb": 13.23
   },
   {
    "name": "ka_set_yeouido_named",

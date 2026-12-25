@@ -1,4 +1,4 @@
-# 사람·캐릭터 / People & characters (61)
+# 사람·캐릭터 / People & characters (67)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -100,3 +100,14 @@
 |---|---|---|---|
 | `ka_human_hq_kid_boy` | 0.41 x 0.26 x 1.31 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_kid_boy.jpg) |
 | `ka_human_hq_kid_girl` | 0.38 x 0.28 x 1.28 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_kid_girl.jpg) |
+
+## HQ rigged drama cast (teen boy, teen girl, chaebol heir, gangster boss, rich madam, young mom) (6)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq_teen_boy` | 0.53 x 0.34 x 1.67 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_teen_boy.jpg) |
+| `ka_human_hq_teen_girl` | 0.47 x 0.32 x 1.59 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_teen_girl.jpg) |
+| `ka_human_hq_chaebol` | 0.62 x 0.39 x 1.83 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_chaebol.jpg) |
+| `ka_human_hq_gangster` | 0.59 x 0.39 x 1.85 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_gangster.jpg) |
+| `ka_human_hq_madam` | 0.48 x 0.41 x 1.64 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_madam.jpg) |
+| `ka_human_hq_young_mom` | 0.48 x 0.33 x 1.63 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_young_mom.jpg) |
