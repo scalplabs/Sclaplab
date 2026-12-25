@@ -164,6 +164,9 @@ follows the hips and thighs, knee socks, loafers), `ka_human_hq_schoolboy` (navy
 More jobs: `ka_human_hq_doctor` (knee-length white coat, blue shirt, tie), `ka_human_hq_nurse` (blue scrubs, white sneakers),
 `ka_human_hq_police` (navy uniform, peaked cap with badge), `ka_human_hq_grandma` (short grey hair, cardigan, long skirt) and
 `ka_human_hq_office_woman` (navy jacket, white blouse, pencil skirt).
+Everyday crowd: `ka_human_hq_worker` (orange top, yellow hard hat), `ka_human_hq_shirt_man` (button shirt, slacks),
+`ka_human_hq_ajeossi` (middle-aged man, grey top, khaki trousers), `ka_human_hq_tracksuit` (dark tracksuit with front zip) and
+`ka_human_hq_hoodie` (grey hoodie with hood and drawstrings, jeans).
 
 Versions 1-2 (`src/a_human_hq.py`, Dec 23) were sculpted with signed-distance shapes; their notes follow.
 

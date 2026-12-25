@@ -616,8 +616,8 @@ def human_hq3(rt):
         set_verts(o, to_mh(verts(o))); A.rigid(o, arm, 'head')
     if CFG['hat']:
         ht = bd['head']; top = Vector(tuple(ht[1])); hz = float(PJ['head-2'][2])
+        from a_props_hd2 import sculpt, E
         if CFG['hat'] == 'police':
-            from a_props_hd2 import sculpt, E
             hm = mat('HQ_PoliceCap', 0x101a30, 0, .6, ntex='fabric_red_nrm.jpg', nstr=.3)
             y0 = float(PJ['head-2'][1]) + .004
             o = lathe('police_cap', [(0, -.012), (.094, -.012), (.096, .02), (.098, .03), (.12, .06), (.118, .075), (.06, .085), (0, .086)], (0, y0, hz - .045), hm, rt, 48)
@@ -626,6 +626,12 @@ def human_hq3(rt):
             vis.rotation_euler = (0, 0, 0)
             badge = sphere('cap_badge', .016, (0, y0 - .118, hz + .005), mat('HQ_CapBadge', 0xd8b040, 1, .25), rt, 16, 10, (1, .35, 1.2))
             for ob_ in (band, vis, badge): A.rigid(ob_, arm, 'head')
+        elif CFG['hat'] == 'hardhat':
+            hm = mat('HQ_HardHat', 0xf2c21a, 0, .3, coat=.6)
+            y0 = float(PJ['head-2'][1]) + .004
+            o = lathe('hardhat', [(0, .145), (.05, .14), (.09, .115), (.108, .07), (.112, .02), (.112, .0), (.135, -.012), (.14, -.02), (.1, -.018), (0, -.018)], (0, y0, hz - .03), hm, rt, 48)
+            ridge = sculpt('hardhat_ridge', [E((0, y0, hz + .1), 1, (.015, .1, .02))], rt, hm, res=.004)
+            A.rigid(ridge, arm, 'head')
         elif CFG['hat'] == 'chef':
             hm = mat('HQ_ChefHat', 0xf6f6f4, 0, .8, ntex='fabric_red_nrm.jpg', nstr=.4)
             o = lathe('chef_hat', [(0, -.01), (.088, -.01), (.09, .07), (.115, .15), (.11, .2), (.07, .225), (0, .23)], (0, float(PJ['head-2'][1]) + .005, hz - .045), hm, rt, 48)
@@ -638,6 +644,31 @@ def human_hq3(rt):
             torus('helmet_stripe', .1235, .006, (0, float(PJ['head-2'][1]) + .006, hz - .042), stripe, rt, 48, 8)
             A.rigid(bpy.data.objects['helmet_stripe'], arm, 'head')
         A.rigid(o, arm, 'head')
+    if CFG.get('hood') or CFG.get('zip'):
+        from mathutils.bvhtree import BVHTree
+        from a_props_hd2 import sculpt, E
+        bvh = BVHTree.FromObject(shirt, bpy.context.evaluated_depsgraph_get())
+        def front_y(zz, xx=0.0):
+            hit = bvh.ray_cast(Vector((xx, -.4, zz)), Vector((0, 1, 0)))
+            return hit[0].y if hit[0] is not None else -.1
+        def back_y(zz):
+            hit = bvh.ray_cast(Vector((0, .4, zz)), Vector((0, -1, 0)))
+            return hit[0].y if hit[0] is not None else .1
+        if CFG.get('hood'):
+            hm_ = shirt_m
+            yb = back_y(1.42)
+            hd = sculpt('hood', [E((0, yb + .035, 1.47), 1, (.13, .055, .075)), E((0, yb + .02, 1.4), 1, (.15, .045, .05)),
+                                 E((-.1, yb - .01, 1.47), 1, (.05, .06, .06)), E((.1, yb - .01, 1.47), 1, (.05, .06, .06))], rt, hm_, res=.006)
+            extra_cloth.append(hd)
+            sm_ = mat('HQ_String', 0xf2f2ee, 0, .6)
+            for s_ in (-1, 1):
+                y1 = front_y(1.43, s_ * .035) - .004; y2 = front_y(1.3, s_ * .04) - .006
+                st_ = tube(f'hood_string{s_}', [(s_ * .035, y1, 1.43), (s_ * .04, (y1 + y2) / 2 - .004, 1.37), (s_ * .042, y2, 1.3)], .0028, sm_, rt, 6)
+                A.rigid(st_, arm, 'chest')
+        if CFG.get('zip'):
+            zm = mat('HQ_Zip', 0xe8e8e4, .3, .4)
+            pts = [(0, front_y(z_) - .003, z_) for z_ in [1.46 - .02 * i for i in range(24)]]
+            zp = tube('zip_line', pts, .0035, zm, rt, 6); A.rigid(zp, arm, 'chest')
     if CFG['bow']:
         from mathutils.bvhtree import BVHTree
         bvh = BVHTree.FromObject(shirt, bpy.context.evaluated_depsgraph_get())
@@ -674,7 +705,7 @@ def human_hq3(rt):
     # ---- skin the body + clothes
     md = body.modifiers.get('Armature') or body.modifiers.new('arm', 'ARMATURE'); md.object = arm; body.parent = arm
     for ob in extra_cloth:
-        if ob.name.startswith('button') or ob.name == 'tie':
+        if ob.name.startswith(('button', 'hood', 'kangaroo')) or ob.name == 'tie':
             for vg in list(ob.vertex_groups): ob.vertex_groups.remove(vg)
             A.rigid(ob, arm, 'chest')
         else:
