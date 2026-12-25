@@ -154,7 +154,7 @@ const GJ=WS(440);
 const safe4=await LG('a4','safe'),troll=await LG('a4','trolley'),tableM=await LG('a4','table'),dchair=await LG('a4','dchair');
 const goldM=new THREE.MeshStandardMaterial({color:0xeab23a,roughness:.35,metalness:.35,emissive:0x5a3a00,emissiveIntensity:.3});
 function mkJar(par,p,r,h){const g=new THREE.Group();g.position.set(...p);par.add(g);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,48,1,true),glassM);m.position.y=h/2+.12;g.add(m);MK(g,[C(r*1.08,r*1.12,.12,0,.06,0,0x5a616b,undefined,48)],[0,0,0],.4,.4);
-  const tr=new THREE.Mesh(new THREE.TorusGeometry(r,.035,10,56),M(0x5a616b,.35,.5));tr.rotation.x=Math.PI/2;tr.position.y=h+.12;g.add(tr);const f=new THREE.Mesh(new THREE.CylinderGeometry(r*.95,r*.95,1,48),goldM);f.castShadow=true;g.add(f);g.lv=k=>{const y=Math.max(.0001,k*h);f.scale.y=y;f.position.y=.12+y/2;f.visible=k>0};g.top=k=>k*h+.12;g.lv(0);return g}
+  const tr=new THREE.Mesh(new THREE.TorusGeometry(r,.035,10,56),M(0x5a616b,.35,.5));tr.rotation.x=Math.PI/2;tr.position.y=h+.12;g.add(tr);const f=new THREE.Mesh(new THREE.CylinderGeometry(r*.95,r*.95,1,48),goldM);f.castShadow=true;g.add(f);g.lv=k=>{const y=Math.max(.0001,k*h);f.scale.y=y;f.position.y=.12+y/2;f.visible=k*h>.018};g.top=k=>k*h+.12;g.lv(0);return g}
 const jars=[-4.6,.3,4.6].map(x=>mkJar(GJ,[x,0,.6],1.15,3.4));
 MK(GJ,[B(.2,5.2,.2,-6.6,2.6,-1.4,0x5a616b),B(.2,5.2,.2,6.6,2.6,-1.4,0x5a616b),B(13.4,.2,.2,0,5.1,-1.4,0x5a616b)],[0,0,0],.4,.5);
 const jp=[-4.6,.3,4.6].map(x=>TUBE(GJ,[[0,8.4,-.6],[0,6.4,-.6],[x*.55,5.6,-.2],[x,5.0,.4],[x,3.9,.6]],.24));const jf=jp.map((c,i)=>FLOW(GJ,c,[64,26,8][i],.6));
@@ -313,7 +313,7 @@ const G04=grp(1160);ALL.push(G04);
 const cr04=(()=>{const r=rnd0(9);const pl=[...Array(170)].map((_,i)=>[(r()-.5)*24,-.5+Math.floor(i/17)*1.25+r()*.5,Math.PI+(r()-.5)*.5]);return MIXCROWD(G04,170,'stand',i=>pl[i])})();
 const potG=(()=>{const v=a=>a.map(p=>new THREE.Vector2(...p));const l=new THREE.LatheGeometry(v([[0,0],[.3,.02],[.47,.16],[.52,.34],[.5,.5],[.6,.52],[.6,.56],[.47,.56],[.46,.36],[.4,.18],[.26,.07],[0,.05]]),40);const lid=new THREE.LatheGeometry(v([[0,.74],[.12,.73],[.4,.66],[.52,.58],[.52,.55],[.3,.6],[0,.66]]),40);
   return [MKG([{g:l,col:0x3b3d40},B(.24,.06,.12,.64,.46,0,0x3b3d40),B(.24,.06,.12,-.64,.46,0,0x3b3d40)]),MKG([{g:lid,col:0x4a4c50},C(.07,.05,.1,0,.79,0,0x2a2b2d)])]})();
-const potM=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.55,roughness:.42,side:THREE.DoubleSide});
+const potM=new THREE.MeshStandardMaterial({vertexColors:true,color:new THREE.Color(3.4,3.4,3.4),metalness:.3,roughness:.4,side:THREE.DoubleSide});
 const pots=INST(G04,potG[0],potM,60),lids=INST(G04,potG[1],potM,60);
 function setPots(t,t0){for(let i=0;i<60;i++){const st=t0+i*.085;const u=c01((t-st)/1.05);const a=HSH(i)*6.28,d=Math.sqrt(HSH(i+30))*2.3;const b=[Math.cos(a)*d*1.35,Math.max(0,(2.3-d)*.62*HSH(i+60)),-4.9+Math.sin(a)*d*.7],s=[(HSH(i+90)-.5)*17,1.5,.6+HSH(i+20)*4];const p=lv(s,b,u);p[1]+=Math.sin(u*Math.PI)*(3.2+HSH(i+3)*1.2);if(u<=0){put3(pots,i,0,-50,0,.001);put3(lids,i,0,-50,0,.001);continue}
     const sp=(1-u)*9;put3(pots,i,...p,1,HSH(i+8)*6,u>=1?(HSH(i+12)-.5)*1.6:sp,u>=1?(HSH(i+13)-.5)*1.4:sp*.6);const q=[p[0]+(HSH(i+44)-.5)*1.3*u,Math.max(.03,p[1]+.25*(1-u)),p[2]+.9*u*HSH(i+45)];put3(lids,i,q[0],u>=1?Math.max(-.5,q[1]-.5):q[1],q[2],1,0,u>=1?.2:sp*1.3,sp)}upd(pots);upd(lids)}
