@@ -127,9 +127,9 @@ def police(rt):
     for i, (x, y) in enumerate(((-3.4, .6), (-1.6, .6), (.4, .6), (-3.4, 2.4))):
         desk_unit(f'desk{i}', rt, (x, y, 0), PI, rnd)
     # boards: map + schedule on the back wall
-    plane_uv('area_map', 2.0, 1.3, (-2.6, Y1 - .075, 1.7), mat('PS_Map', 0xffffff, 0, .5, tex=_tex('ps_map.jpg', (1000, 650), map_tex)), rt, rot=(0, 0, PI))
+    plane_uv('area_map', 2.0, 1.3, (-2.6, Y1 - .075, 1.7), mat('PS_Map', 0xffffff, 0, .5, tex=_tex('ps_map.jpg', (1000, 650), map_tex)), rt)
     rbox('wb_frame', (1.7, .03, 1.1), (-.4, Y1 - .07, 1.65), M_satin(), rt, .01)
-    plane_uv('whiteboard', 1.64, 1.04, (-.4, Y1 - .088, 1.65), mat('PS_Board', 0xffffff, 0, .3, tex=_tex('ps_board.jpg', (820, 520), board_tex)), rt, rot=(0, 0, PI))
+    plane_uv('whiteboard', 1.64, 1.04, (-.4, Y1 - .088, 1.65), mat('PS_Board', 0xffffff, 0, .3, tex=_tex('ps_board.jpg', (820, 520), board_tex)), rt)
     cyl('clock', .17, .03, (-4.5, Y1 - .08, 2.3), mat('PS_Clock', 0xffffff, 0, .4), rt, 32, rot=(PI / 2, 0, 0))
     for k, a in enumerate((.4, 2.1)):
         box(f'clock_hand{k}', (.012, .005, .12 - k * .03), (-4.5 + math.sin(a) * .05, Y1 - .1, 2.3 + math.cos(a) * .05), M_blackmatte(), rt, rot=(0, a, 0))

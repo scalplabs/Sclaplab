@@ -1,5 +1,5 @@
 {
- "total": 1512,
+ "total": 1518,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 205,
+   "count": 211,
    "page": "index/sets.md"
   },
   {
@@ -32580,6 +32580,142 @@
   },
   {
    "name": "ka_set_aptunit",
+   "group": "Walk-in set: Korean apartment unit (34 pyeong)",
+   "module": "a_set_aptunit",
+   "size_m": [
+    12.12,
+    9.72,
+    2.52
+   ],
+   "clips": [
+    "illuminate",
+    "wind",
+    "open"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_aptunit.glb",
+   "preview": "preview/ka_set_aptunit.jpg",
+   "has_preview": true,
+   "size_mb": 5.13
+  },
+  {
+   "name": "ka_set_police",
+   "group": "Walk-in set: neighbourhood police box",
+   "module": "a_set_police",
+   "size_m": [
+    11.2,
+    8.31,
+    3.34
+   ],
+   "clips": [
+    "open",
+    "illuminate",
+    "flicker"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_police.glb",
+   "preview": "preview/ka_set_police.jpg",
+   "has_preview": true,
+   "size_mb": 1.68
+  },
+  {
+   "name": "ka_set_office_floor",
+   "group": "Walk-in set: open-plan office floor",
+   "module": "a_set_office_floor",
+   "size_m": [
+    40.0,
+    24.06,
+    14.0
+   ],
+   "clips": [
+    "illuminate",
+    "open"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_office_floor.glb",
+   "preview": "preview/ka_set_office_floor.jpg",
+   "has_preview": true,
+   "size_mb": 7.19
+  },
+  {
+   "name": "ka_set_classroom",
+   "group": "Walk-in set: high-school classroom + corridor",
+   "module": "a_set_classroom",
+   "size_m": [
+    30.0,
+    19.1,
+    10.0
+   ],
+   "clips": [
+    "wind",
+    "open",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_classroom.glb",
+   "preview": "preview/ka_set_classroom.jpg",
+   "has_preview": true,
+   "size_mb": 2.92
+  },
+  {
+   "name": "ka_set_subway_car",
+   "group": "Walk-in set: metro car interior",
+   "module": "a_set_subway_car",
+   "size_m": [
+    58.3,
+    5.6,
+    4.0
+   ],
+   "clips": [
+    "open",
+    "ride"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_subway_car.glb",
+   "preview": "preview/ka_set_subway_car.jpg",
+   "has_preview": true,
+   "size_mb": 2.54
+  },
+  {
+   "name": "ka_set_ward",
+   "group": "Walk-in set: hospital six-bed ward + nurse station",
+   "module": "a_set_ward",
+   "size_m": [
+    24.0,
+    17.66,
+    8.0
+   ],
+   "clips": [
+    "beat",
+    "open",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_ward.glb",
+   "preview": "preview/ka_set_ward.jpg",
+   "has_preview": true,
+   "size_mb": 2.73
+  },
+  {
+   "name": "ka_set_cafe",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -32588,10 +32724,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_aptunit.glb",
-   "preview": "preview/ka_set_aptunit.jpg",
+   "glb": "glb/ka_set_cafe.glb",
+   "preview": "preview/ka_set_cafe.jpg",
    "has_preview": false,
-   "size_mb": 5.13
+   "size_mb": 4.4
   },
   {
    "name": "ka_set_yeouido_named",

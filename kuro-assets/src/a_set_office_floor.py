@@ -135,7 +135,7 @@ def office_floor(rt):
         stick(f'mc_post{k}', (0, 0, .05), (0, 0, .43), .02, M_chrome(), c, 8)
         cyl(f'mc_base{k}', .25, .02, (0, 0, 0), M_chrome(), c, 24)
     rbox('mr_tv', (1.8, .05, 1.0), ((mx0 + mx1) / 2, Y1 - .1, 1.45), M_blackgloss(), rt, .01)
-    plane_uv('mr_tv_scr', 1.76, .96, ((mx0 + mx1) / 2, Y1 - .128, 1.45), mat('OF_TvScr', 0xffffff, 0, .2, tex=_tex('of_tv.jpg', (960, 540), lambda im, d: (d.rectangle([0, 0, 960, 540], fill=(250, 250, 250)), d.rectangle([0, 0, 960, 70], fill=(26, 58, 122)), d.text((480, 35), 'KURO  Q1 REVIEW', font=ImageFont.truetype(FB, 40), fill=(255, 255, 255), anchor='mm'), [d.rectangle([120 + i * 150, 480 - (i * 61) % 300 - 80, 200 + i * 150, 480], fill=(60, 110, 200)) for i in range(5)])), emit_tex=True, emit=0xffffff, emit_s=1.2), rt, rot=(0, 0, PI))
+    plane_uv('mr_tv_scr', 1.76, .96, ((mx0 + mx1) / 2, Y1 - .128, 1.45), mat('OF_TvScr', 0xffffff, 0, .2, tex=_tex('of_tv.jpg', (960, 540), lambda im, d: (d.rectangle([0, 0, 960, 540], fill=(250, 250, 250)), d.rectangle([0, 0, 960, 70], fill=(26, 58, 122)), d.text((480, 35), 'KURO  Q1 REVIEW', font=ImageFont.truetype(FB, 40), fill=(255, 255, 255), anchor='mm'), [d.rectangle([120 + i * 150, 480 - (i * 61) % 300 - 80, 200 + i * 150, 480], fill=(60, 110, 200)) for i in range(5)])), emit_tex=True, emit=0xffffff, emit_s=1.2), rt)
     text_mesh('mr_sign', 'MEETING 1', .1, ((mx0 + mx1) / 2 - .6, my0 - .015, 2.2), mat('OF_SignInk', 0x2a2a2e, 0, .4), rt, .002)
     # pantry (back-right)
     px = 6.5

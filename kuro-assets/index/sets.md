@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (205)
+# 실내 세트·방 / Rooms & walk-in sets (211)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -327,3 +327,39 @@
 | `ka_sarang_desk` | 1.12 x 1.07 x 0.60 | - | [jpg](../preview/ka_sarang_desk.jpg) |
 | `ka_hanok_main_hall` | 21.45 x 9.37 x 8.53 | illuminate, open | [jpg](../preview/ka_hanok_main_hall.jpg) |
 | `ka_hanji_lamp` | 0.30 x 0.30 x 0.68 | illuminate | [jpg](../preview/ka_hanji_lamp.jpg) |
+
+## Walk-in set: Korean apartment unit (34 pyeong) (1)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_aptunit` | 12.12 x 9.72 x 2.52 | illuminate, wind, open | [jpg](../preview/ka_set_aptunit.jpg) |
+
+## Walk-in set: neighbourhood police box (1)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_police` | 11.20 x 8.31 x 3.34 | open, illuminate, flicker | [jpg](../preview/ka_set_police.jpg) |
+
+## Walk-in set: open-plan office floor (1)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_office_floor` | 40.00 x 24.06 x 14.00 | illuminate, open | [jpg](../preview/ka_set_office_floor.jpg) |
+
+## Walk-in set: high-school classroom + corridor (1)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_classroom` | 30.00 x 19.10 x 10.00 | wind, open, illuminate | [jpg](../preview/ka_set_classroom.jpg) |
+
+## Walk-in set: metro car interior (1)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_subway_car` | 58.30 x 5.60 x 4.00 | open, ride | [jpg](../preview/ka_set_subway_car.jpg) |
+
+## Walk-in set: hospital six-bed ward + nurse station (1)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_ward` | 24.00 x 17.66 x 8.00 | beat, open, illuminate | [jpg](../preview/ka_set_ward.jpg) |
