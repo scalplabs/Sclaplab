@@ -1,5 +1,5 @@
 {
- "total": 1534,
+ "total": 1540,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 226,
+   "count": 232,
    "page": "index/sets.md"
   },
   {
@@ -33049,22 +33049,144 @@
    "size_mb": 5.91
   },
   {
-   "name": "ka_set_alley",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "name": "ka_set_hangang",
+   "group": "Outdoor sets: Han-river park, villa alley",
+   "module": "a_set_river_alley",
+   "size_m": [
+    600.0,
+    342.0,
+    120.0
+   ],
+   "clips": [
+    "ride",
+    "illuminate",
+    "ripple"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_hangang.glb",
+   "preview": "preview/ka_set_hangang.jpg",
+   "has_preview": true,
+   "size_mb": 2.5
+  },
+  {
+   "name": "ka_set_alley",
+   "group": "Outdoor sets: Han-river park, villa alley",
+   "module": "a_set_river_alley",
+   "size_m": [
+    40.1,
+    28.46,
+    15.0
+   ],
+   "clips": [
+    "drive",
+    "illuminate",
+    "wind",
+    "open"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
    "glb": "glb/ka_set_alley.glb",
    "preview": "preview/ka_set_alley.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 3.94
   },
   {
-   "name": "ka_set_hangang",
+   "name": "ka_set_schoolyard",
+   "group": "Outdoor sets: school sports ground, rooftop bar",
+   "module": "a_set_school_rooftop",
+   "size_m": [
+    140.0,
+    120.0,
+    16.11
+   ],
+   "clips": [
+    "tick",
+    "wave"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_schoolyard.glb",
+   "preview": "preview/ka_set_schoolyard.jpg",
+   "has_preview": true,
+   "size_mb": 2.86
+  },
+  {
+   "name": "ka_set_rooftop_bar",
+   "group": "Outdoor sets: school sports ground, rooftop bar",
+   "module": "a_set_school_rooftop",
+   "size_m": [
+    260.0,
+    260.0,
+    74.2
+   ],
+   "clips": [
+    "illuminate",
+    "sway"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_rooftop_bar.glb",
+   "preview": "preview/ka_set_rooftop_bar.jpg",
+   "has_preview": true,
+   "size_mb": 2.09
+  },
+  {
+   "name": "ka_set_market",
+   "group": "Walk-in sets: traditional market, funeral hall",
+   "module": "a_set_market_funeral",
+   "size_m": [
+    30.15,
+    8.0,
+    6.46
+   ],
+   "clips": [
+    "steam",
+    "illuminate",
+    "sway"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_market.glb",
+   "preview": "preview/ka_set_market.jpg",
+   "has_preview": true,
+   "size_mb": 5.92
+  },
+  {
+   "name": "ka_set_funeral",
+   "group": "Walk-in sets: traditional market, funeral hall",
+   "module": "a_set_market_funeral",
+   "size_m": [
+    10.12,
+    8.12,
+    2.88
+   ],
+   "clips": [
+    "flicker",
+    "illuminate",
+    "smoke"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_funeral.glb",
+   "preview": "preview/ka_set_funeral.jpg",
+   "has_preview": true,
+   "size_mb": 2.87
+  },
+  {
+   "name": "ka_set_chairman",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -33073,10 +33195,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_hangang.glb",
-   "preview": "preview/ka_set_hangang.jpg",
+   "glb": "glb/ka_set_chairman.glb",
+   "preview": "preview/ka_set_chairman.jpg",
    "has_preview": false,
-   "size_mb": 2.5
+   "size_mb": 2.09
+  },
+  {
+   "name": "ka_set_interrogation",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_interrogation.glb",
+   "preview": "preview/ka_set_interrogation.jpg",
+   "has_preview": false,
+   "size_mb": 1.44
   },
   {
    "name": "ka_set_yeouido_named",

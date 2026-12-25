@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_alley` | - | - | - |
-| `ka_set_hangang` | - | - | - |
+| `ka_set_chairman` | - | - | - |
+| `ka_set_interrogation` | - | - | - |

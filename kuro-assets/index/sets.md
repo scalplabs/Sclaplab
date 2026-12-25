@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (226)
+# 실내 세트·방 / Rooms & walk-in sets (232)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -418,3 +418,24 @@
 |---|---|---|---|
 | `ka_set_busstop_street` | 71.26 x 34.10 x 17.10 | arrive, drive, illuminate | [jpg](../preview/ka_set_busstop_street.jpg) |
 | `ka_set_playground` | 80.00 x 70.00 x 53.02 | illuminate, play | [jpg](../preview/ka_set_playground.jpg) |
+
+## Outdoor sets: Han-river park, villa alley (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_hangang` | 600.00 x 342.00 x 120.00 | ride, illuminate, ripple | [jpg](../preview/ka_set_hangang.jpg) |
+| `ka_set_alley` | 40.10 x 28.46 x 15.00 | drive, illuminate, wind, open | [jpg](../preview/ka_set_alley.jpg) |
+
+## Outdoor sets: school sports ground, rooftop bar (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_schoolyard` | 140.00 x 120.00 x 16.11 | tick, wave | [jpg](../preview/ka_set_schoolyard.jpg) |
+| `ka_set_rooftop_bar` | 260.00 x 260.00 x 74.20 | illuminate, sway | [jpg](../preview/ka_set_rooftop_bar.jpg) |
+
+## Walk-in sets: traditional market, funeral hall (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_market` | 30.15 x 8.00 x 6.46 | steam, illuminate, sway | [jpg](../preview/ka_set_market.jpg) |
+| `ka_set_funeral` | 10.12 x 8.12 x 2.88 | flicker, illuminate, smoke | [jpg](../preview/ka_set_funeral.jpg) |
