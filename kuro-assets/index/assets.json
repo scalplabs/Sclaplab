@@ -1,5 +1,5 @@
 {
- "total": 1524,
+ "total": 1528,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 216,
+   "count": 220,
    "page": "index/sets.md"
   },
   {
@@ -32830,22 +32830,95 @@
    "size_mb": 3.06
   },
   {
-   "name": "ka_set_gym",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "name": "ka_set_salon",
+   "group": "Walk-in sets: hair salon, gym",
+   "module": "a_set_salon_gym",
+   "size_m": [
+    12.0,
+    8.06,
+    4.0
+   ],
+   "clips": [
+    "spin",
+    "illuminate"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_salon.glb",
+   "preview": "preview/ka_set_salon.jpg",
+   "has_preview": true,
+   "size_mb": 1.61
+  },
+  {
+   "name": "ka_set_gym",
+   "group": "Walk-in sets: hair salon, gym",
+   "module": "a_set_salon_gym",
+   "size_m": [
+    16.0,
+    12.06,
+    5.0
+   ],
+   "clips": [
+    "illuminate",
+    "run"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
    "glb": "glb/ka_set_gym.glb",
    "preview": "preview/ka_set_gym.jpg",
    "has_preview": true,
    "size_mb": 1.08
   },
   {
-   "name": "ka_set_salon",
+   "name": "ka_set_laundromat",
+   "group": "Walk-in sets: coin laundromat, cinema hall",
+   "module": "a_set_laundry_cinema",
+   "size_m": [
+    12.0,
+    7.56,
+    4.0
+   ],
+   "clips": [
+    "spin",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_laundromat.glb",
+   "preview": "preview/ka_set_laundromat.jpg",
+   "has_preview": true,
+   "size_mb": 1.77
+  },
+  {
+   "name": "ka_set_cinema",
+   "group": "Walk-in sets: coin laundromat, cinema hall",
+   "module": "a_set_laundry_cinema",
+   "size_m": [
+    14.15,
+    12.15,
+    7.08
+   ],
+   "clips": [
+    "show",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_cinema.glb",
+   "preview": "preview/ka_set_cinema.jpg",
+   "has_preview": true,
+   "size_mb": 3.94
+  },
+  {
+   "name": "ka_set_courtroom",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -32854,10 +32927,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_salon.glb",
-   "preview": "preview/ka_set_salon.jpg",
-   "has_preview": true,
-   "size_mb": 1.61
+   "glb": "glb/ka_set_courtroom.glb",
+   "preview": "preview/ka_set_courtroom.jpg",
+   "has_preview": false,
+   "size_mb": 1.53
+  },
+  {
+   "name": "ka_set_elevator",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_elevator.glb",
+   "preview": "preview/ka_set_elevator.jpg",
+   "has_preview": false,
+   "size_mb": 0.86
   },
   {
    "name": "ka_set_yeouido_named",

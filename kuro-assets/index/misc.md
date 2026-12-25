@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_gym` | - | - | [jpg](../preview/ka_set_gym.jpg) |
-| `ka_set_salon` | - | - | [jpg](../preview/ka_set_salon.jpg) |
+| `ka_set_courtroom` | - | - | - |
+| `ka_set_elevator` | - | - | - |

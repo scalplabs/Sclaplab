@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (216)
+# 실내 세트·방 / Rooms & walk-in sets (220)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -383,3 +383,17 @@
 |---|---|---|---|
 | `ka_set_noraebang` | 4.86 x 3.72 x 2.68 | open, party | [jpg](../preview/ka_set_noraebang.jpg) |
 | `ka_set_bbq_hall` | 10.12 x 7.16 x 2.88 | illuminate, grill, t0_smoke, t1_smoke, t4_smoke | [jpg](../preview/ka_set_bbq_hall.jpg) |
+
+## Walk-in sets: hair salon, gym (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_salon` | 12.00 x 8.06 x 4.00 | spin, illuminate | [jpg](../preview/ka_set_salon.jpg) |
+| `ka_set_gym` | 16.00 x 12.06 x 5.00 | illuminate, run | [jpg](../preview/ka_set_gym.jpg) |
+
+## Walk-in sets: coin laundromat, cinema hall (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_laundromat` | 12.00 x 7.56 x 4.00 | spin, illuminate | [jpg](../preview/ka_set_laundromat.jpg) |
+| `ka_set_cinema` | 14.15 x 12.15 x 7.08 | show, illuminate | [jpg](../preview/ka_set_cinema.jpg) |
