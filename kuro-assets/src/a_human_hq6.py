@@ -28,7 +28,7 @@ VARIANTS = {
                                         'HQ_Shirt': (.92, .92, .93)})),
     'ka_human_hq_madam': dict(mix={'macrodetails_asian-female-young': .55, 'macrodetails_asian-female-old': .3, 'macrodetails_caucasian-female-young': .15,
                                    'macrodetails_proportions_female-young-averagemuscle-averageweight-idealproportions': .5},
-                              height=1.63, hair='bob', hair_col=0x5a3c2a, cap_col=0x2a1c14, brows=38, brow_w=.0026, skin=1.0,
+                              height=1.63, hair='bob', hair_col=0x9a6a44, cap_col=0x4a3020, brows=38, brow_w=.0026, skin=1.0,
                               outfit='suit', tie=False, buttons=True, laces=False, dress_shoes=True,
                               bottom='skirt', skirt=(1.03, .36, .022, .02, 0, (.5, .36, .2)), hem=.985,
                               col=W({'HQ_Sweat': (.5, .36, .2), 'HQ_Chino': (.5, .36, .2), 'HQ_Sneaker': (.02, .015, .012), 'HQ_Sole': (.02, .015, .012),
@@ -37,6 +37,21 @@ VARIANTS = {
                                   apron=(1.05, .58, .03, .02, 0, (.62, .5, .38)),
                                   col=W({'HQ_Sweat': (.7, .64, .54), 'HQ_Chino': (.06, .08, .14), 'HQ_Sneaker': (.85, .84, .82), 'HQ_Sole': (.6, .58, .55)})),
 }
+
+F = lambda **k: {'face_' + a.replace('__', '_').replace('_', '-', 0): v for a, v in k.items()}
+FACE = {
+    'ka_human_hq_teen_boy': {'face_head_head-round': .45, 'face_nose_nose-scale-horiz-decr': .35, 'face_eyes_r-eye-scale-incr': .25, 'face_eyes_l-eye-scale-incr': .25},
+    'ka_human_hq_teen_girl': {'face_head_head-oval': .5, 'face_chin_chin-width-decr': .45, 'face_eyes_r-eye-scale-incr': .4, 'face_eyes_l-eye-scale-incr': .4, 'face_nose_nose-scale-horiz-decr': .3},
+    'ka_human_hq_chaebol': {'face_head_head-oval': .7, 'face_chin_chin-prominent-incr': .45, 'face_nose_nose-scale-vert-incr': .45, 'face_nose_nose-hump-incr': .35, 'face_head_head-fat-decr': .4},
+    'ka_human_hq_gangster': {'face_head_head-square': .9, 'face_chin_chin-width-incr': .7, 'face_nose_nose-scale-horiz-incr': .55, 'face_head_head-fat-incr': .35,
+                             'face_cheek_r-cheek-bones-incr': .6, 'face_cheek_l-cheek-bones-incr': .6, 'face_nose_nose-point-width-incr': .4},
+    'ka_human_hq_madam': {'face_head_head-triangular': .45, 'face_cheek_r-cheek-bones-incr': .5, 'face_cheek_l-cheek-bones-incr': .5, 'face_mouth_mouth-scale-horiz-incr': .2,
+                          'face_eyebrows_eyebrows-trans-up': .5, 'face_chin_chin-prominent-incr': .3},
+    'ka_human_hq_young_mom': {'face_head_head-round': .55, 'face_mouth_mouth-lowerlip-volume-incr': .4, 'face_eyes_r-eye-scale-incr': .3, 'face_eyes_l-eye-scale-incr': .3,
+                              'face_eyes_r-eye-height2-incr': .3, 'face_eyes_l-eye-height2-incr': .3},
+}
+for n, f in FACE.items():
+    VARIANTS[n]['mix'] = dict(VARIANTS[n].get('mix') or __import__('mhbase').MIX, **f)
 
 def make(name):
     def fn(rt):
