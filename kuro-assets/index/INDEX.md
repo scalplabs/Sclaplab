@@ -1,12 +1,12 @@
 # KURO 에셋 카테고리 색인 / asset index
 
-모델 **1564개**를 18개 카테고리로 나눴어요. 파일 위치(`glb/`, `preview/`)는 그대로라서 기존 장면 코드는 바뀌지 않아요.
-**1564 assets** in 18 categories. Files stay in `glb/` and `preview/`, so existing scene paths keep working.
+모델 **1573개**를 18개 카테고리로 나눴어요. 파일 위치(`glb/`, `preview/`)는 그대로라서 기존 장면 코드는 바뀌지 않아요.
+**1573 assets** in 18 categories. Files stay in `glb/` and `preview/`, so existing scene paths keep working.
 
 | 카테고리 | category | id | 개수 | page |
 |---|---|---|---|---|
 | 사람·캐릭터 | People & characters | `people` | 61 | [people.md](people.md) |
-| 동물 | Animals | `animals` | 70 | [animals.md](animals.md) |
+| 동물 | Animals | `animals` | 74 | [animals.md](animals.md) |
 | 음식·음료·요리 | Food, drink & cooking | `food` | 97 | [food.md](food.md) |
 | 집·가구·생활 | Home, furniture & daily life | `home` | 84 | [home.md](home.md) |
 | 사무실·학교·공부 | Office, school & study | `office_school` | 74 | [office_school.md](office_school.md) |
@@ -22,7 +22,7 @@
 | 행사·놀이·스포츠·음악 | Events, play, sports & music | `fun` | 155 | [fun.md](fun.md) |
 | 과학·기술·의료 | Science, tech & medical | `science` | 70 | [science.md](science.md) |
 | 고퀄 일상 소품 | HD everyday hero props | `hero` | 102 | [hero.md](hero.md) |
-| 기타 | Other | `misc` | 4 | [misc.md](misc.md) |
+| 기타 | Other | `misc` | 9 | [misc.md](misc.md) |
 
 ## 찾기 / finding an asset
 

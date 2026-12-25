@@ -1,4 +1,4 @@
-# 동물 / Animals (70)
+# 동물 / Animals (74)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -114,3 +114,12 @@
 | `ka_hq_dog_retriever` | 0.35 x 1.10 x 0.81 | idle, walk, sit, wag, bark, lie | [jpg](../preview/ka_hq_dog_retriever.jpg) |
 | `ka_hq_dog_shiba` | 0.24 x 0.59 x 0.59 | idle, walk, sit, wag, bark, lie | [jpg](../preview/ka_hq_dog_shiba.jpg) |
 | `ka_hq_dog_corgi` | 0.24 x 0.70 x 0.45 | idle, walk, sit, wag, bark, lie | [jpg](../preview/ka_hq_dog_corgi.jpg) |
+
+## HQ rigged city birds (pigeon, magpie, sparrow, crow) (4)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_hq_bird_pigeon` | 0.15 x 0.39 x 0.33 | idle, walk, peck, fly, glide | [jpg](../preview/ka_hq_bird_pigeon.jpg) |
+| `ka_hq_bird_magpie` | 0.15 x 0.49 x 0.34 | idle, walk, peck, fly, glide | [jpg](../preview/ka_hq_bird_magpie.jpg) |
+| `ka_hq_bird_sparrow` | 0.07 x 0.20 x 0.17 | idle, walk, peck, fly, glide | [jpg](../preview/ka_hq_bird_sparrow.jpg) |
+| `ka_hq_bird_crow` | 0.20 x 0.55 x 0.45 | idle, walk, peck, fly, glide | [jpg](../preview/ka_hq_bird_crow.jpg) |
