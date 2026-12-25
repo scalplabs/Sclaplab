@@ -1,11 +1,11 @@
 {
- "total": 1479,
+ "total": 1512,
  "categories": [
   {
    "id": "people",
    "ko": "사람·캐릭터",
    "en": "People & characters",
-   "count": 54,
+   "count": 59,
    "page": "index/people.md"
   },
   {
@@ -19,7 +19,7 @@
    "id": "food",
    "ko": "음식·음료·요리",
    "en": "Food, drink & cooking",
-   "count": 77,
+   "count": 97,
    "page": "index/food.md"
   },
   {
@@ -61,7 +61,7 @@
    "id": "buildings",
    "ko": "건물·랜드마크",
    "en": "Buildings & landmarks",
-   "count": 97,
+   "count": 104,
    "page": "index/buildings.md"
   },
   {
@@ -119,6 +119,13 @@
    "en": "HD everyday hero props",
    "count": 102,
    "page": "index/hero.md"
+  },
+  {
+   "id": "misc",
+   "ko": "기타",
+   "en": "Other",
+   "count": 1,
+   "page": "index/misc.md"
   }
  ],
  "assets": [
@@ -31081,7 +31088,7 @@
   },
   {
    "name": "ka_human_hq_woman",
-   "group": "HQ rigged people (woman, suit, senior, students, chef, rider)",
+   "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
    "module": "a_human_hq4",
    "size_m": [
     0.48,
@@ -31111,7 +31118,7 @@
   },
   {
    "name": "ka_human_hq_suit",
-   "group": "HQ rigged people (woman, suit, senior, students, chef, rider)",
+   "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
    "module": "a_human_hq4",
    "size_m": [
     0.61,
@@ -31141,7 +31148,7 @@
   },
   {
    "name": "ka_human_hq_senior",
-   "group": "HQ rigged people (woman, suit, senior, students, chef, rider)",
+   "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
    "module": "a_human_hq4",
    "size_m": [
     0.55,
@@ -31171,7 +31178,7 @@
   },
   {
    "name": "ka_human_hq_schoolgirl",
-   "group": "HQ rigged people (woman, suit, senior, students, chef, rider)",
+   "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
    "module": "a_human_hq4",
    "size_m": [
     0.47,
@@ -31201,7 +31208,7 @@
   },
   {
    "name": "ka_human_hq_schoolboy",
-   "group": "HQ rigged people (woman, suit, senior, students, chef, rider)",
+   "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
    "module": "a_human_hq4",
    "size_m": [
     0.6,
@@ -31231,7 +31238,7 @@
   },
   {
    "name": "ka_human_hq_chef",
-   "group": "HQ rigged people (woman, suit, senior, students, chef, rider)",
+   "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
    "module": "a_human_hq4",
    "size_m": [
     0.6,
@@ -31261,7 +31268,7 @@
   },
   {
    "name": "ka_human_hq_rider",
-   "group": "HQ rigged people (woman, suit, senior, students, chef, rider)",
+   "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
    "module": "a_human_hq4",
    "size_m": [
     0.59,
@@ -31291,7 +31298,7 @@
   },
   {
    "name": "ka_human_hq_doctor",
-   "group": "HQ rigged people (woman, suit, senior, students, chef, rider)",
+   "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
    "module": "a_human_hq4",
    "size_m": [
     0.6,
@@ -31321,7 +31328,7 @@
   },
   {
    "name": "ka_human_hq_nurse",
-   "group": "HQ rigged people (woman, suit, senior, students, chef, rider)",
+   "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
    "module": "a_human_hq4",
    "size_m": [
     0.48,
@@ -31351,7 +31358,7 @@
   },
   {
    "name": "ka_human_hq_police",
-   "group": "HQ rigged people (woman, suit, senior, students, chef, rider)",
+   "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
    "module": "a_human_hq4",
    "size_m": [
     0.61,
@@ -31376,16 +31383,16 @@
    "category_en": "People & characters",
    "glb": "glb/ka_human_hq_police.glb",
    "preview": "preview/ka_human_hq_police.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 10.1
   },
   {
    "name": "ka_human_hq_grandma",
-   "group": "HQ rigged people (woman, suit, senior, students, chef, rider)",
+   "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
    "module": "a_human_hq4",
    "size_m": [
     0.49,
-    0.38,
+    0.43,
     1.56
    ],
    "clips": [
@@ -31406,12 +31413,12 @@
    "category_en": "People & characters",
    "glb": "glb/ka_human_hq_grandma.glb",
    "preview": "preview/ka_human_hq_grandma.jpg",
-   "has_preview": false,
-   "size_mb": 12.82
+   "has_preview": true,
+   "size_mb": 9.04
   },
   {
    "name": "ka_human_hq_office_woman",
-   "group": "HQ rigged people (woman, suit, senior, students, chef, rider)",
+   "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
    "module": "a_human_hq4",
    "size_m": [
     0.49,
@@ -31436,8 +31443,158 @@
    "category_en": "People & characters",
    "glb": "glb/ka_human_hq_office_woman.glb",
    "preview": "preview/ka_human_hq_office_woman.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 13.34
+  },
+  {
+   "name": "ka_human_hq_worker",
+   "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
+   "module": "a_human_hq4",
+   "size_m": [
+    0.59,
+    0.35,
+    1.86
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
+   "swappable": [],
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
+   "glb": "glb/ka_human_hq_worker.glb",
+   "preview": "preview/ka_human_hq_worker.jpg",
+   "has_preview": true,
+   "size_mb": 9.46
+  },
+  {
+   "name": "ka_human_hq_shirt_man",
+   "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
+   "module": "a_human_hq4",
+   "size_m": [
+    0.6,
+    0.36,
+    1.77
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
+   "swappable": [],
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
+   "glb": "glb/ka_human_hq_shirt_man.glb",
+   "preview": "preview/ka_human_hq_shirt_man.jpg",
+   "has_preview": true,
+   "size_mb": 9.38
+  },
+  {
+   "name": "ka_human_hq_ajeossi",
+   "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
+   "module": "a_human_hq4",
+   "size_m": [
+    0.55,
+    0.34,
+    1.7
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
+   "swappable": [],
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
+   "glb": "glb/ka_human_hq_ajeossi.glb",
+   "preview": "preview/ka_human_hq_ajeossi.jpg",
+   "has_preview": true,
+   "size_mb": 9.37
+  },
+  {
+   "name": "ka_human_hq_tracksuit",
+   "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
+   "module": "a_human_hq4",
+   "size_m": [
+    0.61,
+    0.36,
+    1.81
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
+   "swappable": [],
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
+   "glb": "glb/ka_human_hq_tracksuit.glb",
+   "preview": "preview/ka_human_hq_tracksuit.jpg",
+   "has_preview": true,
+   "size_mb": 9.4
+  },
+  {
+   "name": "ka_human_hq_hoodie",
+   "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
+   "module": "a_human_hq4",
+   "size_m": [
+    0.6,
+    0.4,
+    1.78
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
+   "swappable": [],
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
+   "glb": "glb/ka_human_hq_hoodie.glb",
+   "preview": "preview/ka_human_hq_hoodie.jpg",
+   "has_preview": true,
+   "size_mb": 9.61
   },
   {
    "name": "ka_pcbang_station",
@@ -31859,6 +32016,582 @@
    "preview": "preview/ka_hd_delivery_scooter.jpg",
    "has_preview": true,
    "size_mb": 1.06
+  },
+  {
+   "name": "ka_cvs_gondola",
+   "group": "HD convenience store interior",
+   "module": "a_props_hd44",
+   "size_m": [
+    1.8,
+    0.8,
+    1.86
+   ],
+   "clips": [],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_cvs_gondola.glb",
+   "preview": "preview/ka_cvs_gondola.jpg",
+   "has_preview": true,
+   "size_mb": 2.79
+  },
+  {
+   "name": "ka_cvs_counter",
+   "group": "HD convenience store interior",
+   "module": "a_props_hd44",
+   "size_m": [
+    2.0,
+    1.33,
+    2.1
+   ],
+   "clips": [
+    "print"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_cvs_counter.glb",
+   "preview": "preview/ka_cvs_counter.jpg",
+   "has_preview": true,
+   "size_mb": 1.5
+  },
+  {
+   "name": "ka_cvs_coffee_machine",
+   "group": "HD convenience store interior",
+   "module": "a_props_hd44",
+   "size_m": [
+    0.6,
+    0.5,
+    1.52
+   ],
+   "clips": [
+    "brew",
+    "steam"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_cvs_coffee_machine.glb",
+   "preview": "preview/ka_cvs_coffee_machine.jpg",
+   "has_preview": true,
+   "size_mb": 0.18
+  },
+  {
+   "name": "ka_cvs_hotbar",
+   "group": "HD convenience store interior",
+   "module": "a_props_hd44",
+   "size_m": [
+    1.05,
+    0.6,
+    1.43
+   ],
+   "clips": [
+    "open",
+    "steam"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_cvs_hotbar.glb",
+   "preview": "preview/ka_cvs_hotbar.jpg",
+   "has_preview": true,
+   "size_mb": 0.34
+  },
+  {
+   "name": "ka_cvs_ice_freezer",
+   "group": "HD convenience store interior",
+   "module": "a_props_hd44",
+   "size_m": [
+    1.5,
+    0.72,
+    0.89
+   ],
+   "clips": [
+    "open"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_cvs_ice_freezer.glb",
+   "preview": "preview/ka_cvs_ice_freezer.jpg",
+   "has_preview": true,
+   "size_mb": 0.35
+  },
+  {
+   "name": "ka_cvs_lunch_fridge",
+   "group": "HD convenience store interior",
+   "module": "a_props_hd44",
+   "size_m": [
+    1.3,
+    0.76,
+    2.0
+   ],
+   "clips": [
+    "on"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_cvs_lunch_fridge.glb",
+   "preview": "preview/ka_cvs_lunch_fridge.jpg",
+   "has_preview": true,
+   "size_mb": 0.46
+  },
+  {
+   "name": "ka_cvs_parasol_set",
+   "group": "HD convenience store interior",
+   "module": "a_props_hd44",
+   "size_m": [
+    1.87,
+    1.87,
+    2.44
+   ],
+   "clips": [
+    "open"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_cvs_parasol_set.glb",
+   "preview": "preview/ka_cvs_parasol_set.jpg",
+   "has_preview": true,
+   "size_mb": 0.36
+  },
+  {
+   "name": "ka_cvs_hot_water",
+   "group": "HD convenience store interior",
+   "module": "a_props_hd44",
+   "size_m": [
+    0.5,
+    0.45,
+    1.5
+   ],
+   "clips": [
+    "pour",
+    "steam"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_cvs_hot_water.glb",
+   "preview": "preview/ka_cvs_hot_water.jpg",
+   "has_preview": true,
+   "size_mb": 0.19
+  },
+  {
+   "name": "ka_cvs_banana_milk",
+   "group": "HD convenience store interior",
+   "module": "a_props_hd44",
+   "size_m": [
+    0.24,
+    0.19,
+    0.24
+   ],
+   "clips": [
+    "sip"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_cvs_banana_milk.glb",
+   "preview": "preview/ka_cvs_banana_milk.jpg",
+   "has_preview": true,
+   "size_mb": 0.11
+  },
+  {
+   "name": "ka_cvs_triangle_kimbap",
+   "group": "HD convenience store interior",
+   "module": "a_props_hd44",
+   "size_m": [
+    0.17,
+    0.06,
+    0.14
+   ],
+   "clips": [
+    "peel"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_cvs_triangle_kimbap.glb",
+   "preview": "preview/ka_cvs_triangle_kimbap.jpg",
+   "has_preview": true,
+   "size_mb": 0.03
+  },
+  {
+   "name": "ka_cvs_entrance",
+   "group": "HD convenience store interior",
+   "module": "a_props_hd44",
+   "size_m": [
+    2.0,
+    0.2,
+    2.6
+   ],
+   "clips": [
+    "open"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_cvs_entrance.glb",
+   "preview": "preview/ka_cvs_entrance.jpg",
+   "has_preview": true,
+   "size_mb": 0.26
+  },
+  {
+   "name": "ka_cvs_sign",
+   "group": "HD convenience store interior",
+   "module": "a_props_hd44",
+   "size_m": [
+    4.0,
+    0.29,
+    0.8
+   ],
+   "clips": [
+    "on"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_cvs_sign.glb",
+   "preview": "preview/ka_cvs_sign.jpg",
+   "has_preview": true,
+   "size_mb": 0.14
+  },
+  {
+   "name": "ka_pocha_tent",
+   "group": "HD pojangmacha street tent bar",
+   "module": "a_props_hd45",
+   "size_m": [
+    4.45,
+    3.48,
+    2.82
+   ],
+   "clips": [
+    "wind"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_pocha_tent.glb",
+   "preview": "preview/ka_pocha_tent.jpg",
+   "has_preview": true,
+   "size_mb": 0.17
+  },
+  {
+   "name": "ka_pocha_counter",
+   "group": "HD pojangmacha street tent bar",
+   "module": "a_props_hd45",
+   "size_m": [
+    1.66,
+    0.74,
+    1.21
+   ],
+   "clips": [
+    "cook",
+    "steam_a",
+    "steam_b"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_pocha_counter.glb",
+   "preview": "preview/ka_pocha_counter.jpg",
+   "has_preview": true,
+   "size_mb": 0.51
+  },
+  {
+   "name": "ka_pocha_table_set",
+   "group": "HD pojangmacha street tent bar",
+   "module": "a_props_hd45",
+   "size_m": [
+    1.5,
+    1.5,
+    0.85
+   ],
+   "clips": [
+    "pour"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_pocha_table_set.glb",
+   "preview": "preview/ka_pocha_table_set.jpg",
+   "has_preview": true,
+   "size_mb": 0.22
+  },
+  {
+   "name": "ka_pocha_menu_board",
+   "group": "HD pojangmacha street tent bar",
+   "module": "a_props_hd45",
+   "size_m": [
+    0.73,
+    0.4,
+    2.02
+   ],
+   "clips": [
+    "swing"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_pocha_menu_board.glb",
+   "preview": "preview/ka_pocha_menu_board.jpg",
+   "has_preview": true,
+   "size_mb": 0.3
+  },
+  {
+   "name": "ka_pocha_heater",
+   "group": "HD pojangmacha street tent bar",
+   "module": "a_props_hd45",
+   "size_m": [
+    0.84,
+    0.84,
+    2.45
+   ],
+   "clips": [
+    "flicker"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_pocha_heater.glb",
+   "preview": "preview/ka_pocha_heater.jpg",
+   "has_preview": true,
+   "size_mb": 0.24
+  },
+  {
+   "name": "ka_pocha_icebox",
+   "group": "HD pojangmacha street tent bar",
+   "module": "a_props_hd45",
+   "size_m": [
+    0.65,
+    0.4,
+    0.46
+   ],
+   "clips": [
+    "open"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_pocha_icebox.glb",
+   "preview": "preview/ka_pocha_icebox.jpg",
+   "has_preview": true,
+   "size_mb": 0.13
+  },
+  {
+   "name": "ka_pocha_skewer_grill",
+   "group": "HD pojangmacha street tent bar",
+   "module": "a_props_hd45",
+   "size_m": [
+    0.9,
+    0.4,
+    1.05
+   ],
+   "clips": [
+    "grill",
+    "smoke"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_pocha_skewer_grill.glb",
+   "preview": "preview/ka_pocha_skewer_grill.jpg",
+   "has_preview": true,
+   "size_mb": 0.3
+  },
+  {
+   "name": "ka_pocha_set",
+   "group": "HD pojangmacha street tent bar",
+   "module": "a_props_hd45",
+   "size_m": [
+    4.45,
+    3.48,
+    2.82
+   ],
+   "clips": [
+    "wind",
+    "cook",
+    "steam_a",
+    "steam_b",
+    "pour"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_pocha_set.glb",
+   "preview": "preview/ka_pocha_set.jpg",
+   "has_preview": true,
+   "size_mb": 1.15
+  },
+  {
+   "name": "ka_hd_apt_slab",
+   "group": "HD Korean city buildings (apartments, offices, shops, villa)",
+   "module": "a_props_hd46",
+   "size_m": [
+    70.0,
+    34.0,
+    52.9
+   ],
+   "clips": [],
+   "swappable": [],
+   "category": "buildings",
+   "category_ko": "건물·랜드마크",
+   "category_en": "Buildings & landmarks",
+   "glb": "glb/ka_hd_apt_slab.glb",
+   "preview": "preview/ka_hd_apt_slab.jpg",
+   "has_preview": true,
+   "size_mb": 3.22
+  },
+  {
+   "name": "ka_hd_apt_tall",
+   "group": "HD Korean city buildings (apartments, offices, shops, villa)",
+   "module": "a_props_hd46",
+   "size_m": [
+    54.0,
+    34.0,
+    80.9
+   ],
+   "clips": [],
+   "swappable": [],
+   "category": "buildings",
+   "category_ko": "건물·랜드마크",
+   "category_en": "Buildings & landmarks",
+   "glb": "glb/ka_hd_apt_tall.glb",
+   "preview": "preview/ka_hd_apt_tall.jpg",
+   "has_preview": true,
+   "size_mb": 3.29
+  },
+  {
+   "name": "ka_hd_apt_complex",
+   "group": "HD Korean city buildings (apartments, offices, shops, villa)",
+   "module": "a_props_hd46",
+   "size_m": [
+    150.0,
+    60.0,
+    61.3
+   ],
+   "clips": [],
+   "swappable": [],
+   "category": "buildings",
+   "category_ko": "건물·랜드마크",
+   "category_en": "Buildings & landmarks",
+   "glb": "glb/ka_hd_apt_complex.glb",
+   "preview": "preview/ka_hd_apt_complex.jpg",
+   "has_preview": true,
+   "size_mb": 4.49
+  },
+  {
+   "name": "ka_hd_office_glass",
+   "group": "HD Korean city buildings (apartments, offices, shops, villa)",
+   "module": "a_props_hd46",
+   "size_m": [
+    60.0,
+    46.0,
+    140.67
+   ],
+   "clips": [],
+   "swappable": [],
+   "category": "buildings",
+   "category_ko": "건물·랜드마크",
+   "category_en": "Buildings & landmarks",
+   "glb": "glb/ka_hd_office_glass.glb",
+   "preview": "preview/ka_hd_office_glass.jpg",
+   "has_preview": true,
+   "size_mb": 1.88
+  },
+  {
+   "name": "ka_hd_office_stone",
+   "group": "HD Korean city buildings (apartments, offices, shops, villa)",
+   "module": "a_props_hd46",
+   "size_m": [
+    50.0,
+    38.0,
+    62.84
+   ],
+   "clips": [],
+   "swappable": [],
+   "category": "buildings",
+   "category_ko": "건물·랜드마크",
+   "category_en": "Buildings & landmarks",
+   "glb": "glb/ka_hd_office_stone.glb",
+   "preview": "preview/ka_hd_office_stone.jpg",
+   "has_preview": true,
+   "size_mb": 1.67
+  },
+  {
+   "name": "ka_hd_shop_strip",
+   "group": "HD Korean city buildings (apartments, offices, shops, villa)",
+   "module": "a_props_hd46",
+   "size_m": [
+    50.0,
+    22.0,
+    17.12
+   ],
+   "clips": [],
+   "swappable": [],
+   "category": "buildings",
+   "category_ko": "건물·랜드마크",
+   "category_en": "Buildings & landmarks",
+   "glb": "glb/ka_hd_shop_strip.glb",
+   "preview": "preview/ka_hd_shop_strip.jpg",
+   "has_preview": true,
+   "size_mb": 2.03
+  },
+  {
+   "name": "ka_hd_villa_block",
+   "group": "HD Korean city buildings (apartments, offices, shops, villa)",
+   "module": "a_props_hd46",
+   "size_m": [
+    26.0,
+    20.0,
+    20.72
+   ],
+   "clips": [],
+   "swappable": [],
+   "category": "buildings",
+   "category_ko": "건물·랜드마크",
+   "category_en": "Buildings & landmarks",
+   "glb": "glb/ka_hd_villa_block.glb",
+   "preview": "preview/ka_hd_villa_block.jpg",
+   "has_preview": true,
+   "size_mb": 2.22
+  },
+  {
+   "name": "ka_set_aptunit",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_aptunit.glb",
+   "preview": "preview/ka_set_aptunit.jpg",
+   "has_preview": false,
+   "size_mb": 5.13
   },
   {
    "name": "ka_set_yeouido_named",

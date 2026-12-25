@@ -1,9 +1,10 @@
-# 음식·음료·요리 / Food, drink & cooking (77)
+# 음식·음료·요리 / Food, drink & cooking (97)
 
 [← 전체 목록 / all categories](INDEX.md)
 
 ![food 1](../index/sheets/food_1.jpg)
 ![food 2](../index/sheets/food_2.jpg)
+![food 3](../index/sheets/food_3.jpg)
 
 ## Food & drink (17)
 
@@ -111,3 +112,33 @@
 | `ka_market_lamps` | 1.80 x 0.36 x 1.06 | swing | [jpg](../preview/ka_market_lamps.jpg) |
 | `ka_sashimi_platter` | 0.48 x 0.48 x 0.05 | turn | [jpg](../preview/ka_sashimi_platter.jpg) |
 | `ka_ice_cart` | 0.99 x 0.54 x 1.08 | scoop | [jpg](../preview/ka_ice_cart.jpg) |
+
+## HD convenience store interior (12)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_cvs_gondola` | 1.80 x 0.80 x 1.86 | - | [jpg](../preview/ka_cvs_gondola.jpg) |
+| `ka_cvs_counter` | 2.00 x 1.33 x 2.10 | print | [jpg](../preview/ka_cvs_counter.jpg) |
+| `ka_cvs_coffee_machine` | 0.60 x 0.50 x 1.52 | brew, steam | [jpg](../preview/ka_cvs_coffee_machine.jpg) |
+| `ka_cvs_hotbar` | 1.05 x 0.60 x 1.43 | open, steam | [jpg](../preview/ka_cvs_hotbar.jpg) |
+| `ka_cvs_ice_freezer` | 1.50 x 0.72 x 0.89 | open | [jpg](../preview/ka_cvs_ice_freezer.jpg) |
+| `ka_cvs_lunch_fridge` | 1.30 x 0.76 x 2.00 | on | [jpg](../preview/ka_cvs_lunch_fridge.jpg) |
+| `ka_cvs_parasol_set` | 1.87 x 1.87 x 2.44 | open | [jpg](../preview/ka_cvs_parasol_set.jpg) |
+| `ka_cvs_hot_water` | 0.50 x 0.45 x 1.50 | pour, steam | [jpg](../preview/ka_cvs_hot_water.jpg) |
+| `ka_cvs_banana_milk` | 0.24 x 0.19 x 0.24 | sip | [jpg](../preview/ka_cvs_banana_milk.jpg) |
+| `ka_cvs_triangle_kimbap` | 0.17 x 0.06 x 0.14 | peel | [jpg](../preview/ka_cvs_triangle_kimbap.jpg) |
+| `ka_cvs_entrance` | 2.00 x 0.20 x 2.60 | open | [jpg](../preview/ka_cvs_entrance.jpg) |
+| `ka_cvs_sign` | 4.00 x 0.29 x 0.80 | on | [jpg](../preview/ka_cvs_sign.jpg) |
+
+## HD pojangmacha street tent bar (8)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_pocha_tent` | 4.45 x 3.48 x 2.82 | wind | [jpg](../preview/ka_pocha_tent.jpg) |
+| `ka_pocha_counter` | 1.66 x 0.74 x 1.21 | cook, steam_a, steam_b | [jpg](../preview/ka_pocha_counter.jpg) |
+| `ka_pocha_table_set` | 1.50 x 1.50 x 0.85 | pour | [jpg](../preview/ka_pocha_table_set.jpg) |
+| `ka_pocha_menu_board` | 0.73 x 0.40 x 2.02 | swing | [jpg](../preview/ka_pocha_menu_board.jpg) |
+| `ka_pocha_heater` | 0.84 x 0.84 x 2.45 | flicker | [jpg](../preview/ka_pocha_heater.jpg) |
+| `ka_pocha_icebox` | 0.65 x 0.40 x 0.46 | open | [jpg](../preview/ka_pocha_icebox.jpg) |
+| `ka_pocha_skewer_grill` | 0.90 x 0.40 x 1.05 | grill, smoke | [jpg](../preview/ka_pocha_skewer_grill.jpg) |
+| `ka_pocha_set` | 4.45 x 3.48 x 2.82 | wind, cook, steam_a, steam_b, pour | [jpg](../preview/ka_pocha_set.jpg) |

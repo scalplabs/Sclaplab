@@ -1,4 +1,4 @@
-# 건물·랜드마크 / Buildings & landmarks (97)
+# 건물·랜드마크 / Buildings & landmarks (104)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -162,3 +162,15 @@
 | `ka_portcullis` | 5.60 x 0.25 x 7.35 | raise | [jpg](../preview/ka_portcullis.jpg) |
 | `ka_drawbridge` | 6.10 x 0.55 x 9.00 | lower | [jpg](../preview/ka_drawbridge.jpg) |
 | `ka_tower_pennant` | 2.41 x 0.22 x 1.60 | wave | [jpg](../preview/ka_tower_pennant.jpg) |
+
+## HD Korean city buildings (apartments, offices, shops, villa) (7)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_hd_apt_slab` | 70.00 x 34.00 x 52.90 | - | [jpg](../preview/ka_hd_apt_slab.jpg) |
+| `ka_hd_apt_tall` | 54.00 x 34.00 x 80.90 | - | [jpg](../preview/ka_hd_apt_tall.jpg) |
+| `ka_hd_apt_complex` | 150.00 x 60.00 x 61.30 | - | [jpg](../preview/ka_hd_apt_complex.jpg) |
+| `ka_hd_office_glass` | 60.00 x 46.00 x 140.67 | - | [jpg](../preview/ka_hd_office_glass.jpg) |
+| `ka_hd_office_stone` | 50.00 x 38.00 x 62.84 | - | [jpg](../preview/ka_hd_office_stone.jpg) |
+| `ka_hd_shop_strip` | 50.00 x 22.00 x 17.12 | - | [jpg](../preview/ka_hd_shop_strip.jpg) |
+| `ka_hd_villa_block` | 26.00 x 20.00 x 20.72 | - | [jpg](../preview/ka_hd_villa_block.jpg) |
