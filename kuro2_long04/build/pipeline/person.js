@@ -1,0 +1,1 @@
+../../../kuro2_long02/build/pipeline/person.js

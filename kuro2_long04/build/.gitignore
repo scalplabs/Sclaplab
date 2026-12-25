@@ -1,0 +1,17 @@
+out/
+__pycache__/
+pipeline/l4/full/
+pipeline/l4/post/
+pipeline/l4/test*/
+pipeline/l4/*.log
+pipeline/l4/dbg.html
+ep/vo/vo_norm.wav
+ep/vo/vo_fx.wav
+ep/mix/mix.wav
+*.log
+*.flag
+pipeline/l4/scene_thumb.html
+pipeline/l4/render2.log
+pipeline/l4/render3.log
+a4/clip/v*/
+pipeline/a4/clip/v*/

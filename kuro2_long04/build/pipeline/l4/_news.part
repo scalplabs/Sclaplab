@@ -1,0 +1,25 @@
+/* ---------- real news: newsprint clipping (joodo #24/#26) + full-bleed press photo ---------- */
+const NW={
+ exp:{p:'아시아경제',d:'2026.12.01',l:["11월 수출 1216억달러 '역대 최대'","…반도체 265% 늘어"],h:[0,"'역대 최대'"],i:'n/port2'},
+ aug:{p:'중앙일보',d:'2026.09.01',l:['8월 반도체 수출 ‘역대 최대’…','전체 수출액도 월별 역대 3위'],h:[0,'‘역대 최대’'],i:'n/port4'},
+ dec:{p:'JTBC',d:'2026.12.11',l:["12월 초 수출 83% 급증 '역대 최대'…",'반도체 수출 244% 늘어'],h:[0,"'역대 최대'"],i:'n/port3'},
+ dec2:{p:'조선일보',d:'2026.12.21',l:['12월 1~20일 수출 789억 달러로','역대 최대...반도체 237% 급증'],h:[1,'역대 최대'],i:'n/port'},
+ int:{p:'뉴시스',d:'2026.12.23',l:["자영업자 덮친 '이자폭탄',",'연 이자만 1700만원…금리 인상에 시름'],h:[1,'연 이자만 1700만원'],i:'n/lease2'},
+ bon:{p:'조선비즈',d:'2026.11.27',l:['SK하이닉스 직원들, 3분기에만','평균 2억3000만원 성과급 확보'],h:[1,'2억3000만원 성과급'],i:'n/fab'},
+ job:{p:'머니투데이',d:'2026.09.27',l:['반도체 성과급 수억씩 터져도…','"청년 일자리는 없어요" 고용 한파'],h:[1,'"청년 일자리는 없어요"'],i:'n/jobseek'},
+ ret:{p:'뉴스1',d:'2026.12.21',l:['반도체 호황에도 닫힌 지갑…','소매판매 28개월 만에 최대 감소폭'],h:[0,'닫힌 지갑'],i:'n/lease'},
+ kdi:{p:'KBS',d:'2026.11.12',l:['KDI “올해 소비, 유가 충격에 주춤…','내년엔 반도체 효과로 개선”'],h:[1,'내년엔 반도체 효과로 개선'],i:'n/kdi'},
+ r04:{p:'한겨레',d:'2004.11.02',l:['생존권 사수 음식업주 궐기대회…','그들이 솥단지들고 거리 나선 사연은?'],h:[1,'솥단지들고 거리 나선'],i:'n/rally',bw:1}};
+const PAPER=(()=>{const c=document.createElement('canvas');c.width=1200;c.height=1000;const g=c.getContext('2d');g.fillStyle='#ece6d8';g.fillRect(0,0,1200,1000);const r=rnd0(5);for(let i=0;i<26000;i++){g.fillStyle=r()>.5?'rgba(90,70,40,.05)':'rgba(255,255,255,.08)';g.fillRect(r()*1200,r()*1000,1+r()*2.5,1)}for(let i=0;i<5;i++){const y=r()*1000;g.fillStyle='rgba(80,60,30,.045)';g.fillRect(0,y,1200,3)}return c})();
+await document.fonts.load('900 60px NS',"수출");
+// clipping centred on (x,y), width w; q = highlight progress, blank = empty page
+async function CLIPPING(id,x,y,w,rot,k,q=0){if(k<=0)return;const n=NW[id],im=await img(`a4/clip/${n.i}.jpg`);const s=w/1200,h=950;ov.save();ov.translate(x,lerp(y+120,y,ease(k)));ov.rotate(rot+(1-ease(k))*.05);ov.scale(s,s);ov.globalAlpha=c01(k*2.5);
+  ov.shadowColor='rgba(0,0,0,.5)';ov.shadowBlur=40;ov.shadowOffsetY=16;ov.drawImage(PAPER,-600,-h/2,1200,h);ov.shadowBlur=0;ov.shadowOffsetY=0;
+  ov.fillStyle='#1c1a17';ov.textBaseline='alphabetic';ov.textAlign='left';ov.font='900 42px NS';ov.fillText(n.p,-545,-h/2+70);ov.textAlign='right';ov.font='600 30px P';ov.fillStyle='#5b554a';ov.fillText(n.d,545,-h/2+68);ov.fillStyle='#1c1a17';ov.fillRect(-545,-h/2+92,1090,5);ov.fillRect(-545,-h/2+102,1090,1.5);
+  let fs=80;ov.textAlign='left';for(;fs>50;fs-=2){ov.font=`900 ${fs}px NS`;if(Math.max(...n.l.map(z=>ov.measureText(z).width))<=1080)break}
+  n.l.forEach((z,i)=>{const yy=-h/2+102+(i+1)*fs*1.27;if(n.h[0]===i&&q>0){const j=z.indexOf(n.h[1]),a=ov.measureText(z.slice(0,j)).width,b=ov.measureText(n.h[1]).width;hl(-545+a+b/2,yy-fs*.34,b+22,fs*.95,q,'rgba(255,205,20,.72)',ov)}ov.fillStyle='#15130f';ov.fillText(z,-545,yy)});
+  const py=-h/2+102+fs*2.54+34,ph=h/2-46-py,pw=1090;const ar=pw/ph;let sw=im.width,sh=sw/ar;if(sh>im.height){sh=im.height;sw=sh*ar}ov.filter=n.bw?'grayscale(1) contrast(1.12) sepia(.12)':'saturate(.82) contrast(1.05)';ov.drawImage(im,(im.width-sw)/2,(im.height-sh)*.42,sw,sh,-545,py,pw,ph);ov.filter='none';ov.restore()}
+// blurred backdrop of the same photo, cached
+const NBG={};async function NEWSBG(id){if(!NBG[id]){const im=await img(`a4/clip/${NW[id].i}.jpg`);const c=document.createElement('canvas');c.width=480;c.height=270;const g=c.getContext('2d');g.filter=`blur(9px) brightness(.5) ${NW[id].bw?'grayscale(1)':'saturate(.6)'}`;const s=Math.max(520/im.width,310/im.height);g.drawImage(im,240-im.width*s/2,135-im.height*s/2,im.width*s,im.height*s);NBG[id]=c}S.visible=false;DK=false;ov.drawImage(NBG[id],0,0,W,H)}
+async function NEWS(id,t,s0,hw=.7,rot=-.018){await NEWSBG(id);const z=1+.035*c01((t-s0)/3.5);await CLIPPING(id,W2,425,1000*z,rot,c01((t-s0)/.28),c01((t-s0-hw)/.45))}
+const CRED=(txt,a=1)=>{ov.save();ov.globalAlpha=a;ov.font='600 26px P';ov.textAlign='right';ov.shadowColor='rgba(0,0,0,.9)';ov.shadowBlur=8;ov.fillStyle='rgba(255,255,255,.92)';ov.fillText(txt,W-46,58);ov.restore()};

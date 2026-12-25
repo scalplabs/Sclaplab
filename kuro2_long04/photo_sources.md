@@ -1,0 +1,23 @@
+# long04 사진·영상 출처 (Pixabay Content License)
+
+- vport: bellergy · https://pixabay.com/videos/id-23215/
+- vterm: MLTD · https://pixabay.com/videos/id-141044/
+- vgantry: MLTD · https://pixabay.com/videos/id-141045/
+- vchip: Danil_Shostak · https://pixabay.com/videos/id-27593/
+- vboard: nanoslavic · https://pixabay.com/videos/id-47221/
+- vseoul: RafterJr72 · https://pixabay.com/videos/id-24602/
+- vstew: KIMDAEJEUNG · https://pixabay.com/videos/id-142758/
+- vshut: 21698102 · https://pixabay.com/videos/id-109690/
+- vcash: Amorn_mimi · https://pixabay.com/videos/id-174007/
+- vwok: kurt_BID · https://pixabay.com/videos/id-227134/
+- vbus: RafterJr72 · https://pixabay.com/videos/id-21116/
+- signs: 8minwoo · https://pixabay.com/photos/night-street-republic-of-korea-2162772/
+- alley: rmsep4 · https://pixabay.com/photos/south-korea-street-seoul-dusk-6918828/
+- market: wal_172619 · https://pixabay.com/photos/market-shoes-selling-load-7995870/
+- cards: stevepb · https://pixabay.com/photos/credit-card-master-card-visa-card-851502/
+- rest: olkbp · https://pixabay.com/photos/table-chairs-chair-restaurant-791167/
+- chairs: tianya1223 · https://pixabay.com/photos/cafe-interior-furniture-tables-5635015/
+- conts: Pexels · https://pixabay.com/photos/port-pier-cargo-containers-crate-1845350/
+- closed: geralt · https://pixabay.com/illustrations/board-door-gate-shutters-subway-895399/
+- street: tragrpx · https://pixabay.com/photos/namdaemun-market-myeongdong-seoul-326138/
+- v08, v10, v19, won: kuro2_long01/refs/SOURCES.md 참고

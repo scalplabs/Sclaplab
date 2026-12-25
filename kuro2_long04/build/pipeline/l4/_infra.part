@@ -1,0 +1,28 @@
+/* ---------- post-processing: AO + bloom + depth of field ---------- */
+const camR=new THREE.PerspectiveCamera(36,W/H,.05,400);
+const composer=new EffectComposer(R);const rp=new RenderPass(S,camR);composer.addPass(rp);
+const gtao=new GTAOPass(S,camR,W,H);gtao.updateGtaoMaterial?.({radius:.5,distanceExponent:1,thickness:1,scale:1.2,samples:12});gtao.blendIntensity=.9;composer.addPass(gtao);
+const bloom=new UnrealBloomPass(new THREE.Vector2(W,H),.28,.55,.9);composer.addPass(bloom);
+const bokeh=new BokehPass(S,camR,{focus:8,aperture:.0006,maxblur:.006});composer.addPass(bokeh);
+composer.addPass(new OutputPass());
+function shoot(cam,focus,ap=.0006){camR.copy(cam);camR.updateProjectionMatrix();bokeh.uniforms.focus.value=focus;bokeh.uniforms.aperture.value=ap;composer.render()}
+
+/* ---------- overlay helpers ---------- */
+const ov=document.getElementById('ov').getContext('2d');
+const sub=document.getElementById('sub'),labs=document.getElementById('labs'),logo=document.getElementById('logo'),endc=document.getElementById('end');
+const camA=new THREE.PerspectiveCamera(36,W/H,.05,400),camB=camA.clone();
+function lab(cam,p,t,s,dark,alpha=1){const v=new THREE.Vector3(...p).project(cam);const x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H;
+  const c=dark?'#2b2b2b':'#fff',sc=dark?'#6a6a6a':'#d0d0d0',sh=dark?'0 0 8px #fff,0 0 16px #fff':'0 2px 6px rgba(0,0,0,.85)';
+  return `<div class="lab" style="left:${x}px;top:${y}px;opacity:${alpha}"><div class="t" style="color:${c};text-shadow:${sh}">${t}</div><div class="u" style="background:${c}"></div><div class="s" style="color:${sc};text-shadow:${sh}">${s}</div></div>`}
+const LA=(cam,g,p,t,s,dark,t0,t1,tt)=>tt>=t0&&tt<t1?lab(cam,[g.position.x+p[0],p[1],g.position.z+p[2]],t,s,dark,c01((tt-t0)/.25)*c01((t1-tt)/.2)):'';
+const CR=[];{let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;let x=0;for(let y=-20;y<=H+20;y+=18){x+=(rnd()-.5)*34;x*=.86;CR.push([y,x,26+rnd()*30])}}
+function crack(k){if(k<=0)return;const cx=W/2;ov.save();
+  const Lp=CR.map(([y,x,w])=>[cx+x-w*k*(1-.35*Math.abs(y/H-.5)),y]),Rp=CR.map(([y,x,w])=>[cx+x+w*k*(1-.35*Math.abs(y/H-.5)),y]);
+  for(const [pts,col,dx] of [[Lp,'rgba(21,230,210,.95)',-5],[Rp,'rgba(255,40,190,.95)',5]]){ov.strokeStyle=col;ov.lineWidth=7;ov.shadowColor=col;ov.shadowBlur=14;ov.beginPath();pts.forEach(([x,y],i)=>{const j=(i%3===0?dx*1.6:dx);i?ov.lineTo(x+j,y):ov.moveTo(x+j,y)});ov.stroke()}
+  ov.shadowBlur=0;ov.fillStyle='#0b0c0f';ov.beginPath();Lp.forEach(([x,y],i)=>i?ov.lineTo(x,y):ov.moveTo(x,y));[...Rp].reverse().forEach(([x,y])=>ov.lineTo(x,y));ov.closePath();ov.fill();ov.restore()}
+// split: render cam1 full, keep its left half on the overlay, then render cam2 full underneath
+function split(cam1,f1,cam2,f2,k){shoot(cam1,f1);if(k>0){ov.drawImage(R.domElement,0,0,W/2,H,0,0,W/2,H);shoot(cam2,f2)}crack(k)}
+const env=(k,int=.8,bg=null,blur=0)=>{S.environment=ENV[k];S.environmentIntensity=int;if(bg==='env'){S.background=ENV[k];S.backgroundBlurriness=blur;S.backgroundIntensity=.3}else S.background=new THREE.Color(bg??0x0a0a0c)};
+const sunAt=(g,d,int=2,col=0xffffff)=>{sun.position.set(g.position.x+d[0],d[1],g.position.z+d[2]);sun.target.position.set(g.position.x,0,g.position.z);sun.intensity=int;sun.color.setHex(col)};
+const camSet=(cam,g,pos,look,fov=36)=>{const nf=Math.min(fov*FOVK,56),kk=Math.tan(fov*Math.PI/360)/Math.tan(nf*Math.PI/360);pos=pos.map((v,i)=>look[i]+(v-look[i])*kk);cam.fov=nf;cam.position.set(g.position.x+pos[0],pos[1],g.position.z+pos[2]);cam.lookAt(g.position.x+look[0],look[1],g.position.z+look[2]);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);return Math.hypot(pos[0]-look[0],pos[1]-look[1],pos[2]-look[2])};
+
