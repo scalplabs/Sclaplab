@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (220)
+# 실내 세트·방 / Rooms & walk-in sets (226)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -382,7 +382,7 @@
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
 | `ka_set_noraebang` | 4.86 x 3.72 x 2.68 | open, party | [jpg](../preview/ka_set_noraebang.jpg) |
-| `ka_set_bbq_hall` | 10.12 x 7.16 x 2.88 | illuminate, grill, t0_smoke, t1_smoke, t4_smoke | [jpg](../preview/ka_set_bbq_hall.jpg) |
+| `ka_set_bbq_hall` | 10.12 x 7.16 x 2.88 | grill, illuminate | [jpg](../preview/ka_set_bbq_hall.jpg) |
 
 ## Walk-in sets: hair salon, gym (2)
 
@@ -397,3 +397,24 @@
 |---|---|---|---|
 | `ka_set_laundromat` | 12.00 x 7.56 x 4.00 | spin, illuminate | [jpg](../preview/ka_set_laundromat.jpg) |
 | `ka_set_cinema` | 14.15 x 12.15 x 7.08 | show, illuminate | [jpg](../preview/ka_set_cinema.jpg) |
+
+## Walk-in sets: courtroom, elevator (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_courtroom` | 12.15 x 10.34 x 4.28 | gavel, illuminate | [jpg](../preview/ka_set_courtroom.jpg) |
+| `ka_set_elevator` | 4.12 x 4.30 x 2.89 | ride, open | [jpg](../preview/ka_set_elevator.jpg) |
+
+## Walk-in sets: emergency room, jjimjilbang (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_er` | 12.15 x 9.15 x 3.09 | alarm, drip, illuminate | [jpg](../preview/ka_set_er.jpg) |
+| `ka_set_jjimjil` | 12.15 x 9.15 x 3.28 | glow, illuminate | [jpg](../preview/ka_set_jjimjil.jpg) |
+
+## Outdoor sets: bus-stop street, apartment playground (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_busstop_street` | 71.26 x 34.10 x 17.10 | arrive, drive, illuminate | [jpg](../preview/ka_set_busstop_street.jpg) |
+| `ka_set_playground` | 80.00 x 70.00 x 53.02 | illuminate, play | [jpg](../preview/ka_set_playground.jpg) |

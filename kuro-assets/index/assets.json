@@ -1,5 +1,5 @@
 {
- "total": 1528,
+ "total": 1534,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 220,
+   "count": 226,
    "page": "index/sets.md"
   },
   {
@@ -32814,11 +32814,8 @@
     2.88
    ],
    "clips": [
-    "illuminate",
     "grill",
-    "t0_smoke",
-    "t1_smoke",
-    "t4_smoke"
+    "illuminate"
    ],
    "swappable": [],
    "category": "sets",
@@ -32827,7 +32824,7 @@
    "glb": "glb/ka_set_bbq_hall.glb",
    "preview": "preview/ka_set_bbq_hall.jpg",
    "has_preview": true,
-   "size_mb": 3.06
+   "size_mb": 3.05
   },
   {
    "name": "ka_set_salon",
@@ -32919,21 +32916,140 @@
   },
   {
    "name": "ka_set_courtroom",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "group": "Walk-in sets: courtroom, elevator",
+   "module": "a_set_court_elev",
+   "size_m": [
+    12.15,
+    10.34,
+    4.28
+   ],
+   "clips": [
+    "gavel",
+    "illuminate"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
    "glb": "glb/ka_set_courtroom.glb",
    "preview": "preview/ka_set_courtroom.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 1.53
   },
   {
    "name": "ka_set_elevator",
+   "group": "Walk-in sets: courtroom, elevator",
+   "module": "a_set_court_elev",
+   "size_m": [
+    4.12,
+    4.3,
+    2.89
+   ],
+   "clips": [
+    "ride",
+    "open"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_elevator.glb",
+   "preview": "preview/ka_set_elevator.jpg",
+   "has_preview": true,
+   "size_mb": 0.86
+  },
+  {
+   "name": "ka_set_er",
+   "group": "Walk-in sets: emergency room, jjimjilbang",
+   "module": "a_set_er_jjim",
+   "size_m": [
+    12.15,
+    9.15,
+    3.09
+   ],
+   "clips": [
+    "alarm",
+    "drip",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_er.glb",
+   "preview": "preview/ka_set_er.jpg",
+   "has_preview": true,
+   "size_mb": 2.48
+  },
+  {
+   "name": "ka_set_jjimjil",
+   "group": "Walk-in sets: emergency room, jjimjilbang",
+   "module": "a_set_er_jjim",
+   "size_m": [
+    12.15,
+    9.15,
+    3.28
+   ],
+   "clips": [
+    "glow",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_jjimjil.glb",
+   "preview": "preview/ka_set_jjimjil.jpg",
+   "has_preview": true,
+   "size_mb": 1.95
+  },
+  {
+   "name": "ka_set_busstop_street",
+   "group": "Outdoor sets: bus-stop street, apartment playground",
+   "module": "a_set_street_play",
+   "size_m": [
+    71.26,
+    34.1,
+    17.1
+   ],
+   "clips": [
+    "arrive",
+    "drive",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_busstop_street.glb",
+   "preview": "preview/ka_set_busstop_street.jpg",
+   "has_preview": true,
+   "size_mb": 5.55
+  },
+  {
+   "name": "ka_set_playground",
+   "group": "Outdoor sets: bus-stop street, apartment playground",
+   "module": "a_set_street_play",
+   "size_m": [
+    80.0,
+    70.0,
+    53.02
+   ],
+   "clips": [
+    "illuminate",
+    "play"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_playground.glb",
+   "preview": "preview/ka_set_playground.jpg",
+   "has_preview": true,
+   "size_mb": 5.91
+  },
+  {
+   "name": "ka_set_alley",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -32942,10 +33058,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_elevator.glb",
-   "preview": "preview/ka_set_elevator.jpg",
+   "glb": "glb/ka_set_alley.glb",
+   "preview": "preview/ka_set_alley.jpg",
    "has_preview": false,
-   "size_mb": 0.86
+   "size_mb": 3.94
+  },
+  {
+   "name": "ka_set_hangang",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_hangang.glb",
+   "preview": "preview/ka_set_hangang.jpg",
+   "has_preview": false,
+   "size_mb": 2.5
   },
   {
    "name": "ka_set_yeouido_named",

@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_courtroom` | - | - | - |
-| `ka_set_elevator` | - | - | - |
+| `ka_set_alley` | - | - | - |
+| `ka_set_hangang` | - | - | - |
