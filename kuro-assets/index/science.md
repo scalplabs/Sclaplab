@@ -1,4 +1,4 @@
-# 과학·기술·의료 / Science, tech & medical (58)
+# 과학·기술·의료 / Science, tech & medical (70)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -87,3 +87,20 @@
 | `ka_mars_habitat` | 4.28 x 3.15 x 1.63 | cycle | [jpg](../preview/ka_mars_habitat.jpg) |
 | `ka_cubesat` | 0.10 x 0.10 x 0.35 | deploy | [jpg](../preview/ka_cubesat.jpg) |
 | `ka_star_projector` | 1.47 x 0.47 x 1.14 | turn | [jpg](../preview/ka_star_projector.jpg) |
+
+## HD dental clinic (12)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_dental_chair` | 0.96 x 1.20 x 1.83 | recline | [jpg](../preview/ka_dental_chair.jpg) |
+| `ka_instrument_tray` | 0.32 x 0.40 x 0.03 | pick | [jpg](../preview/ka_instrument_tray.jpg) |
+| `ka_tooth_model` | 0.30 x 0.30 x 0.46 | open | [jpg](../preview/ka_tooth_model.jpg) |
+| `ka_xray_viewer` | 0.62 x 0.06 x 0.42 | flicker | [jpg](../preview/ka_xray_viewer.jpg) |
+| `ka_suction_unit` | 0.40 x 0.55 x 0.81 | spray | [jpg](../preview/ka_suction_unit.jpg) |
+| `ka_braces_jaw` | 0.24 x 0.20 x 0.11 | chomp | [jpg](../preview/ka_braces_jaw.jpg) |
+| `ka_toothbrush_stand` | 0.44 x 0.14 x 0.22 | brush | [jpg](../preview/ka_toothbrush_stand.jpg) |
+| `ka_dental_reception` | 1.70 x 0.66 x 1.60 | call | [jpg](../preview/ka_dental_reception.jpg) |
+| `ka_waiting_bench` | 2.35 x 0.53 x 1.13 | browse | [jpg](../preview/ka_waiting_bench.jpg) |
+| `ka_sterilizer` | 0.50 x 0.49 x 0.60 | open | [jpg](../preview/ka_sterilizer.jpg) |
+| `ka_dentist_stool` | 0.57 x 0.59 x 0.56 | spin | [jpg](../preview/ka_dentist_stool.jpg) |
+| `ka_tooth_box` | 0.10 x 0.10 x 0.09 | pop | [jpg](../preview/ka_tooth_box.jpg) |

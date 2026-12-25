@@ -18,7 +18,7 @@ PI = math.pi
 CFG = dict(mix=None, height=1.78, outfit='casual', hair='short', hair_col=0xb0b0b0, cap_col=0x6a6a6a, brows=52, brow_w=.0032, skin=1.0,
            col={'HQ_Sweat': (.87, .865, .85), 'HQ_Chino': (.012, .019, .04), 'HQ_Sneaker': (.9, .9, .89), 'HQ_Sole': (.52, .48, .41),
                 'HQ_Shirt': (.9, .9, .9), 'HQ_Tie': (.25, .02, .04)},
-           buttons=False, laces=True, card_tex=None, cap_tex='hq_hair_streak.jpg')
+           buttons=False, laces=True, card_tex=None, cap_tex='hq_hair_streak.jpg', bottom='pants', skirt=None, apron=None, socks=None, hat=None, bow=None)
 def V(*a): return np.array(a, float)
 def nrm(v): v = np.asarray(v, float); return v / np.linalg.norm(v)
 def vec(a): return Vector(tuple(float(x) for x in a))
@@ -364,14 +364,16 @@ def human_hq3(rt):
             v = (np.abs(Q[:, 0]) - np.clip(Q[:, 2] - 1.12, 0, None) * .32) * 3 + np.clip(dy + .02, 0, None) * 8 + np.clip(1.12 - Q[:, 2], 0, None) * 8
             return (a + v - np.sqrt((a - v) ** 2 + .004 ** 2)) / 2
     below_collar = neckF(P) > (-.25 if SUIT else -.012)
-    HEM = .79 if SUIT else .895
+    HEM = CFG.get('hem') or (.925 if SUIT else .895)
     shirt_v = (~is_hand) & (~is_head) & (~is_foot) & (z > HEM - .03) & below_collar & ((~is_arm) | (fa_t < .97) | (z > 1.2))
     pants_v = (z < 1.0) & (~is_hand) & (~is_foot) & (z > PJ['l-ankle'][2] + .0) & ~(is_arm & (z > .9))
     ank_z = PJ['l-ankle'][2]
     shoe_v = (z < ank_z + .06) & (np.abs(x) > .02)
     ANKC = ank_z + .036
     # skin hidden under clothes (with a margin so no gap shows at the openings)
-    hide_v = (shirt_v & (z > HEM + .02) & (neckF(P) > .02) & ((~is_arm) | (fa_t < .82))) | (pants_v & (z < .97) & (z > ANKC + .03) & (sh_t < .85)) | (z < ANKC - .01)
+    PANTS = CFG['bottom'] == 'pants'
+    hide_v = (shirt_v & (z > HEM + .02) & (neckF(P) > .02) & ((~is_arm) | (fa_t < .82))) | (pants_v & (z < .97) & (z > ANKC + .03) & (sh_t < .85) & PANTS) | (z < ANKC - .01)
+    if CFG['socks']: hide_v |= (z > ANKC - .02) & (z < CFG['socks'][0] - .02) & (np.abs(x) > .02)
     cloth_src = body.copy(); cloth_src.data = body.data.copy(); link(cloth_src, rt); cloth_src.modifiers.clear()
     keep_faces(body, ~face_mask(body, hide_v, 'all'))
     # ---- grow clothes
@@ -484,7 +486,20 @@ def human_hq3(rt):
         d += .002 * smoothstep(.93, .9, z) * 0
         d += .003 * smoothstep(.86, .9, st)                                          # hem
         set_verts(ob, Q + Nn * d[:, None])
-    pants = grow('chinos', pants_v, pants_off, [pants_m], after=pants_after, cuts=[((0, 0, ANKC), (0, 0, 1), 'above'), ((0, 0, .99), (0, 0, 1), 'below')])
+    pants = grow('chinos', pants_v, pants_off, [pants_m], after=pants_after, cuts=[((0, 0, ANKC), (0, 0, 1), 'above'), ((0, 0, .99), (0, 0, 1), 'below')]) if PANTS else None
+    if CFG['socks']:
+        ztop, scol = CFG['socks']
+        sock_m = P2.use_vcol(mat('HQ_Sock', 0xffffff, 0, .85, ntex='fabric_red_nrm.jpg', nstr=.4)); COL['HQ_Sock'] = np.array(scol); CFG['col']['HQ_Sock'] = scol
+        sock_v = (z < ztop + .03) & (z > ANKC - .05) & (np.abs(x) > .02)
+        socks = grow('socks', sock_v, lambda Q: np.full(len(Q), .0025), [sock_m], cuts=[((0, 0, ztop), (0, 0, 1), 'below')])
+        extra_cloth.append(socks)
+    for key, front_only in (('skirt', False), ('apron', True)):
+        if CFG[key]:
+            zt, zb, off, flare, pleats, scol = CFG[key]
+            tm_ = P2.use_vcol(mat('HQ_' + key.capitalize(), 0xffffff, 0, .8, ntex='fabric_red_nrm.jpg', nstr=.5, double=True)); COL['HQ_' + key.capitalize()] = np.array(scol); CFG['col']['HQ_' + key.capitalize()] = scol
+            extra_cloth.append(tail_cloth(key, rt, P, dom, zt, zb, off, flare, pleats, tm_, front_only))
+    if SUIT:
+        extra_cloth.append(tail_cloth('jacket_tail', rt, P, dom, .955, .775, .024, .012, 0, shirt_m, False))
     if CFG['buttons']:
         from mathutils.bvhtree import BVHTree
         bvh = BVHTree.FromObject(shirt, bpy.context.evaluated_depsgraph_get())
@@ -504,7 +519,7 @@ def human_hq3(rt):
         heel_back = P_(Aj, -.055); toe_tip = P_(Tj, .012)
         mid = (heel_back + toe_tip) / 2; L = np.linalg.norm(toe_tip - heel_back)
         F = S.Field()
-        hs = .82 if CFG['outfit'] == 'suit' else 1.0
+        hs = .82 if CFG.get('dress_shoes', CFG['outfit'] == 'suit') else 1.0
         F.add(S.ellipsoid(mid + V(0, 0, .03 * hs) + side * sg * .004, (.042, L / 2, .036 * hs), (0, 0, yaw)), .016)
         F.add(S.ellipsoid(P_(Bj, .04, .003, .02), (.047, .065, .024), (0, 0, yaw)), .016)
         F.add(S.ellipsoid(P_(Aj, -.025, 0, .05), (.04, .052, .052), (0, 0, yaw)), .018)
@@ -542,8 +557,9 @@ def human_hq3(rt):
             lc = A.stick(f'lace_{sd}{k}', tuple(ends[0]), tuple(ends[1]), .0021, lace_m, rt, 6)
             A.rigid(lc, arm, f'foot.{sd}')
     cloth_src_name = cloth_src.name; bpy.data.objects.remove(cloth_src)
-    for ob in (shirt, pants): solidify(ob, .0025, 1); uv_box(ob, .25)
-    for ob in (shirt, pants):
+    garments = [shirt] + ([pants] if pants else [])
+    for ob in garments: solidify(ob, .0025, 1); uv_box(ob, .25)
+    for ob in garments:
         md = ob.modifiers['Solidify'] if 'Solidify' in ob.modifiers else ob.modifiers[-1]
         apply_mod(ob, md)
     # ---- body: smooth + subdivide (weights interpolate)
@@ -591,8 +607,36 @@ def human_hq3(rt):
     cards = bob_cards(rt, cardm, capo, hc) if CFG['hair'] == 'bob' else P2.hair_cards(rt, cardm, capo, n=2600)
     brows = P2.brow_cards(rt, P2.M_card('HQ_Brow', P2.brow_tex(), 0xc8beb4, .6), hc, n=CFG['brows'], w=CFG['brow_w'])
     bpy.data.objects.remove(hc)
-    for o in (capo, cards, brows):
+    if CFG['hat'] == 'helmet':
+        bpy.data.objects.remove(cards); cards = None
+        bpy.data.objects.remove(capo); capo = None
+        bpy.data.objects.remove(brows); brows = None
+    for o in [o for o in (capo, cards, brows) if o is not None]:
         set_verts(o, to_mh(verts(o))); A.rigid(o, arm, 'head')
+    if CFG['hat']:
+        ht = bd['head']; top = Vector(tuple(ht[1])); hz = float(PJ['head-2'][2])
+        if CFG['hat'] == 'chef':
+            hm = mat('HQ_ChefHat', 0xf6f6f4, 0, .8, ntex='fabric_red_nrm.jpg', nstr=.4)
+            o = lathe('chef_hat', [(0, -.01), (.088, -.01), (.09, .07), (.115, .15), (.11, .2), (.07, .225), (0, .23)], (0, float(PJ['head-2'][1]) + .005, hz - .045), hm, rt, 48)
+        else:
+            hm = mat('HQ_Helmet', 0xf2f2f0, 0, .25, coat=.8)
+            o = lathe('helmet', [(0, .16), (.06, .155), (.105, .12), (.122, .06), (.124, .0), (.118, -.03), (.105, -.035), (0, -.035)], (0, float(PJ['head-2'][1]) + .006, hz - .072), hm, rt, 48, close_bot=False)
+            v = lathe('visor', [(.121, .02), (.124, -.02), (.12, -.05)], (0, float(PJ['head-2'][1]) + .006, hz - .072), mat('HQ_Visor', 0x1a1a22, .3, .1, coat=1, alpha=.93), rt, 48, close_bot=False, close_top=False)
+            A.rigid(v, arm, 'head')
+            stripe = mat('HQ_HelmetStripe', 0xe84a1a, 0, .3, coat=.6)
+            torus('helmet_stripe', .1235, .006, (0, float(PJ['head-2'][1]) + .006, hz - .042), stripe, rt, 48, 8)
+            A.rigid(bpy.data.objects['helmet_stripe'], arm, 'head')
+        A.rigid(o, arm, 'head')
+    if CFG['bow']:
+        from mathutils.bvhtree import BVHTree
+        bvh = BVHTree.FromObject(shirt, bpy.context.evaluated_depsgraph_get())
+        hit = bvh.ray_cast(Vector((0, -.4, 1.432)), Vector((0, 1, 0)))
+        yb = hit[0].y - .006 if hit[0] is not None else -.09
+        bwm = mat('HQ_Bow', CFG['bow'], 0, .45, coat=.2)
+        for s_ in (-1, 1): sphere(f'bow{s_}', .028, (s_ * .026, yb, 1.432), bwm, rt, 16, 10, (1, .35, .55))
+        sphere('bow_knot', .012, (0, yb - .004, 1.432), bwm, rt, 12, 8, (1, .7, 1))
+        for nm in ('bow-1', 'bow1', 'bow_knot'):
+            if nm in bpy.data.objects: A.rigid(bpy.data.objects[nm], arm, 'chest')
     # lashes: MakeHuman lash strips, rigid to the lids (upper) / head (lower)
     lash_m = P2.M_card('HQ_Lash2', P2.lash_tex(), 0xffffff, .6)
     for sd, sl in (('L', 'l'), ('R', 'r')):
@@ -602,7 +646,7 @@ def human_hq3(rt):
             A.rigid(o, arm, bn)
     # ---- vertex colours: skin tone x AO, clothes colour x AO
     bpy.context.view_layer.update()
-    cloth_all = [shirt, pants] + shoes + [o for o in extra_cloth if o.type == 'MESH' and o.data.materials and o.data.materials[0].name.split('.')[0] in CFG['col']]
+    cloth_all = garments + shoes + [o for o in extra_cloth if o.type == 'MESH' and o.data.materials and o.data.materials[0].name.split('.')[0] in CFG['col']]
     ao = P2.bake_ao([body] + cloth_all, samples=32, dist=.07)
     Pb = verts(body)
     tone = P2.skin_colors_head(to_v2(Pb)) * CFG['skin']
@@ -624,13 +668,61 @@ def human_hq3(rt):
             A.rigid(ob, arm, 'chest')
         else:
             ob.modifiers.clear(); md = ob.modifiers.new('arm', 'ARMATURE'); md.object = arm; ob.parent = arm
-    for ob in [shirt, pants] + shoes:
+    for ob in garments + shoes:
         ob.modifiers.clear(); md = ob.modifiers.new('arm', 'ARMATURE'); md.object = arm; ob.parent = arm
-    P2.smooth_weights(shirt, 2); P2.smooth_weights(pants, 2)
+    for ob in garments: P2.smooth_weights(ob, 2)
     clips(arm)
     rest(0)
     sc_ = CFG['height'] / 1.78
     if abs(sc_ - 1) > 1e-3: rt.scale = (sc_, sc_, sc_)
+
+def tail_cloth(name, rt, P, dom, zt, zb, off, flare, pleats, m, front_only=False, nth=72, nz=26):
+    """skirt / apron: rings that follow the hip and leg envelope from zt down to zb, A-line flare, optional pleats;
+    weighted to hips at the top and to the thighs further down"""
+    keep = np.array([not (d.startswith('hand') or d.startswith('f_') or d.startswith('upper_arm') or d.startswith('forearm')) for d in dom])
+    Q = P[keep]
+    cx, cy = 0.0, float(np.median(Q[(np.abs(Q[:, 2] - zt) < .02), 1]))
+    th = np.linspace(-PI, PI, nth, endpoint=False)
+    R = []; Z = []
+    for k in range(nz):
+        t = k / (nz - 1); zz = zt + (zb - zt) * t
+        sl = Q[np.abs(Q[:, 2] - zz) < .012]
+        a = np.arctan2(sl[:, 0] - cx, -(sl[:, 1] - cy)); rr = np.hypot(sl[:, 0] - cx, sl[:, 1] - cy)
+        r = np.zeros(nth)
+        for i in range(nth):
+            d = np.abs((a - th[i] + PI) % (2 * PI) - PI); mm = d < (2 * PI / nth) * 1.5
+            r[i] = rr[mm].max() if mm.any() else 0
+        if (r > 0).any():
+            idx = np.where(r > 0)[0]; r = np.interp(np.arange(nth), idx, r[idx], period=nth)
+        R.append(r); Z.append(zz)
+    R = np.array(R)
+    for k in range(1, nz): R[k] = np.maximum(R[k], R[k - 1])
+    for _ in range(10): R[1:-1] = (R[:-2] + 2 * R[1:-1] + R[2:]) / 4
+    for _ in range(8): R = (np.roll(R, 1, 1) + 2 * R + np.roll(R, -1, 1)) / 4
+    rings = []
+    for k in range(nz):
+        t = k / (nz - 1); r = R[k] + off + flare * t ** 1.2
+        rp = r + pleats * (.3 + .7 * t) * np.sin(th * 24) if pleats else r
+        rings.append([(cx + math.sin(th[i]) * rp[i], cy - math.cos(th[i]) * rp[i], Z[k]) for i in range(nth)])
+    bm = bmesh.new(); vs = [[bm.verts.new(p) for p in ring] for ring in rings]
+    rng = [i for i in range(nth) if abs(th[i]) < 1.25] if front_only else list(range(nth))
+    for k in range(nz - 1):
+        for i in rng:
+            j = (i + 1) % nth
+            if front_only and j not in rng: continue
+            bm.faces.new((vs[k][i], vs[k][j], vs[k + 1][j], vs[k + 1][i]))
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+    ob = from_bm(name, bm, m, rt); shade(ob, True, 60); solidify(ob, .003, 1); apply_mod(ob, ob.modifiers[-1])
+    Pq = verts(ob); t = np.clip((zt - Pq[:, 2]) / (zt - zb), 0, 1)
+    wl = smoothstep(-.06, .06, Pq[:, 0]) * (.1 + .45 * t); wr = smoothstep(.06, -.06, Pq[:, 0]) * (.1 + .45 * t)
+    wh = np.clip(1 - wl - wr, 0, 1)
+    gh = ob.vertex_groups.new(name='hips'); gl = ob.vertex_groups.new(name='thigh.L'); gr = ob.vertex_groups.new(name='thigh.R')
+    for i in range(len(Pq)):
+        sm = wh[i] + wl[i] + wr[i]
+        gh.add([i], float(wh[i] / sm), 'REPLACE')
+        if wl[i] > .01: gl.add([i], float(wl[i] / sm), 'REPLACE')
+        if wr[i] > .01: gr.add([i], float(wr[i] / sm), 'REPLACE')
+    return ob
 
 def bob_cards(rt, m, cap, head, n=2200, seed=7, hem=1.54):
     """chin-length bob in the v2 head frame: cards follow the skull from the crown, bangs stop above the brows,

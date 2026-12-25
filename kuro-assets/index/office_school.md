@@ -1,4 +1,4 @@
-# 사무실·학교·공부 / Office, school & study (62)
+# 사무실·학교·공부 / Office, school & study (74)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -91,3 +91,20 @@
 | `ka_school_bus` | 2.55 x 6.81 x 2.45 | arrive | [jpg](../preview/ka_school_bus.jpg) |
 | `ka_upright_piano` | 1.56 x 1.24 x 1.33 | play | [jpg](../preview/ka_upright_piano.jpg) |
 | `ka_sewing_machine` | 0.54 x 0.36 x 0.42 | sew | [jpg](../preview/ka_sewing_machine.jpg) |
+
+## HD bank branch (12)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_teller_window` | 1.45 x 0.75 x 1.89 | pass | [jpg](../preview/ka_teller_window.jpg) |
+| `ka_ticket_machine` | 0.40 x 0.32 x 1.15 | print | [jpg](../preview/ka_ticket_machine.jpg) |
+| `ka_number_board` | 1.60 x 0.08 x 0.40 | call | [jpg](../preview/ka_number_board.jpg) |
+| `ka_cash_tray` | 0.50 x 0.38 x 0.11 | count | [jpg](../preview/ka_cash_tray.jpg) |
+| `ka_sign_pad` | 0.36 x 0.22 x 0.21 | sway | [jpg](../preview/ka_sign_pad.jpg) |
+| `ka_slip_stand` | 0.90 x 0.50 x 1.27 | - | [jpg](../preview/ka_slip_stand.jpg) |
+| `ka_deposit_boxes` | 1.20 x 0.54 x 1.60 | pull | [jpg](../preview/ka_deposit_boxes.jpg) |
+| `ka_passbook_printer` | 0.40 x 0.49 x 0.16 | feed | [jpg](../preview/ka_passbook_printer.jpg) |
+| `ka_queue_posts` | 2.72 x 0.32 x 1.00 | sway | [jpg](../preview/ka_queue_posts.jpg) |
+| `ka_bank_sign` | 2.20 x 0.14 x 0.60 | glow | [jpg](../preview/ka_bank_sign.jpg) |
+| `ka_coin_sorter` | 0.36 x 0.35 x 0.28 | sort | [jpg](../preview/ka_coin_sorter.jpg) |
+| `ka_guard_podium` | 0.75 x 0.50 x 1.42 | watch | [jpg](../preview/ka_guard_podium.jpg) |

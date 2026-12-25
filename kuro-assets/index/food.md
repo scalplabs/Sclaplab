@@ -1,4 +1,4 @@
-# 음식·음료·요리 / Food, drink & cooking (65)
+# 음식·음료·요리 / Food, drink & cooking (77)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -94,3 +94,20 @@
 | `ka_dish_rack` | 0.68 x 0.35 x 0.33 | drip | [jpg](../preview/ka_dish_rack.jpg) |
 | `ka_spice_carousel` | 0.28 x 0.28 x 0.34 | spin | [jpg](../preview/ka_spice_carousel.jpg) |
 | `ka_cutting_board` | 0.57 x 0.30 x 0.14 | chop | [jpg](../preview/ka_cutting_board.jpg) |
+
+## HD fish market (12)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_fish_stall` | 1.53 x 0.80 x 1.04 | flop | [jpg](../preview/ka_fish_stall.jpg) |
+| `ka_live_tank` | 1.04 x 0.57 x 1.18 | swim | [jpg](../preview/ka_live_tank.jpg) |
+| `ka_king_crab` | 0.71 x 0.51 x 0.15 | twitch | [jpg](../preview/ka_king_crab.jpg) |
+| `ka_octopus_plate` | 0.37 x 0.34 x 0.05 | wiggle | [jpg](../preview/ka_octopus_plate.jpg) |
+| `ka_dial_scale` | 0.36 x 0.43 x 0.67 | weigh | [jpg](../preview/ka_dial_scale.jpg) |
+| `ka_apron_boots` | 0.80 x 0.36 x 1.60 | sway | [jpg](../preview/ka_apron_boots.jpg) |
+| `ka_styro_boxes` | 1.37 x 0.42 x 0.88 | open | [jpg](../preview/ka_styro_boxes.jpg) |
+| `ka_clam_basins` | 1.14 x 0.99 x 0.17 | spit | [jpg](../preview/ka_clam_basins.jpg) |
+| `ka_fillet_board` | 0.60 x 0.49 x 0.28 | chop | [jpg](../preview/ka_fillet_board.jpg) |
+| `ka_market_lamps` | 1.80 x 0.36 x 1.06 | swing | [jpg](../preview/ka_market_lamps.jpg) |
+| `ka_sashimi_platter` | 0.48 x 0.48 x 0.05 | turn | [jpg](../preview/ka_sashimi_platter.jpg) |
+| `ka_ice_cart` | 0.99 x 0.54 x 1.08 | scoop | [jpg](../preview/ka_ice_cart.jpg) |

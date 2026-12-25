@@ -158,6 +158,9 @@ More people on the same pipeline and skeleton (`src/a_human_hq4.py`, same 10 cli
 chin-length bob, sweater and jeans), `ka_human_hq_suit` (office man, charcoal suit with shirt and tie, dress shoes) and
 `ka_human_hq_senior` (middle-aged man, 1.70 m, salt-and-pepper hair, cardigan and slacks). The woman and the senior are scaled
 on their root node, so read heights from the glTF scene, not the bones.
+Work and school outfits on the same skeleton: `ka_human_hq_schoolgirl` (1.60 m, white blouse, red bow, pleated navy skirt that
+follows the hips and thighs, knee socks, loafers), `ka_human_hq_schoolboy` (navy blazer, red tie, grey trousers),
+`ka_human_hq_chef` (white chef jacket, long apron, toque) and `ka_human_hq_rider` (delivery rider, mint top, helmet with visor).
 
 Versions 1-2 (`src/a_human_hq.py`, Dec 23) were sculpted with signed-distance shapes; their notes follow.
 

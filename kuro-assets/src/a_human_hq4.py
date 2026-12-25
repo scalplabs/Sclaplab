@@ -27,6 +27,24 @@ VARIANTS = {
                                     'HQ_Shirt': (.9, .9, .9), 'HQ_Tie': (.25, .02, .04)}),
 }
 
+VARIANTS2 = {
+    'ka_human_hq_schoolgirl': dict(mix={'macrodetails_asian-female-young': .8, 'macrodetails_caucasian-female-young': .2, 'macrodetails_proportions_female-young-averagemuscle-averageweight-idealproportions': .5, 'macrodetails_universal-female-young-averagemuscle-minweight': .35}, height=1.60, hair='bob', hair_col=0xd0a080, cap_col=0x4a3a30, brows=40, brow_w=.0026, skin=1.04,
+                                   bottom='skirt', skirt=(1.03, .62, .024, .035, .004, (.03, .04, .11)), hem=.985, socks=(.42, (.92, .92, .92)), bow=0xc82a3a,
+                                   laces=False, dress_shoes=True,
+                                   col={'HQ_Sweat': (.92, .92, .93), 'HQ_Chino': (.03, .04, .11), 'HQ_Sneaker': (.012, .012, .012), 'HQ_Sole': (.02, .015, .012),
+                                        'HQ_Shirt': (.9, .9, .9), 'HQ_Tie': (.25, .02, .04)}),
+    'ka_human_hq_schoolboy': dict(height=1.74, outfit='suit', buttons=True, laces=False,
+                                  col={'HQ_Sweat': (.02, .03, .09), 'HQ_Chino': (.12, .12, .13), 'HQ_Sneaker': (.012, .012, .012), 'HQ_Sole': (.02, .015, .012),
+                                       'HQ_Shirt': (.92, .93, .95), 'HQ_Tie': (.35, .02, .04)}),
+    'ka_human_hq_chef': dict(height=1.76, buttons=True, laces=False, dress_shoes=True, hat='chef', apron=(1.02, .52, .03, .02, 0, (.9, .9, .88)),
+                             col={'HQ_Sweat': (.9, .9, .9), 'HQ_Chino': (.015, .015, .017), 'HQ_Sneaker': (.012, .012, .012), 'HQ_Sole': (.02, .015, .012),
+                                  'HQ_Shirt': (.9, .9, .9), 'HQ_Tie': (.25, .02, .04)}),
+    'ka_human_hq_rider': dict(height=1.75, hat='helmet', laces=True,
+                              col={'HQ_Sweat': (.02, .35, .28), 'HQ_Chino': (.015, .015, .02), 'HQ_Sneaker': (.1, .1, .1), 'HQ_Sole': (.8, .8, .78),
+                                   'HQ_Shirt': (.9, .9, .9), 'HQ_Tie': (.25, .02, .04)}),
+}
+VARIANTS.update(VARIANTS2)
+
 def gray_textures():
     from PIL import Image
     import human_parts2 as P2, kit

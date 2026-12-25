@@ -1,4 +1,4 @@
-# 도시·거리·가게 / City, street & shopfronts (36)
+# 도시·거리·가게 / City, street & shopfronts (48)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -54,3 +54,20 @@
 | `ka_shop_academy` | 4.31 x 4.04 x 6.80 | run, sway | [jpg](../preview/ka_shop_academy.jpg) |
 | `ka_shop_vacant` | 4.24 x 4.04 x 6.80 | run, flutter | [jpg](../preview/ka_shop_vacant.jpg) |
 | `ka_alley_set` | 10.69 x 9.90 x 9.00 | flicker, run | [jpg](../preview/ka_alley_set.jpg) |
+
+## HD apartment complex (12)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_guard_booth` | 1.90 x 1.78 x 2.52 | open | [jpg](../preview/ka_guard_booth.jpg) |
+| `ka_parcel_lockers` | 1.60 x 0.53 x 1.90 | open | [jpg](../preview/ka_parcel_lockers.jpg) |
+| `ka_recycle_shed` | 2.80 x 1.30 x 2.21 | drop | [jpg](../preview/ka_recycle_shed.jpg) |
+| `ka_lobby_entrance` | 2.80 x 1.50 x 3.00 | open | [jpg](../preview/ka_lobby_entrance.jpg) |
+| `ka_notice_board` | 1.60 x 0.30 x 1.95 | flutter | [jpg](../preview/ka_notice_board.jpg) |
+| `ka_bike_rack` | 2.50 x 1.72 x 0.98 | spin | [jpg](../preview/ka_bike_rack.jpg) |
+| `ka_dong_sign` | 1.40 x 0.16 x 1.60 | light | [jpg](../preview/ka_dong_sign.jpg) |
+| `ka_pergola` | 3.00 x 2.60 x 2.84 | - | [jpg](../preview/ka_pergola.jpg) |
+| `ka_exercise_twister` | 1.00 x 1.21 x 1.30 | twist | [jpg](../preview/ka_exercise_twister.jpg) |
+| `ka_complex_lamp` | 0.82 x 0.54 x 3.75 | wave | [jpg](../preview/ka_complex_lamp.jpg) |
+| `ka_apt_facade` | 6.40 x 1.91 x 17.34 | evening | [jpg](../preview/ka_apt_facade.jpg) |
+| `ka_food_waste_bin` | 0.62 x 0.59 x 0.97 | open | [jpg](../preview/ka_food_waste_bin.jpg) |

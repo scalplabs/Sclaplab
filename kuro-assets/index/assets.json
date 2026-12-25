@@ -1,11 +1,11 @@
 {
- "total": 1399,
+ "total": 1454,
  "categories": [
   {
    "id": "people",
    "ko": "사람·캐릭터",
    "en": "People & characters",
-   "count": 42,
+   "count": 49,
    "page": "index/people.md"
   },
   {
@@ -19,7 +19,7 @@
    "id": "food",
    "ko": "음식·음료·요리",
    "en": "Food, drink & cooking",
-   "count": 65,
+   "count": 77,
    "page": "index/food.md"
   },
   {
@@ -33,7 +33,7 @@
    "id": "office_school",
    "ko": "사무실·학교·공부",
    "en": "Office, school & study",
-   "count": 62,
+   "count": 74,
    "page": "index/office_school.md"
   },
   {
@@ -54,7 +54,7 @@
    "id": "city",
    "ko": "도시·거리·가게",
    "en": "City, street & shopfronts",
-   "count": 36,
+   "count": 48,
    "page": "index/city.md"
   },
   {
@@ -110,7 +110,7 @@
    "id": "science",
    "ko": "과학·기술·의료",
    "en": "Science, tech & medical",
-   "count": 58,
+   "count": 70,
    "page": "index/science.md"
   },
   {
@@ -30048,11 +30048,11 @@
   {
    "name": "ka_human_hq",
    "group": "HQ rigged human",
-   "module": "a_human_hq",
+   "module": "a_human_hq3",
    "size_m": [
-    0.55,
-    0.33,
-    1.78
+    0.6,
+    0.36,
+    1.79
    ],
    "clips": [
     "idle",
@@ -30073,7 +30073,1221 @@
    "glb": "glb/ka_human_hq.glb",
    "preview": "preview/ka_human_hq.jpg",
    "has_preview": true,
-   "size_mb": 7.11
+   "size_mb": 9.38
+  },
+  {
+   "name": "ka_fish_stall",
+   "group": "HD fish market",
+   "module": "a_props_hd38",
+   "size_m": [
+    1.53,
+    0.8,
+    1.04
+   ],
+   "clips": [
+    "flop"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_fish_stall.glb",
+   "preview": "preview/ka_fish_stall.jpg",
+   "has_preview": true,
+   "size_mb": 6.57
+  },
+  {
+   "name": "ka_live_tank",
+   "group": "HD fish market",
+   "module": "a_props_hd38",
+   "size_m": [
+    1.04,
+    0.57,
+    1.18
+   ],
+   "clips": [
+    "swim"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_live_tank.glb",
+   "preview": "preview/ka_live_tank.jpg",
+   "has_preview": true,
+   "size_mb": 1.59
+  },
+  {
+   "name": "ka_king_crab",
+   "group": "HD fish market",
+   "module": "a_props_hd38",
+   "size_m": [
+    0.71,
+    0.51,
+    0.15
+   ],
+   "clips": [
+    "twitch"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_king_crab.glb",
+   "preview": "preview/ka_king_crab.jpg",
+   "has_preview": true,
+   "size_mb": 0.63
+  },
+  {
+   "name": "ka_octopus_plate",
+   "group": "HD fish market",
+   "module": "a_props_hd38",
+   "size_m": [
+    0.37,
+    0.34,
+    0.05
+   ],
+   "clips": [
+    "wiggle"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_octopus_plate.glb",
+   "preview": "preview/ka_octopus_plate.jpg",
+   "has_preview": true,
+   "size_mb": 2.61
+  },
+  {
+   "name": "ka_dial_scale",
+   "group": "HD fish market",
+   "module": "a_props_hd38",
+   "size_m": [
+    0.36,
+    0.43,
+    0.67
+   ],
+   "clips": [
+    "weigh"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_dial_scale.glb",
+   "preview": "preview/ka_dial_scale.jpg",
+   "has_preview": true,
+   "size_mb": 1.22
+  },
+  {
+   "name": "ka_apron_boots",
+   "group": "HD fish market",
+   "module": "a_props_hd38",
+   "size_m": [
+    0.8,
+    0.36,
+    1.6
+   ],
+   "clips": [
+    "sway"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_apron_boots.glb",
+   "preview": "preview/ka_apron_boots.jpg",
+   "has_preview": true,
+   "size_mb": 0.36
+  },
+  {
+   "name": "ka_styro_boxes",
+   "group": "HD fish market",
+   "module": "a_props_hd38",
+   "size_m": [
+    1.37,
+    0.42,
+    0.88
+   ],
+   "clips": [
+    "open"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_styro_boxes.glb",
+   "preview": "preview/ka_styro_boxes.jpg",
+   "has_preview": true,
+   "size_mb": 2.33
+  },
+  {
+   "name": "ka_clam_basins",
+   "group": "HD fish market",
+   "module": "a_props_hd38",
+   "size_m": [
+    1.14,
+    0.99,
+    0.17
+   ],
+   "clips": [
+    "spit"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_clam_basins.glb",
+   "preview": "preview/ka_clam_basins.jpg",
+   "has_preview": true,
+   "size_mb": 0.3
+  },
+  {
+   "name": "ka_fillet_board",
+   "group": "HD fish market",
+   "module": "a_props_hd38",
+   "size_m": [
+    0.6,
+    0.49,
+    0.28
+   ],
+   "clips": [
+    "chop"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_fillet_board.glb",
+   "preview": "preview/ka_fillet_board.jpg",
+   "has_preview": true,
+   "size_mb": 1.37
+  },
+  {
+   "name": "ka_market_lamps",
+   "group": "HD fish market",
+   "module": "a_props_hd38",
+   "size_m": [
+    1.8,
+    0.36,
+    1.06
+   ],
+   "clips": [
+    "swing"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_market_lamps.glb",
+   "preview": "preview/ka_market_lamps.jpg",
+   "has_preview": true,
+   "size_mb": 0.11
+  },
+  {
+   "name": "ka_sashimi_platter",
+   "group": "HD fish market",
+   "module": "a_props_hd38",
+   "size_m": [
+    0.48,
+    0.48,
+    0.05
+   ],
+   "clips": [
+    "turn"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_sashimi_platter.glb",
+   "preview": "preview/ka_sashimi_platter.jpg",
+   "has_preview": true,
+   "size_mb": 0.46
+  },
+  {
+   "name": "ka_ice_cart",
+   "group": "HD fish market",
+   "module": "a_props_hd38",
+   "size_m": [
+    0.99,
+    0.54,
+    1.08
+   ],
+   "clips": [
+    "scoop"
+   ],
+   "swappable": [],
+   "category": "food",
+   "category_ko": "음식·음료·요리",
+   "category_en": "Food, drink & cooking",
+   "glb": "glb/ka_ice_cart.glb",
+   "preview": "preview/ka_ice_cart.jpg",
+   "has_preview": true,
+   "size_mb": 0.85
+  },
+  {
+   "name": "ka_dental_chair",
+   "group": "HD dental clinic",
+   "module": "a_props_hd39",
+   "size_m": [
+    0.96,
+    1.2,
+    1.83
+   ],
+   "clips": [
+    "recline"
+   ],
+   "swappable": [],
+   "category": "science",
+   "category_ko": "과학·기술·의료",
+   "category_en": "Science, tech & medical",
+   "glb": "glb/ka_dental_chair.glb",
+   "preview": "preview/ka_dental_chair.jpg",
+   "has_preview": true,
+   "size_mb": 0.69
+  },
+  {
+   "name": "ka_instrument_tray",
+   "group": "HD dental clinic",
+   "module": "a_props_hd39",
+   "size_m": [
+    0.32,
+    0.4,
+    0.03
+   ],
+   "clips": [
+    "pick"
+   ],
+   "swappable": [],
+   "category": "science",
+   "category_ko": "과학·기술·의료",
+   "category_en": "Science, tech & medical",
+   "glb": "glb/ka_instrument_tray.glb",
+   "preview": "preview/ka_instrument_tray.jpg",
+   "has_preview": true,
+   "size_mb": 0.04
+  },
+  {
+   "name": "ka_tooth_model",
+   "group": "HD dental clinic",
+   "module": "a_props_hd39",
+   "size_m": [
+    0.3,
+    0.3,
+    0.46
+   ],
+   "clips": [
+    "open"
+   ],
+   "swappable": [],
+   "category": "science",
+   "category_ko": "과학·기술·의료",
+   "category_en": "Science, tech & medical",
+   "glb": "glb/ka_tooth_model.glb",
+   "preview": "preview/ka_tooth_model.jpg",
+   "has_preview": true,
+   "size_mb": 0.76
+  },
+  {
+   "name": "ka_xray_viewer",
+   "group": "HD dental clinic",
+   "module": "a_props_hd39",
+   "size_m": [
+    0.62,
+    0.06,
+    0.42
+   ],
+   "clips": [
+    "flicker"
+   ],
+   "swappable": [],
+   "category": "science",
+   "category_ko": "과학·기술·의료",
+   "category_en": "Science, tech & medical",
+   "glb": "glb/ka_xray_viewer.glb",
+   "preview": "preview/ka_xray_viewer.jpg",
+   "has_preview": true,
+   "size_mb": 0.07
+  },
+  {
+   "name": "ka_suction_unit",
+   "group": "HD dental clinic",
+   "module": "a_props_hd39",
+   "size_m": [
+    0.4,
+    0.55,
+    0.81
+   ],
+   "clips": [
+    "spray"
+   ],
+   "swappable": [],
+   "category": "science",
+   "category_ko": "과학·기술·의료",
+   "category_en": "Science, tech & medical",
+   "glb": "glb/ka_suction_unit.glb",
+   "preview": "preview/ka_suction_unit.jpg",
+   "has_preview": true,
+   "size_mb": 0.04
+  },
+  {
+   "name": "ka_braces_jaw",
+   "group": "HD dental clinic",
+   "module": "a_props_hd39",
+   "size_m": [
+    0.24,
+    0.2,
+    0.11
+   ],
+   "clips": [
+    "chomp"
+   ],
+   "swappable": [],
+   "category": "science",
+   "category_ko": "과학·기술·의료",
+   "category_en": "Science, tech & medical",
+   "glb": "glb/ka_braces_jaw.glb",
+   "preview": "preview/ka_braces_jaw.jpg",
+   "has_preview": true,
+   "size_mb": 1.72
+  },
+  {
+   "name": "ka_toothbrush_stand",
+   "group": "HD dental clinic",
+   "module": "a_props_hd39",
+   "size_m": [
+    0.44,
+    0.14,
+    0.22
+   ],
+   "clips": [
+    "brush"
+   ],
+   "swappable": [],
+   "category": "science",
+   "category_ko": "과학·기술·의료",
+   "category_en": "Science, tech & medical",
+   "glb": "glb/ka_toothbrush_stand.glb",
+   "preview": "preview/ka_toothbrush_stand.jpg",
+   "has_preview": true,
+   "size_mb": 0.15
+  },
+  {
+   "name": "ka_dental_reception",
+   "group": "HD dental clinic",
+   "module": "a_props_hd39",
+   "size_m": [
+    1.7,
+    0.66,
+    1.6
+   ],
+   "clips": [
+    "call"
+   ],
+   "swappable": [],
+   "category": "science",
+   "category_ko": "과학·기술·의료",
+   "category_en": "Science, tech & medical",
+   "glb": "glb/ka_dental_reception.glb",
+   "preview": "preview/ka_dental_reception.jpg",
+   "has_preview": true,
+   "size_mb": 0.23
+  },
+  {
+   "name": "ka_waiting_bench",
+   "group": "HD dental clinic",
+   "module": "a_props_hd39",
+   "size_m": [
+    2.35,
+    0.53,
+    1.13
+   ],
+   "clips": [
+    "browse"
+   ],
+   "swappable": [],
+   "category": "science",
+   "category_ko": "과학·기술·의료",
+   "category_en": "Science, tech & medical",
+   "glb": "glb/ka_waiting_bench.glb",
+   "preview": "preview/ka_waiting_bench.jpg",
+   "has_preview": true,
+   "size_mb": 0.81
+  },
+  {
+   "name": "ka_sterilizer",
+   "group": "HD dental clinic",
+   "module": "a_props_hd39",
+   "size_m": [
+    0.5,
+    0.49,
+    0.6
+   ],
+   "clips": [
+    "open"
+   ],
+   "swappable": [],
+   "category": "science",
+   "category_ko": "과학·기술·의료",
+   "category_en": "Science, tech & medical",
+   "glb": "glb/ka_sterilizer.glb",
+   "preview": "preview/ka_sterilizer.jpg",
+   "has_preview": true,
+   "size_mb": 0.04
+  },
+  {
+   "name": "ka_dentist_stool",
+   "group": "HD dental clinic",
+   "module": "a_props_hd39",
+   "size_m": [
+    0.57,
+    0.59,
+    0.56
+   ],
+   "clips": [
+    "spin"
+   ],
+   "swappable": [],
+   "category": "science",
+   "category_ko": "과학·기술·의료",
+   "category_en": "Science, tech & medical",
+   "glb": "glb/ka_dentist_stool.glb",
+   "preview": "preview/ka_dentist_stool.jpg",
+   "has_preview": true,
+   "size_mb": 0.68
+  },
+  {
+   "name": "ka_tooth_box",
+   "group": "HD dental clinic",
+   "module": "a_props_hd39",
+   "size_m": [
+    0.1,
+    0.1,
+    0.09
+   ],
+   "clips": [
+    "pop"
+   ],
+   "swappable": [],
+   "category": "science",
+   "category_ko": "과학·기술·의료",
+   "category_en": "Science, tech & medical",
+   "glb": "glb/ka_tooth_box.glb",
+   "preview": "preview/ka_tooth_box.jpg",
+   "has_preview": true,
+   "size_mb": 0.07
+  },
+  {
+   "name": "ka_teller_window",
+   "group": "HD bank branch",
+   "module": "a_props_hd40",
+   "size_m": [
+    1.45,
+    0.75,
+    1.89
+   ],
+   "clips": [
+    "pass"
+   ],
+   "swappable": [],
+   "category": "office_school",
+   "category_ko": "사무실·학교·공부",
+   "category_en": "Office, school & study",
+   "glb": "glb/ka_teller_window.glb",
+   "preview": "preview/ka_teller_window.jpg",
+   "has_preview": true,
+   "size_mb": 0.11
+  },
+  {
+   "name": "ka_ticket_machine",
+   "group": "HD bank branch",
+   "module": "a_props_hd40",
+   "size_m": [
+    0.4,
+    0.32,
+    1.15
+   ],
+   "clips": [
+    "print"
+   ],
+   "swappable": [],
+   "category": "office_school",
+   "category_ko": "사무실·학교·공부",
+   "category_en": "Office, school & study",
+   "glb": "glb/ka_ticket_machine.glb",
+   "preview": "preview/ka_ticket_machine.jpg",
+   "has_preview": true,
+   "size_mb": 0.14
+  },
+  {
+   "name": "ka_number_board",
+   "group": "HD bank branch",
+   "module": "a_props_hd40",
+   "size_m": [
+    1.6,
+    0.08,
+    0.4
+   ],
+   "clips": [
+    "call"
+   ],
+   "swappable": [],
+   "category": "office_school",
+   "category_ko": "사무실·학교·공부",
+   "category_en": "Office, school & study",
+   "glb": "glb/ka_number_board.glb",
+   "preview": "preview/ka_number_board.jpg",
+   "has_preview": true,
+   "size_mb": 0.12
+  },
+  {
+   "name": "ka_cash_tray",
+   "group": "HD bank branch",
+   "module": "a_props_hd40",
+   "size_m": [
+    0.5,
+    0.38,
+    0.11
+   ],
+   "clips": [
+    "count"
+   ],
+   "swappable": [],
+   "category": "office_school",
+   "category_ko": "사무실·학교·공부",
+   "category_en": "Office, school & study",
+   "glb": "glb/ka_cash_tray.glb",
+   "preview": "preview/ka_cash_tray.jpg",
+   "has_preview": true,
+   "size_mb": 0.13
+  },
+  {
+   "name": "ka_sign_pad",
+   "group": "HD bank branch",
+   "module": "a_props_hd40",
+   "size_m": [
+    0.36,
+    0.22,
+    0.21
+   ],
+   "clips": [
+    "sway"
+   ],
+   "swappable": [],
+   "category": "office_school",
+   "category_ko": "사무실·학교·공부",
+   "category_en": "Office, school & study",
+   "glb": "glb/ka_sign_pad.glb",
+   "preview": "preview/ka_sign_pad.jpg",
+   "has_preview": true,
+   "size_mb": 0.04
+  },
+  {
+   "name": "ka_slip_stand",
+   "group": "HD bank branch",
+   "module": "a_props_hd40",
+   "size_m": [
+    0.9,
+    0.5,
+    1.27
+   ],
+   "clips": [],
+   "swappable": [],
+   "category": "office_school",
+   "category_ko": "사무실·학교·공부",
+   "category_en": "Office, school & study",
+   "glb": "glb/ka_slip_stand.glb",
+   "preview": "preview/ka_slip_stand.jpg",
+   "has_preview": true,
+   "size_mb": 0.18
+  },
+  {
+   "name": "ka_deposit_boxes",
+   "group": "HD bank branch",
+   "module": "a_props_hd40",
+   "size_m": [
+    1.2,
+    0.54,
+    1.6
+   ],
+   "clips": [
+    "pull"
+   ],
+   "swappable": [],
+   "category": "office_school",
+   "category_ko": "사무실·학교·공부",
+   "category_en": "Office, school & study",
+   "glb": "glb/ka_deposit_boxes.glb",
+   "preview": "preview/ka_deposit_boxes.jpg",
+   "has_preview": true,
+   "size_mb": 2.02
+  },
+  {
+   "name": "ka_passbook_printer",
+   "group": "HD bank branch",
+   "module": "a_props_hd40",
+   "size_m": [
+    0.4,
+    0.49,
+    0.16
+   ],
+   "clips": [
+    "feed"
+   ],
+   "swappable": [],
+   "category": "office_school",
+   "category_ko": "사무실·학교·공부",
+   "category_en": "Office, school & study",
+   "glb": "glb/ka_passbook_printer.glb",
+   "preview": "preview/ka_passbook_printer.jpg",
+   "has_preview": true,
+   "size_mb": 0.04
+  },
+  {
+   "name": "ka_queue_posts",
+   "group": "HD bank branch",
+   "module": "a_props_hd40",
+   "size_m": [
+    2.72,
+    0.32,
+    1.0
+   ],
+   "clips": [
+    "sway"
+   ],
+   "swappable": [],
+   "category": "office_school",
+   "category_ko": "사무실·학교·공부",
+   "category_en": "Office, school & study",
+   "glb": "glb/ka_queue_posts.glb",
+   "preview": "preview/ka_queue_posts.jpg",
+   "has_preview": true,
+   "size_mb": 0.81
+  },
+  {
+   "name": "ka_bank_sign",
+   "group": "HD bank branch",
+   "module": "a_props_hd40",
+   "size_m": [
+    2.2,
+    0.14,
+    0.6
+   ],
+   "clips": [
+    "glow"
+   ],
+   "swappable": [],
+   "category": "office_school",
+   "category_ko": "사무실·학교·공부",
+   "category_en": "Office, school & study",
+   "glb": "glb/ka_bank_sign.glb",
+   "preview": "preview/ka_bank_sign.jpg",
+   "has_preview": true,
+   "size_mb": 0.21
+  },
+  {
+   "name": "ka_coin_sorter",
+   "group": "HD bank branch",
+   "module": "a_props_hd40",
+   "size_m": [
+    0.36,
+    0.35,
+    0.28
+   ],
+   "clips": [
+    "sort"
+   ],
+   "swappable": [],
+   "category": "office_school",
+   "category_ko": "사무실·학교·공부",
+   "category_en": "Office, school & study",
+   "glb": "glb/ka_coin_sorter.glb",
+   "preview": "preview/ka_coin_sorter.jpg",
+   "has_preview": true,
+   "size_mb": 0.52
+  },
+  {
+   "name": "ka_guard_podium",
+   "group": "HD bank branch",
+   "module": "a_props_hd40",
+   "size_m": [
+    0.75,
+    0.5,
+    1.42
+   ],
+   "clips": [
+    "watch"
+   ],
+   "swappable": [],
+   "category": "office_school",
+   "category_ko": "사무실·학교·공부",
+   "category_en": "Office, school & study",
+   "glb": "glb/ka_guard_podium.glb",
+   "preview": "preview/ka_guard_podium.jpg",
+   "has_preview": true,
+   "size_mb": 0.11
+  },
+  {
+   "name": "ka_guard_booth",
+   "group": "HD apartment complex",
+   "module": "a_props_hd41",
+   "size_m": [
+    1.9,
+    1.78,
+    2.52
+   ],
+   "clips": [
+    "open"
+   ],
+   "swappable": [],
+   "category": "city",
+   "category_ko": "도시·거리·가게",
+   "category_en": "City, street & shopfronts",
+   "glb": "glb/ka_guard_booth.glb",
+   "preview": "preview/ka_guard_booth.jpg",
+   "has_preview": true,
+   "size_mb": 0.23
+  },
+  {
+   "name": "ka_parcel_lockers",
+   "group": "HD apartment complex",
+   "module": "a_props_hd41",
+   "size_m": [
+    1.6,
+    0.53,
+    1.9
+   ],
+   "clips": [
+    "open"
+   ],
+   "swappable": [],
+   "category": "city",
+   "category_ko": "도시·거리·가게",
+   "category_en": "City, street & shopfronts",
+   "glb": "glb/ka_parcel_lockers.glb",
+   "preview": "preview/ka_parcel_lockers.jpg",
+   "has_preview": true,
+   "size_mb": 0.93
+  },
+  {
+   "name": "ka_recycle_shed",
+   "group": "HD apartment complex",
+   "module": "a_props_hd41",
+   "size_m": [
+    2.8,
+    1.3,
+    2.21
+   ],
+   "clips": [
+    "drop"
+   ],
+   "swappable": [],
+   "category": "city",
+   "category_ko": "도시·거리·가게",
+   "category_en": "City, street & shopfronts",
+   "glb": "glb/ka_recycle_shed.glb",
+   "preview": "preview/ka_recycle_shed.jpg",
+   "has_preview": true,
+   "size_mb": 0.51
+  },
+  {
+   "name": "ka_lobby_entrance",
+   "group": "HD apartment complex",
+   "module": "a_props_hd41",
+   "size_m": [
+    2.8,
+    1.5,
+    3.0
+   ],
+   "clips": [
+    "open"
+   ],
+   "swappable": [],
+   "category": "city",
+   "category_ko": "도시·거리·가게",
+   "category_en": "City, street & shopfronts",
+   "glb": "glb/ka_lobby_entrance.glb",
+   "preview": "preview/ka_lobby_entrance.jpg",
+   "has_preview": true,
+   "size_mb": 0.96
+  },
+  {
+   "name": "ka_notice_board",
+   "group": "HD apartment complex",
+   "module": "a_props_hd41",
+   "size_m": [
+    1.6,
+    0.3,
+    1.95
+   ],
+   "clips": [
+    "flutter"
+   ],
+   "swappable": [],
+   "category": "city",
+   "category_ko": "도시·거리·가게",
+   "category_en": "City, street & shopfronts",
+   "glb": "glb/ka_notice_board.glb",
+   "preview": "preview/ka_notice_board.jpg",
+   "has_preview": true,
+   "size_mb": 0.25
+  },
+  {
+   "name": "ka_bike_rack",
+   "group": "HD apartment complex",
+   "module": "a_props_hd41",
+   "size_m": [
+    2.5,
+    1.72,
+    0.98
+   ],
+   "clips": [
+    "spin"
+   ],
+   "swappable": [],
+   "category": "city",
+   "category_ko": "도시·거리·가게",
+   "category_en": "City, street & shopfronts",
+   "glb": "glb/ka_bike_rack.glb",
+   "preview": "preview/ka_bike_rack.jpg",
+   "has_preview": true,
+   "size_mb": 0.51
+  },
+  {
+   "name": "ka_dong_sign",
+   "group": "HD apartment complex",
+   "module": "a_props_hd41",
+   "size_m": [
+    1.4,
+    0.16,
+    1.6
+   ],
+   "clips": [
+    "light"
+   ],
+   "swappable": [],
+   "category": "city",
+   "category_ko": "도시·거리·가게",
+   "category_en": "City, street & shopfronts",
+   "glb": "glb/ka_dong_sign.glb",
+   "preview": "preview/ka_dong_sign.jpg",
+   "has_preview": true,
+   "size_mb": 0.11
+  },
+  {
+   "name": "ka_pergola",
+   "group": "HD apartment complex",
+   "module": "a_props_hd41",
+   "size_m": [
+    3.0,
+    2.6,
+    2.84
+   ],
+   "clips": [],
+   "swappable": [],
+   "category": "city",
+   "category_ko": "도시·거리·가게",
+   "category_en": "City, street & shopfronts",
+   "glb": "glb/ka_pergola.glb",
+   "preview": "preview/ka_pergola.jpg",
+   "has_preview": true,
+   "size_mb": 0.3
+  },
+  {
+   "name": "ka_exercise_twister",
+   "group": "HD apartment complex",
+   "module": "a_props_hd41",
+   "size_m": [
+    1.0,
+    1.21,
+    1.3
+   ],
+   "clips": [
+    "twist"
+   ],
+   "swappable": [],
+   "category": "city",
+   "category_ko": "도시·거리·가게",
+   "category_en": "City, street & shopfronts",
+   "glb": "glb/ka_exercise_twister.glb",
+   "preview": "preview/ka_exercise_twister.jpg",
+   "has_preview": true,
+   "size_mb": 0.12
+  },
+  {
+   "name": "ka_complex_lamp",
+   "group": "HD apartment complex",
+   "module": "a_props_hd41",
+   "size_m": [
+    0.82,
+    0.54,
+    3.75
+   ],
+   "clips": [
+    "wave"
+   ],
+   "swappable": [],
+   "category": "city",
+   "category_ko": "도시·거리·가게",
+   "category_en": "City, street & shopfronts",
+   "glb": "glb/ka_complex_lamp.glb",
+   "preview": "preview/ka_complex_lamp.jpg",
+   "has_preview": true,
+   "size_mb": 0.07
+  },
+  {
+   "name": "ka_apt_facade",
+   "group": "HD apartment complex",
+   "module": "a_props_hd41",
+   "size_m": [
+    6.4,
+    1.91,
+    17.34
+   ],
+   "clips": [
+    "evening"
+   ],
+   "swappable": [],
+   "category": "city",
+   "category_ko": "도시·거리·가게",
+   "category_en": "City, street & shopfronts",
+   "glb": "glb/ka_apt_facade.glb",
+   "preview": "preview/ka_apt_facade.jpg",
+   "has_preview": true,
+   "size_mb": 0.29
+  },
+  {
+   "name": "ka_food_waste_bin",
+   "group": "HD apartment complex",
+   "module": "a_props_hd41",
+   "size_m": [
+    0.62,
+    0.59,
+    0.97
+   ],
+   "clips": [
+    "open"
+   ],
+   "swappable": [],
+   "category": "city",
+   "category_ko": "도시·거리·가게",
+   "category_en": "City, street & shopfronts",
+   "glb": "glb/ka_food_waste_bin.glb",
+   "preview": "preview/ka_food_waste_bin.jpg",
+   "has_preview": true,
+   "size_mb": 0.16
+  },
+  {
+   "name": "ka_human_hq_woman",
+   "group": "HQ rigged people (woman, suit, senior)",
+   "module": "a_human_hq4",
+   "size_m": [
+    0.48,
+    0.33,
+    1.64
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
+   "swappable": [],
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
+   "glb": "glb/ka_human_hq_woman.glb",
+   "preview": "preview/ka_human_hq_woman.jpg",
+   "has_preview": true,
+   "size_mb": 13.13
+  },
+  {
+   "name": "ka_human_hq_suit",
+   "group": "HQ rigged people (woman, suit, senior)",
+   "module": "a_human_hq4",
+   "size_m": [
+    0.61,
+    0.36,
+    1.78
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
+   "swappable": [],
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
+   "glb": "glb/ka_human_hq_suit.glb",
+   "preview": "preview/ka_human_hq_suit.jpg",
+   "has_preview": true,
+   "size_mb": 9.9
+  },
+  {
+   "name": "ka_human_hq_senior",
+   "group": "HQ rigged people (woman, suit, senior)",
+   "module": "a_human_hq4",
+   "size_m": [
+    0.55,
+    0.34,
+    1.71
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
+   "swappable": [],
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
+   "glb": "glb/ka_human_hq_senior.glb",
+   "preview": "preview/ka_human_hq_senior.jpg",
+   "has_preview": true,
+   "size_mb": 9.36
+  },
+  {
+   "name": "ka_human_hq_schoolgirl",
+   "group": "HQ rigged people (woman, suit, senior)",
+   "module": "a_human_hq4",
+   "size_m": [
+    0.47,
+    0.48,
+    1.61
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
+   "swappable": [],
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
+   "glb": "glb/ka_human_hq_schoolgirl.glb",
+   "preview": "preview/ka_human_hq_schoolgirl.jpg",
+   "has_preview": false,
+   "size_mb": 12.88
+  },
+  {
+   "name": "ka_human_hq_schoolboy",
+   "group": "HQ rigged people (woman, suit, senior)",
+   "module": "a_human_hq4",
+   "size_m": [
+    0.6,
+    0.35,
+    1.75
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
+   "swappable": [],
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
+   "glb": "glb/ka_human_hq_schoolboy.glb",
+   "preview": "preview/ka_human_hq_schoolboy.jpg",
+   "has_preview": false,
+   "size_mb": 9.9
+  },
+  {
+   "name": "ka_human_hq_chef",
+   "group": "HQ rigged people (woman, suit, senior)",
+   "module": "a_human_hq4",
+   "size_m": [
+    0.6,
+    0.36,
+    1.95
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
+   "swappable": [],
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
+   "glb": "glb/ka_human_hq_chef.glb",
+   "preview": "preview/ka_human_hq_chef.jpg",
+   "has_preview": false,
+   "size_mb": 9.5
+  },
+  {
+   "name": "ka_human_hq_rider",
+   "group": "HQ rigged people (woman, suit, senior)",
+   "module": "a_human_hq4",
+   "size_m": [
+    0.59,
+    0.35,
+    1.82
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
+   "swappable": [],
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
+   "glb": "glb/ka_human_hq_rider.glb",
+   "preview": "preview/ka_human_hq_rider.jpg",
+   "has_preview": false,
+   "size_mb": 7.36
   },
   {
    "name": "ka_set_yeouido_named",
