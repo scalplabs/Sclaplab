@@ -145,6 +145,17 @@ Crowds (`ka_crowd_*`) are low-poly and unrigged, with one `sway` clip for backgr
 
 ### HQ human (`ka_human_hq`)
 
+Version 3 (Dec 25, current): a natural young East Asian man about 1.78 m (white crewneck sweatshirt, navy chinos, white
+sneakers), built by `src/a_human_hq3.py` on the MakeHuman hm08 base mesh and macro targets (CC0 1.0, files and licence in
+`third_party/makehuman/`). The base body is shaped (70% Asian / 30% Caucasian young male, ideal proportions), re-posed to the
+KURO A-pose, and skinned with bone-heat weights; jaw and upper-eyelid weights are added by hand so `talk` and blinks work.
+The sweatshirt and chinos are grown from the body surface with clean neck, cuff, hem and ankle openings and fabric folds;
+sneakers are sculpted separately. Hair is about 2,600 combed alpha cards over a thin scalp cap, brows are cards, skin tone
+and contact shading are in vertex colours (glTF `COLOR_0`). Bone names and the 10 clips are the same as v1/v2.
+About 180k triangles, 9 MB.
+
+Versions 1-2 (`src/a_human_hq.py`, Dec 23) were sculpted with signed-distance shapes; their notes follow.
+
 A higher-detail, smoothly skinned young man (white crewneck sweatshirt, navy chinos, white sneakers), about 1.78 m.
 It is one armature with skinned meshes (clothes/body, head and neck, two hands with five-finger bones each) plus hair,
 brows, eyes, moving upper eyelids and teeth. Built by `src/a_human_hq.py` (smooth signed-distance modelling in `src/sdfmesh.py`).

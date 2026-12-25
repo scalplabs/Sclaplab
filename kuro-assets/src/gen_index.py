@@ -42,7 +42,7 @@ MODCAT = {
     'a_space': 'nature', 'a_water': 'nature', 'a_games': 'fun', 'a_science': 'science', 'a_works': 'vehicles', 'a_hanguk': 'korean', 'a_events': 'fun',
     'a_animals2': 'animals', 'a_sports': 'fun', 'a_music': 'fun', 'a_cooking': 'food', 'a_weather': 'nature', 'a_medical': 'science',
     'a_gadgets': 'science', 'a_playground': 'fun', 'a_office2': 'office_school', 'a_home2': 'home', 'a_hero_arch': 'buildings', 'a_museum': 'sets',
-    'a_atmo': 'fx', 'a_wx': 'nature', 'a_wear': 'fx', 'a_tr2': 'fx', 'a_yd_landmarks': 'yeouido', 'a_set_yeouido': 'yeouido', 'a_human_hq': 'people',
+    'a_atmo': 'fx', 'a_wx': 'nature', 'a_wear': 'fx', 'a_tr2': 'fx', 'a_yd_landmarks': 'yeouido', 'a_set_yeouido': 'yeouido', 'a_human_hq3': 'people', 'a_human_hq': 'people',
     'a_props_hd1': 'hero', 'a_props_hd2': 'hero', 'a_props_hd3': 'hero', 'a_props_hd4': 'hero', 'a_props_hd5': 'hero', 'a_props_hd6': 'vehicles',
     'a_props_hd7': 'home', 'a_props_hd8': 'food', 'a_props_hd9': 'hero', 'a_props_hd10': 'korean', 'a_props_hd11': 'office_school',
     'a_props_hd12': 'home', 'a_props_hd13': 'story', 'a_props_hd14': 'fun', 'a_props_hd15': 'animals', 'a_props_hd16': 'animals',
