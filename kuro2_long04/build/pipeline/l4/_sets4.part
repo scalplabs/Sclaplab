@@ -322,7 +322,7 @@ function setPots(t,t0){for(let i=0;i<60;i++){const st=t0+i*.085;const u=c01((t-s
 const GCD=WS(1200);
 const cardG=MKG([B(1.7,1.07,.05,0,.535,0,0xffffff),B(1.7,.2,.004,0,.86,.027,0x2a2d33),B(.26,.2,.004,-.55,.55,.028,0xe0b34a),...[0,1,2,3].map(i=>B(.28,.07,.004,-.5+i*.35,.33,.028,0xdddddd)),B(.6,.05,.004,-.35,.17,.028,0xdddddd)]);
 const cards=INST(GCD,cardG,vcM(.35),34);const ccol=[0x3a4a6b,0x15aba4,0x8d5aa8,0xc7a24a,0xb5442f,0x5b7a8f];
-function setCards(t,t0){for(let i=0;i<34;i++){const x=-9.5+i*.58;const u=c01((t-t0-i*.075)/.42);const a=-1.13*u*u;put3(cards,i,x,.0,Math.sin(i*.35)*.9,1,Math.PI/2-Math.cos(i*.35)*.2,0,0);
+function setCards(t,t0){for(let i=0;i<34;i++){const x=-9.5+i*.58;const u=c01((t-t0-i*.034)/.42);const a=-1.13*u*u;put3(cards,i,x,.0,Math.sin(i*.35)*.9,1,Math.PI/2-Math.cos(i*.35)*.2,0,0);
     _m4.compose(_p.set(x,.02,Math.sin(i*.35)*.9),_q.setFromEuler(_e.set(0,Math.PI/2,0)).premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),a)),_s.set(1,1,1));cards.setMatrixAt(i,_m4);col3(cards,i,ccol[i%6])}upd(cards)}
 /* delinquents: pawns, 1 pawn = 1만 명 -> 372 (x=1240) */
 const GPW=WS(1240);
