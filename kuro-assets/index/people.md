@@ -1,4 +1,4 @@
-# 사람·캐릭터 / People & characters (59)
+# 사람·캐릭터 / People & characters (61)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -93,3 +93,10 @@
 | `ka_human_hq_ajeossi` | 0.55 x 0.34 x 1.70 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_ajeossi.jpg) |
 | `ka_human_hq_tracksuit` | 0.61 x 0.36 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_tracksuit.jpg) |
 | `ka_human_hq_hoodie` | 0.60 x 0.40 x 1.78 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_hoodie.jpg) |
+
+## HQ rigged kids (elementary boy, elementary girl) (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq_kid_boy` | 0.41 x 0.26 x 1.31 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_kid_boy.jpg) |
+| `ka_human_hq_kid_girl` | 0.38 x 0.28 x 1.28 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_kid_girl.jpg) |

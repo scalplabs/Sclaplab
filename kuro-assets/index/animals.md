@@ -1,4 +1,4 @@
-# 동물 / Animals (66)
+# 동물 / Animals (70)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -105,3 +105,12 @@
 |---|---|---|---|
 | `ka_hq_dog_jindo` | 0.29 x 0.81 x 0.77 | idle, walk, sit, wag, bark, lie | [jpg](../preview/ka_hq_dog_jindo.jpg) |
 | `ka_hq_cat_ginger` | 0.18 x 0.80 x 0.43 | idle, walk, sit, tail, stretch, groom | [jpg](../preview/ka_hq_cat_ginger.jpg) |
+
+## HQ rigged dogs 2 (Maltese, golden retriever, Shiba, corgi) (4)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_hq_dog_maltese` | 0.18 x 0.41 x 0.31 | idle, walk, sit, wag, bark, lie | [jpg](../preview/ka_hq_dog_maltese.jpg) |
+| `ka_hq_dog_retriever` | 0.35 x 1.10 x 0.81 | idle, walk, sit, wag, bark, lie | [jpg](../preview/ka_hq_dog_retriever.jpg) |
+| `ka_hq_dog_shiba` | 0.24 x 0.59 x 0.59 | idle, walk, sit, wag, bark, lie | [jpg](../preview/ka_hq_dog_shiba.jpg) |
+| `ka_hq_dog_corgi` | 0.24 x 0.70 x 0.45 | idle, walk, sit, wag, bark, lie | [jpg](../preview/ka_hq_dog_corgi.jpg) |

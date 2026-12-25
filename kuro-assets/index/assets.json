@@ -1,18 +1,18 @@
 {
- "total": 1556,
+ "total": 1564,
  "categories": [
   {
    "id": "people",
    "ko": "사람·캐릭터",
    "en": "People & characters",
-   "count": 59,
+   "count": 61,
    "page": "index/people.md"
   },
   {
    "id": "animals",
    "ko": "동물",
    "en": "Animals",
-   "count": 66,
+   "count": 70,
    "page": "index/animals.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 2,
+   "count": 4,
    "page": "index/misc.md"
   }
  ],
@@ -33559,21 +33559,170 @@
   },
   {
    "name": "ka_human_hq_kid_boy",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "group": "HQ rigged kids (elementary boy, elementary girl)",
+   "module": "a_human_hq5",
+   "size_m": [
+    0.41,
+    0.26,
+    1.31
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
    "glb": "glb/ka_human_hq_kid_boy.glb",
    "preview": "preview/ka_human_hq_kid_boy.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 9.38
   },
   {
    "name": "ka_human_hq_kid_girl",
+   "group": "HQ rigged kids (elementary boy, elementary girl)",
+   "module": "a_human_hq5",
+   "size_m": [
+    0.38,
+    0.28,
+    1.28
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit_down",
+    "stand_up",
+    "sit_idle",
+    "talk",
+    "turn_head",
+    "wave",
+    "nod",
+    "think"
+   ],
+   "swappable": [],
+   "category": "people",
+   "category_ko": "사람·캐릭터",
+   "category_en": "People & characters",
+   "glb": "glb/ka_human_hq_kid_girl.glb",
+   "preview": "preview/ka_human_hq_kid_girl.jpg",
+   "has_preview": true,
+   "size_mb": 12.89
+  },
+  {
+   "name": "ka_hq_dog_maltese",
+   "group": "HQ rigged dogs 2 (Maltese, golden retriever, Shiba, corgi)",
+   "module": "a_hq_pets2",
+   "size_m": [
+    0.18,
+    0.41,
+    0.31
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit",
+    "wag",
+    "bark",
+    "lie"
+   ],
+   "swappable": [],
+   "category": "animals",
+   "category_ko": "동물",
+   "category_en": "Animals",
+   "glb": "glb/ka_hq_dog_maltese.glb",
+   "preview": "preview/ka_hq_dog_maltese.jpg",
+   "has_preview": true,
+   "size_mb": 1.39
+  },
+  {
+   "name": "ka_hq_dog_retriever",
+   "group": "HQ rigged dogs 2 (Maltese, golden retriever, Shiba, corgi)",
+   "module": "a_hq_pets2",
+   "size_m": [
+    0.35,
+    1.1,
+    0.81
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit",
+    "wag",
+    "bark",
+    "lie"
+   ],
+   "swappable": [],
+   "category": "animals",
+   "category_ko": "동물",
+   "category_en": "Animals",
+   "glb": "glb/ka_hq_dog_retriever.glb",
+   "preview": "preview/ka_hq_dog_retriever.jpg",
+   "has_preview": true,
+   "size_mb": 1.5
+  },
+  {
+   "name": "ka_hq_dog_shiba",
+   "group": "HQ rigged dogs 2 (Maltese, golden retriever, Shiba, corgi)",
+   "module": "a_hq_pets2",
+   "size_m": [
+    0.24,
+    0.59,
+    0.59
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit",
+    "wag",
+    "bark",
+    "lie"
+   ],
+   "swappable": [],
+   "category": "animals",
+   "category_ko": "동물",
+   "category_en": "Animals",
+   "glb": "glb/ka_hq_dog_shiba.glb",
+   "preview": "preview/ka_hq_dog_shiba.jpg",
+   "has_preview": true,
+   "size_mb": 1.45
+  },
+  {
+   "name": "ka_hq_dog_corgi",
+   "group": "HQ rigged dogs 2 (Maltese, golden retriever, Shiba, corgi)",
+   "module": "a_hq_pets2",
+   "size_m": [
+    0.24,
+    0.7,
+    0.45
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit",
+    "wag",
+    "bark",
+    "lie"
+   ],
+   "swappable": [],
+   "category": "animals",
+   "category_ko": "동물",
+   "category_en": "Animals",
+   "glb": "glb/ka_hq_dog_corgi.glb",
+   "preview": "preview/ka_hq_dog_corgi.jpg",
+   "has_preview": true,
+   "size_mb": 1.42
+  },
+  {
+   "name": "ka_hq_bird_crow",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -33582,10 +33731,55 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_human_hq_kid_girl.glb",
-   "preview": "preview/ka_human_hq_kid_girl.jpg",
+   "glb": "glb/ka_hq_bird_crow.glb",
+   "preview": "preview/ka_hq_bird_crow.jpg",
    "has_preview": false,
-   "size_mb": 12.89
+   "size_mb": 2.27
+  },
+  {
+   "name": "ka_hq_bird_magpie",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_hq_bird_magpie.glb",
+   "preview": "preview/ka_hq_bird_magpie.jpg",
+   "has_preview": false,
+   "size_mb": 2.27
+  },
+  {
+   "name": "ka_hq_bird_pigeon",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_hq_bird_pigeon.glb",
+   "preview": "preview/ka_hq_bird_pigeon.jpg",
+   "has_preview": false,
+   "size_mb": 2.27
+  },
+  {
+   "name": "ka_hq_bird_sparrow",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_hq_bird_sparrow.glb",
+   "preview": "preview/ka_hq_bird_sparrow.jpg",
+   "has_preview": false,
+   "size_mb": 2.26
   },
   {
    "name": "ka_set_yeouido_named",
