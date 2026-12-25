@@ -37,6 +37,7 @@ def mesh_from(name, Bv, UV, G, groups, parent):
         flat = []
         for u in uvf: flat += [UV[i] for i in u]
         ul.data.foreach_set('uv', np.array(flat, np.float32).ravel())
+    at = me.attributes.new('mh_idx', 'INT', 'POINT'); at.data.foreach_set('value', used.astype(np.int32))
     ob = bpy.data.objects.new(name, me); link(ob, parent)
     for p in me.polygons: p.use_smooth = True
     return ob, used
@@ -715,6 +716,9 @@ def human_hq3(rt):
         ob.modifiers.clear(); md = ob.modifiers.new('arm', 'ARMATURE'); md.object = arm; ob.parent = arm
     for ob in garments: P2.smooth_weights(ob, 2)
     clips(arm)
+    if os.environ.get('HQ_EXPR', '1') == '1':
+        import human_expr
+        human_expr.add_expressions(rt, CFG['mix'])
     rest(0)
     sc_ = CFG['height'] / 1.78
     if abs(sc_ - 1) > 1e-3: rt.scale = (sc_, sc_, sc_)

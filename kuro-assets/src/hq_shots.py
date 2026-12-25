@@ -44,6 +44,19 @@ def set_clip(arm, clip):
     acts = [a for a in bpy.data.actions if a.name == clip or a.name.startswith(clip + '_') or a.name.startswith(clip + '.')]
     if not acts: acts = [a for a in bpy.data.actions if clip in a.name]
     arm.animation_data_create().action = acts[0]
+    a = acts[0]
+    for o in bpy.context.scene.objects:
+        k = o.data.shape_keys if o.type == 'MESH' else None
+        if not k: continue
+        kad = k.animation_data_create()
+        sl = [x for x in getattr(a, 'slots', []) if x.target_id_type == 'KEY' and x.identifier[2:].split('.')[0] == o.name.split('.')[0]]
+        if sl:
+            kad.action = a
+            try: kad.action_slot = sl[0]
+            except Exception: pass
+        else:
+            kad.action = None
+            for kb in k.key_blocks[1:]: kb.value = 0
 
 def aim(cam, az, el, tz, dist, lens=50, tx=0.0):
     cam.data.lens = lens; cam.data.clip_start = .01

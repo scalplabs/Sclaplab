@@ -53,6 +53,8 @@ FACE = {
 for n, f in FACE.items():
     VARIANTS[n]['mix'] = dict(VARIANTS[n].get('mix') or __import__('mhbase').MIX, **f)
 
+EXPR = os.environ.get('HQ_EXPR', '1') == '1'
+
 def make(name):
     def fn(rt):
         H3.CFG.clear(); H3.CFG.update(copy.deepcopy(BASE)); H3.CFG.update(copy.deepcopy(VARIANTS[name]))
