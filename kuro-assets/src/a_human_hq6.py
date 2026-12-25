@@ -28,12 +28,12 @@ VARIANTS = {
                                         'HQ_Shirt': (.92, .92, .93)})),
     'ka_human_hq_madam': dict(mix={'macrodetails_asian-female-young': .55, 'macrodetails_asian-female-old': .3, 'macrodetails_caucasian-female-young': .15,
                                    'macrodetails_proportions_female-young-averagemuscle-averageweight-idealproportions': .5},
-                              height=1.63, hair='bob', hair_col=0x9a6a44, cap_col=0x4a3020, brows=38, brow_w=.0026, skin=1.0,
+                              height=1.63, hair='bob', gray=True, hair_col=0x7a4a28, cap_col=0x5a3820, brows=38, brow_w=.0026, skin=1.0,
                               outfit='suit', tie=False, buttons=True, laces=False, dress_shoes=True,
                               bottom='skirt', skirt=(1.03, .36, .022, .02, 0, (.5, .36, .2)), hem=.985,
                               col=W({'HQ_Sweat': (.5, .36, .2), 'HQ_Chino': (.5, .36, .2), 'HQ_Sneaker': (.02, .015, .012), 'HQ_Sole': (.02, .015, .012),
                                      'HQ_Shirt': (.9, .88, .84)})),
-    'ka_human_hq_young_mom': dict(mix=FY, height=1.62, hair='bob', hair_col=0x4a3224, cap_col=0x241812, brows=40, brow_w=.0026, skin=1.03, laces=True,
+    'ka_human_hq_young_mom': dict(mix=FY, height=1.62, hair='long', hair_col=0x4a3224, cap_col=0x241812, brows=40, brow_w=.0026, skin=1.03, laces=True,
                                   apron=(1.05, .58, .03, .02, 0, (.62, .5, .38)),
                                   col=W({'HQ_Sweat': (.7, .64, .54), 'HQ_Chino': (.06, .08, .14), 'HQ_Sneaker': (.85, .84, .82), 'HQ_Sole': (.6, .58, .55)})),
 }
@@ -56,6 +56,9 @@ for n, f in FACE.items():
 def make(name):
     def fn(rt):
         H3.CFG.clear(); H3.CFG.update(copy.deepcopy(BASE)); H3.CFG.update(copy.deepcopy(VARIANTS[name]))
+        if H3.CFG.get('gray'):
+            import a_human_hq4 as H4
+            H3.CFG['card_tex'] = H4.gray_textures(); H3.CFG['cap_tex'] = 'hq_hair_streak_gray.jpg'
         H3.human_hq3(rt)
     fn.keep_origin = False
     return fn

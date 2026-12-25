@@ -605,7 +605,8 @@ def human_hq3(rt):
     capm = mat('HQ_HairCap', CFG['cap_col'], 0, .78, tex=CFG['cap_tex']); capo.data.materials.clear(); capo.data.materials.append(capm)
     uv_box(capo, .03)
     cardm = P2.M_card('HQ_HairCard', CFG['card_tex'] or P2.hair_card_tex(), CFG['hair_col'], .58)
-    cards = bob_cards(rt, cardm, capo, hc) if CFG['hair'] == 'bob' else P2.hair_cards(rt, cardm, capo, n=2600)
+    cards = (bob_cards(rt, cardm, capo, hc) if CFG['hair'] == 'bob' else
+             bob_cards(rt, cardm, capo, hc, n=3200, hem=CFG.get('hem_hair', 1.3), long=True) if CFG['hair'] == 'long' else P2.hair_cards(rt, cardm, capo, n=2600))
     brows = P2.brow_cards(rt, P2.M_card('HQ_Brow', P2.brow_tex(), 0xc8beb4, .6), hc, n=CFG['brows'], w=CFG['brow_w'])
     bpy.data.objects.remove(hc)
     if CFG['hat'] == 'helmet':
@@ -766,7 +767,7 @@ def tail_cloth(name, rt, P, dom, zt, zb, off, flare, pleats, m, front_only=False
         if wr[i] > .01: gr.add([i], float(wr[i] / sm), 'REPLACE')
     return ob
 
-def bob_cards(rt, m, cap, head, n=2200, seed=7, hem=1.54):
+def bob_cards(rt, m, cap, head, n=2200, seed=7, hem=1.54, long=False):
     """chin-length bob in the v2 head frame: cards follow the skull from the crown, bangs stop above the brows,
     sides and back hang straight to the hem with the ends turned in"""
     from mathutils.bvhtree import BVHTree
@@ -792,7 +793,14 @@ def bob_cards(rt, m, cap, head, n=2200, seed=7, hem=1.54):
         if not front:
             p = pts[-1].copy(); h = hem + rnd.uniform(-.008, .008) + (.012 if abs(th) < 1.4 else 0)
             while p[2] > h:
-                p = p + np.array([0, 0, -.011]); pts.append(p.copy())
+                p = p + np.array([0, 0, -.011])
+                if long and p[2] < 1.53:
+                    # below the jaw: sweep behind the shoulders and settle on the upper back
+                    k = min(1, (1.53 - p[2]) / .08)
+                    ty = .135 + .03 * min(1, (1.45 - min(p[2], 1.45)) / .2)
+                    p[1] = p[1] + (max(p[1], ty) - p[1]) * (.5 * k)
+                    p[0] = p[0] * (1 - .05 * k)
+                pts.append(p.copy())
             for j in (1, 2):
                 q = pts[-j]; ax = np.array([0, .012, q[2]]); pts[-j] = q + (ax - q) * (.05 / j)
         P = np.array(pts); w = rnd.uniform(.011, .016)
