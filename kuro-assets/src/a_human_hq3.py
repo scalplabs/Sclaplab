@@ -719,6 +719,9 @@ def human_hq3(rt):
     if os.environ.get('HQ_EXPR', '1') == '1':
         import human_expr
         human_expr.add_expressions(rt, CFG['mix'])
+    if os.environ.get('HQ_ACT', '1') == '1':
+        import human_actions
+        human_actions.add_actions(rt)
     rest(0)
     sc_ = CFG['height'] / 1.78
     if abs(sc_ - 1) > 1e-3: rt.scale = (sc_, sc_, sc_)
