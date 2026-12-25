@@ -1,5 +1,5 @@
 {
- "total": 1546,
+ "total": 1552,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 238,
+   "count": 244,
    "page": "index/sets.md"
   },
   {
@@ -33322,22 +33322,145 @@
    "size_mb": 1.88
   },
   {
-   "name": "ka_set_car_interior",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "name": "ka_set_officetel",
+   "group": "Walk-in sets: officetel studio, car interior",
+   "module": "a_set_officetel_carint",
+   "size_m": [
+    60.0,
+    42.06,
+    31.0
+   ],
+   "clips": [
+    "blink",
+    "open",
+    "illuminate"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_officetel.glb",
+   "preview": "preview/ka_set_officetel.jpg",
+   "has_preview": true,
+   "size_mb": 1.86
+  },
+  {
+   "name": "ka_set_car_interior",
+   "group": "Walk-in sets: officetel studio, car interior",
+   "module": "a_set_officetel_carint",
+   "size_m": [
+    90.0,
+    90.0,
+    8.0
+   ],
+   "clips": [
+    "illuminate",
+    "drive"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
    "glb": "glb/ka_set_car_interior.glb",
    "preview": "preview/ka_set_car_interior.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 1.42
   },
   {
-   "name": "ka_set_officetel",
+   "name": "ka_set_church",
+   "group": "Walk-in sets: church sanctuary, newborn nursery",
+   "module": "a_set_church_nursery",
+   "size_m": [
+    14.49,
+    20.2,
+    8.08
+   ],
+   "clips": [
+    "flicker",
+    "glow",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_church.glb",
+   "preview": "preview/ka_set_church.jpg",
+   "has_preview": true,
+   "size_mb": 2.18
+  },
+  {
+   "name": "ka_set_nursery",
+   "group": "Walk-in sets: church sanctuary, newborn nursery",
+   "module": "a_set_church_nursery",
+   "size_m": [
+    10.15,
+    7.15,
+    2.88
+   ],
+   "clips": [
+    "breathe",
+    "roll",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_nursery.glb",
+   "preview": "preview/ka_set_nursery.jpg",
+   "has_preview": true,
+   "size_mb": 2.5
+  },
+  {
+   "name": "ka_set_plane_cabin",
+   "group": "Walk-in sets: airliner cabin, hotel room",
+   "module": "a_set_plane_hotel",
+   "size_m": [
+    4.07,
+    12.0,
+    2.47
+   ],
+   "clips": [
+    "turbulence",
+    "illuminate",
+    "seatbelt",
+    "bins"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_plane_cabin.glb",
+   "preview": "preview/ka_set_plane_cabin.jpg",
+   "has_preview": true,
+   "size_mb": 2.48
+  },
+  {
+   "name": "ka_set_hotel",
+   "group": "Walk-in sets: airliner cabin, hotel room",
+   "module": "a_set_plane_hotel",
+   "size_m": [
+    43.56,
+    60.0,
+    30.0
+   ],
+   "clips": [
+    "card",
+    "open",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_hotel.glb",
+   "preview": "preview/ka_set_hotel.jpg",
+   "has_preview": true,
+   "size_mb": 1.84
+  },
+  {
+   "name": "ka_set_pier",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -33346,10 +33469,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_officetel.glb",
-   "preview": "preview/ka_set_officetel.jpg",
+   "glb": "glb/ka_set_pier.glb",
+   "preview": "preview/ka_set_pier.jpg",
    "has_preview": false,
-   "size_mb": 1.86
+   "size_mb": 2.66
+  },
+  {
+   "name": "ka_set_warehouse",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_warehouse.glb",
+   "preview": "preview/ka_set_warehouse.jpg",
+   "has_preview": false,
+   "size_mb": 2.48
   },
   {
    "name": "ka_set_yeouido_named",

@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (238)
+# 실내 세트·방 / Rooms & walk-in sets (244)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -7,6 +7,7 @@
 ![sets 3](../index/sheets/sets_3.jpg)
 ![sets 4](../index/sheets/sets_4.jpg)
 ![sets 5](../index/sheets/sets_5.jpg)
+![sets 6](../index/sheets/sets_6.jpg)
 
 ## Rooms (cutaway interiors) (10)
 
@@ -460,3 +461,24 @@
 |---|---|---|---|
 | `ka_set_bank` | 16.00 x 13.07 x 5.00 | illuminate, call | [jpg](../preview/ka_set_bank.jpg) |
 | `ka_set_realty` | 6.12 x 5.30 x 3.27 | open, illuminate | [jpg](../preview/ka_set_realty.jpg) |
+
+## Walk-in sets: officetel studio, car interior (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_officetel` | 60.00 x 42.06 x 31.00 | blink, open, illuminate | [jpg](../preview/ka_set_officetel.jpg) |
+| `ka_set_car_interior` | 90.00 x 90.00 x 8.00 | illuminate, drive | [jpg](../preview/ka_set_car_interior.jpg) |
+
+## Walk-in sets: church sanctuary, newborn nursery (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_church` | 14.49 x 20.20 x 8.08 | flicker, glow, illuminate | [jpg](../preview/ka_set_church.jpg) |
+| `ka_set_nursery` | 10.15 x 7.15 x 2.88 | breathe, roll, illuminate | [jpg](../preview/ka_set_nursery.jpg) |
+
+## Walk-in sets: airliner cabin, hotel room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_plane_cabin` | 4.07 x 12.00 x 2.47 | turbulence, illuminate, seatbelt, bins | [jpg](../preview/ka_set_plane_cabin.jpg) |
+| `ka_set_hotel` | 43.56 x 60.00 x 30.00 | card, open, illuminate | [jpg](../preview/ka_set_hotel.jpg) |
