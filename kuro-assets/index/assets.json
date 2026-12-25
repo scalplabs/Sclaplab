@@ -1,5 +1,5 @@
 {
- "total": 1540,
+ "total": 1546,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 232,
+   "count": 238,
    "page": "index/sets.md"
   },
   {
@@ -33187,21 +33187,142 @@
   },
   {
    "name": "ka_set_chairman",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "group": "Walk-in sets: chairman office, interrogation room",
+   "module": "a_set_chair_interro",
+   "size_m": [
+    220.0,
+    94.57,
+    84.0
+   ],
+   "clips": [
+    "illuminate",
+    "pour",
+    "swivel"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
    "glb": "glb/ka_set_chairman.glb",
    "preview": "preview/ka_set_chairman.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 2.09
   },
   {
    "name": "ka_set_interrogation",
+   "group": "Walk-in sets: chairman office, interrogation room",
+   "module": "a_set_chair_interro",
+   "size_m": [
+    7.15,
+    3.66,
+    2.78
+   ],
+   "clips": [
+    "swing",
+    "flicker",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_interrogation.glb",
+   "preview": "preview/ka_set_interrogation.jpg",
+   "has_preview": true,
+   "size_mb": 1.44
+  },
+  {
+   "name": "ka_set_press",
+   "group": "Walk-in sets: press conference hall, university lecture hall",
+   "module": "a_set_press_lecture",
+   "size_m": [
+    14.15,
+    10.15,
+    4.58
+   ],
+   "clips": [
+    "flash",
+    "bow",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_press.glb",
+   "preview": "preview/ka_set_press.jpg",
+   "has_preview": true,
+   "size_mb": 2.26
+  },
+  {
+   "name": "ka_set_lecture",
+   "group": "Walk-in sets: press conference hall, university lecture hall",
+   "module": "a_set_press_lecture",
+   "size_m": [
+    17.08,
+    14.0,
+    5.08
+   ],
+   "clips": [
+    "illuminate",
+    "seats",
+    "slide"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_lecture.glb",
+   "preview": "preview/ka_set_lecture.jpg",
+   "has_preview": true,
+   "size_mb": 2.42
+  },
+  {
+   "name": "ka_set_bank",
+   "group": "Walk-in sets: bank branch, real-estate office",
+   "module": "a_set_bank_realty",
+   "size_m": [
+    16.0,
+    13.07,
+    5.0
+   ],
+   "clips": [
+    "illuminate",
+    "call"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_bank.glb",
+   "preview": "preview/ka_set_bank.jpg",
+   "has_preview": true,
+   "size_mb": 1.46
+  },
+  {
+   "name": "ka_set_realty",
+   "group": "Walk-in sets: bank branch, real-estate office",
+   "module": "a_set_bank_realty",
+   "size_m": [
+    6.12,
+    5.3,
+    3.27
+   ],
+   "clips": [
+    "open",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_realty.glb",
+   "preview": "preview/ka_set_realty.jpg",
+   "has_preview": true,
+   "size_mb": 1.88
+  },
+  {
+   "name": "ka_set_car_interior",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -33210,10 +33331,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_interrogation.glb",
-   "preview": "preview/ka_set_interrogation.jpg",
+   "glb": "glb/ka_set_car_interior.glb",
+   "preview": "preview/ka_set_car_interior.jpg",
    "has_preview": false,
-   "size_mb": 1.44
+   "size_mb": 1.42
+  },
+  {
+   "name": "ka_set_officetel",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_officetel.glb",
+   "preview": "preview/ka_set_officetel.jpg",
+   "has_preview": false,
+   "size_mb": 1.86
   },
   {
    "name": "ka_set_yeouido_named",

@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (232)
+# 실내 세트·방 / Rooms & walk-in sets (238)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -439,3 +439,24 @@
 |---|---|---|---|
 | `ka_set_market` | 30.15 x 8.00 x 6.46 | steam, illuminate, sway | [jpg](../preview/ka_set_market.jpg) |
 | `ka_set_funeral` | 10.12 x 8.12 x 2.88 | flicker, illuminate, smoke | [jpg](../preview/ka_set_funeral.jpg) |
+
+## Walk-in sets: chairman office, interrogation room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_chairman` | 220.00 x 94.57 x 84.00 | illuminate, pour, swivel | [jpg](../preview/ka_set_chairman.jpg) |
+| `ka_set_interrogation` | 7.15 x 3.66 x 2.78 | swing, flicker, illuminate | [jpg](../preview/ka_set_interrogation.jpg) |
+
+## Walk-in sets: press conference hall, university lecture hall (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_press` | 14.15 x 10.15 x 4.58 | flash, bow, illuminate | [jpg](../preview/ka_set_press.jpg) |
+| `ka_set_lecture` | 17.08 x 14.00 x 5.08 | illuminate, seats, slide | [jpg](../preview/ka_set_lecture.jpg) |
+
+## Walk-in sets: bank branch, real-estate office (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_bank` | 16.00 x 13.07 x 5.00 | illuminate, call | [jpg](../preview/ka_set_bank.jpg) |
+| `ka_set_realty` | 6.12 x 5.30 x 3.27 | open, illuminate | [jpg](../preview/ka_set_realty.jpg) |
