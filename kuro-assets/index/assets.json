@@ -30064,7 +30064,21 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised",
+    "phone",
+    "drink",
+    "slap",
+    "point",
+    "arms_crossed",
+    "cry",
+    "shock",
+    "clap"
    ],
    "swappable": [],
    "category": "people",
@@ -30073,7 +30087,7 @@
    "glb": "glb/ka_human_hq.glb",
    "preview": "preview/ka_human_hq.jpg",
    "has_preview": true,
-   "size_mb": 9.38
+   "size_mb": 11.07
   },
   {
    "name": "ka_fish_stall",
@@ -31098,7 +31112,21 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised",
+    "phone",
+    "drink",
+    "slap",
+    "point",
+    "arms_crossed",
+    "cry",
+    "shock",
+    "clap"
    ],
    "swappable": [],
    "category": "people",
@@ -31107,7 +31135,7 @@
    "glb": "glb/ka_human_hq_woman.glb",
    "preview": "preview/ka_human_hq_woman.jpg",
    "has_preview": true,
-   "size_mb": 13.13
+   "size_mb": 15.76
   },
   {
    "name": "ka_human_hq_suit",
@@ -31115,7 +31143,7 @@
    "module": "a_human_hq4",
    "size_m": [
     0.61,
-    0.36,
+    0.38,
     1.78
    ],
    "clips": [
@@ -31128,7 +31156,21 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised",
+    "phone",
+    "drink",
+    "slap",
+    "point",
+    "arms_crossed",
+    "cry",
+    "shock",
+    "clap"
    ],
    "swappable": [],
    "category": "people",
@@ -31137,7 +31179,7 @@
    "glb": "glb/ka_human_hq_suit.glb",
    "preview": "preview/ka_human_hq_suit.jpg",
    "has_preview": true,
-   "size_mb": 9.91
+   "size_mb": 12.51
   },
   {
    "name": "ka_human_hq_senior",
@@ -31158,7 +31200,21 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised",
+    "phone",
+    "drink",
+    "slap",
+    "point",
+    "arms_crossed",
+    "cry",
+    "shock",
+    "clap"
    ],
    "swappable": [],
    "category": "people",
@@ -31167,7 +31223,7 @@
    "glb": "glb/ka_human_hq_senior.glb",
    "preview": "preview/ka_human_hq_senior.jpg",
    "has_preview": true,
-   "size_mb": 9.36
+   "size_mb": 11.98
   },
   {
    "name": "ka_human_hq_schoolgirl",
@@ -31188,7 +31244,21 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised",
+    "phone",
+    "drink",
+    "slap",
+    "point",
+    "arms_crossed",
+    "cry",
+    "shock",
+    "clap"
    ],
    "swappable": [],
    "category": "people",
@@ -31197,7 +31267,7 @@
    "glb": "glb/ka_human_hq_schoolgirl.glb",
    "preview": "preview/ka_human_hq_schoolgirl.jpg",
    "has_preview": true,
-   "size_mb": 12.82
+   "size_mb": 15.61
   },
   {
    "name": "ka_human_hq_schoolboy",
@@ -31205,7 +31275,7 @@
    "module": "a_human_hq4",
    "size_m": [
     0.6,
-    0.36,
+    0.37,
     1.75
    ],
    "clips": [
@@ -31218,7 +31288,21 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised",
+    "phone",
+    "drink",
+    "slap",
+    "point",
+    "arms_crossed",
+    "cry",
+    "shock",
+    "clap"
    ],
    "swappable": [],
    "category": "people",
@@ -31227,7 +31311,7 @@
    "glb": "glb/ka_human_hq_schoolboy.glb",
    "preview": "preview/ka_human_hq_schoolboy.jpg",
    "has_preview": true,
-   "size_mb": 9.91
+   "size_mb": 12.52
   },
   {
    "name": "ka_human_hq_chef",
@@ -31248,7 +31332,21 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised",
+    "phone",
+    "drink",
+    "slap",
+    "point",
+    "arms_crossed",
+    "cry",
+    "shock",
+    "clap"
    ],
    "swappable": [],
    "category": "people",
@@ -31257,7 +31355,7 @@
    "glb": "glb/ka_human_hq_chef.glb",
    "preview": "preview/ka_human_hq_chef.jpg",
    "has_preview": true,
-   "size_mb": 9.5
+   "size_mb": 12.09
   },
   {
    "name": "ka_human_hq_rider",
@@ -31278,7 +31376,21 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised",
+    "phone",
+    "drink",
+    "slap",
+    "point",
+    "arms_crossed",
+    "cry",
+    "shock",
+    "clap"
    ],
    "swappable": [],
    "category": "people",
@@ -31287,7 +31399,7 @@
    "glb": "glb/ka_human_hq_rider.glb",
    "preview": "preview/ka_human_hq_rider.jpg",
    "has_preview": true,
-   "size_mb": 7.14
+   "size_mb": 9.68
   },
   {
    "name": "ka_human_hq_doctor",
@@ -31308,7 +31420,21 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised",
+    "phone",
+    "drink",
+    "slap",
+    "point",
+    "arms_crossed",
+    "cry",
+    "shock",
+    "clap"
    ],
    "swappable": [],
    "category": "people",
@@ -31317,7 +31443,7 @@
    "glb": "glb/ka_human_hq_doctor.glb",
    "preview": "preview/ka_human_hq_doctor.jpg",
    "has_preview": true,
-   "size_mb": 9.91
+   "size_mb": 12.52
   },
   {
    "name": "ka_human_hq_nurse",
@@ -31338,7 +31464,13 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised"
    ],
    "swappable": [],
    "category": "people",
@@ -31347,7 +31479,7 @@
    "glb": "glb/ka_human_hq_nurse.glb",
    "preview": "preview/ka_human_hq_nurse.jpg",
    "has_preview": true,
-   "size_mb": 13.13
+   "size_mb": 15.76
   },
   {
    "name": "ka_human_hq_police",
@@ -31368,7 +31500,13 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised"
    ],
    "swappable": [],
    "category": "people",
@@ -31377,7 +31515,7 @@
    "glb": "glb/ka_human_hq_police.glb",
    "preview": "preview/ka_human_hq_police.jpg",
    "has_preview": true,
-   "size_mb": 10.1
+   "size_mb": 11.79
   },
   {
    "name": "ka_human_hq_grandma",
@@ -31398,7 +31536,13 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised"
    ],
    "swappable": [],
    "category": "people",
@@ -31407,7 +31551,7 @@
    "glb": "glb/ka_human_hq_grandma.glb",
    "preview": "preview/ka_human_hq_grandma.jpg",
    "has_preview": true,
-   "size_mb": 9.04
+   "size_mb": 11.44
   },
   {
    "name": "ka_human_hq_office_woman",
@@ -31428,7 +31572,13 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised"
    ],
    "swappable": [],
    "category": "people",
@@ -31437,7 +31587,7 @@
    "glb": "glb/ka_human_hq_office_woman.glb",
    "preview": "preview/ka_human_hq_office_woman.jpg",
    "has_preview": true,
-   "size_mb": 13.34
+   "size_mb": 25.28
   },
   {
    "name": "ka_human_hq_worker",
@@ -31458,7 +31608,13 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised"
    ],
    "swappable": [],
    "category": "people",
@@ -31467,7 +31623,7 @@
    "glb": "glb/ka_human_hq_worker.glb",
    "preview": "preview/ka_human_hq_worker.jpg",
    "has_preview": true,
-   "size_mb": 9.46
+   "size_mb": 11.6
   },
   {
    "name": "ka_human_hq_shirt_man",
@@ -31488,7 +31644,13 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised"
    ],
    "swappable": [],
    "category": "people",
@@ -31497,7 +31659,7 @@
    "glb": "glb/ka_human_hq_shirt_man.glb",
    "preview": "preview/ka_human_hq_shirt_man.jpg",
    "has_preview": true,
-   "size_mb": 9.38
+   "size_mb": 11.52
   },
   {
    "name": "ka_human_hq_ajeossi",
@@ -31518,7 +31680,13 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised"
    ],
    "swappable": [],
    "category": "people",
@@ -31527,7 +31695,7 @@
    "glb": "glb/ka_human_hq_ajeossi.glb",
    "preview": "preview/ka_human_hq_ajeossi.jpg",
    "has_preview": true,
-   "size_mb": 9.37
+   "size_mb": 11.55
   },
   {
    "name": "ka_human_hq_tracksuit",
@@ -31548,7 +31716,13 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised"
    ],
    "swappable": [],
    "category": "people",
@@ -31557,7 +31731,7 @@
    "glb": "glb/ka_human_hq_tracksuit.glb",
    "preview": "preview/ka_human_hq_tracksuit.jpg",
    "has_preview": true,
-   "size_mb": 9.4
+   "size_mb": 11.6
   },
   {
    "name": "ka_human_hq_hoodie",
@@ -31578,7 +31752,13 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised"
    ],
    "swappable": [],
    "category": "people",
@@ -31587,7 +31767,7 @@
    "glb": "glb/ka_human_hq_hoodie.glb",
    "preview": "preview/ka_human_hq_hoodie.jpg",
    "has_preview": true,
-   "size_mb": 9.61
+   "size_mb": 11.75
   },
   {
    "name": "ka_pcbang_station",
@@ -33569,7 +33749,13 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised"
    ],
    "swappable": [],
    "category": "people",
@@ -33578,7 +33764,7 @@
    "glb": "glb/ka_human_hq_kid_boy.glb",
    "preview": "preview/ka_human_hq_kid_boy.jpg",
    "has_preview": true,
-   "size_mb": 9.38
+   "size_mb": 11.55
   },
   {
    "name": "ka_human_hq_kid_girl",
@@ -33599,7 +33785,13 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised"
    ],
    "swappable": [],
    "category": "people",
@@ -33608,7 +33800,7 @@
    "glb": "glb/ka_human_hq_kid_girl.glb",
    "preview": "preview/ka_human_hq_kid_girl.jpg",
    "has_preview": true,
-   "size_mb": 12.89
+   "size_mb": 15.23
   },
   {
    "name": "ka_hq_dog_maltese",
@@ -33937,7 +34129,13 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised"
    ],
    "swappable": [],
    "category": "people",
@@ -33946,7 +34144,7 @@
    "glb": "glb/ka_human_hq_teen_boy.glb",
    "preview": "preview/ka_human_hq_teen_boy.jpg",
    "has_preview": true,
-   "size_mb": 9.38
+   "size_mb": 11.54
   },
   {
    "name": "ka_human_hq_teen_girl",
@@ -33967,7 +34165,13 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised"
    ],
    "swappable": [],
    "category": "people",
@@ -33976,7 +34180,7 @@
    "glb": "glb/ka_human_hq_teen_girl.glb",
    "preview": "preview/ka_human_hq_teen_girl.jpg",
    "has_preview": true,
-   "size_mb": 13.15
+   "size_mb": 15.32
   },
   {
    "name": "ka_human_hq_chaebol",
@@ -33997,7 +34201,13 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised"
    ],
    "swappable": [],
    "category": "people",
@@ -34006,7 +34216,7 @@
    "glb": "glb/ka_human_hq_chaebol.glb",
    "preview": "preview/ka_human_hq_chaebol.jpg",
    "has_preview": true,
-   "size_mb": 9.92
+   "size_mb": 12.14
   },
   {
    "name": "ka_human_hq_gangster",
@@ -34027,7 +34237,13 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised"
    ],
    "swappable": [],
    "category": "people",
@@ -34036,7 +34252,7 @@
    "glb": "glb/ka_human_hq_gangster.glb",
    "preview": "preview/ka_human_hq_gangster.jpg",
    "has_preview": true,
-   "size_mb": 9.89
+   "size_mb": 12.13
   },
   {
    "name": "ka_human_hq_madam",
@@ -34057,7 +34273,13 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised"
    ],
    "swappable": [],
    "category": "people",
@@ -34066,7 +34288,7 @@
    "glb": "glb/ka_human_hq_madam.glb",
    "preview": "preview/ka_human_hq_madam.jpg",
    "has_preview": true,
-   "size_mb": 13.32
+   "size_mb": 15.79
   },
   {
    "name": "ka_human_hq_young_mom",
@@ -34087,7 +34309,13 @@
     "turn_head",
     "wave",
     "nod",
-    "think"
+    "think",
+    "smile",
+    "laugh",
+    "angry",
+    "shout",
+    "sad",
+    "surprised"
    ],
    "swappable": [],
    "category": "people",
@@ -34096,7 +34324,7 @@
    "glb": "glb/ka_human_hq_young_mom.glb",
    "preview": "preview/ka_human_hq_young_mom.jpg",
    "has_preview": true,
-   "size_mb": 13.23
+   "size_mb": 24.89
   },
   {
    "name": "ka_set_yeouido_named",
