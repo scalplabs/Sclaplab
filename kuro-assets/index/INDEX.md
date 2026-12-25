@@ -1,17 +1,17 @@
 # KURO 에셋 카테고리 색인 / asset index
 
-모델 **1454개**를 17개 카테고리로 나눴어요. 파일 위치(`glb/`, `preview/`)는 그대로라서 기존 장면 코드는 바뀌지 않아요.
-**1454 assets** in 17 categories. Files stay in `glb/` and `preview/`, so existing scene paths keep working.
+모델 **1479개**를 17개 카테고리로 나눴어요. 파일 위치(`glb/`, `preview/`)는 그대로라서 기존 장면 코드는 바뀌지 않아요.
+**1479 assets** in 17 categories. Files stay in `glb/` and `preview/`, so existing scene paths keep working.
 
 | 카테고리 | category | id | 개수 | page |
 |---|---|---|---|---|
-| 사람·캐릭터 | People & characters | `people` | 49 | [people.md](people.md) |
+| 사람·캐릭터 | People & characters | `people` | 54 | [people.md](people.md) |
 | 동물 | Animals | `animals` | 64 | [animals.md](animals.md) |
 | 음식·음료·요리 | Food, drink & cooking | `food` | 77 | [food.md](food.md) |
 | 집·가구·생활 | Home, furniture & daily life | `home` | 84 | [home.md](home.md) |
 | 사무실·학교·공부 | Office, school & study | `office_school` | 74 | [office_school.md](office_school.md) |
 | 한국 문화·전통 | Korean culture & heritage | `korean` | 56 | [korean.md](korean.md) |
-| 탈것·건설 | Vehicles & construction | `vehicles` | 51 | [vehicles.md](vehicles.md) |
+| 탈것·건설 | Vehicles & construction | `vehicles` | 59 | [vehicles.md](vehicles.md) |
 | 도시·거리·가게 | City, street & shopfronts | `city` | 48 | [city.md](city.md) |
 | 건물·랜드마크 | Buildings & landmarks | `buildings` | 97 | [buildings.md](buildings.md) |
 | 실내 세트·방 | Rooms & walk-in sets | `sets` | 205 | [sets.md](sets.md) |
@@ -19,7 +19,7 @@
 | 자연·날씨·우주 | Nature, weather & space | `nature` | 83 | [nature.md](nature.md) |
 | 연출 효과·전환·인포그래픽 | FX, transitions & infographics | `fx` | 150 | [fx.md](fx.md) |
 | 드라마·코미디·사건 | Drama, comedy & story props | `story` | 85 | [story.md](story.md) |
-| 행사·놀이·스포츠·음악 | Events, play, sports & music | `fun` | 143 | [fun.md](fun.md) |
+| 행사·놀이·스포츠·음악 | Events, play, sports & music | `fun` | 155 | [fun.md](fun.md) |
 | 과학·기술·의료 | Science, tech & medical | `science` | 70 | [science.md](science.md) |
 | 고퀄 일상 소품 | HD everyday hero props | `hero` | 102 | [hero.md](hero.md) |
 

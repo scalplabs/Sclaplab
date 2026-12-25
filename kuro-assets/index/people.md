@@ -1,4 +1,4 @@
-# 사람·캐릭터 / People & characters (49)
+# 사람·캐릭터 / People & characters (54)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -72,14 +72,19 @@
 |---|---|---|---|
 | `ka_human_hq` | 0.60 x 0.36 x 1.79 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq.jpg) |
 
-## HQ rigged people (woman, suit, senior) (7)
+## HQ rigged people (woman, suit, senior, students, chef, rider) (12)
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
 | `ka_human_hq_woman` | 0.48 x 0.33 x 1.64 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_woman.jpg) |
 | `ka_human_hq_suit` | 0.61 x 0.36 x 1.78 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_suit.jpg) |
 | `ka_human_hq_senior` | 0.55 x 0.34 x 1.71 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_senior.jpg) |
-| `ka_human_hq_schoolgirl` | 0.47 x 0.48 x 1.61 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | - |
-| `ka_human_hq_schoolboy` | 0.60 x 0.35 x 1.75 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | - |
-| `ka_human_hq_chef` | 0.60 x 0.36 x 1.95 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | - |
-| `ka_human_hq_rider` | 0.59 x 0.35 x 1.82 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | - |
+| `ka_human_hq_schoolgirl` | 0.47 x 0.44 x 1.61 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_schoolgirl.jpg) |
+| `ka_human_hq_schoolboy` | 0.60 x 0.36 x 1.75 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_schoolboy.jpg) |
+| `ka_human_hq_chef` | 0.60 x 0.36 x 1.95 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_chef.jpg) |
+| `ka_human_hq_rider` | 0.59 x 0.35 x 1.84 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_rider.jpg) |
+| `ka_human_hq_doctor` | 0.60 x 0.42 x 1.77 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_doctor.jpg) |
+| `ka_human_hq_nurse` | 0.48 x 0.33 x 1.63 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | [jpg](../preview/ka_human_hq_nurse.jpg) |
+| `ka_human_hq_police` | 0.61 x 0.38 x 1.83 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | - |
+| `ka_human_hq_grandma` | 0.49 x 0.38 x 1.56 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | - |
+| `ka_human_hq_office_woman` | 0.49 x 0.42 x 1.66 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think | - |

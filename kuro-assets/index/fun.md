@@ -1,10 +1,11 @@
-# 행사·놀이·스포츠·음악 / Events, play, sports & music (143)
+# 행사·놀이·스포츠·음악 / Events, play, sports & music (155)
 
 [← 전체 목록 / all categories](INDEX.md)
 
 ![fun 1](../index/sheets/fun_1.jpg)
 ![fun 2](../index/sheets/fun_2.jpg)
 ![fun 3](../index/sheets/fun_3.jpg)
+![fun 4](../index/sheets/fun_4.jpg)
 
 ## Games & play (metaphor motion) (12)
 
@@ -208,3 +209,20 @@
 | `ka_fog_machine` | 0.57 x 0.39 x 0.27 | fog | [jpg](../preview/ka_fog_machine.jpg) |
 | `ka_karaoke_remote` | 0.42 x 0.34 x 0.07 | press | [jpg](../preview/ka_karaoke_remote.jpg) |
 | `ka_cheer_fan` | 0.70 x 0.05 x 0.44 | wave | [jpg](../preview/ka_cheer_fan.jpg) |
+
+## HD PC bang (12)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_pcbang_station` | 1.11 x 0.71 x 1.37 | play | [jpg](../preview/ka_pcbang_station.jpg) |
+| `ka_gaming_chair` | 0.70 x 0.68 x 1.34 | swivel | [jpg](../preview/ka_gaming_chair.jpg) |
+| `ka_pcbang_counter` | 1.90 x 1.20 x 1.90 | ding | [jpg](../preview/ka_pcbang_counter.jpg) |
+| `ka_ramen_cooker` | 0.34 x 0.42 x 0.50 | steam | [jpg](../preview/ka_ramen_cooker.jpg) |
+| `ka_cup_ramen_tray` | 0.36 x 0.26 x 0.14 | open | [jpg](../preview/ka_cup_ramen_tray.jpg) |
+| `ka_order_kiosk` | 0.50 x 0.42 x 1.81 | print | [jpg](../preview/ka_order_kiosk.jpg) |
+| `ka_drink_fridge` | 1.20 x 0.65 x 1.95 | open | [jpg](../preview/ka_drink_fridge.jpg) |
+| `ka_pcbang_sign` | 0.55 x 0.41 x 2.40 | on | [jpg](../preview/ka_pcbang_sign.jpg) |
+| `ka_smoking_booth` | 1.60 x 1.24 x 2.30 | open | [jpg](../preview/ka_smoking_booth.jpg) |
+| `ka_headset_rgb` | 0.23 x 0.24 x 0.36 | mic | [jpg](../preview/ka_headset_rgb.jpg) |
+| `ka_rgb_keyboard` | 0.44 x 0.39 x 0.03 | type | [jpg](../preview/ka_rgb_keyboard.jpg) |
+| `ka_pcbang_row` | 3.23 x 1.60 x 2.60 | play | [jpg](../preview/ka_pcbang_row.jpg) |

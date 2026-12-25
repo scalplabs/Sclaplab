@@ -1,4 +1,4 @@
-# 탈것·건설 / Vehicles & construction (51)
+# 탈것·건설 / Vehicles & construction (59)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -75,3 +75,16 @@
 | `ka_carwash_brush` | 2.60 x 0.75 x 2.60 | wash, spray | [jpg](../preview/ka_carwash_brush.jpg) |
 | `ka_tire_change` | 1.53 x 1.25 x 0.68 | lift | [jpg](../preview/ka_tire_change.jpg) |
 | `ka_road_barrier` | 3.47 x 1.42 x 1.04 | blink | [jpg](../preview/ka_road_barrier.jpg) |
+
+## HD Korean street vehicles (taxi, police, buses, truck, scooter) (8)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_hd_taxi` | 2.20 x 4.93 x 1.73 | drive | [jpg](../preview/ka_hd_taxi.jpg) |
+| `ka_hd_police_car` | 2.20 x 4.93 x 1.68 | drive | [jpg](../preview/ka_hd_police_car.jpg) |
+| `ka_hd_compact_car` | 2.02 x 3.83 x 1.63 | drive | [jpg](../preview/ka_hd_compact_car.jpg) |
+| `ka_hd_suv` | 2.30 x 4.80 x 1.91 | drive | [jpg](../preview/ka_hd_suv.jpg) |
+| `ka_hd_cargo_truck` | 2.24 x 4.60 x 2.02 | drive | [jpg](../preview/ka_hd_cargo_truck.jpg) |
+| `ka_hd_city_bus` | 3.13 x 11.58 x 3.38 | drive | [jpg](../preview/ka_hd_city_bus.jpg) |
+| `ka_hd_village_bus` | 2.74 x 7.78 x 3.03 | drive | [jpg](../preview/ka_hd_village_bus.jpg) |
+| `ka_hd_delivery_scooter` | 0.76 x 1.77 x 1.43 | open, drive | [jpg](../preview/ka_hd_delivery_scooter.jpg) |
