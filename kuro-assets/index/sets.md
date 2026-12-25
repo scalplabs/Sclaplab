@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (211)
+# 실내 세트·방 / Rooms & walk-in sets (216)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -363,3 +363,23 @@
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
 | `ka_set_ward` | 24.00 x 17.66 x 8.00 | beat, open, illuminate | [jpg](../preview/ka_set_ward.jpg) |
+
+## Walk-in set: specialty cafe (1)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_cafe` | 30.00 x 15.06 x 9.00 | open, illuminate, steam_open | [jpg](../preview/ka_set_cafe.jpg) |
+
+## Walk-in sets: goshiwon room, rooftop room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_goshiwon` | 3.68 x 6.24 x 2.44 | illuminate, open | [jpg](../preview/ka_set_goshiwon.jpg) |
+| `ka_set_rooftop` | 150.00 x 150.00 x 37.50 | illuminate, wind, open | [jpg](../preview/ka_set_rooftop.jpg) |
+
+## Walk-in sets: noraebang room, Korean BBQ hall (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_noraebang` | 4.86 x 3.72 x 2.68 | open, party | [jpg](../preview/ka_set_noraebang.jpg) |
+| `ka_set_bbq_hall` | 10.12 x 7.16 x 2.88 | illuminate, grill, t0_smoke, t1_smoke, t4_smoke | [jpg](../preview/ka_set_bbq_hall.jpg) |

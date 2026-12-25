@@ -1,5 +1,5 @@
 {
- "total": 1518,
+ "total": 1524,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 211,
+   "count": 216,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 1,
+   "count": 2,
    "page": "index/misc.md"
   }
  ],
@@ -32716,6 +32716,121 @@
   },
   {
    "name": "ka_set_cafe",
+   "group": "Walk-in set: specialty cafe",
+   "module": "a_set_cafe",
+   "size_m": [
+    30.0,
+    15.06,
+    9.0
+   ],
+   "clips": [
+    "open",
+    "illuminate",
+    "steam_open"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_cafe.glb",
+   "preview": "preview/ka_set_cafe.jpg",
+   "has_preview": true,
+   "size_mb": 4.4
+  },
+  {
+   "name": "ka_set_goshiwon",
+   "group": "Walk-in sets: goshiwon room, rooftop room",
+   "module": "a_set_small_rooms",
+   "size_m": [
+    3.68,
+    6.24,
+    2.44
+   ],
+   "clips": [
+    "illuminate",
+    "open"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_goshiwon.glb",
+   "preview": "preview/ka_set_goshiwon.jpg",
+   "has_preview": true,
+   "size_mb": 1.49
+  },
+  {
+   "name": "ka_set_rooftop",
+   "group": "Walk-in sets: goshiwon room, rooftop room",
+   "module": "a_set_small_rooms",
+   "size_m": [
+    150.0,
+    150.0,
+    37.5
+   ],
+   "clips": [
+    "illuminate",
+    "wind",
+    "open"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_rooftop.glb",
+   "preview": "preview/ka_set_rooftop.jpg",
+   "has_preview": true,
+   "size_mb": 2.15
+  },
+  {
+   "name": "ka_set_noraebang",
+   "group": "Walk-in sets: noraebang room, Korean BBQ hall",
+   "module": "a_set_night_rooms",
+   "size_m": [
+    4.86,
+    3.72,
+    2.68
+   ],
+   "clips": [
+    "open",
+    "party"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_noraebang.glb",
+   "preview": "preview/ka_set_noraebang.jpg",
+   "has_preview": true,
+   "size_mb": 1.28
+  },
+  {
+   "name": "ka_set_bbq_hall",
+   "group": "Walk-in sets: noraebang room, Korean BBQ hall",
+   "module": "a_set_night_rooms",
+   "size_m": [
+    10.12,
+    7.16,
+    2.88
+   ],
+   "clips": [
+    "illuminate",
+    "grill",
+    "t0_smoke",
+    "t1_smoke",
+    "t4_smoke"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_bbq_hall.glb",
+   "preview": "preview/ka_set_bbq_hall.jpg",
+   "has_preview": true,
+   "size_mb": 3.06
+  },
+  {
+   "name": "ka_set_gym",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -32724,10 +32839,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_cafe.glb",
-   "preview": "preview/ka_set_cafe.jpg",
-   "has_preview": false,
-   "size_mb": 4.4
+   "glb": "glb/ka_set_gym.glb",
+   "preview": "preview/ka_set_gym.jpg",
+   "has_preview": true,
+   "size_mb": 1.08
+  },
+  {
+   "name": "ka_set_salon",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_salon.glb",
+   "preview": "preview/ka_set_salon.jpg",
+   "has_preview": true,
+   "size_mb": 1.61
   },
   {
    "name": "ka_set_yeouido_named",
