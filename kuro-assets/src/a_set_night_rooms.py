@@ -104,7 +104,7 @@ def noraebang(rt):
     clip(ball, 'party', 'rotation_euler', [(0, (0, 0, 0)), (D_, (0, 0, 2 * PI))], linear=True)
     for k, sp in enumerate(spots):
         clip(sp, 'party', 'rotation_euler', [(t, (.5 * math.sin(t * 1.6 + k * 2), .5 * math.cos(t * 1.3 + k), 0)) for t in [i * .25 for i in range(17)]])
-    clip(leds, 'party', 'scale', [(t, (1, 1, 1) if int(t * 4) % 2 == 0 else (1, 1, .3)) for t in [i * .25 for i in range(17)]])
+    clip(leds, 'party', 'scale', [(t, (1, 1, 1) if int(t * 4) % 4 else OFF) for t in [i * .25 for i in range(17)]])
     clip(door, 'open', 'rotation_euler', [(0, (0, 0, 0)), (.5, (0, 0, 0)), (1.4, (0, 0, -1.3)), (D_, (0, 0, -1.3))])
 
 # ================================================================ bbq hall
