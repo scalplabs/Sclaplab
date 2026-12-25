@@ -299,8 +299,9 @@ const GWL=WS(1120);
 const walB=new THREE.Group(),walF=new THREE.Group();GWL.add(walB);{const lea=0x6a3f28,st=0xd9b98a;const L_=s=>[B(3.2,.14,2.1,0,.07,0,lea),B(3.0,.02,.03,0,.145,.95,st),B(3.0,.02,.03,0,.145,-.95,st),B(.03,.02,1.9,1.5,.145,0,st),B(.03,.02,1.9,-1.5,.145,0,st)];
   MK(walB,[...L_(),B(2.9,.05,1.7,0,.17,0,0x7d4d33),...[0,1,2].map(i=>B(1.2,.04,.75,.75,.21+i*.03,-.35+i*.28,[TEAL,0xd9d9d9,0x3a4a6b][i])),B(1.3,.06,1.5,-.75,.2,0,0xe9c55f),B(1.3,.06,1.4,-.7,.26,.04,0xdcb450)]);
   walF.position.set(0,.16,-1.05);walB.add(walF);const f=MK(walF,L_(),[0,0,1.05]);walB.scale.setScalar(1.25)}
-const pumpW=await LG('a4','pump');put(GWL,pumpW,[-3.6,0,-1.6],.5,1.5,'pump',false);
+const nWal=GWL.children.length;const pumpW=await LG('a4','pump');put(GWL,pumpW,[-3.6,0,-1.6],.5,1.5,'pump',false);
 {const w=mkWafer(GWL,.95);w.position.set(3.9,1.0,-1.4);w.rotation.y=-.4;MK(GWL,[B(1.2,.1,.6,3.9,.05,-1.4,0x3a3f46)])}
+const walX=GWL.children.slice(nWal);
 const setWal=k=>{walF.rotation.x=-lerp(1.95,.0,ease(k))+.0};
 
 /* ======================= 2004: Yeouido riverside (x=1160) ======================= */

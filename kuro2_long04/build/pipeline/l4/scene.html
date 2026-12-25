@@ -16,7 +16,7 @@ canvas{display:block}
 .lab .t{font-weight:700;font-size:34px}
 .lab .u{height:2px;margin:7px auto 6px;width:100%}
 .lab .s{font-weight:400;font-size:20px}
-#logo{position:absolute;left:44px;top:44px;width:76px}
+#logo{position:absolute;left:92px;top:72px;width:76px}
 #end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
 #end img{width:230px}#end .a{color:#fff;font-size:24px;margin-top:40px;font-weight:400;text-shadow:0 2px 8px #000}
 </style></head><body>
@@ -493,8 +493,9 @@ const GWL=WS(1120);
 const walB=new THREE.Group(),walF=new THREE.Group();GWL.add(walB);{const lea=0x6a3f28,st=0xd9b98a;const L_=s=>[B(3.2,.14,2.1,0,.07,0,lea),B(3.0,.02,.03,0,.145,.95,st),B(3.0,.02,.03,0,.145,-.95,st),B(.03,.02,1.9,1.5,.145,0,st),B(.03,.02,1.9,-1.5,.145,0,st)];
   MK(walB,[...L_(),B(2.9,.05,1.7,0,.17,0,0x7d4d33),...[0,1,2].map(i=>B(1.2,.04,.75,.75,.21+i*.03,-.35+i*.28,[TEAL,0xd9d9d9,0x3a4a6b][i])),B(1.3,.06,1.5,-.75,.2,0,0xe9c55f),B(1.3,.06,1.4,-.7,.26,.04,0xdcb450)]);
   walF.position.set(0,.16,-1.05);walB.add(walF);const f=MK(walF,L_(),[0,0,1.05]);walB.scale.setScalar(1.25)}
-const pumpW=await LG('a4','pump');put(GWL,pumpW,[-3.6,0,-1.6],.5,1.5,'pump',false);
+const nWal=GWL.children.length;const pumpW=await LG('a4','pump');put(GWL,pumpW,[-3.6,0,-1.6],.5,1.5,'pump',false);
 {const w=mkWafer(GWL,.95);w.position.set(3.9,1.0,-1.4);w.rotation.y=-.4;MK(GWL,[B(1.2,.1,.6,3.9,.05,-1.4,0x3a3f46)])}
+const walX=GWL.children.slice(nWal);
 const setWal=k=>{walF.rotation.x=-lerp(1.95,.0,ease(k))+.0};
 
 /* ======================= 2004: Yeouido riverside (x=1160) ======================= */
@@ -595,7 +596,7 @@ async function CLIPPING(id,x,y,w,rot,k,q=0){if(k<=0)return;const n=NW[id],im=awa
 // blurred backdrop of the same photo, cached
 const NBG={};async function NEWSBG(id){if(!NBG[id]){const im=await img(`a4/clip/${NW[id].i}.jpg`);const c=document.createElement('canvas');c.width=480;c.height=270;const g=c.getContext('2d');g.filter=`blur(9px) brightness(.5) ${NW[id].bw?'grayscale(1)':'saturate(.6)'}`;const s=Math.max(520/im.width,310/im.height);g.drawImage(im,240-im.width*s/2,135-im.height*s/2,im.width*s,im.height*s);NBG[id]=c}S.visible=false;DK=false;ov.drawImage(NBG[id],0,0,W,H)}
 async function NEWS(id,t,s0,hw=.7,rot=-.018){await NEWSBG(id);const z=1+.035*c01((t-s0)/3.5);await CLIPPING(id,W2,425,1000*z,rot,c01((t-s0)/.28),c01((t-s0-hw)/.45))}
-const CRED=(txt,a=1)=>{ov.save();ov.globalAlpha=a;ov.font='600 26px P';ov.textAlign='right';ov.shadowColor='rgba(0,0,0,.9)';ov.shadowBlur=8;ov.fillStyle='rgba(255,255,255,.92)';ov.fillText(txt,W-46,58);ov.restore()};
+const CRED=(txt,a=1)=>{ov.save();ov.globalAlpha=a;ov.font='600 26px P';ov.textAlign='right';ov.shadowColor='rgba(0,0,0,.9)';ov.shadowBlur=8;ov.fillStyle='rgba(255,255,255,.92)';ov.fillText(txt,W-104,96);ov.restore()};
 /* ======================= long04 shots ======================= */
 const show=(...gs)=>ALL.forEach(g=>g.visible=gs.includes(g));
 const roll=(cam,deg)=>{cam.rotateZ(deg*Math.PI/180)};const W2=W/2;
@@ -610,7 +611,7 @@ function note(x,y,w,k,head,lines,rot=-.02,hls=[]){let h=96;for(const l of lines)
 const TOPL=(t,s,a,px=60)=>lab2(W2,s?246:190,t,s,a).replace('font-size:54px',`font-size:${Math.round(px*1.25)}px`).replace('font-size:26px','font-size:36px').replace('color:#e0e0e0','font-weight:600;color:#e0e0e0').replace('class="s"',s?'class="s"':'class="s" hidden').replace('class="u"',s?'class="u"':'class="u" hidden');
 // title on a plate, for busy backgrounds
 const TOPP=(t,s,a,px)=>TOPL(t,s,a,px).replace('opacity:',`background:${DK?'rgba(250,250,248,.9)':'rgba(10,12,18,.74)'};padding:16px 34px 14px;border-radius:6px;opacity:`);
-const LBL=(cam,g,p,t,s,a,dy=0,px=46)=>{if(a<=0)return '';let [x,y]=proj(cam,g,p);if(x<40||x>W-40)return '';px=Math.round(px*1.28);const hw=px*.5*Math.max(t.length*.8,(s||'').length*.42)+24;x=Math.min(Math.max(x,hw),W-hw);dy=Math.max(dy,(s?px*1.25+92:px*1.25+20)-y);let h=lab2(x,y+dy,t,s,a).replace('font-size:54px',`font-size:${px}px`).replace('font-size:26px','font-size:36px').replace('color:#e0e0e0','font-weight:600;color:#e0e0e0');if(!s)h=h.replace('class="s"','class="s" hidden').replace('class="u"','class="u" hidden');return h};
+const LBL=(cam,g,p,t,s,a,dy=0,px=46)=>{if(a<=0)return '';let [x,y]=proj(cam,g,p);if(x<40||x>W-40)return '';px=Math.round(px*1.28);const hw=px*.5*Math.max(t.length*.8,(s||'').length*.42)+24;x=Math.min(Math.max(x,hw+34),W-hw-34);dy=Math.max(dy,(s?px*1.25+92:px*1.25+20)-y);let h=lab2(x,y+dy,t,s,a).replace('font-size:54px',`font-size:${px}px`).replace('font-size:26px','font-size:36px').replace('color:#e0e0e0','font-weight:600;color:#e0e0e0');if(!s)h=h.replace('class="s"','class="s" hidden').replace('class="u"','class="u" hidden');return h};
 // big number counting up on the overlay
 function BIG(txt,sub_,a,y=300,px=170,col='#1d1d1d',bg=null){if(a<=0)return;ov.save();ov.globalAlpha=a;ov.textAlign='center';ov.textBaseline='middle';ov.font=`900 ${px}px P`;ov.lineJoin='round';ov.strokeStyle=bg||(DK?'rgba(255,255,255,.95)':'rgba(0,0,0,.6)');ov.lineWidth=18;ov.strokeText(txt,W2,y);ov.fillStyle=col;ov.fillText(txt,W2,y);if(sub_){ov.font='700 44px P';ov.lineWidth=10;ov.strokeText(sub_,W2,y+px*.68);ov.fillStyle=DK?'#555':'#ddd';ov.fillText(sub_,W2,y+px*.68)}ov.restore()}
 // full-bleed real footage (joodo cutaway). CLIPN = frame counts
@@ -677,7 +678,7 @@ A8(t,s0){setupW(GJ);const k=[A_(t,'77%는','a09',1.6),A_(t,'14%는','a10',1.0),0
 async A11(t,s0){setupW(GJ);const k=A_(t,'5조','a11',.7);jars[0].lv(.92);jars[1].lv(.92*14/77);jars[2].lv(.92*.9/77*Math.max(.001,ease(k)));flow(jf[0],t,0);flow(jf[1],t,0);flow(jf[2],t,k>0?1:0,.32);
   const f=CMV(GJ,s0,5,[1.4,4.8,15.5],[3.4,3.6,11.4],[1.2,2.6,0],[2.9,2.1,0],36);shoot(camA,f,.0004);await CLIP('v08',t,s0,470,400,620,c01((t-s0-.3)/.35)*c01((WT('a11','5조')-t)/.3),-.025,'서울 명동 (Pixabay)');
   return LBL(camA,GJ,[4.6,2.4,.6],'5조 원','1%가 안 됨',k,0,72)},
-async A12(t,s0){setupW(GWL);setWal(0);walB.visible=true;const f=CMV(GWL,s0,3,[1.4,4.2,7.4],[1.0,3.7,6.6],[0,.4,0],[0,.4,0],36);shoot(camA,f,.0008);await CLIP('won',t,s0,1430,360,560,c01((t-s0-.1)/.35),.03,'');return LBL(camA,GWL,[-1.6,2.0,0],'1인당 약 10만 원','5조 ÷ 전 국민',A_(t,'10만','a12'),0,64)},
+async A12(t,s0){setupW(GWL);walX.forEach(o=>o.visible=false);setWal(0);walB.visible=true;const f=CMV(GWL,s0,3,[1.4,4.2,7.4],[1.0,3.7,6.6],[0,.4,0],[0,.4,0],36);shoot(camA,f,.0008);await CLIP('won',t,s0,1430,360,560,c01((t-s0-.1)/.35),.03,'');return LBL(camA,GWL,[-3.1,1.5,0],'1인당 약 10만 원','5조 ÷ 전 국민',A_(t,'10만','a12'),190,54)},
 A13(t,s0){setupW(GCI,.35,0x23272e,.5);DK=false;const f=CMV(GCI,s0,3.9,[-2,10,18],[-3,8.4,15.5],[-3.6,3.6,0],[-3.8,3.8,0],38);shoot(camA,f,.0003);return TOPP('“집중형 호황”','한국은행이 붙인 이름',A_(t,'집중형','a13'),96).replace(/left:[\d.]+px;top:[\d.]+px/,'left:640px;top:560px')},
 A14(t,s0){setupW(GMO);setBills([1,1,1,1]);const f=CMV(GMO,s0,6,[4.4,3.6,7.6],[3.2,2.6,6.0],[2.9,.9,0],[2.9,.8,.4],36);shoot(camA,f,.0007);const k=A_(t,'41조','a14',.4),q=A_(t,'5조만','a14',.4);
   return LBL(camA,GMO,[2.9,3.5,-2],q?'가계로 온 돈 41조, 쓴 돈은 5조':'가계로 온 돈 41조','',k,0,60)+(t>SG.a15?LBL(camA,GMO,[4.7,.55,2.2],'돈의 종류?','',A_(t,'종류에','a15'),0,50):'')},
@@ -721,7 +722,7 @@ C11(t,s0){setupW(GLT);const k=[A_(t,'0.53%인데,','c11',.5),A_(t,'4.2%.','c11',
   return LBL(camA,GLT,[-4.6,3.5,-4.6],'연체율 0.53%','은행 대출',k[0],0,54)+LBL(camA,GLT,[4.6,3.5,-4.6],'연체율 4.20%','저축은행·상호금융 등',k[1],0,66)+LEG('한 칸 = 대출 1,000 중 1 · 빨강 = 연체',k[0])},
 async C12(t,s0){await FULL('vboard',t,s0);return TOPL('반도체 탓만은 아니다','',A_(t,'반도체','c12'),68)},
 async C13(t,s0){if(t<WT('c13','기름값이라고')-.1){await FULL('n/gas',t,s0,1.0,1.09);CRED('사진 뉴스1');return ''}setupW(GGS,.7,0xe6eaea);const k=A_(t,'0.4%포인트','c13',.6);brdG.txt(k>0?'−'+(.4*k).toFixed(1)+'%p':'?','2026 소비 증가율','#ff6a5e');const f=CMV(GGS,s0,7.4,[7.5,3.8,11.5],[5.6,3.0,11],[.8,1.9,-.8],[1.8,2.0,-.8],38);shoot(camA,f,.0004);return TOPL('소비를 끌어내린 건 기름값','KDI 2026년 11월 분석',A_(t,'기름값이라고','c13'),64)},
-async C14(t,s0){if(t<WT('c14','반도체는')-.15){await NEWS('ret',t,s0,.5,.015);return ''}setupW(GWL);const k=1-A_(t,'닫았고,','c14',.8);setWal(1-k);const f=CMV(GWL,s0,4.4,[1.8,3.8,9.6],[.4,3.4,8.8],[0,1.0,-.3],[0,1.0,-.3],36);shoot(camA,f,.0005);return LBL(camA,GWL,[-3.6,2.6,-1.6],'지갑을 닫게 한 것','기름값',A_(t,'기름값이','c14'),0,46)+LBL(camA,GWL,[3.9,2.5,-1.4],'열어 주지 못한 것','반도체',A_(t,'반도체는','c14'),0,46)},
+async C14(t,s0){if(t<WT('c14','반도체는')-.15){await NEWS('ret',t,s0,.5,.015);return ''}setupW(GWL);walX.forEach(o=>o.visible=true);const k=1-A_(t,'닫았고,','c14',.8);setWal(1-k);const f=CMV(GWL,s0,4.4,[1.8,3.8,9.6],[.4,3.4,8.8],[0,1.0,-.3],[0,1.0,-.3],36);shoot(camA,f,.0005);return LBL(camA,GWL,[-3.6,2.6,-1.6],'지갑을 닫게 한 것','기름값',A_(t,'기름값이','c14'),0,46)+LBL(camA,GWL,[3.9,2.5,-1.4],'열어 주지 못한 것','반도체',A_(t,'반도체는','c14'),0,46)},
 C15(t,s0){setupA(t,CL_,1,0);BW=ease(A_(t,'처음이','c15',.9));const f=CMV(GAL,s0,2.6,[0,2.6,15],[0,3.2,18],[0,2.8,0],[0,2.8,0],38);shoot(camA,f,.0002);return ''},
 /* ---- 2004 ---- */
 D1(t,s0){BW=1;setupP(t,{col:0,old:true});const f=CMV(GPO,s0,2.4,[-10,8,16],[-9,7.4,15],[0,3,-6],[0,3,-6],38);shoot(camA,f,.0002);BIG('2004','22년 전',c01((t-s0)/.25),270,260,'#1d1d1d');return ''},
@@ -748,7 +749,7 @@ E4(t,s0){setupW(GPI);const w=['이익이','성과급과','월급과'].map(x=>WT(
 E5(t,s0){setupW(GQT);const t1=WT('e05','2년쯤'),k1=A_(t,'1년은','e05',1.2),k2=c01((t-t1+.9)/1.6);let prog=0;qB.forEach((m,i)=>{const a=i<5?c01(k1*1.5-i*.12):c01(k2*1.6-(i-5)*.2);const h=.06+QV[i]*2.7*ease(a);m.scale.y=h;m.position.y=h/2+.02;const peak=i>=7;m.material.color.setHex(peak&&k2>.5?GOLD:mixC(0xd9dbdc,TEAL,QV[i]*a))});qWaf.rotation.y=.4+.3*Math.sin(t);
   const f=CMV(GQT,s0,11,[-1,5.0,15.5],[.8,4.4,14.2],[0,1.5,0],[.3,1.6,0],38);shoot(camA,f,.0003);let h='';if(t<SG.e06)h=TOPL('번 돈이 소비로 번지는 데 걸리는 시간','KDI 분석을 단순화한 그림',c01((t-s0-.2)/.3),52)+LBL(camA,GQT,[-3,.9,0],'1년: 거의 그대로','',k1,0,42)+LBL(camA,GQT,[5.2,3.1,0],'2년쯤: 최대','',A_(t,'2년쯤','e05'),0,46);
   else h=LBL(camA,GQT,[-6,.9,0],'호황 시작','',A_(t,'시작된','e06'),0,46)+LBL(camA,GQT,[5.2,3.1,0],'2027년 하반기','',A_(t,'2027년','e06'),0,64);return h},
-async E7(t,s0){const c1=WT('e07','반도체')-.08,c2=WT('e07','기름값도')-.08;if(t>=c2){await FULL('n/gas',t,c2,1.0,1.08);CRED('사진 뉴스1');return TOPP('가정 2. 기름값도 내려간다','',c01((t-c2-.05)/.25),68)}if(t>=c1){await FULL('vboard',t,c1);return TOPP('가정 1. 반도체 값이 꺾이지 않는다','',c01((t-c1-.05)/.25),68)}setupW(GWL);walB.visible=false;const f=CMV(GWL,s0,5.2,[.4,3.0,9.6],[0,2.8,9],[0,1.3,-1.2],[0,1.3,-1.2],36);shoot(camA,f,.0005);walB.visible=true;return TOPL('어디까지나 전망','',A_(t,'전망입니다.','e07'),64)+LBL(camA,GWL,[3.9,2.4,-1.4],'반도체 값이 안 꺾이면','',A_(t,'반도체','e07'),0,44)+LBL(camA,GWL,[-3.4,2.7,-1.6],'기름값이 내려가면','',A_(t,'기름값도','e07'),0,44)},
+async E7(t,s0){const c1=WT('e07','반도체')-.08,c2=WT('e07','기름값도')-.08;if(t>=c2){await FULL('n/gas',t,c2,1.0,1.08);CRED('사진 뉴스1');return TOPP('가정 2. 기름값도 내려간다','',c01((t-c2-.05)/.25),68)}if(t>=c1){await FULL('vboard',t,c1);return TOPP('가정 1. 반도체 값이 꺾이지 않는다','',c01((t-c1-.05)/.25),68)}setupW(GWL);walX.forEach(o=>o.visible=true);walB.visible=false;const f=CMV(GWL,s0,5.2,[.4,3.0,9.6],[0,2.8,9],[0,1.3,-1.2],[0,1.3,-1.2],36);shoot(camA,f,.0005);walB.visible=true;return TOPL('어디까지나 전망','',A_(t,'전망입니다.','e07'),64)+LBL(camA,GWL,[3.9,2.4,-1.4],'반도체 값이 안 꺾이면','',A_(t,'반도체','e07'),0,44)+LBL(camA,GWL,[-3.4,2.7,-1.6],'기름값이 내려가면','',A_(t,'기름값도','e07'),0,44)},
 E8(t,s0){setupW(GHG);const k=c01((t-s0)/4);setHG(k);hgShop.on(t<SG.z01-.55);for(let i=0;i<24;i++){const u=((t-s0)*.7+i/24)%1;put3(hgC,i,lerp(2.7,6.6,u)+HSH(i)*.4,Math.max(.05,1.6+Math.sin(u*Math.PI)*.9-u*1.6),1.2+HSH(i+4)*.8,1.3,t*3+i,t*2)}upd(hgC);const f=CMV(GHG,s0,3.8,[1,3.0,11.6],[.6,2.7,10.6],[.6,1.7,0],[.6,1.7,0],36);shoot(camA,f,.0005);
   return LBL(camA,GHG,[-2.6,4.2,0],'2년','돈이 오는 시간',c01((t-s0-.2)/.3),0,56)+LBL(camA,GHG,[2.9,3.0,0],'매달','이자가 나가는 시간',A_(t,'이자는','e08'),0,56)},
 /* ---- ending ---- */
