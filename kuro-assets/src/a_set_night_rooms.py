@@ -147,7 +147,7 @@ def bbq_table(name, rt, loc, r, grill_list, duct_list, smoke=True):
     lathe(f'{name}_hood', [(.09, 0), (.1, -.05), (.32, -.35), (.33, -.37)], (0, 0, -1.0), mat('BB_Duct', 0xd8dcdf, 1, .2), duct, 40, close_top=False, close_bot=False)
     for k in range(5): torus(f'{name}_rib{k}', .095, .006, (0, 0, -.1 - k * .18), mat('BB_Duct', 0xd8dcdf, 1, .2), duct, 24, 6)
     duct_list.append(duct)
-    if smoke: puffs(rt, (loc[0], loc[1], .82), 6, 4.0, .9, .05, f'{name}_smoke', spread=.12)
+    if smoke: puffs(rt, (loc[0], loc[1], .82), 6, 4.0, .9, .05, f'grill{name[1:]}_', spread=.12)
     return g
 
 def bbq_hall(rt):
