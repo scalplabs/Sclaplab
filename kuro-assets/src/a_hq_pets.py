@@ -120,7 +120,7 @@ def hq_dog(rt):
     return arm
 
 # ================================================================ ginger cat
-def hq_cat(rt):
+def hq_cat(rt, coat=None):
     up = (0, 0, 1); fw = (0, -1, 0)
     Bn = [('root', (0, 0, 0), (0, 0, .08), None, fw),
           ('hips', (0, .13, .26), (0, .03, .27), 'root', up),
@@ -158,17 +158,22 @@ def hq_cat(rt):
         for k in range(1500):
             x, y = rr.randint(0, W), rr.randint(0, H); d.line([(x, y), (x + rr.randint(-3, 3), y + 7)], fill=(240, 180, 110), width=1)
     from a_props_hd3 import _tex
-    fur = mat('PET_TabbyFur', 0xffffff, 0, .85, tex=_tex('pet_ginger.jpg', (512, 512), tabby), ntex='fabric_gray_nrm.jpg', nstr=1.4)
+    if coat:
+        from human_parts2 import use_vcol
+        fur = use_vcol(mat('PET_CatFur_' + coat['name'], 0xffffff, 0, coat.get('rough', .8), ntex='fabric_gray_nrm.jpg', nstr=1.4))
+    else:
+        fur = mat('PET_TabbyFur', 0xffffff, 0, .85, tex=_tex('pet_ginger.jpg', (512, 512), tabby), ntex='fabric_gray_nrm.jpg', nstr=1.4)
     deform = [b[0] for b in Bn if b[0] != 'root']
     sculpt_ob = sculpt('cat_body', el, rt, fur, res=.007, smooth_it=10)
     uv_box(sculpt_ob, .16)
+    if coat: coat['paint'](sculpt_ob)
     heat_skin(sculpt_ob, arm, deform)
     face = []
     for sx in (1, -1):
-        face.append(sphere(f'cat_eye{sx}', .011, (sx * .024, -.262, .372), mat('PET_CatEye', 0x9ab830, 0, .05, coat=1), rt, 16, 10, (1, .6, 1)))
+        face.append(sphere(f'cat_eye{sx}', .011, (sx * .024, -.262, .372), mat('PET_CatEye' + ('_' + coat['name'] if coat else ''), coat['eye'] if coat else 0x9ab830, 0, .05, coat=1), rt, 16, 10, (1, .6, 1)))
         face.append(sphere(f'cat_pupil{sx}', .006, (sx * .024, -.272, .372), mat('PET_Pupil', 0x080808, 0, .05, coat=1), rt, 10, 8, (.4, .3, 1.1)))
         face.append(sphere(f'cat_inner_ear{sx}', .015, (sx * .03, -.213, .41), mat('PET_CatInnerEar', 0xe8b0a0, 0, .7), rt, 10, 8, (.5, .2, 1.1)))
-    face.append(sphere('cat_nose', .007, (0, -.288, .35), mat('PET_CatNose', 0xd88a8a, 0, .4), rt, 10, 8, (1.3, .8, .8)))
+    face.append(sphere('cat_nose', .007, (0, -.288, .35), mat('PET_CatNose' + ('_' + coat['name'] if coat else ''), coat.get('nose', 0xd88a8a) if coat else 0xd88a8a, 0, .4), rt, 10, 8, (1.3, .8, .8)))
     for k in range(6):
         sx = 1 if k < 3 else -1; z = .335 + (k % 3) * .006
         o = cyl(f'cat_whisker{k}', .0008, .07, (sx * .02, -.27, z), mat('PET_Whisker', 0xf4f4f0, 0, .5), rt, 4, rot=(0, sx * (PI / 2 - .1 + (k % 3) * .1), 0))
