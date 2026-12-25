@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_pier` | - | - | - |
-| `ka_set_warehouse` | - | - | - |
+| `ka_human_hq_kid_boy` | - | - | - |
+| `ka_human_hq_kid_girl` | - | - | - |

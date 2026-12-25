@@ -1,4 +1,4 @@
-# 동물 / Animals (64)
+# 동물 / Animals (66)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -98,3 +98,10 @@
 | `ka_leash_hook` | 0.90 x 0.12 x 1.50 | sway | [jpg](../preview/ka_leash_hook.jpg) |
 | `ka_pet_fountain` | 0.30 x 0.30 x 0.20 | flow | [jpg](../preview/ka_pet_fountain.jpg) |
 | `ka_chew_toys` | 0.77 x 0.38 x 0.10 | roll | [jpg](../preview/ka_chew_toys.jpg) |
+
+## HQ rigged pets (Jindo dog, ginger cat) (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_hq_dog_jindo` | 0.29 x 0.81 x 0.77 | idle, walk, sit, wag, bark, lie | [jpg](../preview/ka_hq_dog_jindo.jpg) |
+| `ka_hq_cat_ginger` | 0.18 x 0.80 x 0.43 | idle, walk, sit, tail, stretch, groom | [jpg](../preview/ka_hq_cat_ginger.jpg) |

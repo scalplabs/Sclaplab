@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (244)
+# 실내 세트·방 / Rooms & walk-in sets (246)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -482,3 +482,10 @@
 |---|---|---|---|
 | `ka_set_plane_cabin` | 4.07 x 12.00 x 2.47 | turbulence, illuminate, seatbelt, bins | [jpg](../preview/ka_set_plane_cabin.jpg) |
 | `ka_set_hotel` | 43.56 x 60.00 x 30.00 | card, open, illuminate | [jpg](../preview/ka_set_hotel.jpg) |
+
+## Sets: abandoned warehouse, seaside pier (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_warehouse` | 24.30 x 16.47 x 8.85 | swing, flicker, open | [jpg](../preview/ka_set_warehouse.jpg) |
+| `ka_set_pier` | 1810.00 x 1810.00 x 1000.00 | bob, illuminate, ripple | [jpg](../preview/ka_set_pier.jpg) |

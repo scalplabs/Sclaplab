@@ -1,5 +1,5 @@
 {
- "total": 1552,
+ "total": 1556,
  "categories": [
   {
    "id": "people",
@@ -12,7 +12,7 @@
    "id": "animals",
    "ko": "동물",
    "en": "Animals",
-   "count": 64,
+   "count": 66,
    "page": "index/animals.md"
   },
   {
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 244,
+   "count": 246,
    "page": "index/sets.md"
   },
   {
@@ -33460,34 +33460,132 @@
    "size_mb": 1.84
   },
   {
-   "name": "ka_set_pier",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_pier.glb",
-   "preview": "preview/ka_set_pier.jpg",
-   "has_preview": false,
-   "size_mb": 2.66
-  },
-  {
    "name": "ka_set_warehouse",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "group": "Sets: abandoned warehouse, seaside pier",
+   "module": "a_set_warehouse_pier",
+   "size_m": [
+    24.3,
+    16.47,
+    8.85
+   ],
+   "clips": [
+    "swing",
+    "flicker",
+    "open"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
    "glb": "glb/ka_set_warehouse.glb",
    "preview": "preview/ka_set_warehouse.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 2.48
+  },
+  {
+   "name": "ka_set_pier",
+   "group": "Sets: abandoned warehouse, seaside pier",
+   "module": "a_set_warehouse_pier",
+   "size_m": [
+    1810.0,
+    1810.0,
+    1000.0
+   ],
+   "clips": [
+    "bob",
+    "illuminate",
+    "ripple"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_pier.glb",
+   "preview": "preview/ka_set_pier.jpg",
+   "has_preview": true,
+   "size_mb": 2.18
+  },
+  {
+   "name": "ka_hq_dog_jindo",
+   "group": "HQ rigged pets (Jindo dog, ginger cat)",
+   "module": "a_hq_pets",
+   "size_m": [
+    0.29,
+    0.81,
+    0.77
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit",
+    "wag",
+    "bark",
+    "lie"
+   ],
+   "swappable": [],
+   "category": "animals",
+   "category_ko": "동물",
+   "category_en": "Animals",
+   "glb": "glb/ka_hq_dog_jindo.glb",
+   "preview": "preview/ka_hq_dog_jindo.jpg",
+   "has_preview": true,
+   "size_mb": 1.37
+  },
+  {
+   "name": "ka_hq_cat_ginger",
+   "group": "HQ rigged pets (Jindo dog, ginger cat)",
+   "module": "a_hq_pets",
+   "size_m": [
+    0.18,
+    0.8,
+    0.43
+   ],
+   "clips": [
+    "idle",
+    "walk",
+    "sit",
+    "tail",
+    "stretch",
+    "groom"
+   ],
+   "swappable": [],
+   "category": "animals",
+   "category_ko": "동물",
+   "category_en": "Animals",
+   "glb": "glb/ka_hq_cat_ginger.glb",
+   "preview": "preview/ka_hq_cat_ginger.jpg",
+   "has_preview": true,
+   "size_mb": 1.45
+  },
+  {
+   "name": "ka_human_hq_kid_boy",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_kid_boy.glb",
+   "preview": "preview/ka_human_hq_kid_boy.jpg",
+   "has_preview": false,
+   "size_mb": 9.38
+  },
+  {
+   "name": "ka_human_hq_kid_girl",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_kid_girl.glb",
+   "preview": "preview/ka_human_hq_kid_girl.jpg",
+   "has_preview": false,
+   "size_mb": 12.89
   },
   {
    "name": "ka_set_yeouido_named",
