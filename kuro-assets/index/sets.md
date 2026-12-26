@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (412)
+# 실내 세트·방 / Rooms & walk-in sets (416)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1073,3 +1073,17 @@
 |---|---|---|---|
 | `ka_set_abandoned_factory` | 22.30 x 14.30 x 8.09 | swing, illuminate, crane, dust | [jpg](../preview/ka_set_abandoned_factory.jpg) |
 | `ka_set_cold_storage` | 10.20 x 8.44 x 4.14 | fans, fog, door, illuminate | [jpg](../preview/ka_set_cold_storage.jpg) |
+
+## Sets: high-schooler bedroom, dog-grooming salon with dogs (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_teen_room` | 4.12 x 3.72 x 2.48 | curtain, lamp, illuminate, phone | [jpg](../preview/ka_set_teen_room.jpg) |
+| `ka_set_pet_salon` | 6.62 x 4.64 x 2.78 | dryer, wag, illuminate, water | [jpg](../preview/ka_set_pet_salon.jpg) |
+
+## Sets: family kimjang yard, department-store cosmetics floor (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_kimjang` | 12.25 x 10.69 x 3.48 | leaves, illuminate, rub, steam | [jpg](../preview/ka_set_kimjang.jpg) |
+| `ka_set_cosmetics_floor` | 14.20 x 10.20 x 4.28 | screen, spin, illuminate, sparkle | [jpg](../preview/ka_set_cosmetics_floor.jpg) |

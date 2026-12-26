@@ -1,5 +1,5 @@
 {
- "total": 1799,
+ "total": 1805,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 412,
+   "count": 416,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 2,
+   "count": 4,
    "page": "index/misc.md"
   }
  ],
@@ -38453,6 +38453,102 @@
    "size_mb": 1.34
   },
   {
+   "name": "ka_set_teen_room",
+   "group": "Sets: high-schooler bedroom, dog-grooming salon with dogs",
+   "module": "a_set_teenroom_petsalon",
+   "size_m": [
+    4.12,
+    3.72,
+    2.48
+   ],
+   "clips": [
+    "curtain",
+    "lamp",
+    "illuminate",
+    "phone"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_teen_room.glb",
+   "preview": "preview/ka_set_teen_room.jpg",
+   "has_preview": true,
+   "size_mb": 2.32
+  },
+  {
+   "name": "ka_set_pet_salon",
+   "group": "Sets: high-schooler bedroom, dog-grooming salon with dogs",
+   "module": "a_set_teenroom_petsalon",
+   "size_m": [
+    6.62,
+    4.64,
+    2.78
+   ],
+   "clips": [
+    "dryer",
+    "wag",
+    "illuminate",
+    "water"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_pet_salon.glb",
+   "preview": "preview/ka_set_pet_salon.jpg",
+   "has_preview": true,
+   "size_mb": 1.89
+  },
+  {
+   "name": "ka_set_kimjang",
+   "group": "Sets: family kimjang yard, department-store cosmetics floor",
+   "module": "a_set_kimjang_cosmetics",
+   "size_m": [
+    12.25,
+    10.69,
+    3.48
+   ],
+   "clips": [
+    "leaves",
+    "illuminate",
+    "rub",
+    "steam"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_kimjang.glb",
+   "preview": "preview/ka_set_kimjang.jpg",
+   "has_preview": true,
+   "size_mb": 3.51
+  },
+  {
+   "name": "ka_set_cosmetics_floor",
+   "group": "Sets: family kimjang yard, department-store cosmetics floor",
+   "module": "a_set_kimjang_cosmetics",
+   "size_m": [
+    14.2,
+    10.2,
+    4.28
+   ],
+   "clips": [
+    "screen",
+    "spin",
+    "illuminate",
+    "sparkle"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_cosmetics_floor.glb",
+   "preview": "preview/ka_set_cosmetics_floor.jpg",
+   "has_preview": true,
+   "size_mb": 1.01
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -41002,7 +41098,7 @@
    "size_mb": 16.56
   },
   {
-   "name": "ka_set_pet_salon",
+   "name": "ka_set_band_room",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -41011,13 +41107,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_pet_salon.glb",
-   "preview": "preview/ka_set_pet_salon.jpg",
-   "has_preview": true,
-   "size_mb": 1.89
+   "glb": "glb/ka_set_band_room.glb",
+   "preview": "preview/ka_set_band_room.jpg",
+   "has_preview": false,
+   "size_mb": 3.0
   },
   {
-   "name": "ka_set_teen_room",
+   "name": "ka_set_ferry_cabin",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -41026,10 +41122,40 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_teen_room.glb",
-   "preview": "preview/ka_set_teen_room.jpg",
+   "glb": "glb/ka_set_ferry_cabin.glb",
+   "preview": "preview/ka_set_ferry_cabin.jpg",
    "has_preview": true,
-   "size_mb": 2.32
+   "size_mb": 3.21
+  },
+  {
+   "name": "ka_set_izakaya",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_izakaya.glb",
+   "preview": "preview/ka_set_izakaya.jpg",
+   "has_preview": false,
+   "size_mb": 3.18
+  },
+  {
+   "name": "ka_set_mountain_shelter",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_mountain_shelter.glb",
+   "preview": "preview/ka_set_mountain_shelter.jpg",
+   "has_preview": true,
+   "size_mb": 2.74
   },
   {
    "name": "ka_set_yeouido_named",
