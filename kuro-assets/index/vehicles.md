@@ -1,4 +1,4 @@
-# 탈것·건설 / Vehicles & construction (59)
+# 탈것·건설 / Vehicles & construction (62)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -88,3 +88,11 @@
 | `ka_hd_city_bus` | 3.13 x 11.58 x 3.38 | drive | [jpg](../preview/ka_hd_city_bus.jpg) |
 | `ka_hd_village_bus` | 2.74 x 7.78 x 3.03 | drive | [jpg](../preview/ka_hd_village_bus.jpg) |
 | `ka_hd_delivery_scooter` | 0.76 x 1.77 x 1.43 | open, drive | [jpg](../preview/ka_hd_delivery_scooter.jpg) |
+
+## HD vehicles 2: chairman limousine, sports car, ambulance (3)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_hd_luxury_sedan` | 2.30 x 5.42 x 1.63 | drive | [jpg](../preview/ka_hd_luxury_sedan.jpg) |
+| `ka_hd_sports_car` | 2.22 x 4.67 x 1.31 | drive | [jpg](../preview/ka_hd_sports_car.jpg) |
+| `ka_hd_ambulance` | 2.40 x 5.64 x 2.85 | drive, open | [jpg](../preview/ka_hd_ambulance.jpg) |

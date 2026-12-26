@@ -1,5 +1,5 @@
 {
- "total": 1600,
+ "total": 1609,
  "categories": [
   {
    "id": "people",
@@ -47,7 +47,7 @@
    "id": "vehicles",
    "ko": "탈것·건설",
    "en": "Vehicles & construction",
-   "count": 59,
+   "count": 62,
    "page": "index/vehicles.md"
   },
   {
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 270,
+   "count": 272,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 2,
+   "count": 6,
    "page": "index/misc.md"
   }
  ],
@@ -35147,22 +35147,117 @@
    "size_mb": 1.47
   },
   {
-   "name": "ka_set_shaman",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "name": "ka_set_temple_hall",
+   "group": "Walk-in sets: Buddhist temple main hall, fortune teller shrine room",
+   "module": "a_set_temple_shaman",
+   "size_m": [
+    208.0,
+    150.66,
+    70.0
+   ],
+   "clips": [
+    "doors",
+    "illuminate",
+    "smoke"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_temple_hall.glb",
+   "preview": "preview/ka_set_temple_hall.jpg",
+   "has_preview": true,
+   "size_mb": 3.49
+  },
+  {
+   "name": "ka_set_shaman",
+   "group": "Walk-in sets: Buddhist temple main hall, fortune teller shrine room",
+   "module": "a_set_temple_shaman",
+   "size_m": [
+    5.22,
+    4.18,
+    2.58
+   ],
+   "clips": [
+    "flicker",
+    "flags",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
    "glb": "glb/ka_set_shaman.glb",
    "preview": "preview/ka_set_shaman.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 1.83
   },
   {
-   "name": "ka_set_temple_hall",
+   "name": "ka_hd_luxury_sedan",
+   "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
+   "module": "a_props_hd_cars2",
+   "size_m": [
+    2.3,
+    5.42,
+    1.63
+   ],
+   "clips": [
+    "drive"
+   ],
+   "swappable": [],
+   "category": "vehicles",
+   "category_ko": "탈것·건설",
+   "category_en": "Vehicles & construction",
+   "glb": "glb/ka_hd_luxury_sedan.glb",
+   "preview": "preview/ka_hd_luxury_sedan.jpg",
+   "has_preview": true,
+   "size_mb": 0.94
+  },
+  {
+   "name": "ka_hd_sports_car",
+   "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
+   "module": "a_props_hd_cars2",
+   "size_m": [
+    2.22,
+    4.67,
+    1.31
+   ],
+   "clips": [
+    "drive"
+   ],
+   "swappable": [],
+   "category": "vehicles",
+   "category_ko": "탈것·건설",
+   "category_en": "Vehicles & construction",
+   "glb": "glb/ka_hd_sports_car.glb",
+   "preview": "preview/ka_hd_sports_car.jpg",
+   "has_preview": true,
+   "size_mb": 0.85
+  },
+  {
+   "name": "ka_hd_ambulance",
+   "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
+   "module": "a_props_hd_cars2",
+   "size_m": [
+    2.4,
+    5.64,
+    2.85
+   ],
+   "clips": [
+    "drive",
+    "open"
+   ],
+   "swappable": [],
+   "category": "vehicles",
+   "category_ko": "탈것·건설",
+   "category_en": "Vehicles & construction",
+   "glb": "glb/ka_hd_ambulance.glb",
+   "preview": "preview/ka_hd_ambulance.jpg",
+   "has_preview": true,
+   "size_mb": 0.83
+  },
+  {
+   "name": "ka_hd_camper_van",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -35171,10 +35266,85 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_temple_hall.glb",
-   "preview": "preview/ka_set_temple_hall.jpg",
+   "glb": "glb/ka_hd_camper_van.glb",
+   "preview": "preview/ka_hd_camper_van.jpg",
    "has_preview": false,
-   "size_mb": 3.47
+   "size_mb": 0.81
+  },
+  {
+   "name": "ka_hd_fire_truck",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_hd_fire_truck.glb",
+   "preview": "preview/ka_hd_fire_truck.jpg",
+   "has_preview": true,
+   "size_mb": 1.02
+  },
+  {
+   "name": "ka_hd_food_truck",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_hd_food_truck.glb",
+   "preview": "preview/ka_hd_food_truck.jpg",
+   "has_preview": true,
+   "size_mb": 0.72
+  },
+  {
+   "name": "ka_hd_garbage_truck",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_hd_garbage_truck.glb",
+   "preview": "preview/ka_hd_garbage_truck.jpg",
+   "has_preview": true,
+   "size_mb": 0.91
+  },
+  {
+   "name": "ka_hd_minivan",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_hd_minivan.glb",
+   "preview": "preview/ka_hd_minivan.jpg",
+   "has_preview": false,
+   "size_mb": 0.8
+  },
+  {
+   "name": "ka_hd_parcel_truck",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_hd_parcel_truck.glb",
+   "preview": "preview/ka_hd_parcel_truck.jpg",
+   "has_preview": false,
+   "size_mb": 0.9
   },
   {
    "name": "ka_set_yeouido_named",
