@@ -8,7 +8,7 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_billiards` | - | - | [jpg](../preview/ka_set_billiards.jpg) |
-| `ka_set_motel_room` | - | - | [jpg](../preview/ka_set_motel_room.jpg) |
-| `ka_set_vet_clinic` | - | - | - |
-| `ka_set_xmas_plaza` | - | - | - |
+| `ka_set_basketball_court` | - | - | - |
+| `ka_set_sewing_factory` | - | - | [jpg](../preview/ka_set_sewing_factory.jpg) |
+| `ka_set_ski_slope` | - | - | - |
+| `ka_set_teahouse` | - | - | [jpg](../preview/ka_set_teahouse.jpg) |

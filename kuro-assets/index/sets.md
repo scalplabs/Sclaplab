@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (294)
+# 실내 세트·방 / Rooms & walk-in sets (298)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -658,3 +658,17 @@
 |---|---|---|---|
 | `ka_set_hagwon` | 10.11 x 6.18 x 2.78 | illuminate, screen | [jpg](../preview/ka_set_hagwon.jpg) |
 | `ka_set_claw_arcade` | 6.12 x 6.12 x 2.88 | claw, illuminate, neon | [jpg](../preview/ka_set_claw_arcade.jpg) |
+
+## Sets: motel room, billiards hall (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_motel_room` | 5.12 x 6.12 x 2.68 | door, illuminate, mood | [jpg](../preview/ka_set_motel_room.jpg) |
+| `ka_set_billiards` | 10.12 x 8.12 x 2.98 | illuminate, break | [jpg](../preview/ka_set_billiards.jpg) |
+
+## Sets: Christmas plaza with ice rink, animal hospital (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_xmas_plaza` | 120.00 x 75.00 x 30.00 | illuminate, snow, twinkle | [jpg](../preview/ka_set_xmas_plaza.jpg) |
+| `ka_set_vet_clinic` | 8.12 x 6.12 x 2.78 | kennel, illuminate | [jpg](../preview/ka_set_vet_clinic.jpg) |

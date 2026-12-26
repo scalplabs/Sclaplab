@@ -1,5 +1,5 @@
 {
- "total": 1653,
+ "total": 1657,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 294,
+   "count": 298,
    "page": "index/sets.md"
   },
   {
@@ -35693,6 +35693,96 @@
    "size_mb": 2.58
   },
   {
+   "name": "ka_set_motel_room",
+   "group": "Sets: motel room, billiards hall",
+   "module": "a_set_motel_billiards",
+   "size_m": [
+    5.12,
+    6.12,
+    2.68
+   ],
+   "clips": [
+    "door",
+    "illuminate",
+    "mood"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_motel_room.glb",
+   "preview": "preview/ka_set_motel_room.jpg",
+   "has_preview": true,
+   "size_mb": 2.01
+  },
+  {
+   "name": "ka_set_billiards",
+   "group": "Sets: motel room, billiards hall",
+   "module": "a_set_motel_billiards",
+   "size_m": [
+    10.12,
+    8.12,
+    2.98
+   ],
+   "clips": [
+    "illuminate",
+    "break"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_billiards.glb",
+   "preview": "preview/ka_set_billiards.jpg",
+   "has_preview": true,
+   "size_mb": 3.02
+  },
+  {
+   "name": "ka_set_xmas_plaza",
+   "group": "Sets: Christmas plaza with ice rink, animal hospital",
+   "module": "a_set_xmas_vet",
+   "size_m": [
+    120.0,
+    75.0,
+    30.0
+   ],
+   "clips": [
+    "illuminate",
+    "snow",
+    "twinkle"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_xmas_plaza.glb",
+   "preview": "preview/ka_set_xmas_plaza.jpg",
+   "has_preview": true,
+   "size_mb": 2.28
+  },
+  {
+   "name": "ka_set_vet_clinic",
+   "group": "Sets: Christmas plaza with ice rink, animal hospital",
+   "module": "a_set_xmas_vet",
+   "size_m": [
+    8.12,
+    6.12,
+    2.78
+   ],
+   "clips": [
+    "kennel",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_vet_clinic.glb",
+   "preview": "preview/ka_set_vet_clinic.jpg",
+   "has_preview": true,
+   "size_mb": 0.74
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -36772,7 +36862,7 @@
    "size_mb": 12.76
   },
   {
-   "name": "ka_set_billiards",
+   "name": "ka_set_basketball_court",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36781,43 +36871,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_billiards.glb",
-   "preview": "preview/ka_set_billiards.jpg",
-   "has_preview": true,
-   "size_mb": 3.02
-  },
-  {
-   "name": "ka_set_motel_room",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_motel_room.glb",
-   "preview": "preview/ka_set_motel_room.jpg",
-   "has_preview": true,
-   "size_mb": 2.01
-  },
-  {
-   "name": "ka_set_vet_clinic",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_vet_clinic.glb",
-   "preview": "preview/ka_set_vet_clinic.jpg",
+   "glb": "glb/ka_set_basketball_court.glb",
+   "preview": "preview/ka_set_basketball_court.jpg",
    "has_preview": false,
-   "size_mb": 0.74
+   "size_mb": 2.57
   },
   {
-   "name": "ka_set_xmas_plaza",
+   "name": "ka_set_sewing_factory",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36826,10 +36886,40 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_xmas_plaza.glb",
-   "preview": "preview/ka_set_xmas_plaza.jpg",
+   "glb": "glb/ka_set_sewing_factory.glb",
+   "preview": "preview/ka_set_sewing_factory.jpg",
+   "has_preview": true,
+   "size_mb": 1.12
+  },
+  {
+   "name": "ka_set_ski_slope",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_ski_slope.glb",
+   "preview": "preview/ka_set_ski_slope.jpg",
    "has_preview": false,
-   "size_mb": 2.28
+   "size_mb": 2.48
+  },
+  {
+   "name": "ka_set_teahouse",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_teahouse.glb",
+   "preview": "preview/ka_set_teahouse.jpg",
+   "has_preview": true,
+   "size_mb": 1.92
   },
   {
    "name": "ka_set_yeouido_named",
