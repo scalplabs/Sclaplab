@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (362)
+# 실내 세트·방 / Rooms & walk-in sets (364)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -897,3 +897,10 @@
 |---|---|---|---|
 | `ka_set_underground_mall` | 35.00 x 11.90 x 4.54 | illuminate, shutter, ticker | [jpg](../preview/ka_set_underground_mall.jpg) |
 | `ka_set_nail_salon` | 6.12 x 4.63 x 2.78 | illuminate, uv, polish | [jpg](../preview/ka_set_nail_salon.jpg) |
+
+## Sets: snowy hanok-village alley at night, pilates studio (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_snow_hanok_alley` | 52.00 x 40.00 x 3.77 | illuminate, gate, snowfall | [jpg](../preview/ka_set_snow_hanok_alley.jpg) |
+| `ka_set_pilates` | 9.44 x 6.26 x 3.08 | illuminate, reformer, straps | [jpg](../preview/ka_set_pilates.jpg) |

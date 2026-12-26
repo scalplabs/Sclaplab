@@ -1,4 +1,4 @@
-# 사람·캐릭터 / People & characters (103)
+# 사람·캐릭터 / People & characters (109)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -178,3 +178,14 @@
 | `ka_human_hq_chef_woman` | 0.48 x 0.33 x 1.79 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_chef_woman.jpg) |
 | `ka_human_hq_trainer` | 0.58 x 0.39 x 1.88 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_trainer.jpg) |
 | `ka_human_hq_fitness_woman` | 0.48 x 0.34 x 1.66 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_fitness_woman.jpg) |
+
+## HQ rigged drama cast 8 (nail artist, painter, fishmonger, band guitarist, skater girl, streamer) (6)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq_nail_artist` | 0.48 x 0.33 x 1.64 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_nail_artist.jpg) |
+| `ka_human_hq_painter_woman` | 0.48 x 0.34 x 1.66 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_painter_woman.jpg) |
+| `ka_human_hq_fishmonger` | 0.54 x 0.38 x 1.77 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_fishmonger.jpg) |
+| `ka_human_hq_band_guitarist` | 0.57 x 0.36 x 1.80 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_band_guitarist.jpg) |
+| `ka_human_hq_skater_girl` | 0.47 x 0.42 x 1.61 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_skater_girl.jpg) |
+| `ka_human_hq_streamer_guy` | 0.57 x 0.40 x 1.77 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_streamer_guy.jpg) |
