@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (394)
+# 실내 세트·방 / Rooms & walk-in sets (398)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1010,3 +1010,17 @@
 |---|---|---|---|
 | `ka_set_locker_room` | 11.51 x 6.12 x 2.88 | illuminate, locker, shower, tactic | [jpg](../preview/ka_set_locker_room.jpg) |
 | `ka_set_concourse` | 20.15 x 12.15 x 3.48 | board, escalator, gates, illuminate | [jpg](../preview/ka_set_concourse.jpg) |
+
+## Sets: village corner store with bus stop, strawberry vinyl greenhouse (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_country_store` | 16.00 x 12.40 x 5.34 | illuminate, door, fan, leaves | [jpg](../preview/ka_set_country_store.jpg) |
+| `ka_set_strawberry_farm` | 22.00 x 11.00 x 3.32 | illuminate, mist, pick, vent | [jpg](../preview/ka_set_strawberry_farm.jpg) |
+
+## Sets: airport baggage claim hall, police detective squad room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_baggage_claim` | 22.20 x 14.20 x 5.08 | carousel, doors, screen, illuminate | [jpg](../preview/ka_set_baggage_claim.jpg) |
+| `ka_set_squad_room` | 10.12 x 7.12 x 2.88 | phone, illuminate, string, blinds | [jpg](../preview/ka_set_squad_room.jpg) |

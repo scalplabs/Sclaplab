@@ -1,5 +1,5 @@
 {
- "total": 1781,
+ "total": 1785,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 394,
+   "count": 398,
    "page": "index/sets.md"
   },
   {
@@ -38021,6 +38021,102 @@
    "size_mb": 0.96
   },
   {
+   "name": "ka_set_country_store",
+   "group": "Sets: village corner store with bus stop, strawberry vinyl greenhouse",
+   "module": "a_set_countrystore_farm",
+   "size_m": [
+    16.0,
+    12.4,
+    5.34
+   ],
+   "clips": [
+    "illuminate",
+    "door",
+    "fan",
+    "leaves"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_country_store.glb",
+   "preview": "preview/ka_set_country_store.jpg",
+   "has_preview": true,
+   "size_mb": 2.53
+  },
+  {
+   "name": "ka_set_strawberry_farm",
+   "group": "Sets: village corner store with bus stop, strawberry vinyl greenhouse",
+   "module": "a_set_countrystore_farm",
+   "size_m": [
+    22.0,
+    11.0,
+    3.32
+   ],
+   "clips": [
+    "illuminate",
+    "mist",
+    "pick",
+    "vent"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_strawberry_farm.glb",
+   "preview": "preview/ka_set_strawberry_farm.jpg",
+   "has_preview": true,
+   "size_mb": 4.33
+  },
+  {
+   "name": "ka_set_baggage_claim",
+   "group": "Sets: airport baggage claim hall, police detective squad room",
+   "module": "a_set_baggage_squad",
+   "size_m": [
+    22.2,
+    14.2,
+    5.08
+   ],
+   "clips": [
+    "carousel",
+    "doors",
+    "screen",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_baggage_claim.glb",
+   "preview": "preview/ka_set_baggage_claim.jpg",
+   "has_preview": true,
+   "size_mb": 0.97
+  },
+  {
+   "name": "ka_set_squad_room",
+   "group": "Sets: airport baggage claim hall, police detective squad room",
+   "module": "a_set_baggage_squad",
+   "size_m": [
+    10.12,
+    7.12,
+    2.88
+   ],
+   "clips": [
+    "phone",
+    "illuminate",
+    "string",
+    "blinds"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_squad_room.glb",
+   "preview": "preview/ka_set_squad_room.jpg",
+   "has_preview": true,
+   "size_mb": 2.37
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -40570,7 +40666,7 @@
    "size_mb": 16.56
   },
   {
-   "name": "ka_set_country_store",
+   "name": "ka_set_banchan_shop",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -40579,13 +40675,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_country_store.glb",
-   "preview": "preview/ka_set_country_store.jpg",
-   "has_preview": true,
-   "size_mb": 2.53
+   "glb": "glb/ka_set_banchan_shop.glb",
+   "preview": "preview/ka_set_banchan_shop.jpg",
+   "has_preview": false,
+   "size_mb": 2.01
   },
   {
-   "name": "ka_set_strawberry_farm",
+   "name": "ka_set_parcel_hub",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -40594,10 +40690,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_strawberry_farm.glb",
-   "preview": "preview/ka_set_strawberry_farm.jpg",
-   "has_preview": true,
-   "size_mb": 4.33
+   "glb": "glb/ka_set_parcel_hub.glb",
+   "preview": "preview/ka_set_parcel_hub.jpg",
+   "has_preview": false,
+   "size_mb": 1.93
   },
   {
    "name": "ka_set_yeouido_named",
