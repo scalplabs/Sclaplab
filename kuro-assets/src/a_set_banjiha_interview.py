@@ -173,7 +173,6 @@ def banjiha(rt):
         clip(d_, 'rain', 'location', keys, linear=True)
     rain.scale = OFF
     clip(rain, 'rain', 'scale', [(0, OFF), (.05, (1, 1, 1)), (D_, (1, 1, 1.0001))])
-    clip(rain, 'illuminate', 'scale', [(0, OFF), (D_, OFF2)])
     drip = node('drip', rt, (-.2, -1.4, H - .02))
     sphere('drip_drop', .012, (0, 0, 0), mat('BJ_Drop', 0xd8ecf8, 0, .05, coat=1), drip, 8, 6, scale=(1, 1, 1.5))
     drip.scale = OFF
@@ -183,7 +182,6 @@ def banjiha(rt):
         dk += [(t, (-.2, -1.4, H - .02)), (t + .55, (-.2, -1.4, H - .02)), (t + .95, (-.2, -1.4, .14))]
         dsk += [(t, OFF), (t + .05, (1, 1, 1)), (t + .95, (1, 1, 1)), (t + .97, OFF)]
     clip(drip, 'rain', 'location', dk); clip(drip, 'rain', 'scale', dsk)
-    clip(drip, 'illuminate', 'scale', [(0, OFF), (D_, OFF2)])
     clip(blades, 'fan', 'rotation_euler', [(0, (0, 0, 0)), (D_, (0, 14 * PI * 2, 0))], linear=True)
     clip(head, 'fan', 'rotation_euler', [(0, (0, 0, .5)), (2.0, (0, 0, -.5)), (D_, (0, 0, .5))])
     # passer-by legs outside the window

@@ -217,7 +217,6 @@ def redevelop(rt):
         t0 = 1.9 + rr.random() * .2
         clip(p_, 'demolish', 'scale', [(0, OFF), (t0, OFF), (t0 + .3, (1, 1, 1)), (t0 + 1.4, (2.2, 2.2, 1.8)), (D_, (2.6, 2.6, 2.0))])
         clip(p_, 'demolish', 'location', [(0, tuple(p_.location)), (t0, tuple(p_.location)), (D_, (p_.location.x * 1.6, p_.location.y - .4, p_.location.z + 1.2))])
-        clip(p_, 'illuminate', 'scale', [(0, OFF), (D_, OFF2)])
         p_.scale = OFF
     for k, t in enumerate(x for x in tarps if x is not None):
         ph = k * .9
