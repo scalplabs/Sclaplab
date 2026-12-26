@@ -1,5 +1,5 @@
 {
- "total": 1717,
+ "total": 1721,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 342,
+   "count": 346,
    "page": "index/sets.md"
   },
   {
@@ -36791,6 +36791,99 @@
    "size_mb": 0.51
   },
   {
+   "name": "ka_set_icu",
+   "group": "Sets: hospital ICU, ambulance patient compartment",
+   "module": "a_set_icu_ambulance",
+   "size_m": [
+    12.15,
+    8.15,
+    3.08
+   ],
+   "clips": [
+    "curtain",
+    "illuminate",
+    "ecg"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_icu.glb",
+   "preview": "preview/ka_set_icu.jpg",
+   "has_preview": true,
+   "size_mb": 2.19
+  },
+  {
+   "name": "ka_set_ambulance_in",
+   "group": "Sets: hospital ICU, ambulance patient compartment",
+   "module": "a_set_icu_ambulance",
+   "size_m": [
+    60.0,
+    30.0,
+    2.25
+   ],
+   "clips": [
+    "bump",
+    "illuminate",
+    "doors",
+    "siren"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_ambulance_in.glb",
+   "preview": "preview/ka_set_ambulance_in.jpg",
+   "has_preview": true,
+   "size_mb": 1.33
+  },
+  {
+   "name": "ka_set_bowling",
+   "group": "Sets: bowling alley, indoor ice rink",
+   "module": "a_set_bowling_rink",
+   "size_m": [
+    12.15,
+    23.15,
+    3.89
+   ],
+   "clips": [
+    "illuminate",
+    "cosmic",
+    "strike"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_bowling.glb",
+   "preview": "preview/ka_set_bowling.jpg",
+   "has_preview": true,
+   "size_mb": 2.45
+  },
+  {
+   "name": "ka_set_ice_rink",
+   "group": "Sets: bowling alley, indoor ice rink",
+   "module": "a_set_bowling_rink",
+   "size_m": [
+    36.2,
+    24.5,
+    9.08
+   ],
+   "clips": [
+    "illuminate",
+    "resurface",
+    "spot"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_ice_rink.glb",
+   "preview": "preview/ka_set_ice_rink.jpg",
+   "has_preview": true,
+   "size_mb": 1.73
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -38752,7 +38845,7 @@
    "size_mb": 25.6
   },
   {
-   "name": "ka_set_ambulance_in",
+   "name": "ka_set_rest_stop",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38761,13 +38854,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_ambulance_in.glb",
-   "preview": "preview/ka_set_ambulance_in.jpg",
-   "has_preview": true,
-   "size_mb": 1.33
+   "glb": "glb/ka_set_rest_stop.glb",
+   "preview": "preview/ka_set_rest_stop.jpg",
+   "has_preview": false,
+   "size_mb": 1.79
   },
   {
-   "name": "ka_set_icu",
+   "name": "ka_set_streamer",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38776,10 +38869,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_icu.glb",
-   "preview": "preview/ka_set_icu.jpg",
-   "has_preview": true,
-   "size_mb": 2.19
+   "glb": "glb/ka_set_streamer.glb",
+   "preview": "preview/ka_set_streamer.jpg",
+   "has_preview": false,
+   "size_mb": 2.92
   },
   {
    "name": "ka_set_yeouido_named",

@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (342)
+# 실내 세트·방 / Rooms & walk-in sets (346)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -827,3 +827,17 @@
 |---|---|---|---|
 | `ka_set_barber` | 6.12 x 4.96 x 2.68 | recline, illuminate, pole | [jpg](../preview/ka_set_barber.jpg) |
 | `ka_set_bathhouse` | 10.15 x 8.15 x 3.66 | illuminate, steam, tap | [jpg](../preview/ka_set_bathhouse.jpg) |
+
+## Sets: hospital ICU, ambulance patient compartment (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_icu` | 12.15 x 8.15 x 3.08 | curtain, illuminate, ecg | [jpg](../preview/ka_set_icu.jpg) |
+| `ka_set_ambulance_in` | 60.00 x 30.00 x 2.25 | bump, illuminate, doors, siren | [jpg](../preview/ka_set_ambulance_in.jpg) |
+
+## Sets: bowling alley, indoor ice rink (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_bowling` | 12.15 x 23.15 x 3.89 | illuminate, cosmic, strike | [jpg](../preview/ka_set_bowling.jpg) |
+| `ka_set_ice_rink` | 36.20 x 24.50 x 9.08 | illuminate, resurface, spot | [jpg](../preview/ka_set_ice_rink.jpg) |

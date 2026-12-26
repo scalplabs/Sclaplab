@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_ambulance_in` | - | - | [jpg](../preview/ka_set_ambulance_in.jpg) |
-| `ka_set_icu` | - | - | [jpg](../preview/ka_set_icu.jpg) |
+| `ka_set_rest_stop` | - | - | - |
+| `ka_set_streamer` | - | - | - |
