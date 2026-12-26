@@ -1,5 +1,5 @@
 {
- "total": 1721,
+ "total": 1723,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 346,
+   "count": 348,
    "page": "index/sets.md"
   },
   {
@@ -36884,6 +36884,52 @@
    "size_mb": 1.73
   },
   {
+   "name": "ka_set_rest_stop",
+   "group": "Sets: highway rest-stop food court, live streamer room",
+   "module": "a_set_reststop_streamer",
+   "size_m": [
+    40.86,
+    34.58,
+    7.11
+   ],
+   "clips": [
+    "illuminate",
+    "pickup",
+    "steam"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_rest_stop.glb",
+   "preview": "preview/ka_set_rest_stop.jpg",
+   "has_preview": true,
+   "size_mb": 1.79
+  },
+  {
+   "name": "ka_set_streamer",
+   "group": "Sets: highway rest-stop food court, live streamer room",
+   "module": "a_set_reststop_streamer",
+   "size_m": [
+    4.12,
+    3.62,
+    2.68
+   ],
+   "clips": [
+    "donation",
+    "onair",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_streamer.glb",
+   "preview": "preview/ka_set_streamer.jpg",
+   "has_preview": true,
+   "size_mb": 2.92
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -38845,7 +38891,7 @@
    "size_mb": 25.6
   },
   {
-   "name": "ka_set_rest_stop",
+   "name": "ka_set_bunker",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38854,13 +38900,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_rest_stop.glb",
-   "preview": "preview/ka_set_rest_stop.jpg",
+   "glb": "glb/ka_set_bunker.glb",
+   "preview": "preview/ka_set_bunker.jpg",
    "has_preview": false,
-   "size_mb": 1.79
+   "size_mb": 2.73
   },
   {
-   "name": "ka_set_streamer",
+   "name": "ka_set_escape_room",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38869,10 +38915,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_streamer.glb",
-   "preview": "preview/ka_set_streamer.jpg",
+   "glb": "glb/ka_set_escape_room.glb",
+   "preview": "preview/ka_set_escape_room.jpg",
    "has_preview": false,
-   "size_mb": 2.92
+   "size_mb": 2.1
   },
   {
    "name": "ka_set_yeouido_named",

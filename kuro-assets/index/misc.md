@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_rest_stop` | - | - | - |
-| `ka_set_streamer` | - | - | - |
+| `ka_set_bunker` | - | - | - |
+| `ka_set_escape_room` | - | - | - |

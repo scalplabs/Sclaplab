@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (346)
+# 실내 세트·방 / Rooms & walk-in sets (348)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -841,3 +841,10 @@
 |---|---|---|---|
 | `ka_set_bowling` | 12.15 x 23.15 x 3.89 | illuminate, cosmic, strike | [jpg](../preview/ka_set_bowling.jpg) |
 | `ka_set_ice_rink` | 36.20 x 24.50 x 9.08 | illuminate, resurface, spot | [jpg](../preview/ka_set_ice_rink.jpg) |
+
+## Sets: highway rest-stop food court, live streamer room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_rest_stop` | 40.86 x 34.58 x 7.11 | illuminate, pickup, steam | [jpg](../preview/ka_set_rest_stop.jpg) |
+| `ka_set_streamer` | 4.12 x 3.62 x 2.68 | donation, onair, illuminate | [jpg](../preview/ka_set_streamer.jpg) |
