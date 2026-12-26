@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (438)
+# 실내 세트·방 / Rooms & walk-in sets (440)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1165,3 +1165,10 @@
 |---|---|---|---|
 | `ka_set_arrivals_hall` | 30.00 x 21.52 x 8.00 | board, doors, illuminate, trolley | [jpg](../preview/ka_set_arrivals_hall.jpg) |
 | `ka_set_passport_control` | 16.20 x 12.20 x 4.58 | lane, stamp, gate, illuminate | [jpg](../preview/ka_set_passport_control.jpg) |
+
+## Sets: restaurant commercial kitchen with wok range, hanbok rental shop (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_pro_kitchen` | 10.58 x 7.15 x 3.08 | illuminate, tickets, flame, steam | [jpg](../preview/ka_set_pro_kitchen.jpg) |
+| `ka_set_hanbok_rental` | 8.15 x 6.15 x 2.98 | curtain, illuminate, sway, spin | [jpg](../preview/ka_set_hanbok_rental.jpg) |

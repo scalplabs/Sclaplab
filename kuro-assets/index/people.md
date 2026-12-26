@@ -1,4 +1,4 @@
-# 사람·캐릭터 / People & characters (121)
+# 사람·캐릭터 / People & characters (127)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -211,3 +211,14 @@
 | `ka_human_hq_pet_groomer` | 0.48 x 0.33 x 1.64 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_pet_groomer.jpg) |
 | `ka_human_hq_drummer` | 0.57 x 0.36 x 1.79 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_drummer.jpg) |
 | `ka_human_hq_science_teacher` | 0.57 x 0.42 x 1.76 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_science_teacher.jpg) |
+
+## HQ rigged drama cast 11 (hotel concierge, immigration officer, tennis player, sales manager, bellhop, tourist woman) (6)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq_hotel_concierge` | 0.58 x 0.39 x 1.80 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_hotel_concierge.jpg) |
+| `ka_human_hq_immigration_officer` | 0.49 x 0.44 x 1.69 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_immigration_officer.jpg) |
+| `ka_human_hq_tennis_player` | 0.50 x 0.54 x 1.73 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_tennis_player.jpg) |
+| `ka_human_hq_sales_manager` | 0.48 x 0.42 x 1.66 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_sales_manager.jpg) |
+| `ka_human_hq_bellhop` | 0.56 x 0.40 x 1.80 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_bellhop.jpg) |
+| `ka_human_hq_tourist_woman` | 0.48 x 0.33 x 1.63 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_tourist_woman.jpg) |
