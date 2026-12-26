@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_pcbang` | - | - | - |
-| `ka_set_study_cafe` | - | - | - |
+| `ka_set_cvs` | - | - | - |
+| `ka_set_pocha` | - | - | - |

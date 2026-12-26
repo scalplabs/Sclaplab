@@ -1,5 +1,5 @@
 {
- "total": 1584,
+ "total": 1586,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 254,
+   "count": 256,
    "page": "index/sets.md"
   },
   {
@@ -34781,21 +34781,51 @@
   },
   {
    "name": "ka_set_pcbang",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "group": "Walk-in sets: PC bang, study cafe",
+   "module": "a_set_pcbang_study",
+   "size_m": [
+    14.15,
+    9.15,
+    3.08
+   ],
+   "clips": [
+    "illuminate",
+    "rgb",
+    "screens"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
    "glb": "glb/ka_set_pcbang.glb",
    "preview": "preview/ka_set_pcbang.jpg",
-   "has_preview": false,
-   "size_mb": 3.75
+   "has_preview": true,
+   "size_mb": 3.79
   },
   {
    "name": "ka_set_study_cafe",
+   "group": "Walk-in sets: PC bang, study cafe",
+   "module": "a_set_pcbang_study",
+   "size_m": [
+    12.15,
+    8.15,
+    2.88
+   ],
+   "clips": [
+    "lamps",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_study_cafe.glb",
+   "preview": "preview/ka_set_study_cafe.jpg",
+   "has_preview": true,
+   "size_mb": 2.01
+  },
+  {
+   "name": "ka_set_cvs",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -34804,10 +34834,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_study_cafe.glb",
-   "preview": "preview/ka_set_study_cafe.jpg",
+   "glb": "glb/ka_set_cvs.glb",
+   "preview": "preview/ka_set_cvs.jpg",
    "has_preview": false,
-   "size_mb": 2.01
+   "size_mb": 4.9
+  },
+  {
+   "name": "ka_set_pocha",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_pocha.glb",
+   "preview": "preview/ka_set_pocha.jpg",
+   "has_preview": false,
+   "size_mb": 1.25
   },
   {
    "name": "ka_set_yeouido_named",

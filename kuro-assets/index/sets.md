@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (254)
+# 실내 세트·방 / Rooms & walk-in sets (256)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -517,3 +517,10 @@
 |---|---|---|---|
 | `ka_set_bathroom` | 6.56 x 4.26 x 3.14 | illuminate, shower, mirror | [jpg](../preview/ka_set_bathroom.jpg) |
 | `ka_set_gallery` | 14.20 x 9.20 x 4.08 | illuminate, spot | [jpg](../preview/ka_set_gallery.jpg) |
+
+## Walk-in sets: PC bang, study cafe (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_pcbang` | 14.15 x 9.15 x 3.08 | illuminate, rgb, screens | [jpg](../preview/ka_set_pcbang.jpg) |
+| `ka_set_study_cafe` | 12.15 x 8.15 x 2.88 | lamps, illuminate | [jpg](../preview/ka_set_study_cafe.jpg) |
