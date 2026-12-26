@@ -208,6 +208,11 @@ Drama cast 9 (`src/a_human_hq14.py`): `ka_human_hq_taxi_driver` (grey zip jacket
 `ka_human_hq_toll_attendant` (navy uniform, tie and cap) and `ka_human_hq_matchmaker` (camel long-coat suit). They pair with the
 drivers' diner, tarot cafe, locker room, dabang, toll plaza and matchmaking agency sets.
 
+Drama cast 10 (`src/a_human_hq15.py`): `ka_human_hq_daycare_teacher` (pastel yellow top, jeans), `ka_human_hq_beauty_advisor`
+(black skirt suit), `ka_human_hq_ferry_captain` (navy suit, tie, white cap), `ka_human_hq_pet_groomer` (teal top, black trousers),
+`ka_human_hq_drummer` (black top, grey jeans) and `ka_human_hq_science_teacher` (white lab coat over shirt and tie). They pair with the
+daycare, cosmetics floor, ferry cabin, pet salon, band room and science lab sets. Previews: `previews/human_hq/cast10/`.
+
 All 62 HQ people (Dec 26) share 29 clips: the 10 base clips above, six expressions, eight drama gestures and five whole-body actions.
 - Expressions (`src/human_expr.py`): `smile`, `laugh`, `angry`, `shout`, `sad`, `surprised`. The face shapes are glTF morph
   targets named `smile`, `angry`, `sad`, `surprised` on the skin (and brows), so you can also mix them over any other clip by
