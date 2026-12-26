@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (382)
+# 실내 세트·방 / Rooms & walk-in sets (384)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -930,7 +930,7 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_banjiha` | 12.00 x 10.68 x 5.79 | rain, illuminate, fan, passerby | [jpg](../preview/ka_set_banjiha.jpg) |
+| `ka_set_banjiha` | 12.00 x 10.68 x 5.79 | rain, fan, illuminate, passerby | [jpg](../preview/ka_set_banjiha.jpg) |
 | `ka_set_interview` | 10.72 x 6.12 x 2.88 | clock, door, illuminate, papers | [jpg](../preview/ka_set_interview.jpg) |
 
 ## Sets: redevelopment demolition alley, matchmaking agency (2)
@@ -967,3 +967,10 @@
 |---|---|---|---|
 | `ka_set_driver_diner` | 14.00 x 12.26 x 2.81 | coffee, illuminate, steam, tv | [jpg](../preview/ka_set_driver_diner.jpg) |
 | `ka_set_phone_shop` | 8.12 x 6.13 x 3.08 | screen, illuminate, ticket, pickup | [jpg](../preview/ka_set_phone_shop.jpg) |
+
+## Sets: hardware store, optician (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_hardware` | 9.00 x 7.62 x 2.80 | sway, cutter, illuminate, shutter | [jpg](../preview/ka_set_hardware.jpg) |
+| `ka_set_optician` | 7.12 x 5.13 x 2.88 | chart, illuminate, phoropter | [jpg](../preview/ka_set_optician.jpg) |

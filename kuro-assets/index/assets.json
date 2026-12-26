@@ -1,5 +1,5 @@
 {
- "total": 1763,
+ "total": 1767,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 382,
+   "count": 384,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 2,
+   "count": 4,
    "page": "index/misc.md"
   }
  ],
@@ -37458,8 +37458,8 @@
    ],
    "clips": [
     "rain",
-    "illuminate",
     "fan",
+    "illuminate",
     "passerby"
    ],
    "swappable": [],
@@ -37732,6 +37732,53 @@
    "preview": "preview/ka_set_phone_shop.jpg",
    "has_preview": true,
    "size_mb": 1.19
+  },
+  {
+   "name": "ka_set_hardware",
+   "group": "Sets: hardware store, optician",
+   "module": "a_set_hardware_optician",
+   "size_m": [
+    9.0,
+    7.62,
+    2.8
+   ],
+   "clips": [
+    "sway",
+    "cutter",
+    "illuminate",
+    "shutter"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_hardware.glb",
+   "preview": "preview/ka_set_hardware.jpg",
+   "has_preview": true,
+   "size_mb": 2.31
+  },
+  {
+   "name": "ka_set_optician",
+   "group": "Sets: hardware store, optician",
+   "module": "a_set_hardware_optician",
+   "size_m": [
+    7.12,
+    5.13,
+    2.88
+   ],
+   "clips": [
+    "chart",
+    "illuminate",
+    "phoropter"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_optician.glb",
+   "preview": "preview/ka_set_optician.jpg",
+   "has_preview": true,
+   "size_mb": 2.99
   },
   {
    "name": "ka_hd_luxury_sedan",
@@ -39989,7 +40036,7 @@
    "size_mb": 12.55
   },
   {
-   "name": "ka_set_hardware",
+   "name": "ka_set_clinic_room",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -39998,13 +40045,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_hardware.glb",
-   "preview": "preview/ka_set_hardware.jpg",
-   "has_preview": false,
-   "size_mb": 2.31
+   "glb": "glb/ka_set_clinic_room.glb",
+   "preview": "preview/ka_set_clinic_room.jpg",
+   "has_preview": true,
+   "size_mb": 2.03
   },
   {
-   "name": "ka_set_optician",
+   "name": "ka_set_pension_bbq",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -40013,10 +40060,40 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_optician.glb",
-   "preview": "preview/ka_set_optician.jpg",
+   "glb": "glb/ka_set_pension_bbq.glb",
+   "preview": "preview/ka_set_pension_bbq.jpg",
    "has_preview": false,
-   "size_mb": 2.99
+   "size_mb": 2.54
+  },
+  {
+   "name": "ka_set_tarot_cafe",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_tarot_cafe.glb",
+   "preview": "preview/ka_set_tarot_cafe.jpg",
+   "has_preview": false,
+   "size_mb": 1.84
+  },
+  {
+   "name": "ka_set_ultrasound",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_ultrasound.glb",
+   "preview": "preview/ka_set_ultrasound.jpg",
+   "has_preview": true,
+   "size_mb": 1.89
   },
   {
    "name": "ka_set_yeouido_named",
