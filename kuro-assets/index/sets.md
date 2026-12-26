@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (318)
+# 실내 세트·방 / Rooms & walk-in sets (320)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -742,3 +742,10 @@
 |---|---|---|---|
 | `ka_set_moving_day` | 40.00 x 18.08 x 16.00 | illuminate, flaps, tape | [jpg](../preview/ka_set_moving_day.jpg) |
 | `ka_set_bus_terminal` | 16.20 x 17.10 x 5.09 | board, gate, illuminate | [jpg](../preview/ka_set_bus_terminal.jpg) |
+
+## Sets: prison visiting room, luxury car showroom (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_visit_room` | 7.15 x 6.15 x 2.78 | buzzer, phone, illuminate | [jpg](../preview/ka_set_visit_room.jpg) |
+| `ka_set_showroom` | 60.00 x 40.10 x 20.00 | illuminate, drive, spot, turntable | [jpg](../preview/ka_set_showroom.jpg) |

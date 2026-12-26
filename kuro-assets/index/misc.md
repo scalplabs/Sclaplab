@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_showroom` | - | - | - |
-| `ka_set_visit_room` | - | - | - |
+| `ka_set_biolab` | - | - | - |
+| `ka_set_situation` | - | - | - |

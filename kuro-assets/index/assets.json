@@ -1,5 +1,5 @@
 {
- "total": 1687,
+ "total": 1689,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 318,
+   "count": 320,
    "page": "index/sets.md"
   },
   {
@@ -34401,7 +34401,7 @@
    "glb": "glb/ka_human_hq_teen_girl.glb",
    "preview": "preview/ka_human_hq_teen_girl.jpg",
    "has_preview": true,
-   "size_mb": 16.12
+   "size_mb": 16.13
   },
   {
    "name": "ka_human_hq_chaebol",
@@ -36241,6 +36241,53 @@
    "size_mb": 1.45
   },
   {
+   "name": "ka_set_visit_room",
+   "group": "Sets: prison visiting room, luxury car showroom",
+   "module": "a_set_visit_showroom",
+   "size_m": [
+    7.15,
+    6.15,
+    2.78
+   ],
+   "clips": [
+    "buzzer",
+    "phone",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_visit_room.glb",
+   "preview": "preview/ka_set_visit_room.jpg",
+   "has_preview": true,
+   "size_mb": 1.97
+  },
+  {
+   "name": "ka_set_showroom",
+   "group": "Sets: prison visiting room, luxury car showroom",
+   "module": "a_set_visit_showroom",
+   "size_m": [
+    60.0,
+    40.1,
+    20.0
+   ],
+   "clips": [
+    "illuminate",
+    "drive",
+    "spot",
+    "turntable"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_showroom.glb",
+   "preview": "preview/ka_set_showroom.jpg",
+   "has_preview": true,
+   "size_mb": 3.42
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -37908,7 +37955,7 @@
    "size_mb": 12.43
   },
   {
-   "name": "ka_set_showroom",
+   "name": "ka_set_biolab",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -37917,13 +37964,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_showroom.glb",
-   "preview": "preview/ka_set_showroom.jpg",
+   "glb": "glb/ka_set_biolab.glb",
+   "preview": "preview/ka_set_biolab.jpg",
    "has_preview": false,
-   "size_mb": 3.43
+   "size_mb": 0.63
   },
   {
-   "name": "ka_set_visit_room",
+   "name": "ka_set_situation",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -37932,10 +37979,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_visit_room.glb",
-   "preview": "preview/ka_set_visit_room.jpg",
+   "glb": "glb/ka_set_situation.glb",
+   "preview": "preview/ka_set_situation.jpg",
    "has_preview": false,
-   "size_mb": 1.97
+   "size_mb": 3.38
   },
   {
    "name": "ka_set_yeouido_named",
