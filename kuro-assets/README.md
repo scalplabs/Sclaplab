@@ -213,7 +213,12 @@ Drama cast 10 (`src/a_human_hq15.py`): `ka_human_hq_daycare_teacher` (pastel yel
 `ka_human_hq_drummer` (black top, grey jeans) and `ka_human_hq_science_teacher` (white lab coat over shirt and tie). They pair with the
 daycare, cosmetics floor, ferry cabin, pet salon, band room and science lab sets. Previews: `previews/human_hq/cast10/`.
 
-All 62 HQ people (Dec 26) share 29 clips: the 10 base clips above, six expressions, eight drama gestures and five whole-body actions.
+Drama cast 11 (`src/a_human_hq16.py`): `ka_human_hq_hotel_concierge` (black suit, gold tie), `ka_human_hq_immigration_officer`
+(navy uniform suit, tie, cap), `ka_human_hq_tennis_player` (white top, short white skirt, cap), `ka_human_hq_sales_manager` (grey skirt
+suit), `ka_human_hq_bellhop` (red jacket, black tie, cap) and `ka_human_hq_tourist_woman` (pink top, light jeans). They pair with the
+hotel lobby, passport control, tennis court, model house and arrivals hall sets. Previews: `previews/human_hq/cast11/`.
+
+All 85 HQ people (Dec 26) share 29 clips: the 10 base clips above, six expressions, eight drama gestures and five whole-body actions.
 - Expressions (`src/human_expr.py`): `smile`, `laugh`, `angry`, `shout`, `sad`, `surprised`. The face shapes are glTF morph
   targets named `smile`, `angry`, `sad`, `surprised` on the skin (and brows), so you can also mix them over any other clip by
   setting `mesh.morphTargetInfluences[mesh.morphTargetDictionary['smile']] = 0.8` (e.g. `talk` + smile).
