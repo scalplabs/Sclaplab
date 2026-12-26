@@ -12,6 +12,7 @@ import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import ImageFont
 from kit import *
+from kit import uv_box
 from a_props_hd1 import node, stick, rbox, M_chrome, M_satin, M_blackgloss, M_blackmatte, M_walnut
 from a_props_hd3 import _tex
 from a_props_hd36 import plane_uv
@@ -33,8 +34,7 @@ def num_tex(nums):
 
 def rest_stop(rt):
     X0, X1, Y0, Y1, H = -10, 10, -7, 7, 4.5
-    box('floor', (20, 14, .04), (0, 0, -.02), mat('RS_Floor', 0xffffff, 0, .3, tex=_tex('rs_floor.jpg', (512, 512), tile_tex((196, 190, 180), (160, 154, 146), 4)), coat=.7), rt)
-    from kit import uv_box; uv_box(rt.children[-1], 1.2)
+    uv_box(box('floor', (20, 14, .04), (0, 0, -.02), mat('RS_Floor', 0xffffff, 0, .3, tex=_tex('rs_floor.jpg', (512, 512), tile_tex((196, 190, 180), (160, 154, 146), 4)), coat=.7), rt), 1.2)
     box('ceiling', (20, 14, .04), (0, 0, H + .02), mat('RS_Ceil', 0xe8e8e4, 0, .8), rt)
     wm = mat('RS_Wall', 0xd8d2c6, 0, .8)
     wall('w_back', (X0, Y1), (X1, Y1), rt, [], z1=H, m=wm, t=.15)
@@ -169,8 +169,7 @@ def alert_tex(im, d):
 
 def streamer(rt):
     X0, X1, Y0, Y1, H = -2, 2, -1.75, 1.75, 2.6
-    box('floor', (4, 3.5, .04), (0, 0, -.02), mat('SR_Floor', 0xffffff, 0, .5, tex='wood_oak_col.jpg', ntex='wood_oak_nrm.jpg', nstr=.4), rt)
-    from kit import uv_box; uv_box(rt.children[-1], 1.5)
+    uv_box(box('floor', (4, 3.5, .04), (0, 0, -.02), mat('SR_Floor', 0xffffff, 0, .5, tex='wood_oak_col.jpg', ntex='wood_oak_nrm.jpg', nstr=.4), rt), 1.5)
     box('ceiling', (4, 3.5, .04), (0, 0, H + .02), mat('SR_Ceil', 0x2a2a34, 0, .8), rt)
     wm = mat('SR_Wall', 0x2e2a3a, 0, .8)
     wall('w_back', (X0, Y1), (X1, Y1), rt, [], z1=H, m=wm, t=.12)

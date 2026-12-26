@@ -40,7 +40,7 @@ def mural_tex(im, d):
 
 def kids_cafe(rt):
     X0, X1, Y0, Y1, H = -7, 7, -5, 5, 4.2
-    box('floor', (14, 10, .04), (0, 0, -.02), mat('KC_Floor', 0xffffff, 0, .5, tex=_tex('kc_floor.jpg', (512, 512), tile_tex((120, 200, 120), (100, 180, 100), 4))), rt); uv_box(rt.children[-1], 2.0)
+    uv_box(box('floor', (14, 10, .04), (0, 0, -.02), mat('KC_Floor', 0xffffff, 0, .5, tex=_tex('kc_floor.jpg', (512, 512), tile_tex((120, 200, 120), (100, 180, 100), 4))), rt), 2.0)
     box('ceiling', (14, 10, .04), (0, 0, H + .02), mat('KC_Ceil', 0xf4f8fc, 0, .8), rt)
     wm = mat('KC_Wall', 0xfff4dc, 0, .8)
     wall('w_back', (X0, Y1), (X1, Y1), rt, [], z1=H, m=wm, t=.15)

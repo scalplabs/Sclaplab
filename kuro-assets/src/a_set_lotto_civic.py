@@ -103,8 +103,7 @@ def queue_tex(n):
 
 def civic(rt):
     X0, X1, Y0, Y1, H = -6, 6, -4.5, 4.5, 3.2
-    box('floor', (12, 9, .04), (0, 0, -.02), mat('CV_Floor', 0xffffff, 0, .3, tex=_tex('cv_tile.jpg', (512, 512), tile_tex((210, 206, 196), (170, 166, 156), 4)), coat=.5), rt)
-    uv_box(rt.children[-1], 2.0)
+    uv_box(box('floor', (12, 9, .04), (0, 0, -.02), mat('CV_Floor', 0xffffff, 0, .3, tex=_tex('cv_tile.jpg', (512, 512), tile_tex((210, 206, 196), (170, 166, 156), 4)), coat=.5), rt), 2.0)
     box('ceiling', (12, 9, .04), (0, 0, H + .02), mat('CV_Ceil', 0xf2f2ee, 0, .8), rt)
     wm = mat('CV_Wall', 0xeef0ec, 0, .8)
     for nm, a, b, op in (('w_back', (X0, Y1), (X1, Y1), []), ('w_left', (X0, Y0), (X0, Y1), []), ('w_right', (X1, Y0), (X1, Y1), []), ('w_front', (X0, Y0), (X1, Y0), [(5.0, 7.0, 0, 2.4)])):

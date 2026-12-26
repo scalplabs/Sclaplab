@@ -60,7 +60,7 @@ def street_tex(im, d):
 def banjiha(rt):
     X0, X1, Y0, Y1, H = -3, 3, -2.25, 2.25, 2.4
     ST = 1.85  # street level outside
-    box('floor', (6, 4.5, .04), (0, 0, -.02), mat('BJ_Floor', 0xffffff, 0, .45, tex=_tex('bj_floor.jpg', (512, 512), tile_tex((196, 160, 110), (170, 136, 92), 4)), coat=.25), rt); uv_box(rt.children[-1], 1.0)
+    uv_box(box('floor', (6, 4.5, .04), (0, 0, -.02), mat('BJ_Floor', 0xffffff, 0, .45, tex=_tex('bj_floor.jpg', (512, 512), tile_tex((196, 160, 110), (170, 136, 92), 4)), coat=.25), rt), 1.0)
     box('ceiling', (6, 4.5, .04), (0, 0, H + .02), mat('BJ_Ceil', 0xd8d2c4, 0, .9), rt)
     wm = mat('BJ_Wall', 0xffffff, 0, .9, tex=_tex('bj_wallpaper.jpg', (1024, 512), wallpaper_tex))
     for nm, a, b, op in (('w_back', (X0, Y1), (X1, Y1), []), ('w_left', (X0, Y0), (X0, Y1), []), ('w_right', (X1, Y0), (X1, Y1), [(.6, 1.45, 0, 2.0)]),
@@ -73,14 +73,14 @@ def banjiha(rt):
     for q in range(12): stick(f'win_bar{q}', (-1.65 + q * .19, Y0 - .1, 1.7), (-1.65 + q * .19, Y0 - .1, 2.25), .009, mat('BJ_Bars', 0x4a4a46, .7, .5), rt, 6)
     stick('win_rail', (-1.7, Y0 - .1, 2.1), (.5, Y0 - .1, 2.1), .01, mat('BJ_Bars', 0x4a4a46, .7, .5), rt, 6)
     box('win_sill', (2.3, .2, .04), (-.6, Y0 + .03, 1.69), mat('BJ_Sill', 0x8a8478, 0, .7), rt)
-    box('street', (9, 6, .1), (0, Y0 - 3.1, ST - .05), mat('BJ_Pave', 0xffffff, 0, .8, tex='concrete_col.jpg', ntex='concrete_nrm.jpg', nstr=.8), rt); uv_box(rt.children[-1], 1.5)
+    uv_box(box('street', (9, 6, .1), (0, Y0 - 3.1, ST - .05), mat('BJ_Pave', 0xffffff, 0, .8, tex='concrete_col.jpg', ntex='concrete_nrm.jpg', nstr=.8), rt), 1.5)
     box('curb', (9, .2, .15), (0, Y0 - .22, ST + .02), mat('BJ_Curb', 0x8a8a86, 0, .8), rt)
     plane_uv('street_back', 12, 4.0, (0, Y0 - 5.5, ST + 1.9), mat('BJ_StreetBack', 0xffffff, 0, .8, tex=_tex('bj_street.jpg', (1536, 512), street_tex), emit=0xffffff, emit_s=.15), rt)
     sphere('tire', .3, (1.4, Y0 - 1.6, ST + .3), mat('BJ_Tire', 0x1a1a1a, 0, .7), rt, 20, 12, scale=(1, .5, 1))
     for q in range(3): cyl(f'pot_plant{q}', .14, .25, (-2.6 + q * .35, Y0 - .55, ST), mat('BJ_Pot', 0x9a5a3a, 0, .8), rt, 14)
     # mattress, blanket, pillows
     yo = mat('BJ_Yo', 0xffffff, 0, .9, tex=_tex('bj_yo.jpg', (512, 512), yo_tex), ntex='fabric_gray_nrm.jpg', nstr=.5)
-    rbox('yo', (1.1, 2.0, .09), (-1.8, .9, .045), yo, rt, .04); uv_box(rt.children[-1], 1.0)
+    uv_box(rbox('yo', (1.1, 2.0, .09), (-1.8, .9, .045), yo, rt, .04), 1.0)
     rbox('blanket', (1.05, 1.2, .06), (-1.75, .6, .12), mat('BJ_Blanket', 0xc85a6a, 0, .9, ntex='fabric_gray_nrm.jpg', nstr=.8), rt, .03, rot=(0, 0, .06))
     rbox('pillow', (.55, .32, .12), (-1.8, 1.7, .15), mat('BJ_Pillow', 0xf0ece0, 0, .9, ntex='fabric_gray_nrm.jpg', nstr=.5), rt, .05)
     # low folding table with ramyeon
@@ -126,7 +126,7 @@ def banjiha(rt):
     box('bath_wall_b_top', (.08, .5, H), (X1 - 1.6, Y1 - .25, H / 2), wm, rt)
     box('bath_wall_b_low', (.08, .2, H), (X1 - 1.6, Y1 - 1.3, H / 2), wm, rt)
     box('bath_wall_b_head', (.08, .7, .4), (X1 - 1.6, Y1 - .85, H - .2), wm, rt)
-    box('bath_floor', (1.5, 1.3, .03), (X1 - .8, Y1 - .7, .015), bm, rt); uv_box(rt.children[-1], .6)
+    uv_box(box('bath_floor', (1.5, 1.3, .03), (X1 - .8, Y1 - .7, .015), bm, rt), .6)
     bd = node('bath_door', rt, (X1 - 1.6, Y1 - 1.2, 0), (0, 0, 1.0))
     box('bath_door_panel', (.04, .68, 1.95), (0, .34, .975), mat('BJ_Door', 0xc8b896, 0, .6, tex='wood_pine_col.jpg'), bd)
     sphere('bath_knob', .025, (-.03, .6, 1.0), M_satin(), bd, 10, 8)
@@ -203,7 +203,7 @@ def banjiha(rt):
 
 def interview(rt):
     X0, X1, Y0, Y1, H = -4, 4, -3, 3, 2.8
-    box('floor', (8, 6, .04), (0, 0, -.02), mat('IV_Carpet', 0xffffff, 0, .9, tex='carpet_gray_col.jpg', ntex='carpet_gray_nrm.jpg', nstr=.6), rt); uv_box(rt.children[-1], 1.5)
+    uv_box(box('floor', (8, 6, .04), (0, 0, -.02), mat('IV_Carpet', 0xffffff, 0, .9, tex='carpet_gray_col.jpg', ntex='carpet_gray_nrm.jpg', nstr=.6), rt), 1.5)
     box('ceiling', (8, 6, .04), (0, 0, H + .02), mat('IV_Ceil', 0xf2f2ee, 0, .9), rt)
     wm = mat('IV_Wall', 0xe8e4dc, 0, .7)
     for nm, a, b, op in (('w_back', (X0, Y1), (X1, Y1), []), ('w_right', (X1, Y0), (X1, Y1), [(.6, 5.4, .9, 2.4)]), ('w_front', (X0, Y0), (X1, Y0), [])):
@@ -269,7 +269,7 @@ def interview(rt):
     sh = node('clock_sec', ck, (0, 0, .029)); box('clock_sec_h', (.004, .15, .002), (0, .06, 0), mat('IV_Red', 0xd82a2a, 0, .4), sh)
     plant('iv_plant', rt, (3.4, 2.5, 0), 1.2)
     # waiting corridor behind the glass wall
-    box('cor_floor', (2.6, 6, .04), (X0 - 1.3, 0, -.02), mat('IV_CorFloor', 0xffffff, 0, .35, tex=_tex('iv_corfloor.jpg', (512, 512), tile_tex((206, 202, 194), (180, 176, 168), 4)), coat=.4), rt); uv_box(rt.children[-1], 1.2)
+    uv_box(box('cor_floor', (2.6, 6, .04), (X0 - 1.3, 0, -.02), mat('IV_CorFloor', 0xffffff, 0, .35, tex=_tex('iv_corfloor.jpg', (512, 512), tile_tex((206, 202, 194), (180, 176, 168), 4)), coat=.4), rt), 1.2)
     box('cor_ceil', (2.6, 6, .04), (X0 - 1.3, 0, H + .02), mat('IV_Ceil', 0xf2f2ee, 0, .9), rt)
     wall('cor_wall', (X0 - 2.6, Y1), (X0 - 2.6, Y0), rt, [], z1=H, m=mat('IV_CorWall', 0xdcd8d0, 0, .7), t=.12)
     for q in range(4):

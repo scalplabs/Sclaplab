@@ -164,9 +164,9 @@ def lighthouse(rt):
         seas.append(o)
     conc = mat('LH_Concrete', 0xffffff, 0, .85, tex='concrete_col.jpg', ntex='concrete_nrm.jpg', nstr=.8)
     bw = node('breakwater', rt)
-    box('bw_body', (5, 60, 4.0), (0, -28, 0), conc, bw); uv_box(bw.children[-1], 3.0)
-    box('bw_parapet', (.6, 60, 1.0), (2.2, -28, 2.5), conc, bw); uv_box(bw.children[-1], 3.0)
-    box('bw_end', (9, 9, 4.0), (0, 4, 0), conc, bw); uv_box(bw.children[-1], 3.0)
+    uv_box(box('bw_body', (5, 60, 4.0), (0, -28, 0), conc, bw), 3.0)
+    uv_box(box('bw_parapet', (.6, 60, 1.0), (2.2, -28, 2.5), conc, bw), 3.0)
+    uv_box(box('bw_end', (9, 9, 4.0), (0, 4, 0), conc, bw), 3.0)
     rail = mat('LH_Rail', 0xf0f0ee, .4, .4)
     for k in range(30):
         y = -56 + k * 2

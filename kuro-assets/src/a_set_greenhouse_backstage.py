@@ -34,8 +34,7 @@ def palm(name, parent, loc, h, sways):
 def botanical(rt):
     L, W, H = 16, 10, 7
     box('floor', (L, W, .04), (0, 0, -.02), mat('BT_Soil', 0x5a4030, 0, .95, ntex='sand_nrm.jpg', nstr=1.5), rt)
-    box('path', (L, 1.6, .05), (0, 0, .02), mat('BT_Brick', 0xffffff, 0, .85, tex='brick_red_col.jpg', ntex='brick_red_nrm.jpg', nstr=.8), rt)
-    uv_box(rt.children[-1], 1.5)
+    uv_box(box('path', (L, 1.6, .05), (0, 0, .02), mat('BT_Brick', 0xffffff, 0, .85, tex='brick_red_col.jpg', ntex='brick_red_nrm.jpg', nstr=.8), rt), 1.5)
     steel = mat('BT_Steel', 0xf0f0ec, .5, .35)
     gl = mat('BT_Glass', 0xe8f4f0, 0, .02, transm=.95, alpha=.08)
     for sx in (-1, 1):

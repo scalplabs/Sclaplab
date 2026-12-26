@@ -39,7 +39,7 @@ def blossom_tree(name, parent, loc, h=5.0, seed=0):
 def school_gate(rt):
     box('ground', (60, 50, .1), (0, 0, -.05), mat('SG_Asphalt', 0x4a4a4c, 0, .85, ntex='asphalt_nrm.jpg', nstr=.6), rt)
     pav = mat('SG_Paver', 0xffffff, 0, .7, tex=_tex('sg_paver.jpg', (512, 512), tile_tex((190, 170, 150), (130, 115, 100), 8)))
-    box('campus', (60, 30, .12), (0, 13, .0), pav, rt); uv_box(rt.children[-1], 3.0)
+    uv_box(box('campus', (60, 30, .12), (0, 13, .0), pav, rt), 3.0)
     box('sidewalk', (60, 3, .15), (0, -3.5, .0), mat('SG_Walk', 0xb8b4ac, 0, .8, ntex='concrete_nrm.jpg', nstr=.5), rt)
     for q in range(8): box(f'zebra{q}', (.5, 6, .01), (-6 + q * 1.0, -9, .005), mat('SG_Paint', 0xf2f2ee, 0, .6), rt)
     box('bump', (8, .5, .06), (0, -5.6, .03), mat('SG_Bump', 0xf0c020, 0, .6), rt)

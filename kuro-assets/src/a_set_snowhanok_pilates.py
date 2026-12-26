@@ -59,7 +59,7 @@ def snow_hanok_alley(rt):
         for k in range(4):
             x0 = -L / 2 + 4 + k * 8
             h = node(f'house{side}_{k}', rt, (x0, yw, 0), (0, 0, 0 if side > 0 else PI))
-            box(f'h{side}{k}_base', (7.6, .5, .9), (0, .25, .45), stone, h); uv_box(h.children[-1], 1.0)
+            uv_box(box(f'h{side}{k}_base', (7.6, .5, .9), (0, .25, .45), stone, h), 1.0)
             box(f'h{side}{k}_wall', (7.6, .35, 1.6), (0, .25, 1.7), plaster, h)
             for q in range(5): box(f'h{side}{k}_post{q}', (.14, .38, 1.6), (-3.7 + q * 1.85, .25, 1.7), wood, h)
             box(f'h{side}{k}_beam', (7.6, .4, .18), (0, .25, 2.55), wood, h)
@@ -155,7 +155,7 @@ def reformer(name, parent, loc, rz):
 
 def pilates(rt):
     X0, X1, Y0, Y1, H = -4.5, 4.5, -3, 3, 3.0
-    box('floor', (9, 6, .04), (0, 0, -.02), mat('PL_Floor', 0xffffff, 0, .5, tex='wood_oak_col.jpg', ntex='wood_oak_nrm.jpg', nstr=.3), rt); uv_box(rt.children[-1], 1.6)
+    uv_box(box('floor', (9, 6, .04), (0, 0, -.02), mat('PL_Floor', 0xffffff, 0, .5, tex='wood_oak_col.jpg', ntex='wood_oak_nrm.jpg', nstr=.3), rt), 1.6)
     box('ceiling', (9, 6, .04), (0, 0, H + .02), mat('PL_Ceil', 0xfaf8f4, 0, .8), rt)
     wm = mat('PL_Wall', 0xf4efe6, 0, .8)
     for nm, a, b, op in (('w_back', (X0, Y1), (X1, Y1), []), ('w_left', (X0, Y0), (X0, Y1), []), ('w_right', (X1, Y0), (X1, Y1), [(1.0, 5.0, .7, 2.6)]), ('w_front', (X0, Y0), (X1, Y0), [(7.2, 8.4, 0, 2.3)])):

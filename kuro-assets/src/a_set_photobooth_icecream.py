@@ -45,7 +45,7 @@ def cam_tex(im, d):
 
 def photobooth(rt):
     X0, X1, Y0, Y1, H = -3, 3, -2.5, 2.5, 2.8
-    box('floor', (6, 5, .04), (0, 0, -.02), mat('PH_Floor', 0xffffff, 0, .3, tex=_tex('ph_floor.jpg', (512, 512), tile_tex((236, 232, 226), (210, 206, 200), 4)), coat=.6), rt); uv_box(rt.children[-1], 1.2)
+    uv_box(box('floor', (6, 5, .04), (0, 0, -.02), mat('PH_Floor', 0xffffff, 0, .3, tex=_tex('ph_floor.jpg', (512, 512), tile_tex((236, 232, 226), (210, 206, 200), 4)), coat=.6), rt), 1.2)
     box('ceiling', (6, 5, .04), (0, 0, H + .02), mat('PH_Ceil', 0xfaf6f2, 0, .8), rt)
     wm = mat('PH_Wall', 0xfbe8ec, 0, .8)
     for nm, a, b, op in (('w_back', (X0, Y1), (X1, Y1), []), ('w_left', (X0, Y0), (X0, Y1), []), ('w_right', (X1, Y0), (X1, Y1), []), ('w_front', (X0, Y0), (X1, Y0), [(.6, 2.2, 0, 2.4)])):
@@ -142,7 +142,7 @@ def kiosk_tex(paid):
 
 def icecream(rt):
     X0, X1, Y0, Y1, H = -2.5, 2.5, -2, 2, 2.7
-    box('floor', (5, 4, .04), (0, 0, -.02), mat('IC2_Floor', 0xffffff, 0, .3, tex=_tex('ic2_floor.jpg', (512, 512), tile_tex((214, 218, 222), (180, 184, 190), 4)), coat=.6), rt); uv_box(rt.children[-1], 1.0)
+    uv_box(box('floor', (5, 4, .04), (0, 0, -.02), mat('IC2_Floor', 0xffffff, 0, .3, tex=_tex('ic2_floor.jpg', (512, 512), tile_tex((214, 218, 222), (180, 184, 190), 4)), coat=.6), rt), 1.0)
     box('ceiling', (5, 4, .04), (0, 0, H + .02), mat('IC2_Ceil', 0xf4f6f8, 0, .8), rt)
     wm = mat('IC2_Wall', 0xeef2f6, 0, .8)
     for nm, a, b, op in (('w_back', (X0, Y1), (X1, Y1), []), ('w_left', (X0, Y0), (X0, Y1), []), ('w_right', (X1, Y0), (X1, Y1), []), ('w_front', (X0, Y0), (X1, Y0), [(.3, 1.5, 0, 2.3), (1.8, 4.7, .9, 2.3)])):

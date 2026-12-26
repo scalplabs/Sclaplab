@@ -112,8 +112,7 @@ def grime_tex(base):
 
 def abandoned_ward(rt):
     X0, X1, Y0, Y1, H = -11, 11, -1.6, 1.6, 2.9
-    box('floor', (22, 3.2, .04), (0, 0, -.02), mat('AW_Floor', 0xffffff, 0, .5, tex=_tex('aw_tile.jpg', (512, 512), tile_tex((150, 150, 136), (90, 88, 80), 8)), coat=.2, ntex='concrete_nrm.jpg', nstr=1.2), rt)
-    uv_box(rt.children[-1], 1.5)
+    uv_box(box('floor', (22, 3.2, .04), (0, 0, -.02), mat('AW_Floor', 0xffffff, 0, .5, tex=_tex('aw_tile.jpg', (512, 512), tile_tex((150, 150, 136), (90, 88, 80), 8)), coat=.2, ntex='concrete_nrm.jpg', nstr=1.2), rt), 1.5)
     box('ceiling', (22, 3.2, .04), (0, 0, H + .02), mat('AW_Ceil', 0x8a8a80, 0, .9, ntex='concrete_nrm.jpg', nstr=1), rt)
     wm = mat('AW_Wall', 0xffffff, 0, .85, tex=_tex('aw_wall2.jpg', (1024, 512), grime_tex((178, 186, 170))), ntex='concrete_nrm.jpg', nstr=1.0)
     doors_y = [(-8, 1), (-3, -1), (2, 1), (6, -1)]

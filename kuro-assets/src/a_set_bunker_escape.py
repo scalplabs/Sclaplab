@@ -41,8 +41,8 @@ def cctv_tex(seed):
 def bunker(rt):
     X0, X1, Y0, Y1, H = -4.5, 4.5, -3.5, 3.5, 3.0
     conc = mat('BK_Concrete', 0xffffff, 0, .85, tex='concrete_col.jpg', ntex='concrete_nrm.jpg', nstr=.8)
-    box('floor', (9, 7, .04), (0, 0, -.02), conc, rt); uv_box(rt.children[-1], 2.0)
-    box('ceiling', (9, 7, .04), (0, 0, H + .02), conc, rt); uv_box(rt.children[-1], 2.0)
+    uv_box(box('floor', (9, 7, .04), (0, 0, -.02), conc, rt), 2.0)
+    uv_box(box('ceiling', (9, 7, .04), (0, 0, H + .02), conc, rt), 2.0)
     wall('w_back', (X0, Y1), (X1, Y1), rt, [], z1=H, m=conc, t=.3)
     wall('w_left', (X0, Y0), (X0, Y1), rt, [], z1=H, m=conc, t=.3)
     wall('w_right', (X1, Y0), (X1, Y1), rt, [], z1=H, m=conc, t=.3)
@@ -58,7 +58,7 @@ def bunker(rt):
     tn = node('tunnel', rt)
     for nm_, sz, lc in (('fl', (2.8, 4.0, .05), (0, Y0 - 2.2, -.02)), ('cl', (2.8, 4.0, .05), (0, Y0 - 2.2, 2.5)), ('l', (.1, 4.0, 2.5), (-1.4, Y0 - 2.2, 1.25)),
                         ('r', (.1, 4.0, 2.5), (1.4, Y0 - 2.2, 1.25)), ('e', (2.8, .1, 2.5), (0, Y0 - 4.2, 1.25))):
-        box(f'tn_{nm_}', sz, lc, conc, tn); uv_box(tn.children[-1], 2.0)
+        uv_box(box(f'tn_{nm_}', sz, lc, conc, tn), 2.0)
     cyl('tn_bulb', .06, .12, (0, Y0 - 2.5, 2.35), glow('BK_TBulb', 0xffd8a0, 6), tn, 12)
     hinge = node('blast_door', rt, (-1.1, Y0 + .18, 0))
     dr = node('bd_leaf', hinge, (1.1, 0, 1.15))
@@ -167,7 +167,7 @@ def timer_tex(txt, col):
 
 def escape_room(rt):
     X0, X1, Y0, Y1, H = -2.5, 2.5, -2.25, 2.25, 2.7
-    box('floor', (5, 4.5, .04), (0, 0, -.02), mat('ES_Floor', 0xffffff, 0, .5, tex='wood_dark_col.jpg', ntex='wood_dark_nrm.jpg', nstr=.4), rt); uv_box(rt.children[-1], 1.5)
+    uv_box(box('floor', (5, 4.5, .04), (0, 0, -.02), mat('ES_Floor', 0xffffff, 0, .5, tex='wood_dark_col.jpg', ntex='wood_dark_nrm.jpg', nstr=.4), rt), 1.5)
     box('ceiling', (5, 4.5, .04), (0, 0, H + .02), mat('ES_Ceil', 0x3a2a20, 0, .8), rt)
     wm = mat('ES_Wall', 0xffffff, 0, .7, tex=_tex('es_wall.jpg', (512, 512), study_wall_tex))
     wall('w_back', (X0, Y1), (X1, Y1), rt, [(2.9, 4.0, 0, 2.2)], z1=H, m=wm, t=.12)

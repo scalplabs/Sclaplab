@@ -46,7 +46,7 @@ def baseball_tex(score):
 
 def chicken_pub(rt):
     X0, X1, Y0, Y1, H = -4.5, 4.5, -3, 3, 2.8
-    box('floor', (9, 6, .04), (0, 0, -.02), mat('CP_Floor', 0xffffff, 0, .4, tex=_tex('cp_floor.jpg', (512, 512), tile_tex((130, 100, 76), (100, 76, 58), 4)), coat=.3), rt); uv_box(rt.children[-1], 1.2)
+    uv_box(box('floor', (9, 6, .04), (0, 0, -.02), mat('CP_Floor', 0xffffff, 0, .4, tex=_tex('cp_floor.jpg', (512, 512), tile_tex((130, 100, 76), (100, 76, 58), 4)), coat=.3), rt), 1.2)
     box('ceiling', (9, 6, .04), (0, 0, H + .02), mat('CP_Ceil', 0x2a241e, 0, .8), rt)
     wm = mat('CP_Wall', 0xffffff, 0, .9, tex='brick_red_col.jpg', ntex='brick_red_nrm.jpg', nstr=.8)
     for nm, a, b, op in (('w_back', (X0, Y1), (X1, Y1), []), ('w_left', (X0, Y0), (X0, Y1), []), ('w_right', (X1, Y0), (X1, Y1), []), ('w_front', (X0, Y0), (X1, Y0), [(.4, 4.4, .8, 2.3), (5.0, 6.2, 0, 2.2)])):
@@ -140,8 +140,8 @@ def mat_tex(im, d):
 
 def taekwondo(rt):
     X0, X1, Y0, Y1, H = -6, 6, -4, 4, 3.2
-    box('floor', (12, 8, .04), (0, 0, -.02), mat('TK_Wood', 0xffffff, 0, .5, tex='wood_oak_col.jpg'), rt); uv_box(rt.children[-1], 1.6)
-    box('mats', (10, 6.4, .03), (.5, 0, .015), mat('TK_Mats', 0xffffff, 0, .7, tex=_tex('tk_mats.jpg', (512, 512), mat_tex), ntex='fabric_gray_nrm.jpg', nstr=.6), rt); uv_box(rt.children[-1], 8.0)
+    uv_box(box('floor', (12, 8, .04), (0, 0, -.02), mat('TK_Wood', 0xffffff, 0, .5, tex='wood_oak_col.jpg'), rt), 1.6)
+    uv_box(box('mats', (10, 6.4, .03), (.5, 0, .015), mat('TK_Mats', 0xffffff, 0, .7, tex=_tex('tk_mats.jpg', (512, 512), mat_tex), ntex='fabric_gray_nrm.jpg', nstr=.6), rt), 8.0)
     box('ceiling', (12, 8, .04), (0, 0, H + .02), mat('TK_Ceil', 0xf4f2ee, 0, .8), rt)
     wm = mat('TK_Wall', 0xf2eee6, 0, .85)
     for nm, a, b, op in (('w_back', (X0, Y1), (X1, Y1), []), ('w_left', (X0, Y0), (X0, Y1), []), ('w_right', (X1, Y0), (X1, Y1), []), ('w_front', (X0, Y0), (X1, Y0), [(.5, 1.6, 0, 2.2), (3.0, 11.0, .9, 2.5)])):

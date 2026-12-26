@@ -33,7 +33,7 @@ def ticker_tex(txt):
 def underground_mall(rt):
     L, W, H = 30, 7, 3.0
     X0, X1, Y0, Y1 = -L / 2, L / 2, -W / 2, W / 2
-    box('floor', (L, W, .04), (0, 0, -.02), mat('UM_Floor', 0xffffff, 0, .15, tex=_tex('um_floor.jpg', (512, 512), tile_tex((210, 200, 186), (170, 160, 150), 2)), coat=1), rt); uv_box(rt.children[-1], 1.2)
+    uv_box(box('floor', (L, W, .04), (0, 0, -.02), mat('UM_Floor', 0xffffff, 0, .15, tex=_tex('um_floor.jpg', (512, 512), tile_tex((210, 200, 186), (170, 160, 150), 2)), coat=1), rt), 1.2)
     box('ceiling', (L, W, .04), (0, 0, H + .02), mat('UM_Ceil', 0xe8e8e4, 0, .8), rt)
     box('corridor_ceil_strip', (L, 2.0, .05), (0, 0, H - .05), mat('UM_CeilStrip', 0xd0d0cc, .3, .4), rt)
     wall('w_end_l', (X0, Y0), (X0, Y1), rt, [], z1=H, m=mat('UM_Wall', 0xd8d0c4, 0, .7), t=.2)
@@ -112,7 +112,7 @@ def tips_tex(im, d):
 
 def nail_salon(rt):
     X0, X1, Y0, Y1, H = -3, 3, -2.25, 2.25, 2.7
-    box('floor', (6, 4.5, .04), (0, 0, -.02), mat('NS_Floor', 0xffffff, 0, .2, tex=_tex('ns_floor.jpg', (512, 512), tile_tex((240, 236, 232), (220, 214, 210), 2)), coat=.8), rt); uv_box(rt.children[-1], 1.2)
+    uv_box(box('floor', (6, 4.5, .04), (0, 0, -.02), mat('NS_Floor', 0xffffff, 0, .2, tex=_tex('ns_floor.jpg', (512, 512), tile_tex((240, 236, 232), (220, 214, 210), 2)), coat=.8), rt), 1.2)
     box('ceiling', (6, 4.5, .04), (0, 0, H + .02), mat('NS_Ceil', 0xfaf8f6, 0, .8), rt)
     wm = mat('NS_Wall', 0xf6e6e4, 0, .8)
     for nm, a, b, op in (('w_back', (X0, Y1), (X1, Y1), []), ('w_left', (X0, Y0), (X0, Y1), []), ('w_right', (X1, Y0), (X1, Y1), []), ('w_front', (X0, Y0), (X1, Y0), [(.4, 2.4, 0, 2.4), (3.5, 5.6, .8, 2.3)])):

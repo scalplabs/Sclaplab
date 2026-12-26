@@ -118,8 +118,7 @@ def menu_tex(im, d):
 
 def cafeteria(rt):
     X0, X1, Y0, Y1, H = -7, 7, -5, 5, 3.4
-    box('floor', (14, 10, .04), (0, 0, -.02), mat('CF_Floor', 0xffffff, 0, .35, tex=_tex('cf_tile.jpg', (512, 512), tile_tex((200, 196, 180), (160, 150, 130), 4)), coat=.4), rt)
-    uv_box(rt.children[-1], 2.0)
+    uv_box(box('floor', (14, 10, .04), (0, 0, -.02), mat('CF_Floor', 0xffffff, 0, .35, tex=_tex('cf_tile.jpg', (512, 512), tile_tex((200, 196, 180), (160, 150, 130), 4)), coat=.4), rt), 2.0)
     box('ceiling', (14, 10, .04), (0, 0, H + .02), mat('CF_Ceil', 0xf0f0ec, 0, .8), rt)
     wm = mat('CF_Wall', 0xf0ead8, 0, .8)
     wall('w_back', (X0, Y1), (X1, Y1), rt, [], z1=H, m=wm, t=.2)

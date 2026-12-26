@@ -35,7 +35,7 @@ def fish(name, parent, loc, rz, col, L=.35):
 
 def hoe(rt):
     X0, X1, Y0, Y1, H = -5.5, 5.5, -4, 4, 3.0
-    box('floor', (11, 8, .04), (0, 0, -.02), mat('HO_Floor', 0xffffff, 0, .4, tex=_tex('ho_floor.jpg', (512, 512), tile_tex((150, 140, 128), (120, 112, 100), 4)), coat=.4), rt); uv_box(rt.children[-1], 1.2)
+    uv_box(box('floor', (11, 8, .04), (0, 0, -.02), mat('HO_Floor', 0xffffff, 0, .4, tex=_tex('ho_floor.jpg', (512, 512), tile_tex((150, 140, 128), (120, 112, 100), 4)), coat=.4), rt), 1.2)
     box('ceiling', (11, 8, .04), (0, 0, H + .02), mat('HO_Ceil', 0xf0ece4, 0, .8), rt)
     wm = mat('HO_Wall', 0xe8e0cc, 0, .8)
     wall('w_back', (X0, Y1), (X1, Y1), rt, [], z1=H, m=wm, t=.15)
@@ -72,7 +72,7 @@ def hoe(rt):
     sphere('net_bag', .13, (0, -.05, -.18), mat('HO_Net', 0x2a8a4a, 0, .8, alpha=.5, double=True), net, 12, 6, scale=(1, 1, .7))
     # raised floor seating on the right/back
     pl = node('platform', rt, (2.2, 1.6, 0))
-    box('pl_deck', (6.4, 4.4, .35), (0, 0, .175), mat('HO_Deck', 0xffffff, 0, .5, tex='wood_oak_col.jpg'), pl); uv_box(pl.children[-1], 1.5)
+    uv_box(box('pl_deck', (6.4, 4.4, .35), (0, 0, .175), mat('HO_Deck', 0xffffff, 0, .5, tex='wood_oak_col.jpg'), pl), 1.5)
     box('pl_step', (6.4, .35, .17), (0, -2.37, .085), mat('HO_Deck2', 0xb89870, 0, .5), pl)
     tb_m = mat('HO_Tbl', 0x6a4a32, 0, .4, coat=.4); cu = mat('HO_Cushion', 0xb83a3a, 0, .9, ntex='fabric_gray_nrm.jpg', nstr=1)
     plate_m = mat('HO_Plate', 0xf4f4f0, 0, .2, coat=.6); fishc = [mat('HO_Sash1', 0xf4e8e0, 0, .3, coat=.5), mat('HO_Sash2', 0xf08070, 0, .3, coat=.5), mat('HO_Sash3', 0xf4c0b0, 0, .3, coat=.5)]
@@ -142,7 +142,7 @@ def hoe(rt):
 def greenhouse(rt):
     W, L, Hw, Hr = 8, 12, 3.0, 5.0
     X0, X1, Y0, Y1 = -L / 2, L / 2, -W / 2, W / 2
-    box('floor', (L, W, .04), (0, 0, -.02), mat('GH_Floor', 0xffffff, 0, .6, tex='wood_pine_col.jpg'), rt); uv_box(rt.children[-1], 1.4)
+    uv_box(box('floor', (L, W, .04), (0, 0, -.02), mat('GH_Floor', 0xffffff, 0, .6, tex='wood_pine_col.jpg'), rt), 1.4)
     box('path', (L, 1.6, .02), (0, 0, .005), mat('GH_Gravel', 0xc8c0b0, 0, .95, ntex='concrete_nrm.jpg', nstr=1.5), rt)
     frame = mat('GH_Frame', 0xf4f4f2, .4, .35)
     glass = mat('GH_Glass', 0xf0f8fa, 0, .02, transm=.95, alpha=.15, double=True)

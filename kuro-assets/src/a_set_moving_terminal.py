@@ -130,7 +130,7 @@ def board_tex(rows):
 def bus_terminal(rt):
     X0, X1, Y0, Y1, H = -8, 8, -5.5, 5.5, 5.0
     tm = mat('BT_Floor', 0xffffff, 0, .25, tex=_tex('bt_tile.jpg', (512, 512), tile_tex((196, 192, 184), (150, 146, 140), 4)), coat=.5)
-    box('floor', (16, 11, .04), (0, 0, -.02), tm, rt); uv_box(rt.children[-1], 2.0)
+    uv_box(box('floor', (16, 11, .04), (0, 0, -.02), tm, rt), 2.0)
     box('ceiling', (16, 11, .04), (0, 0, H + .02), mat('BT_Ceil', 0xe4e4e0, 0, .8), rt)
     wm = mat('BT_Wall', 0xe8e2d4, 0, .8)
     gates = [(2.0 + q * 3.0, 3.6 + q * 3.0) for q in range(4)]

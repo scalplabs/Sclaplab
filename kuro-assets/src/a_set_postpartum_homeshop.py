@@ -25,7 +25,7 @@ OFF2 = (.0012, .0012, .0012)
 
 def postpartum(rt):
     X0, X1, Y0, Y1, H = -3, 3, -2.25, 2.25, 2.7
-    box('floor', (6, 4.5, .04), (0, 0, -.02), mat('PP_Floor', 0xffffff, 0, .5, tex='wood_oak_col.jpg', ntex='wood_oak_nrm.jpg', nstr=.3), rt); uv_box(rt.children[-1], 1.4)
+    uv_box(box('floor', (6, 4.5, .04), (0, 0, -.02), mat('PP_Floor', 0xffffff, 0, .5, tex='wood_oak_col.jpg', ntex='wood_oak_nrm.jpg', nstr=.3), rt), 1.4)
     box('ceiling', (6, 4.5, .04), (0, 0, H + .02), mat('PP_Ceil', 0xfaf8f4, 0, .8), rt)
     wm = mat('PP_Wall', 0xf6efe6, 0, .85)
     for nm, a, b, op in (('w_back', (X0, Y1), (X1, Y1), []), ('w_left', (X0, Y0), (X0, Y1), []), ('w_right', (X1, Y0), (X1, Y1), [(.6, 3.9, .5, 2.4)]), ('w_front', (X0, Y0), (X1, Y0), [(.4, 1.4, 0, 2.2)])):

@@ -49,7 +49,7 @@ def tv_tex(kind):
 
 def senior_center(rt):
     X0, X1, Y0, Y1, H = -3.5, 3.5, -2.5, 2.5, 2.5
-    box('floor', (7, 5, .04), (0, 0, -.02), mat('SC_Jangpan', 0xffffff, 0, .35, tex=_tex('sc_jangpan.jpg', (512, 512), jangpan_tex), coat=.5), rt); uv_box(rt.children[-1], 1.8)
+    uv_box(box('floor', (7, 5, .04), (0, 0, -.02), mat('SC_Jangpan', 0xffffff, 0, .35, tex=_tex('sc_jangpan.jpg', (512, 512), jangpan_tex), coat=.5), rt), 1.8)
     box('ceiling', (7, 5, .04), (0, 0, H + .02), mat('SC_Ceil', 0xf2ece0, 0, .8), rt)
     wm = mat('SC_Wall', 0xf0e6d2, 0, .9, ntex='fabric_gray_nrm.jpg', nstr=.3)
     for nm, a, b, op in (('w_back', (X0, Y1), (X1, Y1), [(4.6, 6.6, .9, 2.1)]), ('w_left', (X0, Y0), (X0, Y1), []), ('w_right', (X1, Y0), (X1, Y1), []), ('w_front', (X0, Y0), (X1, Y0), [(.3, 1.2, 0, 2.1)])):
@@ -136,7 +136,7 @@ def staff_tex(im, d):
 
 def music_room(rt):
     X0, X1, Y0, Y1, H = -4.5, 4.5, -3.5, 3.5, 3.0
-    box('floor', (9, 7, .04), (0, 0, -.02), mat('MR_Floor', 0xffffff, 0, .5, tex='wood_oak_col.jpg', ntex='wood_oak_nrm.jpg', nstr=.3), rt); uv_box(rt.children[-1], 1.4)
+    uv_box(box('floor', (9, 7, .04), (0, 0, -.02), mat('MR_Floor', 0xffffff, 0, .5, tex='wood_oak_col.jpg', ntex='wood_oak_nrm.jpg', nstr=.3), rt), 1.4)
     box('ceiling', (9, 7, .04), (0, 0, H + .02), mat('MR_Ceil', 0xf4f2ec, 0, .8), rt)
     wm = mat('MR_Wall', 0xece6da, 0, .85)
     for nm, a, b, op in (('w_back', (X0, Y1), (X1, Y1), []), ('w_left', (X0, Y0), (X0, Y1), [(1.0, 6.0, .9, 2.4)]), ('w_right', (X1, Y0), (X1, Y1), []), ('w_front', (X0, Y0), (X1, Y0), [(.4, 1.4, 0, 2.2)])):

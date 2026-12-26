@@ -118,8 +118,7 @@ def hoop(name, parent, loc, rz, nets):
     return g
 
 def basketball_court(rt):
-    box('ground', (40, 30, .04), (0, 0, -.03), mat('BC_Grass', 0xffffff, 0, .95, tex='grass_col.jpg', ntex='grass_nrm.jpg', nstr=.6), rt)
-    uv_box(rt.children[-1], .2)
+    uv_box(box('ground', (40, 30, .04), (0, 0, -.03), mat('BC_Grass', 0xffffff, 0, .95, tex='grass_col.jpg', ntex='grass_nrm.jpg', nstr=.6), rt), .2)
     plane_uv('court', 30, 18, (0, 0, .002), mat('BC_Court', 0xffffff, 0, .5, tex=_tex('bc_court.jpg', (1500, 900), court_tex), coat=.3), rt, rot=(-PI / 2, 0, 0))
     nets = []
     hoop('hoop_w', rt, (-14.2, 0, 0), PI / 2, nets)

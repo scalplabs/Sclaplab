@@ -28,8 +28,7 @@ def handset(name, parent, loc, m):
 
 def visit_room(rt):
     X0, X1, Y0, Y1, H = -3.5, 3.5, -3, 3, 2.7
-    box('floor', (7, 6, .04), (0, 0, -.02), mat('VR_Floor', 0xffffff, 0, .4, tex=_tex('vr_tile.jpg', (512, 512), tile_tex((176, 178, 170), (130, 132, 126), 6)), coat=.3), rt)
-    uv_box(rt.children[-1], 1.5)
+    uv_box(box('floor', (7, 6, .04), (0, 0, -.02), mat('VR_Floor', 0xffffff, 0, .4, tex=_tex('vr_tile.jpg', (512, 512), tile_tex((176, 178, 170), (130, 132, 126), 6)), coat=.3), rt), 1.5)
     box('ceiling', (7, 6, .04), (0, 0, H + .02), mat('VR_Ceil', 0xdcdcd6, 0, .8), rt)
     wm = mat('VR_Wall', 0xc8ccc0, 0, .8); wl = mat('VR_WallLow', 0x6a7a6e, 0, .6)
     for nm, a, b, op in (('w_back', (X0, Y1), (X1, Y1), [(5.4, 6.4, 0, 2.1)]), ('w_left', (X0, Y0), (X0, Y1), []), ('w_right', (X1, Y0), (X1, Y1), []), ('w_front', (X0, Y0), (X1, Y0), [(.6, 1.6, 0, 2.1)])):

@@ -71,7 +71,7 @@ def tower(name, parent, loc):
 
 def catcafe(rt):
     X0, X1, Y0, Y1, H = -4.5, 4.5, -3.5, 3.5, 2.9
-    box('floor', (9, 7, .04), (0, 0, -.02), mat('CC_Floor', 0xffffff, 0, .5, tex='wood_oak_col.jpg', ntex='wood_oak_nrm.jpg', nstr=.4), rt); uv_box(rt.children[-1], 1.6)
+    uv_box(box('floor', (9, 7, .04), (0, 0, -.02), mat('CC_Floor', 0xffffff, 0, .5, tex='wood_oak_col.jpg', ntex='wood_oak_nrm.jpg', nstr=.4), rt), 1.6)
     box('ceiling', (9, 7, .04), (0, 0, H + .02), mat('CC_Ceil', 0xfaf6f0, 0, .8), rt)
     wm = mat('CC_Wall', 0xf4ece0, 0, .8)
     for nm, a, b, op in (('w_back', (X0, Y1), (X1, Y1), []), ('w_left', (X0, Y0), (X0, Y1), []), ('w_right', (X1, Y0), (X1, Y1), [(2.5, 5.0, .9, 2.4)]), ('w_front', (X0, Y0), (X1, Y0), [(7.0, 8.4, 0, 2.3)])):
@@ -172,7 +172,7 @@ def easel(name, parent, loc, rz, tex_file, mat_name, seed, done=True):
 
 def atelier(rt):
     X0, X1, Y0, Y1, H = -4, 4, -3, 3, 3.6
-    box('floor', (8, 6, .04), (0, 0, -.02), mat('AT_Floor', 0xffffff, 0, .7, tex='wood_pine_col.jpg', ntex='wood_pine_nrm.jpg', nstr=.4), rt); uv_box(rt.children[-1], 1.6)
+    uv_box(box('floor', (8, 6, .04), (0, 0, -.02), mat('AT_Floor', 0xffffff, 0, .7, tex='wood_pine_col.jpg', ntex='wood_pine_nrm.jpg', nstr=.4), rt), 1.6)
     box('ceiling', (8, 6, .04), (0, 0, H + .02), mat('AT_Ceil', 0xf2f0ec, 0, .8), rt)
     wm = mat('AT_Wall', 0xece8e0, 0, .9, ntex='concrete_nrm.jpg', nstr=.3)
     wall('w_back', (X0, Y1), (X1, Y1), rt, [(1.5, 6.5, .8, 3.3)], z1=H, m=wm, t=.15)

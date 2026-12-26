@@ -137,8 +137,7 @@ def claw_machine(name, parent, loc, rz, col, claws):
 
 def claw_arcade(rt):
     X0, X1, Y0, Y1, H = -3, 3, -3, 3, 2.8
-    box('floor', (6, 6, .04), (0, 0, -.02), mat('CA_Floor', 0xffffff, 0, .3, tex='tile_checker_col.jpg', coat=.5), rt)
-    uv_box(rt.children[-1], .6)
+    uv_box(box('floor', (6, 6, .04), (0, 0, -.02), mat('CA_Floor', 0xffffff, 0, .3, tex='tile_checker_col.jpg', coat=.5), rt), .6)
     box('ceiling', (6, 6, .04), (0, 0, H + .02), mat('CA_Ceil', 0x14101c, 0, .8), rt)
     wm = mat('CA_Wall', 0x2a1a3a, 0, .7)
     wall('w_back', (X0, Y1), (X1, Y1), rt, z1=H, m=wm, t=.12)

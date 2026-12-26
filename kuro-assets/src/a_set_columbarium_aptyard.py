@@ -106,8 +106,8 @@ def tower(name, parent, loc, floors, label, seed):
 def apt_yard(rt):
     box('ground', (90, 70, .1), (0, 0, -.05), mat('AY_Ground', 0x6a7a4a, 0, .9, ntex='concrete_nrm.jpg', nstr=.5), rt)
     pav = mat('AY_Paver', 0xffffff, 0, .75, tex=_tex('ay_paver.jpg', (512, 512), tile_tex((176, 160, 140), (130, 118, 104), 8)))
-    box('path_x', (60, 4, .1), (0, -2, .0), pav, rt); uv_box(rt.children[-1], 3.0)
-    box('path_y', (4, 30, .1), (-6, 8, .0), pav, rt); uv_box(rt.children[-1], 3.0)
+    uv_box(box('path_x', (60, 4, .1), (0, -2, .0), pav, rt), 3.0)
+    uv_box(box('path_y', (4, 30, .1), (-6, 8, .0), pav, rt), 3.0)
     t1, l1 = tower('tower101', rt, (-16, 22, 0), 15, '101동', 1)
     t2, l2 = tower('tower102', rt, (16, 22, 0), 15, '102동', 2)
     # parking strip at front

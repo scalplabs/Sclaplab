@@ -46,8 +46,7 @@ def barber_chair(name, parent, loc, rz):
 
 def barber(rt):
     X0, X1, Y0, Y1, H = -3, 3, -2.25, 2.25, 2.6
-    box('floor', (6, 4.5, .04), (0, 0, -.02), mat('BB_Floor', 0xffffff, 0, .4, tex=_tex('bb_check.jpg', (512, 512), lambda im, d: [d.rectangle([i * 64, j * 64, i * 64 + 63, j * 64 + 63], fill=(240, 236, 226) if (i + j) % 2 else (40, 40, 44)) for i in range(8) for j in range(8)]), coat=.4), rt)
-    uv_box(rt.children[-1], 1.2)
+    uv_box(box('floor', (6, 4.5, .04), (0, 0, -.02), mat('BB_Floor', 0xffffff, 0, .4, tex=_tex('bb_check.jpg', (512, 512), lambda im, d: [d.rectangle([i * 64, j * 64, i * 64 + 63, j * 64 + 63], fill=(240, 236, 226) if (i + j) % 2 else (40, 40, 44)) for i in range(8) for j in range(8)]), coat=.4), rt), 1.2)
     box('ceiling', (6, 4.5, .04), (0, 0, H + .02), mat('BB_Ceil', 0xece6d8, 0, .8), rt)
     wm = mat('BB_Wall', 0xa8c8b8, 0, .7)
     for nm, a, b, op in (('w_back', (X0, Y1), (X1, Y1), []), ('w_left', (X0, Y0), (X0, Y1), []), ('w_right', (X1, Y0), (X1, Y1), []), ('w_front', (X0, Y0), (X1, Y0), [(.4, 1.4, 0, 2.1), (2.0, 5.6, .9, 2.2)])):
@@ -120,7 +119,7 @@ def mural_tex(im, d):
 def bathhouse(rt):
     X0, X1, Y0, Y1, H = -5, 5, -4, 4, 3.2
     floor_t = mat('BH_FloorTile', 0xffffff, 0, .3, tex=_tex('bh_floor.jpg', (512, 512), tile_tex((176, 186, 190), (130, 140, 146), 10)), coat=.8)
-    box('floor', (10, 8, .04), (0, 0, -.02), floor_t, rt); uv_box(rt.children[-1], 1.0)
+    uv_box(box('floor', (10, 8, .04), (0, 0, -.02), floor_t, rt), 1.0)
     box('ceiling', (10, 8, .04), (0, 0, H + .02), mat('BH_Ceil', 0xdce4e6, 0, .7), rt)
     wt = mat('BH_WallTile', 0xffffff, 0, .25, tex=_tex('bh_wall.jpg', (512, 512), tile_tex((232, 240, 242), (190, 200, 204), 8)), coat=.7)
     for nm, a, b, op in (('w_back', (X0, Y1), (X1, Y1), []), ('w_left', (X0, Y0), (X0, Y1), []), ('w_right', (X1, Y0), (X1, Y1), []), ('w_front', (X0, Y0), (X1, Y0), [(.8, 2.0, 0, 2.2)])):
