@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (454)
+# 실내 세트·방 / Rooms & walk-in sets (458)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1221,3 +1221,17 @@
 |---|---|---|---|
 | `ka_set_fan_sign` | 16.20 x 10.20 x 4.28 | banners, flash, illuminate, sign | [jpg](../preview/ka_set_fan_sign.jpg) |
 | `ka_set_idol_dorm` | 10.07 x 6.12 x 2.68 | illuminate, laundry, steam, tv | [jpg](../preview/ka_set_idol_dorm.jpg) |
+
+## Sets: night car crash scene at a junction, hospital rooftop garden (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_crash_scene` | 36.00 x 36.00 x 8.04 | lights, hazard, illuminate, smoke | [jpg](../preview/ka_set_crash_scene.jpg) |
+| `ka_set_hospital_roof` | 198.94 x 212.54 x 60.29 | fans, door, illuminate, sheets | [jpg](../preview/ka_set_hospital_roof.jpg) |
+
+## Sets: wedding hall reception lobby with gift desks, countryside bus stop (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_wedding_lobby` | 16.20 x 11.31 x 4.08 | sparkle, doors, illuminate, board | [jpg](../preview/ka_set_wedding_lobby.jpg) |
+| `ka_set_rural_bus` | 123.63 x 73.74 x 29.15 | bus, crows, illuminate, wind | [jpg](../preview/ka_set_rural_bus.jpg) |

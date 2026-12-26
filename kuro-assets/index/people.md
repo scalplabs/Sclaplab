@@ -1,4 +1,4 @@
-# 사람·캐릭터 / People & characters (127)
+# 사람·캐릭터 / People & characters (133)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -222,3 +222,14 @@
 | `ka_human_hq_sales_manager` | 0.48 x 0.42 x 1.66 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_sales_manager.jpg) |
 | `ka_human_hq_bellhop` | 0.56 x 0.40 x 1.80 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_bellhop.jpg) |
 | `ka_human_hq_tourist_woman` | 0.48 x 0.33 x 1.63 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_tourist_woman.jpg) |
+
+## HQ rigged drama cast 12 (paramedic, fisherman, ski instructor, bartender, idol boy, idol girl) (6)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq_paramedic` | 0.57 x 0.39 x 1.83 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_paramedic.jpg) |
+| `ka_human_hq_fisherman` | 0.54 x 0.38 x 1.79 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_fisherman.jpg) |
+| `ka_human_hq_ski_instructor` | 0.49 x 0.36 x 1.73 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_ski_instructor.jpg) |
+| `ka_human_hq_bartender` | 0.58 x 0.39 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_bartender.jpg) |
+| `ka_human_hq_idol_boy` | 0.58 x 0.39 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_idol_boy.jpg) |
+| `ka_human_hq_idol_girl` | 0.50 x 0.48 x 1.66 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_idol_girl.jpg) |
