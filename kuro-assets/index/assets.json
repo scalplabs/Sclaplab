@@ -1,5 +1,5 @@
 {
- "total": 1623,
+ "total": 1627,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 272,
+   "count": 274,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 2,
+   "count": 4,
    "page": "index/misc.md"
   }
  ],
@@ -35193,6 +35193,52 @@
    "size_mb": 1.83
   },
   {
+   "name": "ka_set_apt_corridor",
+   "group": "Walk-in sets: apartment corridor + elevator hall, emergency stairwell",
+   "module": "a_set_apt_stairs",
+   "size_m": [
+    17.08,
+    6.68,
+    2.58
+   ],
+   "clips": [
+    "elevator",
+    "illuminate",
+    "doorlock"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_apt_corridor.glb",
+   "preview": "preview/ka_set_apt_corridor.jpg",
+   "has_preview": true,
+   "size_mb": 1.2
+  },
+  {
+   "name": "ka_set_stairwell",
+   "group": "Walk-in sets: apartment corridor + elevator hall, emergency stairwell",
+   "module": "a_set_apt_stairs",
+   "size_m": [
+    3.0,
+    6.41,
+    6.77
+   ],
+   "clips": [
+    "door",
+    "illuminate",
+    "flicker"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_stairwell.glb",
+   "preview": "preview/ka_set_stairwell.jpg",
+   "has_preview": true,
+   "size_mb": 0.48
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -35978,7 +36024,7 @@
    "size_mb": 16.18
   },
   {
-   "name": "ka_set_apt_corridor",
+   "name": "ka_set_beach",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -35987,13 +36033,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_apt_corridor.glb",
-   "preview": "preview/ka_set_apt_corridor.jpg",
+   "glb": "glb/ka_set_beach.glb",
+   "preview": "preview/ka_set_beach.jpg",
    "has_preview": false,
-   "size_mb": 1.2
+   "size_mb": 2.79
   },
   {
-   "name": "ka_set_stairwell",
+   "name": "ka_set_casino",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36002,10 +36048,40 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_stairwell.glb",
-   "preview": "preview/ka_set_stairwell.jpg",
+   "glb": "glb/ka_set_casino.glb",
+   "preview": "preview/ka_set_casino.jpg",
+   "has_preview": true,
+   "size_mb": 3.79
+  },
+  {
+   "name": "ka_set_gas_station",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_gas_station.glb",
+   "preview": "preview/ka_set_gas_station.jpg",
+   "has_preview": true,
+   "size_mb": 0.47
+  },
+  {
+   "name": "ka_set_summit",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_summit.glb",
+   "preview": "preview/ka_set_summit.jpg",
    "has_preview": false,
-   "size_mb": 0.48
+   "size_mb": 2.61
   },
   {
    "name": "ka_set_yeouido_named",

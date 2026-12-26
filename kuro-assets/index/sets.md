@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (272)
+# 실내 세트·방 / Rooms & walk-in sets (274)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -580,3 +580,10 @@
 |---|---|---|---|
 | `ka_set_temple_hall` | 208.00 x 150.66 x 70.00 | doors, illuminate, smoke | [jpg](../preview/ka_set_temple_hall.jpg) |
 | `ka_set_shaman` | 5.22 x 4.18 x 2.58 | flicker, flags, illuminate | [jpg](../preview/ka_set_shaman.jpg) |
+
+## Walk-in sets: apartment corridor + elevator hall, emergency stairwell (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_apt_corridor` | 17.08 x 6.68 x 2.58 | elevator, illuminate, doorlock | [jpg](../preview/ka_set_apt_corridor.jpg) |
+| `ka_set_stairwell` | 3.00 x 6.41 x 6.77 | door, illuminate, flicker | [jpg](../preview/ka_set_stairwell.jpg) |
