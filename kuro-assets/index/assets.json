@@ -1,5 +1,5 @@
 {
- "total": 1867,
+ "total": 1871,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 462,
+   "count": 466,
    "page": "index/sets.md"
   },
   {
@@ -39653,6 +39653,102 @@
    "size_mb": 1.09
   },
   {
+   "name": "ka_set_mri_room",
+   "group": "Sets: hospital MRI suite with control room, police indoor shooting range",
+   "module": "a_set_mri_range",
+   "size_m": [
+    8.15,
+    9.35,
+    2.99
+   ],
+   "clips": [
+    "door",
+    "illuminate",
+    "scan",
+    "table"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_mri_room.glb",
+   "preview": "preview/ka_set_mri_room.jpg",
+   "has_preview": true,
+   "size_mb": 0.47
+  },
+  {
+   "name": "ka_set_shooting_range",
+   "group": "Sets: hospital MRI suite with control room, police indoor shooting range",
+   "module": "a_set_mri_range",
+   "size_m": [
+    10.2,
+    26.2,
+    3.28
+   ],
+   "clips": [
+    "flash",
+    "illuminate",
+    "targets",
+    "warn"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_shooting_range.glb",
+   "preview": "preview/ka_set_shooting_range.jpg",
+   "has_preview": true,
+   "size_mb": 0.65
+  },
+  {
+   "name": "ka_set_subway_exit",
+   "group": "Sets: subway station exit on a rainy night, apartment balcony with laundry at night",
+   "module": "a_set_subwayexit_balcony",
+   "size_m": [
+    30.15,
+    15.35,
+    11.39
+   ],
+   "clips": [
+    "escalator",
+    "illuminate",
+    "rain",
+    "flicker"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_subway_exit.glb",
+   "preview": "preview/ka_set_subway_exit.jpg",
+   "has_preview": true,
+   "size_mb": 1.14
+  },
+  {
+   "name": "ka_set_apt_balcony",
+   "group": "Sets: subway station exit on a rainy night, apartment balcony with laundry at night",
+   "module": "a_set_subwayexit_balcony",
+   "size_m": [
+    90.0,
+    41.82,
+    36.0
+   ],
+   "clips": [
+    "city",
+    "illuminate",
+    "laundry",
+    "window"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_apt_balcony.glb",
+   "preview": "preview/ka_set_apt_balcony.jpg",
+   "has_preview": true,
+   "size_mb": 0.87
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -43084,7 +43180,7 @@
    "size_mb": 22.66
   },
   {
-   "name": "ka_set_mri_room",
+   "name": "ka_set_film_set",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -43093,13 +43189,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_mri_room.glb",
-   "preview": "preview/ka_set_mri_room.jpg",
-   "has_preview": false,
-   "size_mb": 0.47
+   "glb": "glb/ka_set_film_set.glb",
+   "preview": "preview/ka_set_film_set.jpg",
+   "has_preview": true,
+   "size_mb": 1.25
   },
   {
-   "name": "ka_set_shooting_range",
+   "name": "ka_set_police_lineup",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -43108,10 +43204,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_shooting_range.glb",
-   "preview": "preview/ka_set_shooting_range.jpg",
-   "has_preview": false,
-   "size_mb": 0.65
+   "glb": "glb/ka_set_police_lineup.glb",
+   "preview": "preview/ka_set_police_lineup.jpg",
+   "has_preview": true,
+   "size_mb": 0.42
   },
   {
    "name": "ka_set_yeouido_named",

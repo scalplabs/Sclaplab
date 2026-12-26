@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_mri_room` | - | - | - |
-| `ka_set_shooting_range` | - | - | - |
+| `ka_set_film_set` | - | - | [jpg](../preview/ka_set_film_set.jpg) |
+| `ka_set_police_lineup` | - | - | [jpg](../preview/ka_set_police_lineup.jpg) |

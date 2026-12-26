@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (462)
+# 실내 세트·방 / Rooms & walk-in sets (466)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1249,3 +1249,17 @@
 |---|---|---|---|
 | `ka_set_jesa_room` | 6.12 x 5.12 x 2.78 | incense, illuminate, pour, candles | [jpg](../preview/ka_set_jesa_room.jpg) |
 | `ka_set_yutnori_yard` | 30.00 x 24.00 x 18.12 | kite, illuminate, swing, yut | [jpg](../preview/ka_set_yutnori_yard.jpg) |
+
+## Sets: hospital MRI suite with control room, police indoor shooting range (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_mri_room` | 8.15 x 9.35 x 2.99 | door, illuminate, scan, table | [jpg](../preview/ka_set_mri_room.jpg) |
+| `ka_set_shooting_range` | 10.20 x 26.20 x 3.28 | flash, illuminate, targets, warn | [jpg](../preview/ka_set_shooting_range.jpg) |
+
+## Sets: subway station exit on a rainy night, apartment balcony with laundry at night (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_subway_exit` | 30.15 x 15.35 x 11.39 | escalator, illuminate, rain, flicker | [jpg](../preview/ka_set_subway_exit.jpg) |
+| `ka_set_apt_balcony` | 90.00 x 41.82 x 36.00 | city, illuminate, laundry, window | [jpg](../preview/ka_set_apt_balcony.jpg) |
