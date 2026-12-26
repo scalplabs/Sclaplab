@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_banjiha` | - | - | - |
-| `ka_set_interview` | - | - | - |
+| `ka_set_matchmaker` | - | - | - |
+| `ka_set_redevelop` | - | - | - |

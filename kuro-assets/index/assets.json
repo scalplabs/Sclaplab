@@ -1,5 +1,5 @@
 {
- "total": 1751,
+ "total": 1753,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 370,
+   "count": 372,
    "page": "index/sets.md"
   },
   {
@@ -37448,6 +37448,54 @@
    "size_mb": 1.85
   },
   {
+   "name": "ka_set_banjiha",
+   "group": "Sets: semi-basement flat, job-interview room",
+   "module": "a_set_banjiha_interview",
+   "size_m": [
+    12.0,
+    10.68,
+    5.79
+   ],
+   "clips": [
+    "rain",
+    "illuminate",
+    "fan",
+    "passerby"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_banjiha.glb",
+   "preview": "preview/ka_set_banjiha.jpg",
+   "has_preview": true,
+   "size_mb": 1.99
+  },
+  {
+   "name": "ka_set_interview",
+   "group": "Sets: semi-basement flat, job-interview room",
+   "module": "a_set_banjiha_interview",
+   "size_m": [
+    10.72,
+    6.12,
+    2.88
+   ],
+   "clips": [
+    "clock",
+    "door",
+    "illuminate",
+    "papers"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_interview.glb",
+   "preview": "preview/ka_set_interview.jpg",
+   "has_preview": true,
+   "size_mb": 3.13
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -39703,7 +39751,7 @@
    "size_mb": 12.55
   },
   {
-   "name": "ka_set_banjiha",
+   "name": "ka_set_matchmaker",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -39712,13 +39760,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_banjiha.glb",
-   "preview": "preview/ka_set_banjiha.jpg",
+   "glb": "glb/ka_set_matchmaker.glb",
+   "preview": "preview/ka_set_matchmaker.jpg",
    "has_preview": false,
-   "size_mb": 1.99
+   "size_mb": 2.6
   },
   {
-   "name": "ka_set_interview",
+   "name": "ka_set_redevelop",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -39727,10 +39775,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_interview.glb",
-   "preview": "preview/ka_set_interview.jpg",
+   "glb": "glb/ka_set_redevelop.glb",
+   "preview": "preview/ka_set_redevelop.jpg",
    "has_preview": false,
-   "size_mb": 3.13
+   "size_mb": 2.9
   },
   {
    "name": "ka_set_yeouido_named",

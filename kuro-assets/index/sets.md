@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (370)
+# 실내 세트·방 / Rooms & walk-in sets (372)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -925,3 +925,10 @@
 |---|---|---|---|
 | `ka_set_chicken_pub` | 9.12 x 6.13 x 2.88 | fryer, illuminate, cheers, tv | [jpg](../preview/ka_set_chicken_pub.jpg) |
 | `ka_set_taekwondo` | 12.12 x 8.12 x 3.28 | break, bag, kick, illuminate | [jpg](../preview/ka_set_taekwondo.jpg) |
+
+## Sets: semi-basement flat, job-interview room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_banjiha` | 12.00 x 10.68 x 5.79 | rain, illuminate, fan, passerby | [jpg](../preview/ka_set_banjiha.jpg) |
+| `ka_set_interview` | 10.72 x 6.12 x 2.88 | clock, door, illuminate, papers | [jpg](../preview/ka_set_interview.jpg) |
