@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (446)
+# 실내 세트·방 / Rooms & walk-in sets (450)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1193,3 +1193,17 @@
 |---|---|---|---|
 | `ka_set_campus_quad` | 60.00 x 53.00 x 10.05 | sway, flag, illuminate, petals | [jpg](../preview/ka_set_campus_quad.jpg) |
 | `ka_set_ginkgo_road` | 142.08 x 30.00 x 9.23 | traffic, leaves, sway, illuminate | [jpg](../preview/ka_set_ginkgo_road.jpg) |
+
+## Sets: hotel rooftop infinity pool at night, ski lodge lounge with fireplace (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_infinity_pool` | 900.00 x 407.29 x 180.00 | curtains, city, illuminate, ripple | [jpg](../preview/ka_set_infinity_pool.jpg) |
+| `ka_set_ski_lodge` | 80.00 x 49.15 x 32.00 | fire, illuminate, snow, steam | [jpg](../preview/ka_set_ski_lodge.jpg) |
+
+## Sets: courthouse front with press pen, prison main gate on release day (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_courthouse_front` | 60.00 x 52.00 x 15.85 | doors, flags, flash, illuminate | [jpg](../preview/ka_set_courthouse_front.jpg) |
+| `ka_set_prison_gate` | 60.00 x 40.00 x 12.68 | gate, illuminate, searchlight, wind | [jpg](../preview/ka_set_prison_gate.jpg) |

@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_infinity_pool` | - | - | [jpg](../preview/ka_set_infinity_pool.jpg) |
-| `ka_set_ski_lodge` | - | - | [jpg](../preview/ka_set_ski_lodge.jpg) |
+| `ka_set_cliff_lookout` | - | - | [jpg](../preview/ka_set_cliff_lookout.jpg) |
+| `ka_set_phone_booth` | - | - | [jpg](../preview/ka_set_phone_booth.jpg) |

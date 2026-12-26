@@ -1,5 +1,5 @@
 {
- "total": 1845,
+ "total": 1849,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 446,
+   "count": 450,
    "page": "index/sets.md"
   },
   {
@@ -39269,6 +39269,102 @@
    "size_mb": 5.88
   },
   {
+   "name": "ka_set_infinity_pool",
+   "group": "Sets: hotel rooftop infinity pool at night, ski lodge lounge with fireplace",
+   "module": "a_set_pool_skilodge",
+   "size_m": [
+    900.0,
+    407.29,
+    180.0
+   ],
+   "clips": [
+    "curtains",
+    "city",
+    "illuminate",
+    "ripple"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_infinity_pool.glb",
+   "preview": "preview/ka_set_infinity_pool.jpg",
+   "has_preview": true,
+   "size_mb": 1.18
+  },
+  {
+   "name": "ka_set_ski_lodge",
+   "group": "Sets: hotel rooftop infinity pool at night, ski lodge lounge with fireplace",
+   "module": "a_set_pool_skilodge",
+   "size_m": [
+    80.0,
+    49.15,
+    32.0
+   ],
+   "clips": [
+    "fire",
+    "illuminate",
+    "snow",
+    "steam"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_ski_lodge.glb",
+   "preview": "preview/ka_set_ski_lodge.jpg",
+   "has_preview": true,
+   "size_mb": 0.76
+  },
+  {
+   "name": "ka_set_courthouse_front",
+   "group": "Sets: courthouse front with press pen, prison main gate on release day",
+   "module": "a_set_courthouse_prisongate",
+   "size_m": [
+    60.0,
+    52.0,
+    15.85
+   ],
+   "clips": [
+    "doors",
+    "flags",
+    "flash",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_courthouse_front.glb",
+   "preview": "preview/ka_set_courthouse_front.jpg",
+   "has_preview": true,
+   "size_mb": 0.94
+  },
+  {
+   "name": "ka_set_prison_gate",
+   "group": "Sets: courthouse front with press pen, prison main gate on release day",
+   "module": "a_set_courthouse_prisongate",
+   "size_m": [
+    60.0,
+    40.0,
+    12.68
+   ],
+   "clips": [
+    "gate",
+    "illuminate",
+    "searchlight",
+    "wind"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_prison_gate.glb",
+   "preview": "preview/ka_set_prison_gate.jpg",
+   "has_preview": true,
+   "size_mb": 2.18
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -42406,7 +42502,7 @@
    "size_mb": 16.11
   },
   {
-   "name": "ka_set_infinity_pool",
+   "name": "ka_set_cliff_lookout",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -42415,13 +42511,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_infinity_pool.glb",
-   "preview": "preview/ka_set_infinity_pool.jpg",
+   "glb": "glb/ka_set_cliff_lookout.glb",
+   "preview": "preview/ka_set_cliff_lookout.jpg",
    "has_preview": true,
-   "size_mb": 1.18
+   "size_mb": 2.01
   },
   {
-   "name": "ka_set_ski_lodge",
+   "name": "ka_set_phone_booth",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -42430,10 +42526,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_ski_lodge.glb",
-   "preview": "preview/ka_set_ski_lodge.jpg",
+   "glb": "glb/ka_set_phone_booth.glb",
+   "preview": "preview/ka_set_phone_booth.jpg",
    "has_preview": true,
-   "size_mb": 0.76
+   "size_mb": 1.71
   },
   {
    "name": "ka_set_yeouido_named",
