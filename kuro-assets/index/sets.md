@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (358)
+# 실내 세트·방 / Rooms & walk-in sets (362)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -883,3 +883,17 @@
 |---|---|---|---|
 | `ka_set_hoe_restaurant` | 11.15 x 8.15 x 3.08 | illuminate, net, bubbles, swim | [jpg](../preview/ka_set_hoe_restaurant.jpg) |
 | `ka_set_greenhouse` | 12.10 x 8.37 x 5.10 | sway, illuminate, mist | [jpg](../preview/ka_set_greenhouse.jpg) |
+
+## Sets: band club room, breakwater lighthouse (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_club_room` | 6.12 x 5.13 x 2.68 | amp, drum, illuminate | [jpg](../preview/ka_set_club_room.jpg) |
+| `ka_set_lighthouse` | 300.00 x 300.00 x 17.35 | illuminate, waves, beam | [jpg](../preview/ka_set_lighthouse.jpg) |
+
+## Sets: underground shopping arcade, nail salon (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_underground_mall` | 35.00 x 11.90 x 4.54 | illuminate, shutter, ticker | [jpg](../preview/ka_set_underground_mall.jpg) |
+| `ka_set_nail_salon` | 6.12 x 4.63 x 2.78 | illuminate, uv, polish | [jpg](../preview/ka_set_nail_salon.jpg) |

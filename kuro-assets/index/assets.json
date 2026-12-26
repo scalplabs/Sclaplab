@@ -1,5 +1,5 @@
 {
- "total": 1735,
+ "total": 1741,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 358,
+   "count": 362,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 4,
+   "count": 6,
    "page": "index/misc.md"
   }
  ],
@@ -37167,6 +37167,98 @@
    "size_mb": 2.26
   },
   {
+   "name": "ka_set_club_room",
+   "group": "Sets: band club room, breakwater lighthouse",
+   "module": "a_set_clubroom_lighthouse",
+   "size_m": [
+    6.12,
+    5.13,
+    2.68
+   ],
+   "clips": [
+    "amp",
+    "drum",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_club_room.glb",
+   "preview": "preview/ka_set_club_room.jpg",
+   "has_preview": true,
+   "size_mb": 2.18
+  },
+  {
+   "name": "ka_set_lighthouse",
+   "group": "Sets: band club room, breakwater lighthouse",
+   "module": "a_set_clubroom_lighthouse",
+   "size_m": [
+    300.0,
+    300.0,
+    17.35
+   ],
+   "clips": [
+    "illuminate",
+    "waves",
+    "beam"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_lighthouse.glb",
+   "preview": "preview/ka_set_lighthouse.jpg",
+   "has_preview": true,
+   "size_mb": 3.07
+  },
+  {
+   "name": "ka_set_underground_mall",
+   "group": "Sets: underground shopping arcade, nail salon",
+   "module": "a_set_arcade_nail",
+   "size_m": [
+    35.0,
+    11.9,
+    4.54
+   ],
+   "clips": [
+    "illuminate",
+    "shutter",
+    "ticker"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_underground_mall.glb",
+   "preview": "preview/ka_set_underground_mall.jpg",
+   "has_preview": true,
+   "size_mb": 1.82
+  },
+  {
+   "name": "ka_set_nail_salon",
+   "group": "Sets: underground shopping arcade, nail salon",
+   "module": "a_set_arcade_nail",
+   "size_m": [
+    6.12,
+    4.63,
+    2.78
+   ],
+   "clips": [
+    "illuminate",
+    "uv",
+    "polish"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_nail_salon.glb",
+   "preview": "preview/ka_set_nail_salon.jpg",
+   "has_preview": true,
+   "size_mb": 2.68
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -39128,7 +39220,7 @@
    "size_mb": 25.6
   },
   {
-   "name": "ka_set_club_room",
+   "name": "ka_human_hq_band_guitarist",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -39137,13 +39229,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_club_room.glb",
-   "preview": "preview/ka_set_club_room.jpg",
+   "glb": "glb/ka_human_hq_band_guitarist.glb",
+   "preview": "preview/ka_human_hq_band_guitarist.jpg",
    "has_preview": true,
-   "size_mb": 2.18
+   "size_mb": 12.39
   },
   {
-   "name": "ka_set_lighthouse",
+   "name": "ka_human_hq_fishmonger",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -39152,13 +39244,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_lighthouse.glb",
-   "preview": "preview/ka_set_lighthouse.jpg",
+   "glb": "glb/ka_human_hq_fishmonger.glb",
+   "preview": "preview/ka_human_hq_fishmonger.jpg",
    "has_preview": true,
-   "size_mb": 3.07
+   "size_mb": 12.64
   },
   {
-   "name": "ka_set_nail_salon",
+   "name": "ka_human_hq_nail_artist",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -39167,13 +39259,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_nail_salon.glb",
-   "preview": "preview/ka_set_nail_salon.jpg",
-   "has_preview": false,
-   "size_mb": 2.68
+   "glb": "glb/ka_human_hq_nail_artist.glb",
+   "preview": "preview/ka_human_hq_nail_artist.jpg",
+   "has_preview": true,
+   "size_mb": 25.66
   },
   {
-   "name": "ka_set_underground_mall",
+   "name": "ka_human_hq_painter_woman",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -39182,10 +39274,40 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_underground_mall.glb",
-   "preview": "preview/ka_set_underground_mall.jpg",
-   "has_preview": false,
-   "size_mb": 1.8
+   "glb": "glb/ka_human_hq_painter_woman.glb",
+   "preview": "preview/ka_human_hq_painter_woman.jpg",
+   "has_preview": true,
+   "size_mb": 16.21
+  },
+  {
+   "name": "ka_human_hq_skater_girl",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_skater_girl.glb",
+   "preview": "preview/ka_human_hq_skater_girl.jpg",
+   "has_preview": true,
+   "size_mb": 25.46
+  },
+  {
+   "name": "ka_human_hq_streamer_guy",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_streamer_guy.glb",
+   "preview": "preview/ka_human_hq_streamer_guy.jpg",
+   "has_preview": true,
+   "size_mb": 12.55
   },
   {
    "name": "ka_set_yeouido_named",
