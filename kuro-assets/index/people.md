@@ -1,4 +1,4 @@
-# 사람·캐릭터 / People & characters (97)
+# 사람·캐릭터 / People & characters (103)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -167,3 +167,14 @@
 | `ka_human_hq_trainee_girl` | 0.48 x 0.33 x 1.64 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_trainee_girl.jpg) |
 | `ka_human_hq_producer` | 0.58 x 0.43 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_producer.jpg) |
 | `ka_human_hq_market_vendor` | 0.46 x 0.32 x 1.56 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_market_vendor.jpg) |
+
+## HQ rigged drama cast 7 (police woman, pilot, CEO woman, chef woman, trainer, fitness woman) (6)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq_police_woman` | 0.49 x 0.48 x 1.70 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_police_woman.jpg) |
+| `ka_human_hq_pilot` | 0.59 x 0.39 x 1.86 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_pilot.jpg) |
+| `ka_human_hq_ceo_woman` | 0.50 x 0.49 x 1.70 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_ceo_woman.jpg) |
+| `ka_human_hq_chef_woman` | 0.48 x 0.33 x 1.79 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_chef_woman.jpg) |
+| `ka_human_hq_trainer` | 0.58 x 0.39 x 1.88 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_trainer.jpg) |
+| `ka_human_hq_fitness_woman` | 0.48 x 0.34 x 1.66 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_fitness_woman.jpg) |
