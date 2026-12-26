@@ -1,5 +1,5 @@
 {
- "total": 1689,
+ "total": 1691,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 320,
+   "count": 322,
    "page": "index/sets.md"
   },
   {
@@ -36288,6 +36288,52 @@
    "size_mb": 3.42
   },
   {
+   "name": "ka_set_biolab",
+   "group": "Sets: biotech lab, crisis situation room",
+   "module": "a_set_lab_situation",
+   "size_m": [
+    9.15,
+    7.15,
+    3.08
+   ],
+   "clips": [
+    "uv",
+    "sash",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_biolab.glb",
+   "preview": "preview/ka_set_biolab.jpg",
+   "has_preview": true,
+   "size_mb": 0.63
+  },
+  {
+   "name": "ka_set_situation",
+   "group": "Sets: biotech lab, crisis situation room",
+   "module": "a_set_lab_situation",
+   "size_m": [
+    12.15,
+    8.15,
+    3.68
+   ],
+   "clips": [
+    "alert",
+    "illuminate",
+    "wall"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_situation.glb",
+   "preview": "preview/ka_set_situation.jpg",
+   "has_preview": true,
+   "size_mb": 3.38
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -37955,7 +38001,7 @@
    "size_mb": 12.43
   },
   {
-   "name": "ka_set_biolab",
+   "name": "ka_set_cafeteria",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -37964,13 +38010,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_biolab.glb",
-   "preview": "preview/ka_set_biolab.jpg",
-   "has_preview": false,
-   "size_mb": 0.63
+   "glb": "glb/ka_set_cafeteria.glb",
+   "preview": "preview/ka_set_cafeteria.jpg",
+   "has_preview": true,
+   "size_mb": 1.48
   },
   {
-   "name": "ka_set_situation",
+   "name": "ka_set_quiz_show",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -37979,10 +38025,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_situation.glb",
-   "preview": "preview/ka_set_situation.jpg",
-   "has_preview": false,
-   "size_mb": 3.38
+   "glb": "glb/ka_set_quiz_show.glb",
+   "preview": "preview/ka_set_quiz_show.jpg",
+   "has_preview": true,
+   "size_mb": 1.15
   },
   {
    "name": "ka_set_yeouido_named",

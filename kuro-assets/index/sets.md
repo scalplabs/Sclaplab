@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (320)
+# 실내 세트·방 / Rooms & walk-in sets (322)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -749,3 +749,10 @@
 |---|---|---|---|
 | `ka_set_visit_room` | 7.15 x 6.15 x 2.78 | buzzer, phone, illuminate | [jpg](../preview/ka_set_visit_room.jpg) |
 | `ka_set_showroom` | 60.00 x 40.10 x 20.00 | illuminate, drive, spot, turntable | [jpg](../preview/ka_set_showroom.jpg) |
+
+## Sets: biotech lab, crisis situation room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_biolab` | 9.15 x 7.15 x 3.08 | uv, sash, illuminate | [jpg](../preview/ka_set_biolab.jpg) |
+| `ka_set_situation` | 12.15 x 8.15 x 3.68 | alert, illuminate, wall | [jpg](../preview/ka_set_situation.jpg) |

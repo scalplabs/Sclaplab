@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_biolab` | - | - | - |
-| `ka_set_situation` | - | - | - |
+| `ka_set_cafeteria` | - | - | [jpg](../preview/ka_set_cafeteria.jpg) |
+| `ka_set_quiz_show` | - | - | [jpg](../preview/ka_set_quiz_show.jpg) |
