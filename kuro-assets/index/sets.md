@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (332)
+# 실내 세트·방 / Rooms & walk-in sets (334)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -791,3 +791,10 @@
 |---|---|---|---|
 | `ka_set_jewelry` | 9.15 x 7.15 x 3.48 | sparkle, case, illuminate | [jpg](../preview/ka_set_jewelry.jpg) |
 | `ka_set_auction` | 14.15 x 10.15 x 4.28 | illuminate, gavel, price | [jpg](../preview/ka_set_auction.jpg) |
+
+## Sets: automatic car-wash tunnel, abandoned hospital corridor (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_carwash` | 6.28 x 18.00 x 4.28 | car, drive, illuminate, brushes, spray | [jpg](../preview/ka_set_carwash.jpg) |
+| `ka_set_abandoned_ward` | 22.15 x 3.38 x 3.12 | door, flicker | [jpg](../preview/ka_set_abandoned_ward.jpg) |

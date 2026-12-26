@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_abandoned_ward` | - | - | - |
-| `ka_set_carwash` | - | - | - |
+| `ka_set_cablecar` | - | - | [jpg](../preview/ka_set_cablecar.jpg) |
+| `ka_set_wheel_cabin` | - | - | [jpg](../preview/ka_set_wheel_cabin.jpg) |

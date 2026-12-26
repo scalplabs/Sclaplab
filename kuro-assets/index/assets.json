@@ -1,5 +1,5 @@
 {
- "total": 1707,
+ "total": 1709,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 332,
+   "count": 334,
    "page": "index/sets.md"
   },
   {
@@ -36562,6 +36562,53 @@
    "size_mb": 3.03
   },
   {
+   "name": "ka_set_carwash",
+   "group": "Sets: automatic car-wash tunnel, abandoned hospital corridor",
+   "module": "a_set_carwash_abandoned",
+   "size_m": [
+    6.28,
+    18.0,
+    4.28
+   ],
+   "clips": [
+    "car",
+    "drive",
+    "illuminate",
+    "brushes",
+    "spray"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_carwash.glb",
+   "preview": "preview/ka_set_carwash.jpg",
+   "has_preview": true,
+   "size_mb": 2.12
+  },
+  {
+   "name": "ka_set_abandoned_ward",
+   "group": "Sets: automatic car-wash tunnel, abandoned hospital corridor",
+   "module": "a_set_carwash_abandoned",
+   "size_m": [
+    22.15,
+    3.38,
+    3.12
+   ],
+   "clips": [
+    "door",
+    "flicker"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_abandoned_ward.glb",
+   "preview": "preview/ka_set_abandoned_ward.jpg",
+   "has_preview": true,
+   "size_mb": 1.48
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -38523,7 +38570,7 @@
    "size_mb": 25.6
   },
   {
-   "name": "ka_set_abandoned_ward",
+   "name": "ka_set_cablecar",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38532,13 +38579,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_abandoned_ward.glb",
-   "preview": "preview/ka_set_abandoned_ward.jpg",
-   "has_preview": false,
-   "size_mb": 1.48
+   "glb": "glb/ka_set_cablecar.glb",
+   "preview": "preview/ka_set_cablecar.jpg",
+   "has_preview": true,
+   "size_mb": 1.21
   },
   {
-   "name": "ka_set_carwash",
+   "name": "ka_set_wheel_cabin",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38547,10 +38594,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_carwash.glb",
-   "preview": "preview/ka_set_carwash.jpg",
-   "has_preview": false,
-   "size_mb": 2.12
+   "glb": "glb/ka_set_wheel_cabin.glb",
+   "preview": "preview/ka_set_wheel_cabin.jpg",
+   "has_preview": true,
+   "size_mb": 1.51
   },
   {
    "name": "ka_set_yeouido_named",
