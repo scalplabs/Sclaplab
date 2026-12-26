@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (348)
+# 실내 세트·방 / Rooms & walk-in sets (350)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -848,3 +848,10 @@
 |---|---|---|---|
 | `ka_set_rest_stop` | 40.86 x 34.58 x 7.11 | illuminate, pickup, steam | [jpg](../preview/ka_set_rest_stop.jpg) |
 | `ka_set_streamer` | 4.12 x 3.62 x 2.68 | donation, onair, illuminate | [jpg](../preview/ka_set_streamer.jpg) |
+
+## Sets: secret bunker, escape-room theme room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_bunker` | 9.35 x 11.40 x 3.64 | alarm, door, illuminate, safe | [jpg](../preview/ka_set_bunker.jpg) |
+| `ka_set_escape_room` | 5.12 x 4.99 x 2.78 | painting, illuminate, secret, timer | [jpg](../preview/ka_set_escape_room.jpg) |

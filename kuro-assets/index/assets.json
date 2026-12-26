@@ -1,5 +1,5 @@
 {
- "total": 1723,
+ "total": 1725,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 348,
+   "count": 350,
    "page": "index/sets.md"
   },
   {
@@ -36930,6 +36930,54 @@
    "size_mb": 2.92
   },
   {
+   "name": "ka_set_bunker",
+   "group": "Sets: secret bunker, escape-room theme room",
+   "module": "a_set_bunker_escape",
+   "size_m": [
+    9.35,
+    11.4,
+    3.64
+   ],
+   "clips": [
+    "alarm",
+    "door",
+    "illuminate",
+    "safe"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_bunker.glb",
+   "preview": "preview/ka_set_bunker.jpg",
+   "has_preview": true,
+   "size_mb": 2.73
+  },
+  {
+   "name": "ka_set_escape_room",
+   "group": "Sets: secret bunker, escape-room theme room",
+   "module": "a_set_bunker_escape",
+   "size_m": [
+    5.12,
+    4.99,
+    2.78
+   ],
+   "clips": [
+    "painting",
+    "illuminate",
+    "secret",
+    "timer"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_escape_room.glb",
+   "preview": "preview/ka_set_escape_room.jpg",
+   "has_preview": true,
+   "size_mb": 2.09
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -38891,7 +38939,7 @@
    "size_mb": 25.6
   },
   {
-   "name": "ka_set_bunker",
+   "name": "ka_set_esports",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38900,13 +38948,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_bunker.glb",
-   "preview": "preview/ka_set_bunker.jpg",
+   "glb": "glb/ka_set_esports.glb",
+   "preview": "preview/ka_set_esports.jpg",
    "has_preview": false,
-   "size_mb": 2.73
+   "size_mb": 2.61
   },
   {
-   "name": "ka_set_escape_room",
+   "name": "ka_set_kids_cafe",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38915,10 +38963,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_escape_room.glb",
-   "preview": "preview/ka_set_escape_room.jpg",
+   "glb": "glb/ka_set_kids_cafe.glb",
+   "preview": "preview/ka_set_kids_cafe.jpg",
    "has_preview": false,
-   "size_mb": 2.1
+   "size_mb": 1.23
   },
   {
    "name": "ka_set_yeouido_named",
