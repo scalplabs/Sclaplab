@@ -18,7 +18,7 @@ render) bash "$P/l4/build.sh"
         cd "$P" && SCENE=l4/scene.html VW=1920 VH=1080 RANGES=0-353.56 WORKERS=${WORKERS:-4} node render5.js full l4/full ;;
 post)   cd "$P/l4" && mkdir -p post
         for i in 0 1 2 3; do PW=1920 PH=1080 PART=$i NPART=4 python3 ../k2e1/post.py full post & done; wait ;;
-encode) ffmpeg -loglevel error -y -framerate 30 -i "$P/l4/post/f_%05d.jpg" -i "$E/mix/mix.wav" -c:v libx264 -crf 21 -preset medium -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart "$O/kuro2_long04_16x9.mp4"
+encode) ffmpeg -loglevel error -y -framerate 30 -i "$P/l4/post/f_%05d.jpg" -i "$E/mix/mix.wav" -c:v libx264 -crf 21 -preset medium -pix_fmt yuv420p -t 349 -af afade=t=out:st=346.5:d=2.5 -c:a aac -b:a 256k -shortest -movflags +faststart "$O/kuro2_long04_16x9.mp4"
         cd "$O" && ffmpeg -loglevel error -y -i kuro2_long04_16x9.mp4 -c:v libx264 -b:v 1900k -preset slow -pass 1 -an -f null /dev/null
         ffmpeg -loglevel error -y -i kuro2_long04_16x9.mp4 -c:v libx264 -b:v 1900k -preset slow -pass 2 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart kuro2_long04_16x9_share.mp4
         rm -f ffmpeg2pass-0.log* ;;

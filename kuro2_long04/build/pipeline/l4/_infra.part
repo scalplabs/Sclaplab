@@ -1,6 +1,6 @@
 /* ---------- post-processing: AO + bloom + depth of field ---------- */
 const camR=new THREE.PerspectiveCamera(36,W/H,.05,400);
-const composer=new EffectComposer(R);const rp=new RenderPass(S,camR);composer.addPass(rp);
+const composer=new EffectComposer(R);composer.renderTarget1.samples=composer.renderTarget2.samples=4;const rp=new RenderPass(S,camR);composer.addPass(rp);
 const gtao=new GTAOPass(S,camR,W,H);gtao.updateGtaoMaterial?.({radius:.5,distanceExponent:1,thickness:1,scale:1.2,samples:12});gtao.blendIntensity=.9;composer.addPass(gtao);
 const bloom=new UnrealBloomPass(new THREE.Vector2(W,H),.28,.55,.9);composer.addPass(bloom);
 const bokeh=new BokehPass(S,camR,{focus:8,aperture:.0006,maxblur:.006});composer.addPass(bokeh);

@@ -100,8 +100,8 @@ function mkShop(par,i,x){const [nm,bg,fg]=SHOPS[i%8];const g=new THREE.Group();g
   const wins=[];for(let f=0;f<fl;f++)for(const xx of [-.8,.8]){const w=new THREE.Mesh(new THREE.PlaneGeometry(.94,.98),new THREE.MeshStandardMaterial({color:0x2c3844,roughness:.15,metalness:.3,emissive:0xffcf87,emissiveIntensity:0}));w.position.set(xx,3.9+f*2,.07);g.add(w);w.on=HSH(i*7+f*3+xx)>.45;wins.push(w)}
   const inn=new THREE.Mesh(new THREE.PlaneGeometry(2.7,2.2),new THREE.MeshBasicMaterial({map:inT[i%4],toneMapped:false}));inn.position.set(0,1.18,-.35);g.add(inn);
   const gls=new THREE.Mesh(new THREE.PlaneGeometry(2.7,2.2),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.1,roughness:.05,clearcoat:1}));gls.position.set(0,1.18,-.13);g.add(gls);
-  const sg=SIGN(g,2.9,.72,(c,w,h)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle=fg;c.font=`900 ${Math.min(120,Math.floor(560/nm.length))}px P`;c.textAlign='center';c.textBaseline='middle';c.fillText(nm,w/2,h/2+4)},[0,2.98,.2],640,.8);
-  MK(g,[B(3.0,.8,.14,0,2.98,.11,0x2f3338)]);
+  const sg=SIGN(g,2.9,.72,(c,w,h)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle=fg;c.font=`900 ${Math.min(120,Math.floor(560/nm.length))}px P`;c.textAlign='center';c.textBaseline='middle';c.fillText(nm,w/2,h/2+4)},[0,2.98,.262],640,.8);
+  MK(g,[B(3.0,.8,.24,0,2.98,.125,0x2f3338)]);
   const st=shutT.clone();st.needsUpdate=true;const shp=new THREE.Mesh(new THREE.PlaneGeometry(2.72,2.24),new THREE.MeshStandardMaterial({map:st,roughness:.55,metalness:.35}));g.add(shp);
   const note_=SIGN(g,.62,.78,(c,w,h)=>{c.fillStyle='#fbfaf4';c.fillRect(0,0,w,h);c.fillStyle='#c8372d';c.font='900 170px P';c.textAlign='center';c.textBaseline='middle';c.fillText('임대',w/2,h*.36);c.fillStyle='#333';c.font='700 64px P';c.fillText('문의 환영',w/2,h*.7)},[.55,1.35,.03]);
   const lt=ptLight(g,[0,1.9,1.1],0xffd08a,0,6,false);
@@ -299,6 +299,7 @@ const GWL=WS(1120);
 const walB=new THREE.Group(),walF=new THREE.Group();GWL.add(walB);{const lea=0x6a3f28,st=0xd9b98a;const L_=s=>[B(3.2,.14,2.1,0,.07,0,lea),B(3.0,.02,.03,0,.145,.95,st),B(3.0,.02,.03,0,.145,-.95,st),B(.03,.02,1.9,1.5,.145,0,st),B(.03,.02,1.9,-1.5,.145,0,st)];
   MK(walB,[...L_(),B(2.9,.05,1.7,0,.17,0,0x7d4d33),...[0,1,2].map(i=>B(1.2,.04,.75,.75,.21+i*.03,-.35+i*.28,[TEAL,0xd9d9d9,0x3a4a6b][i])),B(1.3,.06,1.5,-.75,.2,0,0xe9c55f),B(1.3,.06,1.4,-.7,.26,.04,0xdcb450)]);
   walF.position.set(0,.16,-1.05);walB.add(walF);const f=MK(walF,L_(),[0,0,1.05]);walB.scale.setScalar(1.25)}
+const walC=new THREE.Group();GWL.add(walC);walC.visible=false;MK(walC,[...[0,1,2,3].map(i=>B(1.5,.035,1.25,1.35+.12*(i%2),.24+i*.045,-.12+i*.1,[0x8fb08a,0xe9c55f,0xd9a0a0,0xe9c55f][i],[0,.05*(i-1.5),0])),B(.62,.05,.9,0,.44,1.02,0x54301c),B(.62,.36,.06,0,.28,1.4,0x54301c),C(.13,.13,.05,0,.49,1.18,0xd9b04a),B(.9,.02,.5,-1.15,.43,-.5,0x7d4d33)]);
 const nWal=GWL.children.length;const pumpW=await LG('a4','pump');put(GWL,pumpW,[-3.6,0,-1.6],.5,1.5,'pump',false);
 {const w=mkWafer(GWL,.95);w.position.set(3.9,1.0,-1.4);w.rotation.y=-.4;MK(GWL,[B(1.2,.1,.6,3.9,.05,-1.4,0x3a3f46)])}
 const walX=GWL.children.slice(nWal);
