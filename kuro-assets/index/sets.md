@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (264)
+# 실내 세트·방 / Rooms & walk-in sets (266)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -552,3 +552,10 @@
 |---|---|---|---|
 | `ka_set_vip_ward` | 39.08 x 80.00 x 40.00 | curtain, illuminate, flatline, ecg | [jpg](../preview/ka_set_vip_ward.jpg) |
 | `ka_set_screen_golf` | 6.15 x 8.15 x 3.08 | swing, illuminate | [jpg](../preview/ka_set_screen_golf.jpg) |
+
+## Walk-in sets: Korean restaurant private room, law-firm partner office (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_hanjeongsik` | 8.00 x 9.59 x 3.22 | doors, illuminate, steam | [jpg](../preview/ka_set_hanjeongsik.jpg) |
+| `ka_set_lawfirm` | 38.08 x 80.00 x 40.00 | blinds, illuminate | [jpg](../preview/ka_set_lawfirm.jpg) |
