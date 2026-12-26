@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (440)
+# 실내 세트·방 / Rooms & walk-in sets (444)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1172,3 +1172,17 @@
 |---|---|---|---|
 | `ka_set_pro_kitchen` | 10.58 x 7.15 x 3.08 | illuminate, tickets, flame, steam | [jpg](../preview/ka_set_pro_kitchen.jpg) |
 | `ka_set_hanbok_rental` | 8.15 x 6.15 x 2.98 | curtain, illuminate, sway, spin | [jpg](../preview/ka_set_hanbok_rental.jpg) |
+
+## Sets: coastal fishing boat at sea, harbour breakwater with tetrapods and beacon (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_fishing_boat` | 400.00 x 400.00 x 6.86 | rock, flags, illuminate, winch | [jpg](../preview/ka_set_fishing_boat.jpg) |
+| `ka_set_breakwater` | 400.00 x 400.00 x 12.51 | beacon, gulls, illuminate, waves | [jpg](../preview/ka_set_breakwater.jpg) |
+
+## Sets: exam-day classroom, villa ground-floor piloti car park (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_exam_hall` | 13.09 x 10.00 x 4.00 | clock, curtain, pages, illuminate | [jpg](../preview/ka_set_exam_hall.jpg) |
+| `ka_set_piloti_parking` | 14.00 x 10.81 x 11.99 | door, illuminate, flicker, sensor | [jpg](../preview/ka_set_piloti_parking.jpg) |

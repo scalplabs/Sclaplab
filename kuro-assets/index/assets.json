@@ -1,5 +1,5 @@
 {
- "total": 1841,
+ "total": 1843,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 440,
+   "count": 444,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 4,
+   "count": 2,
    "page": "index/misc.md"
   }
  ],
@@ -39125,6 +39125,102 @@
    "size_mb": 1.3
   },
   {
+   "name": "ka_set_fishing_boat",
+   "group": "Sets: coastal fishing boat at sea, harbour breakwater with tetrapods and beacon",
+   "module": "a_set_fishboat_breakwater",
+   "size_m": [
+    400.0,
+    400.0,
+    6.86
+   ],
+   "clips": [
+    "rock",
+    "flags",
+    "illuminate",
+    "winch"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_fishing_boat.glb",
+   "preview": "preview/ka_set_fishing_boat.jpg",
+   "has_preview": true,
+   "size_mb": 0.76
+  },
+  {
+   "name": "ka_set_breakwater",
+   "group": "Sets: coastal fishing boat at sea, harbour breakwater with tetrapods and beacon",
+   "module": "a_set_fishboat_breakwater",
+   "size_m": [
+    400.0,
+    400.0,
+    12.51
+   ],
+   "clips": [
+    "beacon",
+    "gulls",
+    "illuminate",
+    "waves"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_breakwater.glb",
+   "preview": "preview/ka_set_breakwater.jpg",
+   "has_preview": true,
+   "size_mb": 1.38
+  },
+  {
+   "name": "ka_set_exam_hall",
+   "group": "Sets: exam-day classroom, villa ground-floor piloti car park",
+   "module": "a_set_examhall_piloti",
+   "size_m": [
+    13.09,
+    10.0,
+    4.0
+   ],
+   "clips": [
+    "clock",
+    "curtain",
+    "pages",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_exam_hall.glb",
+   "preview": "preview/ka_set_exam_hall.jpg",
+   "has_preview": true,
+   "size_mb": 1.91
+  },
+  {
+   "name": "ka_set_piloti_parking",
+   "group": "Sets: exam-day classroom, villa ground-floor piloti car park",
+   "module": "a_set_examhall_piloti",
+   "size_m": [
+    14.0,
+    10.81,
+    11.99
+   ],
+   "clips": [
+    "door",
+    "illuminate",
+    "flicker",
+    "sensor"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_piloti_parking.glb",
+   "preview": "preview/ka_set_piloti_parking.jpg",
+   "has_preview": true,
+   "size_mb": 0.88
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -42262,7 +42358,7 @@
    "size_mb": 16.11
   },
   {
-   "name": "ka_set_breakwater",
+   "name": "ka_set_campus_quad",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -42271,28 +42367,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_breakwater.glb",
-   "preview": "preview/ka_set_breakwater.jpg",
-   "has_preview": true,
-   "size_mb": 1.38
-  },
-  {
-   "name": "ka_set_exam_hall",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_exam_hall.glb",
-   "preview": "preview/ka_set_exam_hall.jpg",
+   "glb": "glb/ka_set_campus_quad.glb",
+   "preview": "preview/ka_set_campus_quad.jpg",
    "has_preview": false,
-   "size_mb": 1.91
+   "size_mb": 4.35
   },
   {
-   "name": "ka_set_fishing_boat",
+   "name": "ka_set_ginkgo_road",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -42301,25 +42382,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_fishing_boat.glb",
-   "preview": "preview/ka_set_fishing_boat.jpg",
-   "has_preview": true,
-   "size_mb": 0.76
-  },
-  {
-   "name": "ka_set_piloti_parking",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_piloti_parking.glb",
-   "preview": "preview/ka_set_piloti_parking.jpg",
+   "glb": "glb/ka_set_ginkgo_road.glb",
+   "preview": "preview/ka_set_ginkgo_road.jpg",
    "has_preview": false,
-   "size_mb": 0.88
+   "size_mb": 5.88
   },
   {
    "name": "ka_set_yeouido_named",
