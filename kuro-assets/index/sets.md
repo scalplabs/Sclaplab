@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (408)
+# 실내 세트·방 / Rooms & walk-in sets (412)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1059,3 +1059,17 @@
 |---|---|---|---|
 | `ka_set_lp_bar` | 8.14 x 5.64 x 3.08 | pour, record, illuminate, neon | [jpg](../preview/ka_set_lp_bar.jpg) |
 | `ka_set_foot_spa` | 7.14 x 5.14 x 2.78 | steam, recline, water, illuminate | [jpg](../preview/ka_set_foot_spa.jpg) |
+
+## Sets: school science lab, school broadcasting room with booth (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_science_lab` | 9.14 x 7.14 x 3.08 | bubble, flame, illuminate, skeleton | [jpg](../preview/ka_set_science_lab.jpg) |
+| `ka_set_school_broadcast` | 5.12 x 5.81 x 2.68 | fader, meter, illuminate, onair | [jpg](../preview/ka_set_school_broadcast.jpg) |
+
+## Sets: abandoned factory hall with gantry crane, industrial cold-storage room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_abandoned_factory` | 22.30 x 14.30 x 8.09 | swing, illuminate, crane, dust | [jpg](../preview/ka_set_abandoned_factory.jpg) |
+| `ka_set_cold_storage` | 10.20 x 8.44 x 4.14 | fans, fog, door, illuminate | [jpg](../preview/ka_set_cold_storage.jpg) |

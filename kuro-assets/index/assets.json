@@ -1,5 +1,5 @@
 {
- "total": 1797,
+ "total": 1799,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 408,
+   "count": 412,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 4,
+   "count": 2,
    "page": "index/misc.md"
   }
  ],
@@ -38357,6 +38357,102 @@
    "size_mb": 3.09
   },
   {
+   "name": "ka_set_science_lab",
+   "group": "Sets: school science lab, school broadcasting room with booth",
+   "module": "a_set_sciencelab_broadcast",
+   "size_m": [
+    9.14,
+    7.14,
+    3.08
+   ],
+   "clips": [
+    "bubble",
+    "flame",
+    "illuminate",
+    "skeleton"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_science_lab.glb",
+   "preview": "preview/ka_set_science_lab.jpg",
+   "has_preview": true,
+   "size_mb": 1.03
+  },
+  {
+   "name": "ka_set_school_broadcast",
+   "group": "Sets: school science lab, school broadcasting room with booth",
+   "module": "a_set_sciencelab_broadcast",
+   "size_m": [
+    5.12,
+    5.81,
+    2.68
+   ],
+   "clips": [
+    "fader",
+    "meter",
+    "illuminate",
+    "onair"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_school_broadcast.glb",
+   "preview": "preview/ka_set_school_broadcast.jpg",
+   "has_preview": true,
+   "size_mb": 3.44
+  },
+  {
+   "name": "ka_set_abandoned_factory",
+   "group": "Sets: abandoned factory hall with gantry crane, industrial cold-storage room",
+   "module": "a_set_factory_coldstore",
+   "size_m": [
+    22.3,
+    14.3,
+    8.09
+   ],
+   "clips": [
+    "swing",
+    "illuminate",
+    "crane",
+    "dust"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_abandoned_factory.glb",
+   "preview": "preview/ka_set_abandoned_factory.jpg",
+   "has_preview": true,
+   "size_mb": 2.14
+  },
+  {
+   "name": "ka_set_cold_storage",
+   "group": "Sets: abandoned factory hall with gantry crane, industrial cold-storage room",
+   "module": "a_set_factory_coldstore",
+   "size_m": [
+    10.2,
+    8.44,
+    4.14
+   ],
+   "clips": [
+    "fans",
+    "fog",
+    "door",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_cold_storage.glb",
+   "preview": "preview/ka_set_cold_storage.jpg",
+   "has_preview": true,
+   "size_mb": 1.34
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -40906,7 +41002,7 @@
    "size_mb": 16.56
   },
   {
-   "name": "ka_set_abandoned_factory",
+   "name": "ka_set_pet_salon",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -40915,43 +41011,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_abandoned_factory.glb",
-   "preview": "preview/ka_set_abandoned_factory.jpg",
-   "has_preview": false,
-   "size_mb": 2.14
-  },
-  {
-   "name": "ka_set_cold_storage",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_cold_storage.glb",
-   "preview": "preview/ka_set_cold_storage.jpg",
-   "has_preview": false,
-   "size_mb": 1.3
-  },
-  {
-   "name": "ka_set_school_broadcast",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_school_broadcast.glb",
-   "preview": "preview/ka_set_school_broadcast.jpg",
+   "glb": "glb/ka_set_pet_salon.glb",
+   "preview": "preview/ka_set_pet_salon.jpg",
    "has_preview": true,
-   "size_mb": 3.44
+   "size_mb": 1.89
   },
   {
-   "name": "ka_set_science_lab",
+   "name": "ka_set_teen_room",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -40960,10 +41026,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_science_lab.glb",
-   "preview": "preview/ka_set_science_lab.jpg",
+   "glb": "glb/ka_set_teen_room.glb",
+   "preview": "preview/ka_set_teen_room.jpg",
    "has_preview": true,
-   "size_mb": 1.03
+   "size_mb": 2.32
   },
   {
    "name": "ka_set_yeouido_named",
