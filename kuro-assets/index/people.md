@@ -1,4 +1,4 @@
-# 사람·캐릭터 / People & characters (67)
+# 사람·캐릭터 / People & characters (73)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -111,3 +111,14 @@
 | `ka_human_hq_gangster` | 0.59 x 0.39 x 1.85 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_gangster.jpg) |
 | `ka_human_hq_madam` | 0.48 x 0.41 x 1.64 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_madam.jpg) |
 | `ka_human_hq_young_mom` | 0.48 x 0.33 x 1.63 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_young_mom.jpg) |
+
+## HQ rigged drama cast 2 (chairman, secretary, bodyguard, groom, bride, prisoner) (6)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq_chairman` | 0.56 x 0.36 x 1.73 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_chairman.jpg) |
+| `ka_human_hq_secretary` | 0.49 x 0.48 x 1.67 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_secretary.jpg) |
+| `ka_human_hq_bodyguard` | 0.61 x 0.40 x 1.89 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_bodyguard.jpg) |
+| `ka_human_hq_groom` | 0.62 x 0.38 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_groom.jpg) |
+| `ka_human_hq_bride` | 1.01 x 1.03 x 1.65 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_bride.jpg) |
+| `ka_human_hq_prisoner` | 0.56 x 0.36 x 1.76 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_prisoner.jpg) |
