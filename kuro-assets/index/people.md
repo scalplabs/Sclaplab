@@ -1,9 +1,10 @@
-# 사람·캐릭터 / People & characters (91)
+# 사람·캐릭터 / People & characters (97)
 
 [← 전체 목록 / all categories](INDEX.md)
 
 ![people 1](../index/sheets/people_1.jpg)
 ![people 2](../index/sheets/people_2.jpg)
+![people 3](../index/sheets/people_3.jpg)
 
 ## Characters (rigged) (7)
 
@@ -155,3 +156,14 @@
 | `ka_human_hq_security_guard` | 0.54 x 0.36 x 1.78 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_security_guard.jpg) |
 | `ka_human_hq_cleaner` | 0.46 x 0.36 x 1.62 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_cleaner.jpg) |
 | `ka_human_hq_hiker` | 0.53 x 0.37 x 1.76 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_hiker.jpg) |
+
+## HQ rigged drama cast 6 (firefighter, reporter, tattoo artist, trainee, producer, market vendor) (6)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq_firefighter` | 0.57 x 0.39 x 1.86 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_firefighter.jpg) |
+| `ka_human_hq_reporter_woman` | 0.50 x 0.51 x 1.67 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_reporter_woman.jpg) |
+| `ka_human_hq_tattoo_artist` | 0.57 x 0.40 x 1.78 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_tattoo_artist.jpg) |
+| `ka_human_hq_trainee_girl` | 0.48 x 0.33 x 1.64 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_trainee_girl.jpg) |
+| `ka_human_hq_producer` | 0.58 x 0.43 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_producer.jpg) |
+| `ka_human_hq_market_vendor` | 0.46 x 0.32 x 1.56 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_market_vendor.jpg) |
