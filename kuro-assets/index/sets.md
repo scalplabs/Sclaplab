@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (334)
+# 실내 세트·방 / Rooms & walk-in sets (338)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -9,6 +9,7 @@
 ![sets 5](../index/sheets/sets_5.jpg)
 ![sets 6](../index/sheets/sets_6.jpg)
 ![sets 7](../index/sheets/sets_7.jpg)
+![sets 8](../index/sheets/sets_8.jpg)
 
 ## Rooms (cutaway interiors) (10)
 
@@ -798,3 +799,17 @@
 |---|---|---|---|
 | `ka_set_carwash` | 6.28 x 18.00 x 4.28 | car, drive, illuminate, brushes, spray | [jpg](../preview/ka_set_carwash.jpg) |
 | `ka_set_abandoned_ward` | 22.15 x 3.38 x 3.12 | door, flicker | [jpg](../preview/ka_set_abandoned_ward.jpg) |
+
+## Sets: mountain cable-car cabin, Ferris-wheel gondola at night (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_cablecar` | 2400.00 x 2400.00 x 321.95 | travel, sway | [jpg](../preview/ka_set_cablecar.jpg) |
+| `ka_set_wheel_cabin` | 2000.00 x 1700.00 x 260.00 | ride, lights | [jpg](../preview/ka_set_wheel_cabin.jpg) |
+
+## Sets: lottery shop, community service centre (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_lotto` | 5.12 x 4.13 x 2.68 | illuminate, sign, draw | [jpg](../preview/ka_set_lotto.jpg) |
+| `ka_set_civic` | 12.15 x 9.15 x 3.28 | kiosk, illuminate, queue | [jpg](../preview/ka_set_civic.jpg) |

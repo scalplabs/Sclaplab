@@ -1,5 +1,5 @@
 {
- "total": 1709,
+ "total": 1713,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 334,
+   "count": 338,
    "page": "index/sets.md"
   },
   {
@@ -36609,6 +36609,96 @@
    "size_mb": 1.48
   },
   {
+   "name": "ka_set_cablecar",
+   "group": "Sets: mountain cable-car cabin, Ferris-wheel gondola at night",
+   "module": "a_set_cablecar_wheelcab",
+   "size_m": [
+    2400.0,
+    2400.0,
+    321.95
+   ],
+   "clips": [
+    "travel",
+    "sway"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_cablecar.glb",
+   "preview": "preview/ka_set_cablecar.jpg",
+   "has_preview": true,
+   "size_mb": 1.21
+  },
+  {
+   "name": "ka_set_wheel_cabin",
+   "group": "Sets: mountain cable-car cabin, Ferris-wheel gondola at night",
+   "module": "a_set_cablecar_wheelcab",
+   "size_m": [
+    2000.0,
+    1700.0,
+    260.0
+   ],
+   "clips": [
+    "ride",
+    "lights"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_wheel_cabin.glb",
+   "preview": "preview/ka_set_wheel_cabin.jpg",
+   "has_preview": true,
+   "size_mb": 1.51
+  },
+  {
+   "name": "ka_set_lotto",
+   "group": "Sets: lottery shop, community service centre",
+   "module": "a_set_lotto_civic",
+   "size_m": [
+    5.12,
+    4.13,
+    2.68
+   ],
+   "clips": [
+    "illuminate",
+    "sign",
+    "draw"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_lotto.glb",
+   "preview": "preview/ka_set_lotto.jpg",
+   "has_preview": true,
+   "size_mb": 0.59
+  },
+  {
+   "name": "ka_set_civic",
+   "group": "Sets: lottery shop, community service centre",
+   "module": "a_set_lotto_civic",
+   "size_m": [
+    12.15,
+    9.15,
+    3.28
+   ],
+   "clips": [
+    "kiosk",
+    "illuminate",
+    "queue"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_civic.glb",
+   "preview": "preview/ka_set_civic.jpg",
+   "has_preview": true,
+   "size_mb": 1.82
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -38570,7 +38660,7 @@
    "size_mb": 25.6
   },
   {
-   "name": "ka_set_cablecar",
+   "name": "ka_set_butcher",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38579,13 +38669,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_cablecar.glb",
-   "preview": "preview/ka_set_cablecar.jpg",
+   "glb": "glb/ka_set_butcher.glb",
+   "preview": "preview/ka_set_butcher.jpg",
    "has_preview": true,
-   "size_mb": 1.21
+   "size_mb": 1.43
   },
   {
-   "name": "ka_set_wheel_cabin",
+   "name": "ka_set_tteok_mill",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38594,10 +38684,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_wheel_cabin.glb",
-   "preview": "preview/ka_set_wheel_cabin.jpg",
+   "glb": "glb/ka_set_tteok_mill.glb",
+   "preview": "preview/ka_set_tteok_mill.jpg",
    "has_preview": true,
-   "size_mb": 1.51
+   "size_mb": 2.15
   },
   {
    "name": "ka_set_yeouido_named",
