@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (404)
+# 실내 세트·방 / Rooms & walk-in sets (408)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1045,3 +1045,17 @@
 |---|---|---|---|
 | `ka_set_gukbap` | 8.14 x 6.16 x 2.88 | bubble, ladle, illuminate, steam | [jpg](../preview/ka_set_gukbap.jpg) |
 | `ka_set_pingpong` | 12.80 x 8.14 x 3.68 | rally, illuminate, score, robot | [jpg](../preview/ka_set_pingpong.jpg) |
+
+## Sets: park public restroom, pedestrian underpass tunnel (moody) (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_public_restroom` | 7.14 x 5.16 x 2.78 | flicker, illuminate, stall, tap | [jpg](../preview/ka_set_public_restroom.jpg) |
+| `ka_set_underpass` | 22.81 x 5.49 x 3.57 | bell, drip, flicker, illuminate | [jpg](../preview/ka_set_underpass.jpg) |
+
+## Sets: vinyl LP bar with DJ booth, foot-massage shop (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_lp_bar` | 8.14 x 5.64 x 3.08 | pour, record, illuminate, neon | [jpg](../preview/ka_set_lp_bar.jpg) |
+| `ka_set_foot_spa` | 7.14 x 5.14 x 2.78 | steam, recline, water, illuminate | [jpg](../preview/ka_set_foot_spa.jpg) |
