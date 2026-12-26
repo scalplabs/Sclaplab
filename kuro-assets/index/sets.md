@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (364)
+# 실내 세트·방 / Rooms & walk-in sets (368)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -904,3 +904,17 @@
 |---|---|---|---|
 | `ka_set_snow_hanok_alley` | 52.00 x 40.00 x 3.77 | illuminate, gate, snowfall | [jpg](../preview/ka_set_snow_hanok_alley.jpg) |
 | `ka_set_pilates` | 9.44 x 6.26 x 3.08 | illuminate, reformer, straps | [jpg](../preview/ka_set_pilates.jpg) |
+
+## Sets: neighbourhood senior centre, school music room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_senior_center` | 7.12 x 5.12 x 2.58 | illuminate, massage, hwatu, tv | [jpg](../preview/ka_set_senior_center.jpg) |
+| `ka_set_music_room` | 9.12 x 7.12 x 3.08 | piano, illuminate, metronome | [jpg](../preview/ka_set_music_room.jpg) |
+
+## Sets: postpartum care suite, TV home-shopping studio (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_postpartum_room` | 6.12 x 4.63 x 2.78 | mobile, bed, illuminate, curtain | [jpg](../preview/ka_set_postpartum_room.jpg) |
+| `ka_set_homeshopping` | 12.20 x 8.20 x 5.08 | tally, illuminate, orders, turntable | [jpg](../preview/ka_set_homeshopping.jpg) |
