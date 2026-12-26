@@ -198,6 +198,11 @@ Drama cast 7 (`src/a_human_hq12.py`): `ka_human_hq_police_woman` (navy uniform, 
 (navy suit, cap, tie), `ka_human_hq_ceo_woman` (white trouser suit), `ka_human_hq_chef_woman` (whites, chef hat, apron),
 `ka_human_hq_trainer` (black zip jacket, cap) and `ka_human_hq_fitness_woman` (teal zip jacket).
 
+Drama cast 8 (`src/a_human_hq13.py`): `ka_human_hq_nail_artist` (pink apron), `ka_human_hq_painter_woman`
+(canvas apron over a denim shirt), `ka_human_hq_fishmonger` (navy rubber apron, cap), `ka_human_hq_band_guitarist`
+(black zip jacket), `ka_human_hq_skater_girl` (white zip jacket, navy skirt, knee socks) and `ka_human_hq_streamer_guy`
+(purple hoodie). They pair with the nail salon, atelier, raw-fish restaurant, club room, ice rink and streamer room sets.
+
 All 62 HQ people (Dec 26) share 29 clips: the 10 base clips above, six expressions, eight drama gestures and five whole-body actions.
 - Expressions (`src/human_expr.py`): `smile`, `laugh`, `angry`, `shout`, `sad`, `surprised`. The face shapes are glTF morph
   targets named `smile`, `angry`, `sad`, `surprised` on the skin (and brows), so you can also mix them over any other clip by
