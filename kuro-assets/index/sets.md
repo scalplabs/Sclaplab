@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (326)
+# 실내 세트·방 / Rooms & walk-in sets (330)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -770,3 +770,17 @@
 |---|---|---|---|
 | `ka_set_principal` | 14.00 x 10.07 x 6.00 | blinds, illuminate, tea | [jpg](../preview/ka_set_principal.jpg) |
 | `ka_set_nurse_office` | 11.08 x 12.00 x 6.00 | curtain, illuminate, cabinet | [jpg](../preview/ka_set_nurse_office.jpg) |
+
+## Sets: school front gate in spring, country road through rice paddies (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_school_gate` | 60.00 x 53.00 x 15.10 | gate, illuminate, petals | [jpg](../preview/ka_set_school_gate.jpg) |
+| `ka_set_paddy_road` | 240.00 x 240.00 x 44.40 | wind | [jpg](../preview/ka_set_paddy_road.jpg) |
+
+## Sets: columbarium hall, apartment-complex courtyard (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_columbarium` | 9.15 x 7.15 x 3.28 | candle, illuminate, niche | [jpg](../preview/ka_set_columbarium.jpg) |
+| `ka_set_apt_yard` | 90.00 x 70.00 x 43.70 | illuminate, drive, swing | [jpg](../preview/ka_set_apt_yard.jpg) |

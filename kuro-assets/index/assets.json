@@ -1,5 +1,5 @@
 {
- "total": 1697,
+ "total": 1700,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 326,
+   "count": 330,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 4,
+   "count": 3,
    "page": "index/misc.md"
   }
  ],
@@ -36426,6 +36426,96 @@
    "size_mb": 1.93
   },
   {
+   "name": "ka_set_school_gate",
+   "group": "Sets: school front gate in spring, country road through rice paddies",
+   "module": "a_set_gate_paddy",
+   "size_m": [
+    60.0,
+    53.0,
+    15.1
+   ],
+   "clips": [
+    "gate",
+    "illuminate",
+    "petals"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_school_gate.glb",
+   "preview": "preview/ka_set_school_gate.jpg",
+   "has_preview": true,
+   "size_mb": 2.41
+  },
+  {
+   "name": "ka_set_paddy_road",
+   "group": "Sets: school front gate in spring, country road through rice paddies",
+   "module": "a_set_gate_paddy",
+   "size_m": [
+    240.0,
+    240.0,
+    44.4
+   ],
+   "clips": [
+    "wind"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_paddy_road.glb",
+   "preview": "preview/ka_set_paddy_road.jpg",
+   "has_preview": true,
+   "size_mb": 6.82
+  },
+  {
+   "name": "ka_set_columbarium",
+   "group": "Sets: columbarium hall, apartment-complex courtyard",
+   "module": "a_set_columbarium_aptyard",
+   "size_m": [
+    9.15,
+    7.15,
+    3.28
+   ],
+   "clips": [
+    "candle",
+    "illuminate",
+    "niche"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_columbarium.glb",
+   "preview": "preview/ka_set_columbarium.jpg",
+   "has_preview": true,
+   "size_mb": 3.07
+  },
+  {
+   "name": "ka_set_apt_yard",
+   "group": "Sets: columbarium hall, apartment-complex courtyard",
+   "module": "a_set_columbarium_aptyard",
+   "size_m": [
+    90.0,
+    70.0,
+    43.7
+   ],
+   "clips": [
+    "illuminate",
+    "drive",
+    "swing"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_apt_yard.glb",
+   "preview": "preview/ka_set_apt_yard.jpg",
+   "has_preview": true,
+   "size_mb": 3.29
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -38093,7 +38183,7 @@
    "size_mb": 12.43
   },
   {
-   "name": "ka_set_apt_yard",
+   "name": "ka_human_hq_police_woman",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38102,13 +38192,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_apt_yard.glb",
-   "preview": "preview/ka_set_apt_yard.jpg",
+   "glb": "glb/ka_human_hq_police_woman.glb",
+   "preview": "preview/ka_human_hq_police_woman.jpg",
    "has_preview": false,
-   "size_mb": 3.29
+   "size_mb": 16.86
   },
   {
-   "name": "ka_set_columbarium",
+   "name": "ka_set_auction",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38117,28 +38207,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_columbarium.glb",
-   "preview": "preview/ka_set_columbarium.jpg",
-   "has_preview": false,
-   "size_mb": 3.07
-  },
-  {
-   "name": "ka_set_paddy_road",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_paddy_road.glb",
-   "preview": "preview/ka_set_paddy_road.jpg",
+   "glb": "glb/ka_set_auction.glb",
+   "preview": "preview/ka_set_auction.jpg",
    "has_preview": true,
-   "size_mb": 6.82
+   "size_mb": 3.03
   },
   {
-   "name": "ka_set_school_gate",
+   "name": "ka_set_jewelry",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38147,10 +38222,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_school_gate.glb",
-   "preview": "preview/ka_set_school_gate.jpg",
+   "glb": "glb/ka_set_jewelry.glb",
+   "preview": "preview/ka_set_jewelry.jpg",
    "has_preview": true,
-   "size_mb": 2.41
+   "size_mb": 2.52
   },
   {
    "name": "ka_set_yeouido_named",
