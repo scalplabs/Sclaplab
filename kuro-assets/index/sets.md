@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (338)
+# 실내 세트·방 / Rooms & walk-in sets (342)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -813,3 +813,17 @@
 |---|---|---|---|
 | `ka_set_lotto` | 5.12 x 4.13 x 2.68 | illuminate, sign, draw | [jpg](../preview/ka_set_lotto.jpg) |
 | `ka_set_civic` | 12.15 x 9.15 x 3.28 | kiosk, illuminate, queue | [jpg](../preview/ka_set_civic.jpg) |
+
+## Sets: neighbourhood butcher, rice-cake mill (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_butcher` | 6.12 x 5.13 x 2.78 | chop, cooler, illuminate | [jpg](../preview/ka_set_butcher.jpg) |
+| `ka_set_tteok_mill` | 7.12 x 5.13 x 3.32 | illuminate, extrude, steam | [jpg](../preview/ka_set_tteok_mill.jpg) |
+
+## Sets: old-fashioned barber shop, public bathhouse (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_barber` | 6.12 x 4.96 x 2.68 | recline, illuminate, pole | [jpg](../preview/ka_set_barber.jpg) |
+| `ka_set_bathhouse` | 10.15 x 8.15 x 3.66 | illuminate, steam, tap | [jpg](../preview/ka_set_bathhouse.jpg) |

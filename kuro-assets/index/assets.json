@@ -1,5 +1,5 @@
 {
- "total": 1713,
+ "total": 1717,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 338,
+   "count": 342,
    "page": "index/sets.md"
   },
   {
@@ -36699,6 +36699,98 @@
    "size_mb": 1.82
   },
   {
+   "name": "ka_set_butcher",
+   "group": "Sets: neighbourhood butcher, rice-cake mill",
+   "module": "a_set_butcher_tteok",
+   "size_m": [
+    6.12,
+    5.13,
+    2.78
+   ],
+   "clips": [
+    "chop",
+    "cooler",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_butcher.glb",
+   "preview": "preview/ka_set_butcher.jpg",
+   "has_preview": true,
+   "size_mb": 1.43
+  },
+  {
+   "name": "ka_set_tteok_mill",
+   "group": "Sets: neighbourhood butcher, rice-cake mill",
+   "module": "a_set_butcher_tteok",
+   "size_m": [
+    7.12,
+    5.13,
+    3.32
+   ],
+   "clips": [
+    "illuminate",
+    "extrude",
+    "steam"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_tteok_mill.glb",
+   "preview": "preview/ka_set_tteok_mill.jpg",
+   "has_preview": true,
+   "size_mb": 2.15
+  },
+  {
+   "name": "ka_set_barber",
+   "group": "Sets: old-fashioned barber shop, public bathhouse",
+   "module": "a_set_barber_bath",
+   "size_m": [
+    6.12,
+    4.96,
+    2.68
+   ],
+   "clips": [
+    "recline",
+    "illuminate",
+    "pole"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_barber.glb",
+   "preview": "preview/ka_set_barber.jpg",
+   "has_preview": true,
+   "size_mb": 1.47
+  },
+  {
+   "name": "ka_set_bathhouse",
+   "group": "Sets: old-fashioned barber shop, public bathhouse",
+   "module": "a_set_barber_bath",
+   "size_m": [
+    10.15,
+    8.15,
+    3.66
+   ],
+   "clips": [
+    "illuminate",
+    "steam",
+    "tap"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_bathhouse.glb",
+   "preview": "preview/ka_set_bathhouse.jpg",
+   "has_preview": true,
+   "size_mb": 0.51
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -38660,7 +38752,7 @@
    "size_mb": 25.6
   },
   {
-   "name": "ka_set_butcher",
+   "name": "ka_set_ambulance_in",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38669,13 +38761,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_butcher.glb",
-   "preview": "preview/ka_set_butcher.jpg",
+   "glb": "glb/ka_set_ambulance_in.glb",
+   "preview": "preview/ka_set_ambulance_in.jpg",
    "has_preview": true,
-   "size_mb": 1.43
+   "size_mb": 1.33
   },
   {
-   "name": "ka_set_tteok_mill",
+   "name": "ka_set_icu",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38684,10 +38776,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_tteok_mill.glb",
-   "preview": "preview/ka_set_tteok_mill.jpg",
+   "glb": "glb/ka_set_icu.glb",
+   "preview": "preview/ka_set_icu.jpg",
    "has_preview": true,
-   "size_mb": 2.15
+   "size_mb": 2.19
   },
   {
    "name": "ka_set_yeouido_named",
