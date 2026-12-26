@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (460)
+# 실내 세트·방 / Rooms & walk-in sets (462)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1242,3 +1242,10 @@
 |---|---|---|---|
 | `ka_set_planetarium` | 16.00 x 16.00 x 8.64 | illuminate, projector, stars, meteor | [jpg](../preview/ka_set_planetarium.jpg) |
 | `ka_set_vr_arcade` | 14.20 x 10.20 x 3.68 | illuminate, motion, neon, screen | [jpg](../preview/ka_set_vr_arcade.jpg) |
+
+## Sets: holiday ancestral rite room, hanok courtyard yutnori (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_jesa_room` | 6.12 x 5.12 x 2.78 | incense, illuminate, pour, candles | [jpg](../preview/ka_set_jesa_room.jpg) |
+| `ka_set_yutnori_yard` | 30.00 x 24.00 x 18.12 | kite, illuminate, swing, yut | [jpg](../preview/ka_set_yutnori_yard.jpg) |

@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_jesa_room` | - | - | - |
-| `ka_set_yutnori_yard` | - | - | - |
+| `ka_set_mri_room` | - | - | - |
+| `ka_set_shooting_range` | - | - | - |
