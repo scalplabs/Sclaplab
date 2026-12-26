@@ -172,8 +172,12 @@ Kids and drama cast: `ka_human_hq_kid_boy` (1.30 m) and `ka_human_hq_kid_girl` (
 (`src/a_human_hq5.py`); `ka_human_hq_teen_boy`, `ka_human_hq_teen_girl` (PE tracksuits), `ka_human_hq_chaebol` (cream suit),
 `ka_human_hq_gangster` (black suit, heavy build), `ka_human_hq_madam` (camel skirt suit, brown bob) and `ka_human_hq_young_mom`
 (knit, apron, long hair) are in `src/a_human_hq6.py`, each with its own face shape from MakeHuman face targets.
+Drama cast 2 (`src/a_human_hq7.py`): `ka_human_hq_chairman` (older man, silver hair, navy suit, burgundy tie),
+`ka_human_hq_secretary` (black skirt suit, dark bob), `ka_human_hq_bodyguard` (tall, heavy build, black suit and tie),
+`ka_human_hq_groom` (black suit, black tie), `ka_human_hq_bride` (white floor-length gown, long hair) and
+`ka_human_hq_prisoner` (blue-grey uniform).
 
-All 26 HQ people (Dec 26) share 29 clips: the 10 base clips above, six expressions, eight drama gestures and five whole-body actions.
+All 32 HQ people (Dec 26) share 29 clips: the 10 base clips above, six expressions, eight drama gestures and five whole-body actions.
 - Expressions (`src/human_expr.py`): `smile`, `laugh`, `angry`, `shout`, `sad`, `surprised`. The face shapes are glTF morph
   targets named `smile`, `angry`, `sad`, `surprised` on the skin (and brows), so you can also mix them over any other clip by
   setting `mesh.morphTargetInfluences[mesh.morphTargetDictionary['smile']] = 0.8` (e.g. `talk` + smile).
