@@ -203,6 +203,11 @@ Drama cast 8 (`src/a_human_hq13.py`): `ka_human_hq_nail_artist` (pink apron), `k
 (black zip jacket), `ka_human_hq_skater_girl` (white zip jacket, navy skirt, knee socks) and `ka_human_hq_streamer_guy`
 (purple hoodie). They pair with the nail salon, atelier, raw-fish restaurant, club room, ice rink and streamer room sets.
 
+Drama cast 9 (`src/a_human_hq14.py`): `ka_human_hq_taxi_driver` (grey zip jacket, navy cap), `ka_human_hq_tarot_reader`
+(plum top, long dark skirt), `ka_human_hq_football_player` (navy team top), `ka_human_hq_dabang_madam` (red skirt suit),
+`ka_human_hq_toll_attendant` (navy uniform, tie and cap) and `ka_human_hq_matchmaker` (camel long-coat suit). They pair with the
+drivers' diner, tarot cafe, locker room, dabang, toll plaza and matchmaking agency sets.
+
 All 62 HQ people (Dec 26) share 29 clips: the 10 base clips above, six expressions, eight drama gestures and five whole-body actions.
 - Expressions (`src/human_expr.py`): `smile`, `laugh`, `angry`, `shout`, `sad`, `surprised`. The face shapes are glTF morph
   targets named `smile`, `angry`, `sad`, `surprised` on the skin (and brows), so you can also mix them over any other clip by
