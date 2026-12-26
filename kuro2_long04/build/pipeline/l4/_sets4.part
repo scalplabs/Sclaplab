@@ -112,7 +112,7 @@ const shops=[...Array(8)].map((_,i)=>mkShop(GAL,i,(i-3.5)*3.42));
   MK(GAL,[...[...Array(48)].map((_,i)=>B(.56,.08,.9,-13.9+i*.592,.04,.75,i%2?0xb9b4aa:0xa9a49a)),...[...Array(9)].map((_,i)=>B(1.5,.012,.12,-13+i*3.2,.012,3.6,0xf0e6c0)),B(29,.1,.14,0,.05,1.27,0xcfcac0)]);
   const fl=new THREE.Mesh(new THREE.PlaneGeometry(300,300),M(0xe9e9e6,.95));fl.rotation.x=-Math.PI/2;fl.position.y=-6;fl.receiveShadow=true;GAL.add(fl);GAL.fl=fl}
 const pole=await LG('a4','pole'),scoot=await LG('a4','scooter'),acou=await LG('a4','acout'),fruit=await LG('a4','fruit');
-for(const x of [-10.2,3.4])put(GAL,pole,[x,0,1.05],Math.PI/2,1.05,'pole',false);
+for(const x of [-10.2,3.4])put(GAL,pole,[x,0,1.05],0,1.05,'pole',false);
 for(let k=0;k<4;k++){const a=[-10.2,6+k*.14,1.0-.45+k*.3],b=[3.4,6+k*.14,1.0-.45+k*.3];for(const [p0,p1] of [[a,b],[[-14.4,6+k*.14,a[2]],a],[b,[14.4,5.8+k*.14,b[2]]]]){const m=[(p0[0]+p1[0])/2,Math.min(p0[1],p1[1])-.35,p0[2]];const cv=new THREE.QuadraticBezierCurve3(new THREE.Vector3(...p0),new THREE.Vector3(...m),new THREE.Vector3(...p1));GAL.add(new THREE.Mesh(new THREE.TubeGeometry(cv,24,.018,5),M(0x1d1f22,.8)))}}
 put(GAL,scoot,[-6.4,0,1.9],1.2,1,'scoot',false);put(GAL,scoot,[7.6,0,2.1],1.9,1,'scoot',false);
 for(const [i,y] of [[0,3.4],[2,5.2],[4,3.4],[6,5.2]])put(GAL,acou,[(i-3.5)*3.42+1.1,y+1.6,.34],0,.9,'ac',false);

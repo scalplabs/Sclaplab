@@ -306,7 +306,7 @@ const shops=[...Array(8)].map((_,i)=>mkShop(GAL,i,(i-3.5)*3.42));
   MK(GAL,[...[...Array(48)].map((_,i)=>B(.56,.08,.9,-13.9+i*.592,.04,.75,i%2?0xb9b4aa:0xa9a49a)),...[...Array(9)].map((_,i)=>B(1.5,.012,.12,-13+i*3.2,.012,3.6,0xf0e6c0)),B(29,.1,.14,0,.05,1.27,0xcfcac0)]);
   const fl=new THREE.Mesh(new THREE.PlaneGeometry(300,300),M(0xe9e9e6,.95));fl.rotation.x=-Math.PI/2;fl.position.y=-6;fl.receiveShadow=true;GAL.add(fl);GAL.fl=fl}
 const pole=await LG('a4','pole'),scoot=await LG('a4','scooter'),acou=await LG('a4','acout'),fruit=await LG('a4','fruit');
-for(const x of [-10.2,3.4])put(GAL,pole,[x,0,1.05],Math.PI/2,1.05,'pole',false);
+for(const x of [-10.2,3.4])put(GAL,pole,[x,0,1.05],0,1.05,'pole',false);
 for(let k=0;k<4;k++){const a=[-10.2,6+k*.14,1.0-.45+k*.3],b=[3.4,6+k*.14,1.0-.45+k*.3];for(const [p0,p1] of [[a,b],[[-14.4,6+k*.14,a[2]],a],[b,[14.4,5.8+k*.14,b[2]]]]){const m=[(p0[0]+p1[0])/2,Math.min(p0[1],p1[1])-.35,p0[2]];const cv=new THREE.QuadraticBezierCurve3(new THREE.Vector3(...p0),new THREE.Vector3(...m),new THREE.Vector3(...p1));GAL.add(new THREE.Mesh(new THREE.TubeGeometry(cv,24,.018,5),M(0x1d1f22,.8)))}}
 put(GAL,scoot,[-6.4,0,1.9],1.2,1,'scoot',false);put(GAL,scoot,[7.6,0,2.1],1.9,1,'scoot',false);
 for(const [i,y] of [[0,3.4],[2,5.2],[4,3.4],[6,5.2]])put(GAL,acou,[(i-3.5)*3.42+1.1,y+1.6,.34],0,.9,'ac',false);
@@ -616,13 +616,13 @@ const LBL=(cam,g,p,t,s,a,dy=0,px=46)=>{if(a<=0)return '';let [x,y]=proj(cam,g,p)
 // big number counting up on the overlay
 function BIG(txt,sub_,a,y=300,px=170,col='#1d1d1d',bg=null){if(a<=0)return;ov.save();ov.globalAlpha=a;ov.textAlign='center';ov.textBaseline='middle';ov.font=`900 ${px}px P`;ov.lineJoin='round';ov.strokeStyle=bg||(DK?'rgba(255,255,255,.95)':'rgba(0,0,0,.6)');ov.lineWidth=18;ov.strokeText(txt,W2,y);ov.fillStyle=col;ov.fillText(txt,W2,y);if(sub_){ov.font='700 44px P';ov.lineWidth=10;ov.strokeText(sub_,W2,y+px*.68);ov.fillStyle=DK?'#555':'#ddd';ov.fillText(sub_,W2,y+px*.68)}ov.restore()}
 // full-bleed real footage (joodo cutaway). CLIPN = frame counts
-const CLIPN={vchip:75};
-async function FULL(name,t,s0,z0=1.0,z1=1.06,bw=0,dim=0){let im;if(name[0]==='v'&&name.length>2){const n=Math.min(CLIPN[name]||90,1+Math.floor(Math.max(0,t-s0)*15));im=await img(`a4/clip/${name}/${String(n).padStart(3,'0')}.jpg`)}else im=await img(`a4/clip/${name}.jpg`);
+const CLIPN={vchip:110,vport:110,vgantry:110,vcash:110,vwok:110,vboard:110,vbus:110,vterm:110};// one source frame per output frame (30fps)
+async function FULL(name,t,s0,z0=1.0,z1=1.06,bw=0,dim=0){let im;if(name[0]==='v'&&name.length>2){const n=Math.min(CLIPN[name]||90,1+Math.floor(Math.max(0,t-s0)*30+.01));im=await img(`a4/clip/${name}/${String(n).padStart(3,'0')}.jpg`)}else im=await img(`a4/clip/${name}.jpg`);
   S.visible=false;DK=false;const z=lerp(z0,z1,c01((t-s0)/4));const sw=Math.min(im.width,im.height*16/9)/z,sh=sw*9/16;ov.save();ov.globalAlpha=1;if(bw)ov.filter='grayscale(1) contrast(1.1)';ov.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,0,0,W,H);ov.filter='none';if(dim){ov.fillStyle=`rgba(0,0,0,${dim})`;ov.fillRect(0,0,W,H)}const g=ov.createLinearGradient(0,H*.68,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');ov.fillStyle=g;ov.fillRect(0,H*.68,W,H*.32);ov.restore()}
 const LEG=(t,a)=>`<div class="lab" style="left:${W2}px;top:1046px;opacity:${a}"><div class="t" style="font-size:30px;font-weight:600;color:#e0e0e0;text-shadow:0 2px 6px rgba(0,0,0,.85)">${t}</div></div>`;
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 // real footage / photo on a white-bordered print
-async function CLIP(name,t,s0,x,y,w,k,rot=0,cap='',bw=0){if(k<=0)return;let im;if(name.startsWith('v')){const n=Math.min(CLIPN[name]||90,1+Math.floor(Math.max(0,t-s0)*15));im=await img(`a4/clip/${name}/${String(n).padStart(3,'0')}.jpg`)}else im=await img(`a4/clip/${name}.jpg`);
+async function CLIP(name,t,s0,x,y,w,k,rot=0,cap='',bw=0){if(k<=0)return;let im;if(name.startsWith('v')){const n=Math.min(CLIPN[name]||90,1+Math.floor(Math.max(0,t-s0)*30+.01));im=await img(`a4/clip/${name}/${String(n).padStart(3,'0')}.jpg`)}else im=await img(`a4/clip/${name}.jpg`);
   const h=w*9/16;ov.save();ov.translate(x,lerp(y+70,y,ease(k)));ov.rotate(rot);ov.globalAlpha=c01(k*2);ov.shadowColor='rgba(0,0,0,.45)';ov.shadowBlur=30;ov.shadowOffsetY=10;ov.fillStyle='#fff';ov.fillRect(-w/2-16,-h/2-16,w+32,h+32+(cap?40:0));ov.shadowBlur=0;ov.shadowOffsetY=0;
   if(bw)ov.filter='grayscale(1) contrast(1.1)';const z=1.02+.04*c01((t-s0)/6);const sw=Math.min(im.width,im.height*16/9)/z,sh=sw*9/16;ov.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,-w/2,-h/2,w,h);ov.filter='none';if(cap){ov.fillStyle='#555';ov.font='600 26px P';ov.textAlign='left';ov.fillText(cap,-w/2+4,h/2+34)}ov.restore()}
 /* ---------- title cards: paper desk + hero shop object, not a black screen ---------- */

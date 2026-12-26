@@ -35,6 +35,8 @@ vign = 1 - .18 * np.clip(r2 - .35, 0, None)
 rng = np.random.default_rng(7)
 
 files = sorted(glob.glob(os.path.join(src, "f_*.jpg")))[int(os.environ.get("PART", 0))::int(os.environ.get("NPART", 1))]
+if os.environ.get("SKIP") == "1":  # only frames without an output yet
+    files = [f for f in files if not os.path.exists(os.path.join(dst, os.path.basename(f)))]
 for i, f in enumerate(files):
     a = np.asarray(Image.open(f).convert("RGB")).astype(np.float32)
     o = np.empty_like(a)
