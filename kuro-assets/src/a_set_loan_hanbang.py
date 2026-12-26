@@ -22,7 +22,7 @@ from a_set_river_alley import skyline_png
 PI = math.pi
 OFF = (.001, .001, .001)
 FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-FK = '/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf' if os.path.exists('/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf') else FB
+from a_set_platform_board import FK
 
 def note_tex(im, d):
     W, H_ = im.size; d.rectangle([0, 0, W, H_], fill=(196, 170, 110))
