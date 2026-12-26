@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (252)
+# 실내 세트·방 / Rooms & walk-in sets (254)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -510,3 +510,10 @@
 |---|---|---|---|
 | `ka_set_library` | 22.08 x 16.00 x 6.00 | lamps, illuminate | [jpg](../preview/ka_set_library.jpg) |
 | `ka_set_prison` | 14.20 x 9.20 x 3.08 | cell, illuminate, flicker | [jpg](../preview/ka_set_prison.jpg) |
+
+## Walk-in sets: luxury bathroom, art gallery (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_bathroom` | 6.56 x 4.26 x 3.14 | illuminate, shower, mirror | [jpg](../preview/ka_set_bathroom.jpg) |
+| `ka_set_gallery` | 14.20 x 9.20 x 4.08 | illuminate, spot | [jpg](../preview/ka_set_gallery.jpg) |

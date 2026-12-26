@@ -1,5 +1,5 @@
 {
- "total": 1582,
+ "total": 1584,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 252,
+   "count": 254,
    "page": "index/sets.md"
   },
   {
@@ -34736,21 +34736,51 @@
   },
   {
    "name": "ka_set_bathroom",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "group": "Walk-in sets: luxury bathroom, art gallery",
+   "module": "a_set_bath_gallery",
+   "size_m": [
+    6.56,
+    4.26,
+    3.14
+   ],
+   "clips": [
+    "illuminate",
+    "shower",
+    "mirror"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
    "glb": "glb/ka_set_bathroom.glb",
    "preview": "preview/ka_set_bathroom.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 3.0
   },
   {
    "name": "ka_set_gallery",
+   "group": "Walk-in sets: luxury bathroom, art gallery",
+   "module": "a_set_bath_gallery",
+   "size_m": [
+    14.2,
+    9.2,
+    4.08
+   ],
+   "clips": [
+    "illuminate",
+    "spot"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_gallery.glb",
+   "preview": "preview/ka_set_gallery.jpg",
+   "has_preview": true,
+   "size_mb": 2.36
+  },
+  {
+   "name": "ka_set_pcbang",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -34759,10 +34789,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_gallery.glb",
-   "preview": "preview/ka_set_gallery.jpg",
+   "glb": "glb/ka_set_pcbang.glb",
+   "preview": "preview/ka_set_pcbang.jpg",
    "has_preview": false,
-   "size_mb": 2.36
+   "size_mb": 3.75
+  },
+  {
+   "name": "ka_set_study_cafe",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_study_cafe.glb",
+   "preview": "preview/ka_set_study_cafe.jpg",
+   "has_preview": false,
+   "size_mb": 2.01
   },
   {
    "name": "ka_set_yeouido_named",
