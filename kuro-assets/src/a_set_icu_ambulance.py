@@ -145,7 +145,7 @@ def ambulance_in(rt):
     # cabinets and equipment on the right wall
     for q in range(4): rbox(f'cab{q}', (.75, .35, .35), (-1.3 + q * .85, -W / 2 + .2, Hh - .35), mat('AM_Cab', 0xe0e6ec, 0, .4), box_, .02)
     for q in range(4): box(f'cab_door{q}', (.7, .01, .3), (-1.3 + q * .85, -W / 2 + .375, Hh - .35), mat('AM_CabGlass', 0xffffff, 0, .05, transm=1, alpha=.3), box_)
-    cyl('o2_bottle', .09, .9, (1.3, -W / 2 + .2, .5), mat('AM_O2', 0x2a8a3a, .3, .4, coat=.5), box_, 16)
+    cyl('o2_bottle', .09, .9, (1.3, -W / 2 + .2, .05), mat('AM_O2', 0x2a8a3a, .3, .4, coat=.5), box_, 16)
     cyl('o2_reg', .04, .1, (1.3, -W / 2 + .2, 1.0), M_chrome(), box_, 12)
     mn, on, _ = monitor('am_mon', box_, (-1.0, -W / 2 + .1, 1.2), 0)
     mn.rotation_euler = (0, 0, PI)

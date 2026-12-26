@@ -72,7 +72,7 @@ def butcher(rt):
     # back work area
     blk = node('block', rt, (2.2, 1.0, 0))
     box('blk_base', (.8, .6, .75), (0, 0, .375), M_walnut(), blk)
-    cyl('blk_top', .38, .15, (0, 0, .82), mat('BU_Block', 0xc8a070, 0, .7, ntex='concrete_nrm.jpg', nstr=.6), blk, 24)
+    cyl('blk_top', .38, .15, (0, 0, .75), mat('BU_Block', 0xc8a070, 0, .7, ntex='concrete_nrm.jpg', nstr=.6), blk, 24)
     rbox('blk_meat', (.3, .2, .08), (-.08, 0, .93), mat('BU_Meat0', 0xffffff, 0, .45, tex='bu_meat0.jpg', coat=.4), blk, .02)
     clv = node('cleaver', blk, (.15, 0, 1.15))
     box('clv_blade', (.2, .01, .12), (0, 0, 0), M_chrome(), clv)
@@ -122,10 +122,10 @@ def tteok_mill(rt):
     puffs = []
     for k, x in enumerate((-2.4, -1.3)):
         st = node(f'steamer{k}', rt, (x, 1.6, 0))
-        cyl(f'st{k}_base', .42, .5, (0, 0, .25), M_blackmatte(), st, 24)
-        cyl(f'st{k}_pot', .45, .4, (0, 0, .7), steel, st, 24)
-        for q in range(3): cyl(f'st{k}_tier{q}', .44, .18, (0, 0, .98 + q * .19), mat('TM_Bamboo', 0xc8a060, 0, .7), st, 24)
-        cyl(f'st{k}_lid', .45, .05, (0, 0, 1.55), mat('TM_Bamboo', 0xc8a060, 0, .7), st, 24)
+        cyl(f'st{k}_base', .42, .5, (0, 0, 0), M_blackmatte(), st, 24)
+        cyl(f'st{k}_pot', .45, .4, (0, 0, .5), steel, st, 24)
+        for q in range(3): cyl(f'st{k}_tier{q}', .44, .18, (0, 0, .89 + q * .19), mat('TM_Bamboo', 0xc8a060, 0, .7), st, 24)
+        cyl(f'st{k}_lid', .45, .05, (0, 0, 1.46), mat('TM_Bamboo', 0xc8a060, 0, .7), st, 24)
         for q in range(5):
             pf = sphere(f'steam{k}_{q}', .12 + q * .03, (0, 0, 1.7 + q * .15), mat('TM_Steam', 0xffffff, 0, .9, transm=.3, alpha=.25), rt, 10, 8)
             pf.location = (x + .02 * q, 1.6, 1.7 + q * .15); puffs.append(pf)

@@ -89,7 +89,7 @@ def bunker(rt):
         box(f'sh{r_}', (3.2, .5, .04), (2.0, Y1 - .45, .3 + r_ * .7), steel, rt)
         for q in range(5):
             if (q + r_) % 3 == 2:
-                for b in range(3): cyl(f'water{r_}{q}{b}', .05, .3, (.7 + q * .65 + (b - 1) * .12, Y1 - .45, .47 + r_ * .7), mat('BK_Water', 0xb8d8f0, 0, .1, transm=.7), rt, 10)
+                for b in range(3): cyl(f'water{r_}{q}{b}', .05, .3, (.7 + q * .65 + (b - 1) * .12, Y1 - .45, .32 + r_ * .7), mat('BK_Water', 0xb8d8f0, 0, .1, transm=.7), rt, 10)
             else:
                 rbox(f'crate{r_}{q}', (.5, .4, .4), (.7 + q * .65, Y1 - .45, .52 + r_ * .7), mat(f'BK_Crate{q % 2}', (0x5a6a3a, 0x8a6a40)[q % 2], 0, .7), rt, .02)
     for sx in (-1, 1): box(f'sh_post{sx}', (.05, .05, 2.2), (2.0 + sx * 1.6, Y1 - .45, 1.1), steel, rt)

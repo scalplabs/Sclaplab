@@ -121,9 +121,9 @@ def bowling(rt):
             ch = node(f'lg{q}_seat{s}', lg, (sx, sy, 0), (0, 0, a - PI / 2))
             rbox(f'lg{q}_pan{s}', (.5, .45, .1), (0, 0, .45), mat(f'BW_Seat{q}', seat_cols[q], 0, .35, coat=.6), ch, .04)
             rbox(f'lg{q}_back{s}', (.5, .1, .45), (0, .22, .72), mat(f'BW_Seat{q}', seat_cols[q], 0, .35, coat=.6), ch, .04, rot=(.2, 0, 0))
-            cyl(f'lg{q}_post{s}', .03, .4, (0, 0, .2), M_chrome(), ch, 8)
+            cyl(f'lg{q}_post{s}', .03, .4, (0, 0, 0), M_chrome(), ch, 8)
         cyl(f'lg{q}_table', .35, .03, (0, -.4, .72), mat('BW_Table', 0x202028, 0, .3, coat=.6), lg, 24)
-        cyl(f'lg{q}_tpost', .04, .7, (0, -.4, .36), M_chrome(), lg, 8)
+        cyl(f'lg{q}_tpost', .04, .7, (0, -.4, .01), M_chrome(), lg, 8)
     # ball racks on the left wall
     for r_ in range(3):
         stick(f'rack_rail{r_}', (X0 + .25, 1.0, .5 + r_ * .4), (X0 + .25, 6.0, .5 + r_ * .4), .03, M_chrome(), rt, 8)
@@ -265,7 +265,7 @@ def ice_rink(rt):
     lights = node('lights', rt)
     for x in range(-15, 16, 5):
         for y in (-7, 0, 7):
-            cyl(f'hb_shade{x}{y}', .35, .35, (x, y, H - .9), mat('IR_Shade', 0x4a4e56, .6, .4), lights, 16, r2=.15)
+            cyl(f'hb_shade{x}{y}', .35, .35, (x, y, H - 1.075), mat('IR_Shade', 0x4a4e56, .6, .4), lights, 16, r2=.15)
             cyl(f'hb_lamp{x}{y}', .3, .02, (x, y, H - 1.08), glow('IR_Lamp', 0xf4f8ff, 40), lights, 16)
     lights.scale = OFF
     spot = node('spot', rt, (-8, 0, .05))

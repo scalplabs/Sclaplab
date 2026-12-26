@@ -45,7 +45,7 @@ def quiz_show(rt):
         wall(nm, a, b, rt, [], z1=H, m=wm, t=.2)
     # stage
     stg = node('stage', rt, (0, 2.0, 0))
-    cyl('stage_disc', 5.0, .4, (0, 0, .2), mat('QZ_Stage', 0x1a1a3a, .3, .1, coat=1), stg, 64)
+    cyl('stage_disc', 5.0, .4, (0, 0, 0), mat('QZ_Stage', 0x1a1a3a, .3, .1, coat=1), stg, 64)
     torus('stage_ring', 5.0, .03, (0, 0, .4), glow('QZ_Ring', 0x40a0ff, 12), stg, 64, 6)
     torus('stage_ring2', 3.2, .02, (0, 0, .405), glow('QZ_Ring2', 0xffc040, 8), stg, 64, 6)
     # backdrop LED
@@ -141,7 +141,7 @@ def cafeteria(rt):
     for k, (nm, c) in enumerate(foods):
         x = -2.9 + k * 1.15
         if nm == 'soup':
-            cyl('soup_pot', .38, .4, (x, .05, 1.1), steel, sv, 24)
+            cyl('soup_pot', .38, .4, (x, .05, .9), steel, sv, 24)
             cyl('soup_liq', .35, .02, (x, .05, 1.28), mat('CF_Soup', c, 0, .2, coat=.5), sv, 24)
             pot_lid = node('soup_lid', sv, (x, .05, 1.31))
             cyl('lid_disc', .4, .02, (0, 0, 0), steel, pot_lid, 24); sphere('lid_knob', .04, (0, 0, .03), M_blackmatte(), pot_lid, 10, 6)

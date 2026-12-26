@@ -57,7 +57,7 @@ def boxing_gym(rt):
     for k, x in enumerate((3.0, 4.4)):
         bg = node(f'heavybag{k}', rt, (x, 2.5, H - .3))
         stick(f'hb{k}_chain', (0, 0, 0), (0, 0, -.8), .01, M_satin(), bg, 4)
-        cyl(f'hb{k}_body', .2, 1.2, (0, 0, -1.4), mat(f'BX_Bag{k}', (0x1a1a1a, 0x8a1a1a)[k], 0, .5, ntex='leather_black_nrm.jpg', nstr=.6), bg, 18)
+        cyl(f'hb{k}_body', .2, 1.2, (0, 0, -2.0), mat(f'BX_Bag{k}', (0x1a1a1a, 0x8a1a1a)[k], 0, .5, ntex='leather_black_nrm.jpg', nstr=.6), bg, 18)
         bags.append(bg)
     sb = node('speedbag', rt, (4.4, -1.0, 2.0))
     box('sb_platform', (.8, .8, .06), (0, 0, .3), M_walnut(), sb)

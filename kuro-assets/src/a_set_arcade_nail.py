@@ -68,7 +68,7 @@ def underground_mall(rt):
             for q in range(12): box(f'shutter_slat{q}', (3.4, .03, .2), (0, 0, -q * .195 - .1), mat('UM_Shutter', 0xa8acb0, .7, .4), shutter)
     for k in range(5):
         x = X0 + 4 + k * 5.5
-        cyl(f'column{k}', .3, H, (x, 0, H / 2), mat('UM_Column', 0xf0ece4, 0, .3, coat=.6), rt, 24)
+        cyl(f'column{k}', .3, H, (x, 0, 0), mat('UM_Column', 0xf0ece4, 0, .3, coat=.6), rt, 24)
         torus(f'bench{k}', .55, .12, (x, 0, .42), mat('UM_Bench', 0x8a6a48, 0, .5), rt, 24, 8)
         for a in range(4): stick(f'bench{k}_leg{a}', (x + .55 * math.cos(a * PI / 2), .55 * math.sin(a * PI / 2), 0), (x + .55 * math.cos(a * PI / 2), .55 * math.sin(a * PI / 2), .38), .02, M_satin(), rt, 4)
     for q, x in enumerate((-8, 3, 12)):
@@ -158,7 +158,7 @@ def nail_salon(rt):
         rbox(f'pd{q}_seat', (.7, .7, .15), (0, 0, .62), mat('NS_Leather', 0xd8c0b0, 0, .4, coat=.3), pc, .05)
         rbox(f'pd{q}_back', (.7, .15, .8), (0, .35, 1.0), mat('NS_Leather', 0xd8c0b0, 0, .4, coat=.3), pc, .05, rot=(-.25, 0, 0))
         for sx in (-1, 1): rbox(f'pd{q}_arm{sx}', (.1, .6, .12), (sx * .38, 0, .78), mat('NS_Leather', 0xd8c0b0, 0, .4, coat=.3), pc, .03)
-        cyl(f'pd{q}_basin', .25, .15, (0, -.7, .08), mat('NS_Basin', 0xf4f4f6, .6, .2), pc, 20, r2=.22)
+        cyl(f'pd{q}_basin', .25, .15, (0, -.7, 0), mat('NS_Basin', 0xf4f4f6, .6, .2), pc, 20, r2=.22)
         cyl(f'pd{q}_water', .23, .01, (0, -.7, .14), mat('NS_Water', 0x9ad0e0, 0, .05, transm=.7, coat=1), pc, 20)
     plane_uv('tips_board', 1.0, .7, (X1 - .07, .6, 1.5), mat('NS_Tips', 0xffffff, 0, .5, tex=_tex('ns_tips.jpg', (600, 420), tips_tex)), rt, rot=(0, 0, -PI / 2))
     sofa = node('sofa', rt, (X1 - .5, -1.4, 0), (0, 0, -PI / 2))

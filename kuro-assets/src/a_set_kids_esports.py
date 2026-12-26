@@ -53,7 +53,7 @@ def kids_cafe(rt):
     # play frame: 4 x 3 m, two decks
     pf = node('play_frame', rt, (-3.5, 2.5, 0))
     for sx in (-1, 1):
-        for sy in (-1, 1): cyl(f'pf_post{sx}{sy}', .1, 3.2, (sx * 2, sy * 1.5, 1.6), pad[(sx + sy + 2) % 6], pf, 16)
+        for sy in (-1, 1): cyl(f'pf_post{sx}{sy}', .1, 3.2, (sx * 2, sy * 1.5, 0), pad[(sx + sy + 2) % 6], pf, 16)
     for q, z in enumerate((1.0, 2.1)):
         rbox(f'pf_deck{q}', (4.0, 3.0, .15), (0, 0, z), pad[4 - q], pf, .06)
         for sy in (-1, 1): box(f'pf_net{q}{sy}', (4.0, .02, .9), (0, sy * 1.5, z + .5), net, pf)
@@ -89,7 +89,7 @@ def kids_cafe(rt):
     for q in range(8):
         a = q * PI / 4; stick(f'tp_leg{q}', (1.3 * math.cos(a), 1.3 * math.sin(a), 0), (1.3 * math.cos(a), 1.3 * math.sin(a), .6), .03, M_satin(), tp, 6)
         stick(f'tp_pole{q}', (1.3 * math.cos(a), 1.3 * math.sin(a), .6), (1.3 * math.cos(a), 1.3 * math.sin(a), 2.2), .025, pad[0], tp, 6)
-    cyl('tp_net', 1.3, 1.6, (0, 0, 1.4), net, tp, 32, cap=False)
+    cyl('tp_net', 1.3, 1.6, (0, 0, .6), net, tp, 32, cap=False)
     # toddler zone mats and soft blocks
     for i in range(3):
         for j in range(2): box(f'mat{i}{j}', (1.0, 1.0, .04), (-5.5 + i * 1.0, -3.4 + j * 1.0, .02), pad[(i + j) % 6], rt)
@@ -98,11 +98,11 @@ def kids_cafe(rt):
     for q in range(4):
         x = -4.5 + q * 2.4
         cyl(f'pt_top{q}', .45, .04, (x, -1.0, .74), mat('KC_Table', 0xffffff, 0, .4), rt, 24)
-        cyl(f'pt_post{q}', .04, .72, (x, -1.0, .36), M_satin(), rt, 8)
+        cyl(f'pt_post{q}', .04, .72, (x, -1.0, 0), M_satin(), rt, 8)
         for s in range(3):
             a = s * 2 * PI / 3; cx, cy = x + .65 * math.cos(a), -1.0 + .65 * math.sin(a)
             cyl(f'pc{q}{s}', .2, .04, (cx, cy, .45), pad[(q + s) % 6], rt, 16)
-            cyl(f'pcp{q}{s}', .03, .43, (cx, cy, .22), M_satin(), rt, 6)
+            cyl(f'pcp{q}{s}', .03, .43, (cx, cy, 0), M_satin(), rt, 6)
     # snack counter and cubby
     box('counter', (3.0, .7, 1.0), (4.5, Y0 + .9, .5), mat('KC_Counter', 0xf8d840, 0, .4), rt)
     box('counter_top', (3.1, .8, .04), (4.5, Y0 + .9, 1.02), mat('KC_Top', 0xffffff, 0, .3), rt)
@@ -191,9 +191,9 @@ def esports(rt):
     cd = node('caster_desk', rt, (-8.5, 0.5, 0))
     box('cd_desk', (2.6, .7, 1.05), (0, 0, .525), mat('ES_Caster', 0x202028, .2, .3, coat=.5), cd)
     sign('ea_caster', ['KURO 리그 중계석'], 2.4, .35, (0, -.36, .7), (14, 14, 22), (255, 255, 255), cd, res=(700, 100), emit=2)
-    for q in range(2): cyl(f'cd_mic{q}', .02, .2, (-.5 + q, 0, 1.15), M_blackmatte(), cd, 8)
+    for q in range(2): cyl(f'cd_mic{q}', .02, .2, (-.5 + q, 0, 1.05), M_blackmatte(), cd, 8)
     tr = node('trophy', rt, (0, 1.4, 1.0))
-    cyl('tr_ped', .35, 1.0, (0, 0, -.5 + 0.0), mat('ES_Ped', 0x101014, .3, .3, coat=.6), tr, 24)
+    cyl('tr_ped', .35, 1.0, (0, 0, -1.0), mat('ES_Ped', 0x101014, .3, .3, coat=.6), tr, 24)
     lathe('tr_cup', [(0, 0), (.15, 0), (.15, .05), (.05, .08), (.04, .3), (.2, .45), (.22, .62), (0, .62)], (0, 0, 0), mat('ES_TrophyGold', 0xe8c050, 1, .15), tr, n=32)
     for sx in (-1, 1): torus(f'tr_handle{sx}', .08, .015, (sx * .22, 0, .5), mat('ES_TrophyGold', 0xe8c050, 1, .15), tr, 16, 6, rot=(PI / 2, 0, 0))
     # audience seating
@@ -211,7 +211,7 @@ def esports(rt):
         x = -8.75 + q * 2.5
         mh = node(f'movehead{q}', rt, (x, 1.5, 8.25))
         box(f'mh{q}_yoke', (.3, .3, .2), (0, 0, 0), M_blackmatte(), mh)
-        cyl(f'mh{q}_beam', .14, 6.0, (0, 0, -3.1), mat(f'ES_Beam{q % 3}', (0x60a0ff, 0xff60c0, 0xffffff)[q % 3], 0, .3, emit=(0x60a0ff, 0xff60c0, 0xffffff)[q % 3], emit_s=1.2, alpha=.3, double=True), mh, 20, r2=.02)
+        cyl(f'mh{q}_beam', .14, 6.0, (0, 0, -6.1), mat(f'ES_Beam{q % 3}', (0x60a0ff, 0xff60c0, 0xffffff)[q % 3], 0, .3, emit=(0x60a0ff, 0xff60c0, 0xffffff)[q % 3], emit_s=1.2, alpha=.3, double=True), mh, 20, r2=.02)
         heads.append(mh)
     # confetti
     conf = node('confetti', rt); cm = [mat(f'ES_Conf{i}', c, .6, .3, double=True) for i, c in enumerate((0xffd040, 0x40a0ff, 0xff4060, 0xffffff))]

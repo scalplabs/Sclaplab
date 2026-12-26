@@ -106,7 +106,7 @@ def senior_center(rt):
     for q in range(2): stick(f'clock_hand{q}', (0, Y0 + .11, 2.0), (.09 * (q * 2 - 1) * .7, Y0 + .11, 2.0 + .1 * (1 - q)), .004, M_blackmatte(), rt, 4)
     sign('sc_calendar', ['2026 · 12월', 'KURO 노인복지관'], .45, .6, (1.2, Y0 + .08, 1.7), (250, 248, 244), (180, 30, 40), rt, rot=(0, 0, PI), res=(300, 400), emit=0)
     box('tea_counter', (1.2, .5, .8), (X1 - .35, -1.5, .4), mat('SC_Counter', 0xf4f0e8, 0, .4), rt, rot=(0, 0, PI / 2))
-    cyl('kettle', .1, .2, (X1 - .35, -1.8, .9), M_chrome(), rt, 16, r2=.07)
+    cyl('kettle', .1, .2, (X1 - .35, -1.8, .8), M_chrome(), rt, 16, r2=.07)
     rbox('rice_cooker', (.3, .3, .25), (X1 - .35, -1.3, .93), mat('SC_Cooker', 0xf4f4f2, 0, .3), rt, .08)
     for q in range(6): rbox(f'shoe{q}', (.12, .28, .08), (-2.8 + (q % 3) * .25, Y0 + .3 + (q // 3) * .35, .04), mat(f'SC_Shoe{q % 3}', (0x3a3a3a, 0x8a6a4a, 0xf0f0f0)[q % 3], 0, .5), rt, .03)
     sign('sc_name', ['KURO 경로당'], 1.6, .35, (-2.0, Y1 - .08, 2.15), (60, 40, 20), (255, 240, 210), rt, res=(700, 150), emit=0)
@@ -158,7 +158,7 @@ def music_room(rt):
         box(f'gp_kd{q}', (.032, .15, .004), (0, 0, 0), mat('MR_Keys2', 0xfaf8f2, 0, .3), k); keys.append(k)
     for q in range(37): box(f'gp_gap{q}', (.002, .155, .004), (-.648 + q * .036, -.86, .8255), mat('MR_KeyGap', 0x3a3a3a, 0, .5), gp)
     for q in range(36): box(f'gp_black{q}', (.018, .09, .014), (-.63 + q * .036, -.82, .833), black, gp) if q % 7 not in (2, 6) else None
-    for sx, sy in ((-.6, -.6), (.6, -.6), (0, 1.0)): cyl(f'gp_leg{sx}{sy}', .05, .68, (sx, sy, .34), black, gp, 12)
+    for sx, sy in ((-.6, -.6), (.6, -.6), (0, 1.0)): cyl(f'gp_leg{sx}{sy}', .05, .68, (sx, sy, 0), black, gp, 12)
     lid = node('gp_lid', gp, (.75, .22, 1.03))
     box('gp_lidslab', (1.5, 1.9, .03), (-.75, 0, 0), black, lid)
     stick('gp_prop', (0, -.2, 1.03), (0, -.2, 1.03), .01, black, gp, 4)
@@ -183,7 +183,7 @@ def music_room(rt):
     xy = node('xylophone', rt, (-3.0, 2.4, 0))
     for sx in (-1, 1): stick(f'xy_leg{sx}', (sx * .5, 0, 0), (sx * .5, 0, .75), .02, M_walnut(), xy, 6)
     for q in range(12): box(f'xy_bar{q}', (.06, .35 - q * .015, .025), (-.45 + q * .082, 0, .8), mat(f'MR_Xy{q % 6}', (0xd84a4a, 0xf0a040, 0xf0d040, 0x5ab05a, 0x4a8ad8, 0x8a5ad8)[q % 6], 0, .3, coat=.6), xy)
-    cyl('drum', .3, .35, (-1.8, 2.6, .2), mat('MR_Drum', 0xc83a2a, .3, .3, coat=.8), rt, 24)
+    cyl('drum', .3, .35, (-1.8, 2.6, .025), mat('MR_Drum', 0xc83a2a, .3, .3, coat=.8), rt, 24)
     cyl('drum_head', .29, .01, (-1.8, 2.6, .38), mat('MR_Head', 0xf0ece4, 0, .6), rt, 24)
     for r_ in range(4):
         box(f'shelf{r_}', (.35, 2.4, .02), (X1 - .2, -1.5, .4 + r_ * .45), M_walnut(), rt)

@@ -62,7 +62,7 @@ def tower(name, parent, loc):
     sisal = mat('CC_Sisal', 0xc8a870, 0, .95, ntex='fabric_gray_nrm.jpg', nstr=1.5)
     plush = mat('CC_Plush', 0xe8dcc8, 0, .95)
     for k, (x, y, h) in enumerate(((-.3, -.2, 1.0), (.3, .2, 1.7), (-.2, .3, 2.2), (.35, -.25, .6))):
-        cyl(f'{name}_post{k}', .06, h, (x, y, h / 2), sisal, g, 12)
+        cyl(f'{name}_post{k}', .06, h, (x, y, 0), sisal, g, 12)
     for k, (x, y, z, w) in enumerate(((0, 0, .02, .9), (-.3, -.2, 1.0, .55), (.3, .2, 1.7, .5), (-.2, .3, 2.2, .45), (.35, -.25, .6, .4))):
         rbox(f'{name}_plat{k}', (w, w, .05), (x, y, z + .025), plush, g, .02)
     rbox(f'{name}_cubby', (.45, .45, .4), (.15, .1, .25), plush, g, .05)
@@ -93,7 +93,7 @@ def catcafe(rt):
     for q, (x, y) in enumerate(((-2.0, -1.4), (-1.0, -.4), (0, -1.2), (2.6, .2))):
         rbox(f'cushion{q}', (.6, .6, .12), (x, y, .06), mat(f'CC_Cush{q}', cush[q], 0, .9), rt, .05)
     for q, (x, y) in enumerate(((-1.5, -.9), (1.5, -1.4), (2.8, -.6))):
-        cyl(f'ltable{q}', .4, .04, (x, y, .4), mat('CC_Table', 0xf0e6d8, 0, .4), rt, 24); cyl(f'ltable{q}_p', .04, .38, (x, y, .19), M_walnut(), rt, 8)
+        cyl(f'ltable{q}', .4, .04, (x, y, .4), mat('CC_Table', 0xf0e6d8, 0, .4), rt, 24); cyl(f'ltable{q}_p', .04, .38, (x, y, 0), M_walnut(), rt, 8)
         cyl(f'cup{q}', .04, .09, (x + .1, y, .47), mat('CC_Cup', 0xffffff, 0, .3), rt, 12)
     # counter and signs
     box('counter', (2.0, .6, 1.0), (-3.0, -2.9, .5), mat('CC_Counter', 0xd8b890, 0, .5), rt)

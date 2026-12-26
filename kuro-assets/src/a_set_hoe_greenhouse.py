@@ -88,7 +88,7 @@ def hoe(rt):
             a = q / 12 * 2 * PI; box(f'{nm}_slice{q}', (.08, .04, .01), (.15 * math.cos(a), .15 * math.sin(a), z + .065), fishc[q % 3], g, rot=(0, 0, a))
         for q in range(4): cyl(f'{nm}_side{q}', .06, .02, (-.5 + q * .33, .28, z + .035), plate_m, g, 14)
         for q in range(2):
-            cyl(f'{nm}_soju{q}', .035, .2, (.5 + q * .08, -.25, z + .125), soju, g, 12)
+            cyl(f'{nm}_soju{q}', .035, .2, (.5 + q * .08, -.25, z + .025), soju, g, 12)
             cyl(f'{nm}_soju_neck{q}', .015, .05, (.5 + q * .08, -.25, z + .25), soju, g, 10)
             cyl(f'{nm}_shot{q}', .022, .05, (.2 - q * .4, -.28, z + .05), mat('HO_ShotGlass', 0xf0f8ff, 0, .02, transm=.9), g, 10)
         if low:
@@ -114,7 +114,7 @@ def hoe(rt):
     box('fr_body', (.7, .7, 1.9), (0, 0, .95), mat('HO_Fridge', 0x2a2a30, .2, .3), fr)
     box('fr_glass', (.02, .6, 1.6), (.36, 0, 1.0), mat('HO_FrGlass', 0xeef4f8, 0, .03, transm=.9, alpha=.3), fr)
     for r_ in range(4):
-        for k in range(5): cyl(f'fr_btl{r_}{k}', .03, .2, (.2, -.24 + k * .12, .35 + r_ * .4), soju if k % 2 else mat('HO_Beer', 0xb8822a, 0, .1, transm=.5), fr, 10)
+        for k in range(5): cyl(f'fr_btl{r_}{k}', .03, .2, (.2, -.24 + k * .12, .25 + r_ * .4), soju if k % 2 else mat('HO_Beer', 0xb8822a, 0, .1, transm=.5), fr, 10)
     box('fr_light', (.02, .6, .02), (.33, 0, 1.85), glow('HO_FrLamp', 0xeaf4ff, 5), fr)
     sign('ho_menu', ['광어 · 우럭 · 도미 · 모듬회', '소 45,000   중 60,000   대 80,000', '매운탕 · 물회 · 해산물 라면'], 4.0, .9, (1.0, Y1 - .085, 2.3), (250, 246, 236), (20, 50, 100), rt, res=(1200, 270), emit=0)
     sign('ho_name', ['KURO 횟집  ·  당일 직송 활어'], 3.0, .45, (-1.5, Y0 - .08, 2.8), (20, 60, 120), (255, 255, 255), rt, res=(1000, 150), emit=4)
@@ -193,7 +193,7 @@ def greenhouse(rt):
     for i in range(4):
         for sy in (-1, 1):
             x, y = -4.2 + i * 2.6, sy * 2.2
-            cyl(f'gt{i}{sy}', .45, .04, (x, y, .74), tm, rt, 24); cyl(f'gtp{i}{sy}', .04, .72, (x, y, .36), M_satin(), rt, 8)
+            cyl(f'gt{i}{sy}', .45, .04, (x, y, .74), tm, rt, 24); cyl(f'gtp{i}{sy}', .04, .72, (x, y, 0), M_satin(), rt, 8)
             cyl(f'gcup{i}{sy}', .04, .09, (x + .1, y, .81), mat('GH_Cup', 0xffffff, 0, .3), rt, 12)
             for s in range(2):
                 cx = x + (s * 2 - 1) * .65
@@ -206,7 +206,7 @@ def greenhouse(rt):
     box('ct_desk', (.8, 2.6, 1.0), (0, 0, .5), mat('GH_Counter', 0xd8b890, 0, .5), ct)
     box('ct_top', (.9, 2.7, .04), (0, 0, 1.02), mat('GH_CTop', 0xf4f4f2, 0, .3), ct)
     rbox('coffee_machine', (.5, .4, .45), (0, .6, 1.27), M_chrome(), ct, .03)
-    for q in range(5): cyl(f'jar{q}', .06, .2, (.1, -.8 + q * .2, 1.14), mat('GH_Jar', 0xe8f0f4, 0, .1, transm=.7), ct, 12)
+    for q in range(5): cyl(f'jar{q}', .06, .2, (.1, -.8 + q * .2, 1.04), mat('GH_Jar', 0xe8f0f4, 0, .1, transm=.7), ct, 12)
     sign('gh_name', ['KURO 온실 카페'], 2.2, .4, (X1 - .3, 0, 2.6), (240, 244, 236), (40, 90, 50), rt, rot=(0, 0, -PI / 2), res=(900, 150), emit=1)
     # string lights
     lights = node('lights', rt)

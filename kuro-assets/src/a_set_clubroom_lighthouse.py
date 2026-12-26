@@ -77,7 +77,7 @@ def club_room(rt):
     sign('cr_kick_logo', ['KURO BOYS'], .3, .08, (0, -.212, .3), (240, 236, 228), (40, 60, 160), dk, res=(300, 80), emit=0)
     cyl('snare', .18, .14, (.42, -.25, .62), shell, dk, 24); cyl('snare_top', .175, .005, (.42, -.25, .69), head, dk, 24)
     for q, (x, z) in enumerate(((-.18, .78), (.18, .78))): cyl(f'tom{q}', .13, .16, (x, -.05, z), shell, dk, 20, rot=(.3, 0, 0))
-    cyl('floor_tom', .2, .38, (-.5, -.2, .4), shell, dk, 24)
+    cyl('floor_tom', .2, .38, (-.5, -.2, .2), shell, dk, 24)
     cyms = []
     for q, (x, y, z, r) in enumerate(((.6, -.05, 1.2, .2), (-.55, .1, 1.35, .24), (.55, -.4, .95, .17))):
         stick(f'cymstand{q}', (x, y, 0), (x, y, z), .01, M_satin(), dk, 6)
@@ -196,12 +196,12 @@ def lighthouse(rt):
     lathe('lh_shaft', [(0, 0), (1.5, 0), (1.15, 9.0), (0, 9.0)], (0, 0, .8), red, lh, n=40)
     for q in range(3): box(f'lh_window{q}', (.25, .06, .5), (0, -1.45 + q * .12 * 0 + .02 * q * 8, 2.5 + q * 2.5), M_blackgloss(), lh)
     box('lh_door', (.9, .08, 1.8), (0, -1.48, 1.7), mat('LH_Door', 0xf4f4f0, .2, .4), lh)
-    cyl('lh_gallery', 1.75, .15, (0, 0, 9.9), white, lh, 40)
+    cyl('lh_gallery', 1.75, .15, (0, 0, 9.8), white, lh, 40)
     for k in range(20):
         a = k / 20 * 2 * PI; stick(f'lh_gpost{k}', (1.68 * math.cos(a), 1.68 * math.sin(a), 9.95), (1.68 * math.cos(a), 1.68 * math.sin(a), 10.9), .02, white, lh, 4)
     torus('lh_grail', 1.68, .025, (0, 0, 10.9), white, lh, 40, 6)
-    cyl('lh_lantern_base', .95, .6, (0, 0, 10.3), white, lh, 32)
-    cyl('lh_lantern_glass', .85, 1.3, (0, 0, 11.25), mat('LH_LGlass', 0xf0f8ff, 0, .02, transm=.9, alpha=.3, double=True), lh, 32)
+    cyl('lh_lantern_base', .95, .6, (0, 0, 9.95), white, lh, 32)
+    cyl('lh_lantern_glass', .85, 1.3, (0, 0, 10.55), mat('LH_LGlass', 0xf0f8ff, 0, .02, transm=.9, alpha=.3, double=True), lh, 32)
     for k in range(8):
         a = k / 8 * 2 * PI; stick(f'lh_mullion{k}', (.86 * math.cos(a), .86 * math.sin(a), 10.6), (.86 * math.cos(a), .86 * math.sin(a), 11.9), .02, white, lh, 4)
     lathe('lh_dome', [(0, 0), (1.0, 0), (.9, .25), (.5, .6), (.1, .8), (0, .82)], (0, 0, 11.9), red, lh, n=32)

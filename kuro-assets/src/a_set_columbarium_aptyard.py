@@ -59,7 +59,7 @@ def columbarium(rt):
     box('al_ribbon', (.42, .045, .04), (0, .245, 1.42), M_blackmatte(), al, rot=(-.15, 0, 0))
     flames = node('flames', al)
     for sx in (-1, 1):
-        cyl(f'candle{sx}', .03, .22, (sx * .6, 0, 1.02), mat('CB_Candle', 0xf8f4ea, 0, .5), al, 12)
+        cyl(f'candle{sx}', .03, .22, (sx * .6, 0, .91), mat('CB_Candle', 0xf8f4ea, 0, .5), al, 12)
         sphere(f'flame{sx}', .018, (sx * .6, 0, 1.15), glow('CB_Flame', 0xffb050, 40), flames, 8, 6, scale=(1, 1, 1.8))
     lathe('incense_bowl', [(0, 0), (.08, 0), (.1, .07), (.09, .075), (0, .03)], (0, -.2, .92), mat('CB_Brass', 0xb08a40, 1, .3), al, 16)
     for q in range(3): stick(f'incense{q}', (-.02 + q * .02, -.2, .97), (-.03 + q * .03, -.2, 1.2), .002, mat('CB_Incense', 0x8a2a1a, 0, .7), al, 3)

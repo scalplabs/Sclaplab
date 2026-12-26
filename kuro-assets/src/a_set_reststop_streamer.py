@@ -63,7 +63,7 @@ def rest_stop(rt):
         box(f'st{k}_top', (3.7, .8, .04), (0, -.6, 1.02), steel, st)
         box(f'st{k}_back', (3.6, .1, 2.6), (0, .9, 1.3), steel, st)
         box(f'st{k}_hood', (3.0, .7, .5), (0, .5, 2.3), steel, st)
-        for p in range(3): cyl(f'st{k}_pot{p}', .22, .3, (-1.0 + p * 1.0, .3, 1.15), steel, st, 16)
+        for p in range(3): cyl(f'st{k}_pot{p}', .22, .3, (-1.0 + p * 1.0, .3, .9), steel, st, 16)
         box(f'st{k}_bench', (3.4, .6, .9), (0, .35, .45), steel, st)
         sign(f'rs_stall{k}', [nm], 3.4, .55, (0, -.98, 3.35), (180, 30, 30) if k % 2 == 0 else (30, 60, 140), (255, 255, 255), st, rot=(0, 0, 0), res=(700, 110), emit=3)
         sign(f'rs_menu{k}', menu, 3.0, .9, (0, .84, 3.0), (30, 26, 22), (255, 236, 200), st, rot=(0, 0, 0), res=(700, 220), emit=2)
@@ -91,7 +91,7 @@ def rest_stop(rt):
         for j in range(3):
             x, y = -8 + i * 4, -4.6 + j * 2.4
             box(f't{i}{j}_top', (1.4, .8, .04), (x, y, .74), tm, rt)
-            cyl(f't{i}{j}_post', .04, .72, (x, y, .36), M_satin(), rt, 8)
+            cyl(f't{i}{j}_post', .04, .72, (x, y, 0), M_satin(), rt, 8)
             cyl(f't{i}{j}_foot', .3, .02, (x, y, .01), M_satin(), rt, 16)
             for sx in (-1, 1):
                 for sy in (-1, 1):
@@ -204,7 +204,7 @@ def streamer(rt):
     stick('mic_base', (-.75, .2, .77), (-.75, .2, 1.1), .015, M_blackmatte(), dk, 6)
     stick('mic_arm1', (-.75, .2, 1.1), (-.45, -.05, 1.3), .012, M_blackmatte(), dk, 6)
     stick('mic_arm2', (-.45, -.05, 1.3), (-.25, -.25, 1.05), .012, M_blackmatte(), dk, 6)
-    cyl('mic', .035, .16, (-.25, -.27, 1.0), mat('SR_Mic', 0x1a1a1a, .5, .3), dk, 14)
+    cyl('mic', .035, .16, (-.25, -.27, .92), mat('SR_Mic', 0x1a1a1a, .5, .3), dk, 14)
     torus('pop_filter', .06, .006, (-.2, -.36, 1.0), M_blackmatte(), dk, 20, 6, rot=(PI / 2, 0, -.6))
     # ring light
     rl = node('ringlight', rt, (1.3, .6, 0))

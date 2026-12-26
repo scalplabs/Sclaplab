@@ -68,7 +68,7 @@ def postpartum(rt):
         for sy in (-1, 1): stick(f'nc_leg{sx}{sy}', (sx * .25, sy * .22, .05), (sx * .25, sy * .2, .38), .02, M_walnut(), nc, 6)
     rbox('nc_pillow', (.5, .25, .12), (0, -.05, .58), mat('PP_NursePillow', 0xc0d8f0, 0, .9), nc, .06)
     rbox('fridge', (.5, .5, .85), (X0 + .35, -1.6, .43), mat('PP_Fridge', 0xf4f4f2, .1, .3), rt, .03)
-    cyl('kettle', .08, .18, (X0 + .35, -1.6, .95), M_chrome(), rt, 14, r2=.06)
+    cyl('kettle', .08, .18, (X0 + .35, -1.6, .855), M_chrome(), rt, 14, r2=.06)
     box('wardrobe', (.6, 1.4, 2.1), (X0 + .32, .2, 1.05), mat('PP_Wardrobe', 0xd8c8b0, 0, .4, tex='wood_oak_col.jpg'), rt)
     sofa = node('sofa', rt, (1.0, -1.65, 0))
     sm = mat('PP_Sofa', 0xc8b8a8, 0, .9, ntex='fabric_gray_nrm.jpg', nstr=1)
@@ -134,12 +134,12 @@ def homeshopping(rt):
     # cookware display + turntable
     steel = mat('HS_Steel', 0xd8dce0, .9, .2)
     for q, (x, r, h) in enumerate(((-1.4, .14, .14), (-.95, .12, .2), (.95, .1, .1), (1.4, .16, .1))):
-        cyl(f'pot{q}', r, h, (x, 1.55, .99 + h / 2), steel, rt, 24)
+        cyl(f'pot{q}', r, h, (x, 1.55, .99), steel, rt, 24)
         cyl(f'pot{q}_lid', r + .005, .015, (x, 1.55, .99 + h + .01), mat('HS_Glass', 0xeef4f8, 0, .03, transm=.9, alpha=.4), rt, 24)
         sphere(f'pot{q}_knob', .02, (x, 1.55, .99 + h + .03), M_blackgloss(), rt, 10, 6)
     tt = node('turntable', rt, (0, 1.55, .99))
     cyl('tt_disc', .32, .05, (0, 0, .025), mat('HS_Turn', 0x2a2a30, .3, .3, coat=.8), tt, 32)
-    cyl('tt_pot', .18, .2, (0, 0, .15), steel, tt, 28)
+    cyl('tt_pot', .18, .2, (0, 0, .05), steel, tt, 28)
     for sx in (-1, 1): box(f'tt_handle{sx}', (.08, .03, .02), (sx * .22, 0, .22), M_blackgloss(), tt)
     for q in range(4): rbox(f'skin{q}', (.06, .06, .14), (-2.2 + q * .1, 1.9, 1.06), mat(f'HS_Skin{q}', (0xf8e0e8, 0xffffff, 0xe0ecf8, 0xf0d8c0)[q], 0, .2, coat=.8), rt, .02)
     # host marks
@@ -171,7 +171,7 @@ def homeshopping(rt):
     lights = node('lights', rt)
     for q in range(8):
         x = -4.2 + q * 1.2
-        cyl(f'spot{q}', .15, .3, (x, -.2 + (q % 2) * 1.8, 4.35), M_blackmatte(), rt, 14)
+        cyl(f'spot{q}', .15, .3, (x, -.2 + (q % 2) * 1.8, 4.2), M_blackmatte(), rt, 14)
         cyl(f'spot{q}_lens', .13, .01, (x, -.2 + (q % 2) * 1.8, 4.19), glow('HS_Spot', 0xfff8f0, 20), lights, 14)
     for x in (-2.5, 0, 2.5): box(f'softbox{x}', (1.4, .9, .05), (x, -.6, 3.6), glow('HS_Soft', 0xfff6ee, 8), lights, rot=(.6, 0, 0))
     lights.scale = OFF

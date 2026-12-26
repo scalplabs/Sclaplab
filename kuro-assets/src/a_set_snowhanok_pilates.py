@@ -93,10 +93,10 @@ def snow_hanok_alley(rt):
         x = -L / 2 + 2.5 + k * 4.5; y = (-1) ** k * (W / 2 - .7)
         stick(f'lp_post{k}', (x, y, 0), (x, y, 2.2), .05, wood, rt, 8)
         stick(f'lp_arm{k}', (x, y, 2.15), (x, y * .8, 2.15), .025, wood, rt, 6)
-        cyl(f'lan_top{k}', .16, .1, (x, y * .8, 2.0), mat('SH_LanRed', 0xb81e24, 0, .6), rt, 12)
-        cyl(f'lan_body{k}', .15, .35, (x, y * .8, 1.75), mat('SH_LanBlue', 0x1e3a8a, 0, .6, emit=0x4060c0, emit_s=.4), rt, 12)
-        cyl(f'lan_lit{k}', .153, .36, (x, y * .8, 1.75), mat('SH_LanLit', 0x3050c0, 0, .5, emit=0x5a7ae0, emit_s=6), lanterns, 12)
-        cyl(f'lan_litr{k}', .163, .1, (x, y * .8, 2.0), mat('SH_LanLitR', 0xd02a2a, 0, .5, emit=0xff4a3a, emit_s=4), lanterns, 12)
+        cyl(f'lan_top{k}', .16, .1, (x, y * .8, 1.925), mat('SH_LanRed', 0xb81e24, 0, .6), rt, 12)
+        cyl(f'lan_body{k}', .15, .35, (x, y * .8, 1.575), mat('SH_LanBlue', 0x1e3a8a, 0, .6, emit=0x4060c0, emit_s=.4), rt, 12)
+        cyl(f'lan_lit{k}', .153, .36, (x, y * .8, 1.57), mat('SH_LanLit', 0x3050c0, 0, .5, emit=0x5a7ae0, emit_s=6), lanterns, 12)
+        cyl(f'lan_litr{k}', .163, .1, (x, y * .8, 1.925), mat('SH_LanLitR', 0xd02a2a, 0, .5, emit=0xff4a3a, emit_s=4), lanterns, 12)
         cyl(f'lan_bot{k}', .1, .05, (x, y * .8, 1.55), mat('SH_LanRed', 0xb81e24, 0, .6), rt, 12)
     lanterns.scale = OFF
     for hw in hanji_lit: hw.scale = OFF
