@@ -31,8 +31,10 @@ def sign_tex(lines, bg, fg, size, fs, font=FK):
     return fn
 def sign(name, lines, w, h, loc, bg, fg, parent, rot=(0, 0, 0), fs=None, emit=1.0, res=(900, 200)):
     lines = [lines] if isinstance(lines, str) else lines
-    t = _tex(f'pb_{name}.jpg', res, sign_tex(lines, bg, fg, res, fs or int(res[1] * .5 / len(lines))))
-    return plane_uv(name, w, h, loc, mat('PB_' + name, 0xffffff, 0, .4, tex=t, emit_tex=emit > 0, emit=0xffffff, emit_s=emit), parent, rot=rot)
+    import hashlib
+    hk = hashlib.md5(repr((lines, bg, fg, res, fs)).encode()).hexdigest()[:8]
+    t = _tex(f'pb_{name}_{hk}.jpg', res, sign_tex(lines, bg, fg, res, fs or int(res[1] * .5 / len(lines))))
+    return plane_uv(name, w, h, loc, mat('PB_' + name + '_' + hk, 0xffffff, 0, .4, tex=t, emit_tex=emit > 0, emit=0xffffff, emit_s=emit), parent, rot=rot)
 
 def tile_tex(col, grout, n=8):
     def fn(im, d):

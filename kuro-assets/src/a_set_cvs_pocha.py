@@ -182,7 +182,7 @@ def pocha(rt):
     plane_uv('wall_front_win', 2.2, 1.1, (1.9, Y0, 1.45), tw, rt, rot=(0, 0, PI))
     plane_uv('wall_front_lo', 2.2, .9, (1.9, Y0, .45), tm, rt, rot=(0, 0, PI))
     cyl('rolled_flap', .08, 1.6, (-.0, Y0, 2.3), tm, rt, 16, rot=(0, PI / 2, 0)) if False else stick('rolled_flap', (-.8, Y0 - .02, 2.28), (.8, Y0 - .02, 2.28), .07, tm, rt, 16)
-    tx = _tex('po_menu.jpg', (600, 560), menu_tex)
+    tx = _tex('po_menu_set.jpg', (600, 560), menu_tex)
     plane_uv('menu_board', 1.1, 1.0, (-1.2, Y1 - .02, 1.5), mat('PO_Menu', 0xffffff, 0, .6, tex=tx), rt)
     plane_uv('menu_board_out', 1.4, .5, (-1.9, Y0 - .02, 1.9), mat('PO_MenuOut', 0xffffff, 0, .6, tex=_tex('po_out.jpg', (700, 250), lambda im, d: (d.rectangle([0, 0, 700, 250], fill=(240, 122, 26)), d.text((350, 125), '닭발 · 오뎅 · 소주', font=ImageFont.truetype(FK, 80), fill=(255, 255, 255), anchor='mm')))), rt)
     # cooking cart along back right

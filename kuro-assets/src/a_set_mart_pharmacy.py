@@ -25,8 +25,10 @@ def glow(name, col, s=8): return mat(name, col, 0, .2, emit=col, emit_s=s)
 def sign_tex(text, bg, fg, size=(900, 200), fs=100, font=FK):
     return lambda im, d: (d.rectangle([0, 0, size[0], size[1]], fill=bg), d.text((size[0] / 2, size[1] / 2), text, font=ImageFont.truetype(font, fs), fill=fg, anchor='mm'))
 def sign(name, text, w, h, loc, bg, fg, parent, rot=(0, 0, 0), fs=None, emit=1.0, res=(900, 200)):
-    t = _tex(f'mp_{name}.jpg', res, sign_tex(text, bg, fg, res, fs or int(res[1] * .55)))
-    return plane_uv(name, w, h, loc, mat('MP_' + name, 0xffffff, 0, .4, tex=t, emit_tex=emit > 0, emit=0xffffff, emit_s=emit), parent, rot=rot)
+    import hashlib
+    hk = hashlib.md5(repr((text, bg, fg, res, fs)).encode()).hexdigest()[:8]
+    t = _tex(f'mp_{name}_{hk}.jpg', res, sign_tex(text, bg, fg, res, fs or int(res[1] * .55)))
+    return plane_uv(name, w, h, loc, mat('MP_' + name + '_' + hk, 0xffffff, 0, .4, tex=t, emit_tex=emit > 0, emit=0xffffff, emit_s=emit), parent, rot=rot)
 
 PAL = [0xd8342c, 0xf0a020, 0x2a7ad0, 0x2aa858, 0xf4d23a, 0x8a4ad0, 0xe8e2d4, 0x20242c, 0xe8608a, 0x30b8c0, 0xb06a30, 0xf07a2a, 0x6a8a2a, 0xc8c8cc]
 def prod_mats():
