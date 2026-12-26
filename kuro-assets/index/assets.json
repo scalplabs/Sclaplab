@@ -1,5 +1,5 @@
 {
- "total": 1863,
+ "total": 1865,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 458,
+   "count": 460,
    "page": "index/sets.md"
   },
   {
@@ -39557,6 +39557,54 @@
    "size_mb": 1.63
   },
   {
+   "name": "ka_set_planetarium",
+   "group": "Sets: planetarium dome theatre, VR arcade",
+   "module": "a_set_planetarium_vrarcade",
+   "size_m": [
+    16.0,
+    16.0,
+    8.64
+   ],
+   "clips": [
+    "illuminate",
+    "projector",
+    "stars",
+    "meteor"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_planetarium.glb",
+   "preview": "preview/ka_set_planetarium.jpg",
+   "has_preview": true,
+   "size_mb": 1.48
+  },
+  {
+   "name": "ka_set_vr_arcade",
+   "group": "Sets: planetarium dome theatre, VR arcade",
+   "module": "a_set_planetarium_vrarcade",
+   "size_m": [
+    14.2,
+    10.2,
+    3.68
+   ],
+   "clips": [
+    "illuminate",
+    "motion",
+    "neon",
+    "screen"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_vr_arcade.glb",
+   "preview": "preview/ka_set_vr_arcade.jpg",
+   "has_preview": true,
+   "size_mb": 0.62
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -42988,7 +43036,7 @@
    "size_mb": 22.66
   },
   {
-   "name": "ka_set_planetarium",
+   "name": "ka_set_jesa_room",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -42997,25 +43045,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_planetarium.glb",
-   "preview": "preview/ka_set_planetarium.jpg",
+   "glb": "glb/ka_set_jesa_room.glb",
+   "preview": "preview/ka_set_jesa_room.jpg",
    "has_preview": false,
-   "size_mb": 1.48
-  },
-  {
-   "name": "ka_set_vr_arcade",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_vr_arcade.glb",
-   "preview": "preview/ka_set_vr_arcade.jpg",
-   "has_preview": false,
-   "size_mb": 0.62
+   "size_mb": 0.55
   },
   {
    "name": "ka_set_yeouido_named",
@@ -43061,6 +43094,21 @@
    "preview": "preview/ka_set_yeouido_street.jpg",
    "has_preview": true,
    "size_mb": 11.85
+  },
+  {
+   "name": "ka_set_yutnori_yard",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_yutnori_yard.glb",
+   "preview": "preview/ka_set_yutnori_yard.jpg",
+   "has_preview": false,
+   "size_mb": 1.04
   }
  ]
 }

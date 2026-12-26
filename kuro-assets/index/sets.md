@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (458)
+# 실내 세트·방 / Rooms & walk-in sets (460)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1235,3 +1235,10 @@
 |---|---|---|---|
 | `ka_set_wedding_lobby` | 16.20 x 11.31 x 4.08 | sparkle, doors, illuminate, board | [jpg](../preview/ka_set_wedding_lobby.jpg) |
 | `ka_set_rural_bus` | 123.63 x 73.74 x 29.15 | bus, crows, illuminate, wind | [jpg](../preview/ka_set_rural_bus.jpg) |
+
+## Sets: planetarium dome theatre, VR arcade (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_planetarium` | 16.00 x 16.00 x 8.64 | illuminate, projector, stars, meteor | [jpg](../preview/ka_set_planetarium.jpg) |
+| `ka_set_vr_arcade` | 14.20 x 10.20 x 3.68 | illuminate, motion, neon, screen | [jpg](../preview/ka_set_vr_arcade.jpg) |

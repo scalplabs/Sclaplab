@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_planetarium` | - | - | - |
-| `ka_set_vr_arcade` | - | - | - |
+| `ka_set_jesa_room` | - | - | - |
+| `ka_set_yutnori_yard` | - | - | - |
