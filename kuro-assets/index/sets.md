@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (350)
+# 실내 세트·방 / Rooms & walk-in sets (352)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -855,3 +855,10 @@
 |---|---|---|---|
 | `ka_set_bunker` | 9.35 x 11.40 x 3.64 | alarm, door, illuminate, safe | [jpg](../preview/ka_set_bunker.jpg) |
 | `ka_set_escape_room` | 5.12 x 4.99 x 2.78 | painting, illuminate, secret, timer | [jpg](../preview/ka_set_escape_room.jpg) |
+
+## Sets: kids play cafe, esports arena (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_kids_cafe` | 14.15 x 10.15 x 4.84 | balls, illuminate, slide, bounce | [jpg](../preview/ka_set_kids_cafe.jpg) |
+| `ka_set_esports` | 24.20 x 18.20 x 10.98 | win, illuminate, lightshow | [jpg](../preview/ka_set_esports.jpg) |

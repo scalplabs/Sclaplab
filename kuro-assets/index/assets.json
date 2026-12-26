@@ -1,5 +1,5 @@
 {
- "total": 1725,
+ "total": 1727,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 350,
+   "count": 352,
    "page": "index/sets.md"
   },
   {
@@ -36978,6 +36978,53 @@
    "size_mb": 2.09
   },
   {
+   "name": "ka_set_kids_cafe",
+   "group": "Sets: kids play cafe, esports arena",
+   "module": "a_set_kids_esports",
+   "size_m": [
+    14.15,
+    10.15,
+    4.84
+   ],
+   "clips": [
+    "balls",
+    "illuminate",
+    "slide",
+    "bounce"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_kids_cafe.glb",
+   "preview": "preview/ka_set_kids_cafe.jpg",
+   "has_preview": true,
+   "size_mb": 1.23
+  },
+  {
+   "name": "ka_set_esports",
+   "group": "Sets: kids play cafe, esports arena",
+   "module": "a_set_kids_esports",
+   "size_m": [
+    24.2,
+    18.2,
+    10.98
+   ],
+   "clips": [
+    "win",
+    "illuminate",
+    "lightshow"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_esports.glb",
+   "preview": "preview/ka_set_esports.jpg",
+   "has_preview": true,
+   "size_mb": 2.61
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -38939,7 +38986,7 @@
    "size_mb": 25.6
   },
   {
-   "name": "ka_set_esports",
+   "name": "ka_set_icecream",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38948,13 +38995,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_esports.glb",
-   "preview": "preview/ka_set_esports.jpg",
+   "glb": "glb/ka_set_icecream.glb",
+   "preview": "preview/ka_set_icecream.jpg",
    "has_preview": false,
-   "size_mb": 2.61
+   "size_mb": 1.05
   },
   {
-   "name": "ka_set_kids_cafe",
+   "name": "ka_set_photobooth",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38963,10 +39010,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_kids_cafe.glb",
-   "preview": "preview/ka_set_kids_cafe.jpg",
+   "glb": "glb/ka_set_photobooth.glb",
+   "preview": "preview/ka_set_photobooth.jpg",
    "has_preview": false,
-   "size_mb": 1.23
+   "size_mb": 0.76
   },
   {
    "name": "ka_set_yeouido_named",

@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_esports` | - | - | - |
-| `ka_set_kids_cafe` | - | - | - |
+| `ka_set_icecream` | - | - | - |
+| `ka_set_photobooth` | - | - | - |
