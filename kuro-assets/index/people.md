@@ -84,30 +84,30 @@
 | `ka_human_hq_chef` | 0.60 x 0.36 x 1.95 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_chef.jpg) |
 | `ka_human_hq_rider` | 0.59 x 0.35 x 1.84 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_rider.jpg) |
 | `ka_human_hq_doctor` | 0.60 x 0.42 x 1.77 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_doctor.jpg) |
-| `ka_human_hq_nurse` | 0.48 x 0.33 x 1.63 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised | [jpg](../preview/ka_human_hq_nurse.jpg) |
-| `ka_human_hq_police` | 0.61 x 0.38 x 1.83 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised | [jpg](../preview/ka_human_hq_police.jpg) |
-| `ka_human_hq_grandma` | 0.49 x 0.43 x 1.56 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised | [jpg](../preview/ka_human_hq_grandma.jpg) |
-| `ka_human_hq_office_woman` | 0.49 x 0.42 x 1.66 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised | [jpg](../preview/ka_human_hq_office_woman.jpg) |
-| `ka_human_hq_worker` | 0.59 x 0.35 x 1.86 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised | [jpg](../preview/ka_human_hq_worker.jpg) |
-| `ka_human_hq_shirt_man` | 0.60 x 0.36 x 1.77 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised | [jpg](../preview/ka_human_hq_shirt_man.jpg) |
-| `ka_human_hq_ajeossi` | 0.55 x 0.34 x 1.70 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised | [jpg](../preview/ka_human_hq_ajeossi.jpg) |
-| `ka_human_hq_tracksuit` | 0.61 x 0.36 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised | [jpg](../preview/ka_human_hq_tracksuit.jpg) |
-| `ka_human_hq_hoodie` | 0.60 x 0.40 x 1.78 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised | [jpg](../preview/ka_human_hq_hoodie.jpg) |
+| `ka_human_hq_nurse` | 0.48 x 0.33 x 1.63 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_nurse.jpg) |
+| `ka_human_hq_police` | 0.61 x 0.38 x 1.83 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_police.jpg) |
+| `ka_human_hq_grandma` | 0.49 x 0.43 x 1.56 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_grandma.jpg) |
+| `ka_human_hq_office_woman` | 0.49 x 0.42 x 1.66 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_office_woman.jpg) |
+| `ka_human_hq_worker` | 0.59 x 0.35 x 1.86 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_worker.jpg) |
+| `ka_human_hq_shirt_man` | 0.60 x 0.36 x 1.77 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_shirt_man.jpg) |
+| `ka_human_hq_ajeossi` | 0.55 x 0.34 x 1.70 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_ajeossi.jpg) |
+| `ka_human_hq_tracksuit` | 0.61 x 0.36 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_tracksuit.jpg) |
+| `ka_human_hq_hoodie` | 0.60 x 0.40 x 1.78 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_hoodie.jpg) |
 
 ## HQ rigged kids (elementary boy, elementary girl) (2)
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_human_hq_kid_boy` | 0.41 x 0.26 x 1.31 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised | [jpg](../preview/ka_human_hq_kid_boy.jpg) |
-| `ka_human_hq_kid_girl` | 0.38 x 0.28 x 1.28 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised | [jpg](../preview/ka_human_hq_kid_girl.jpg) |
+| `ka_human_hq_kid_boy` | 0.41 x 0.26 x 1.31 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_kid_boy.jpg) |
+| `ka_human_hq_kid_girl` | 0.38 x 0.28 x 1.28 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_kid_girl.jpg) |
 
 ## HQ rigged drama cast (teen boy, teen girl, chaebol heir, gangster boss, rich madam, young mom) (6)
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_human_hq_teen_boy` | 0.53 x 0.34 x 1.67 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised | [jpg](../preview/ka_human_hq_teen_boy.jpg) |
-| `ka_human_hq_teen_girl` | 0.47 x 0.32 x 1.59 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised | [jpg](../preview/ka_human_hq_teen_girl.jpg) |
-| `ka_human_hq_chaebol` | 0.62 x 0.39 x 1.83 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised | [jpg](../preview/ka_human_hq_chaebol.jpg) |
-| `ka_human_hq_gangster` | 0.59 x 0.39 x 1.85 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised | [jpg](../preview/ka_human_hq_gangster.jpg) |
-| `ka_human_hq_madam` | 0.48 x 0.41 x 1.64 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised | [jpg](../preview/ka_human_hq_madam.jpg) |
-| `ka_human_hq_young_mom` | 0.48 x 0.33 x 1.63 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised | [jpg](../preview/ka_human_hq_young_mom.jpg) |
+| `ka_human_hq_teen_boy` | 0.53 x 0.34 x 1.67 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_teen_boy.jpg) |
+| `ka_human_hq_teen_girl` | 0.47 x 0.32 x 1.59 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_teen_girl.jpg) |
+| `ka_human_hq_chaebol` | 0.62 x 0.39 x 1.83 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_chaebol.jpg) |
+| `ka_human_hq_gangster` | 0.59 x 0.39 x 1.85 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_gangster.jpg) |
+| `ka_human_hq_madam` | 0.48 x 0.41 x 1.64 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_madam.jpg) |
+| `ka_human_hq_young_mom` | 0.48 x 0.33 x 1.63 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap | [jpg](../preview/ka_human_hq_young_mom.jpg) |
