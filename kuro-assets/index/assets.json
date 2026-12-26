@@ -1,5 +1,5 @@
 {
- "total": 1645,
+ "total": 1647,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 288,
+   "count": 290,
    "page": "index/sets.md"
   },
   {
@@ -35558,6 +35558,51 @@
    "size_mb": 1.93
   },
   {
+   "name": "ka_set_bunsik_hall",
+   "group": "Sets: bunsik snack restaurant, photo studio",
+   "module": "a_set_bunsik_photo",
+   "size_m": [
+    6.12,
+    5.12,
+    2.78
+   ],
+   "clips": [
+    "steam",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_bunsik_hall.glb",
+   "preview": "preview/ka_set_bunsik_hall.jpg",
+   "has_preview": true,
+   "size_mb": 0.88
+  },
+  {
+   "name": "ka_set_photo_studio",
+   "group": "Sets: bunsik snack restaurant, photo studio",
+   "module": "a_set_bunsik_photo",
+   "size_m": [
+    8.12,
+    6.12,
+    3.58
+   ],
+   "clips": [
+    "flash",
+    "shutter",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_photo_studio.glb",
+   "preview": "preview/ka_set_photo_studio.jpg",
+   "has_preview": true,
+   "size_mb": 0.53
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -36637,7 +36682,7 @@
    "size_mb": 12.76
   },
   {
-   "name": "ka_set_bunsik_hall",
+   "name": "ka_set_bookstore",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36646,13 +36691,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_bunsik_hall.glb",
-   "preview": "preview/ka_set_bunsik_hall.jpg",
+   "glb": "glb/ka_set_bookstore.glb",
+   "preview": "preview/ka_set_bookstore.jpg",
    "has_preview": false,
-   "size_mb": 0.88
+   "size_mb": 5.37
   },
   {
-   "name": "ka_set_photo_studio",
+   "name": "ka_set_campsite",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36661,10 +36706,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_photo_studio.glb",
-   "preview": "preview/ka_set_photo_studio.jpg",
+   "glb": "glb/ka_set_campsite.glb",
+   "preview": "preview/ka_set_campsite.jpg",
    "has_preview": false,
-   "size_mb": 0.53
+   "size_mb": 2.79
   },
   {
    "name": "ka_set_yeouido_named",

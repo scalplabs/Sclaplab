@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (288)
+# 실내 세트·방 / Rooms & walk-in sets (290)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -8,6 +8,7 @@
 ![sets 4](../index/sheets/sets_4.jpg)
 ![sets 5](../index/sheets/sets_5.jpg)
 ![sets 6](../index/sheets/sets_6.jpg)
+![sets 7](../index/sheets/sets_7.jpg)
 
 ## Rooms (cutaway interiors) (10)
 
@@ -636,3 +637,10 @@
 |---|---|---|---|
 | `ka_set_oktap` | 90.00 x 90.00 x 25.01 | illuminate, wind, door | [jpg](../preview/ka_set_oktap.jpg) |
 | `ka_set_detective_office` | 8.00 x 11.11 x 6.00 | fan, illuminate, neon | [jpg](../preview/ka_set_detective_office.jpg) |
+
+## Sets: bunsik snack restaurant, photo studio (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_bunsik_hall` | 6.12 x 5.12 x 2.78 | steam, illuminate | [jpg](../preview/ka_set_bunsik_hall.jpg) |
+| `ka_set_photo_studio` | 8.12 x 6.12 x 3.58 | flash, shutter, illuminate | [jpg](../preview/ka_set_photo_studio.jpg) |

@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_bunsik_hall` | - | - | - |
-| `ka_set_photo_studio` | - | - | - |
+| `ka_set_bookstore` | - | - | - |
+| `ka_set_campsite` | - | - | - |
