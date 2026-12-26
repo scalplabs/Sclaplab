@@ -1,5 +1,5 @@
 {
- "total": 1829,
+ "total": 1831,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 436,
+   "count": 438,
    "page": "index/sets.md"
   },
   {
@@ -39029,6 +39029,54 @@
    "size_mb": 0.63
   },
   {
+   "name": "ka_set_arrivals_hall",
+   "group": "Sets: airport arrivals hall with greeters, passport control booths and e-gates",
+   "module": "a_set_arrivals_passport",
+   "size_m": [
+    30.0,
+    21.52,
+    8.0
+   ],
+   "clips": [
+    "board",
+    "doors",
+    "illuminate",
+    "trolley"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_arrivals_hall.glb",
+   "preview": "preview/ka_set_arrivals_hall.jpg",
+   "has_preview": true,
+   "size_mb": 0.75
+  },
+  {
+   "name": "ka_set_passport_control",
+   "group": "Sets: airport arrivals hall with greeters, passport control booths and e-gates",
+   "module": "a_set_arrivals_passport",
+   "size_m": [
+    16.2,
+    12.2,
+    4.58
+   ],
+   "clips": [
+    "lane",
+    "stamp",
+    "gate",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_passport_control.glb",
+   "preview": "preview/ka_set_passport_control.jpg",
+   "has_preview": true,
+   "size_mb": 0.73
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -41872,7 +41920,7 @@
    "size_mb": 12.84
   },
   {
-   "name": "ka_set_arrivals_hall",
+   "name": "ka_set_hanbok_rental",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -41881,13 +41929,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_arrivals_hall.glb",
-   "preview": "preview/ka_set_arrivals_hall.jpg",
-   "has_preview": false,
-   "size_mb": 0.75
+   "glb": "glb/ka_set_hanbok_rental.glb",
+   "preview": "preview/ka_set_hanbok_rental.jpg",
+   "has_preview": true,
+   "size_mb": 1.3
   },
   {
-   "name": "ka_set_passport_control",
+   "name": "ka_set_pro_kitchen",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -41896,10 +41944,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_passport_control.glb",
-   "preview": "preview/ka_set_passport_control.jpg",
-   "has_preview": false,
-   "size_mb": 0.73
+   "glb": "glb/ka_set_pro_kitchen.glb",
+   "preview": "preview/ka_set_pro_kitchen.jpg",
+   "has_preview": true,
+   "size_mb": 1.01
   },
   {
    "name": "ka_set_yeouido_named",

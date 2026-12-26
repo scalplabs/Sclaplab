@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (436)
+# 실내 세트·방 / Rooms & walk-in sets (438)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1158,3 +1158,10 @@
 |---|---|---|---|
 | `ka_set_hotel_lobby` | 20.30 x 16.05 x 7.08 | cart, sparkle, illuminate, revolve | [jpg](../preview/ka_set_hotel_lobby.jpg) |
 | `ka_set_pyebaek` | 6.12 x 5.12 x 2.98 | lantern, illuminate, candles, throw | [jpg](../preview/ka_set_pyebaek.jpg) |
+
+## Sets: airport arrivals hall with greeters, passport control booths and e-gates (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_arrivals_hall` | 30.00 x 21.52 x 8.00 | board, doors, illuminate, trolley | [jpg](../preview/ka_set_arrivals_hall.jpg) |
+| `ka_set_passport_control` | 16.20 x 12.20 x 4.58 | lane, stamp, gate, illuminate | [jpg](../preview/ka_set_passport_control.jpg) |

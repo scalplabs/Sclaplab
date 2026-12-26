@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_arrivals_hall` | - | - | - |
-| `ka_set_passport_control` | - | - | - |
+| `ka_set_hanbok_rental` | - | - | [jpg](../preview/ka_set_hanbok_rental.jpg) |
+| `ka_set_pro_kitchen` | - | - | [jpg](../preview/ka_set_pro_kitchen.jpg) |
