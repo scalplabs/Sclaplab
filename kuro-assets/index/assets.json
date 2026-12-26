@@ -1,5 +1,5 @@
 {
- "total": 1631,
+ "total": 1633,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 280,
+   "count": 282,
    "page": "index/sets.md"
   },
   {
@@ -34868,7 +34868,7 @@
    "glb": "glb/ka_set_pocha.glb",
    "preview": "preview/ka_set_pocha.jpg",
    "has_preview": true,
-   "size_mb": 1.25
+   "size_mb": 1.23
   },
   {
    "name": "ka_set_nightclub",
@@ -35030,7 +35030,7 @@
    "glb": "glb/ka_set_hanjeongsik.glb",
    "preview": "preview/ka_set_hanjeongsik.jpg",
    "has_preview": true,
-   "size_mb": 2.89
+   "size_mb": 2.88
   },
   {
    "name": "ka_set_lawfirm",
@@ -35236,7 +35236,7 @@
    "glb": "glb/ka_set_stairwell.glb",
    "preview": "preview/ka_set_stairwell.jpg",
    "has_preview": true,
-   "size_mb": 0.48
+   "size_mb": 0.47
   },
   {
    "name": "ka_set_casino",
@@ -35373,6 +35373,52 @@
    "preview": "preview/ka_set_ktx_cabin.jpg",
    "has_preview": true,
    "size_mb": 3.33
+  },
+  {
+   "name": "ka_set_bakery_cafe",
+   "group": "Sets: bakery cafe, flower shop",
+   "module": "a_set_bakery_flower",
+   "size_m": [
+    8.12,
+    7.14,
+    3.09
+   ],
+   "clips": [
+    "illuminate",
+    "door",
+    "oven"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_bakery_cafe.glb",
+   "preview": "preview/ka_set_bakery_cafe.jpg",
+   "has_preview": true,
+   "size_mb": 2.26
+  },
+  {
+   "name": "ka_set_flower_shop",
+   "group": "Sets: bakery cafe, flower shop",
+   "module": "a_set_bakery_flower",
+   "size_m": [
+    6.12,
+    5.12,
+    2.88
+   ],
+   "clips": [
+    "cooler",
+    "door",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_flower_shop.glb",
+   "preview": "preview/ka_set_flower_shop.jpg",
+   "has_preview": true,
+   "size_mb": 3.77
   },
   {
    "name": "ka_hd_luxury_sedan",
@@ -36160,7 +36206,7 @@
    "size_mb": 16.18
   },
   {
-   "name": "ka_set_bakery_cafe",
+   "name": "ka_set_barracks",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36169,13 +36215,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_bakery_cafe.glb",
-   "preview": "preview/ka_set_bakery_cafe.jpg",
+   "glb": "glb/ka_set_barracks.glb",
+   "preview": "preview/ka_set_barracks.jpg",
    "has_preview": false,
-   "size_mb": 2.28
+   "size_mb": 1.75
   },
   {
-   "name": "ka_set_flower_shop",
+   "name": "ka_set_omakase",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36184,10 +36230,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_flower_shop.glb",
-   "preview": "preview/ka_set_flower_shop.jpg",
+   "glb": "glb/ka_set_omakase.glb",
+   "preview": "preview/ka_set_omakase.jpg",
    "has_preview": false,
-   "size_mb": 3.67
+   "size_mb": 2.22
   },
   {
    "name": "ka_set_yeouido_named",

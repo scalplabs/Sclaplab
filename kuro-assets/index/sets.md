@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (280)
+# 실내 세트·방 / Rooms & walk-in sets (282)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -608,3 +608,10 @@
 |---|---|---|---|
 | `ka_set_operating_room` | 7.12 x 10.21 x 3.08 | illuminate, ecg, flatline, sign_on, lights_on | [jpg](../preview/ka_set_operating_room.jpg) |
 | `ka_set_ktx_cabin` | 80.00 x 9.00 x 5.00 | door, illuminate, travel | [jpg](../preview/ka_set_ktx_cabin.jpg) |
+
+## Sets: bakery cafe, flower shop (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_bakery_cafe` | 8.12 x 7.14 x 3.09 | illuminate, door, oven | [jpg](../preview/ka_set_bakery_cafe.jpg) |
+| `ka_set_flower_shop` | 6.12 x 5.12 x 2.88 | cooler, door, illuminate | [jpg](../preview/ka_set_flower_shop.jpg) |
