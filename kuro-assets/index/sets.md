@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (392)
+# 실내 세트·방 / Rooms & walk-in sets (394)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1003,3 +1003,10 @@
 |---|---|---|---|
 | `ka_set_tollgate` | 32.00 x 22.00 x 14.17 | barrier, beacon, illuminate, signal | [jpg](../preview/ka_set_tollgate.jpg) |
 | `ka_set_dabang` | 8.12 x 6.12 x 2.68 | clock, fish, illuminate, steam | [jpg](../preview/ka_set_dabang.jpg) |
+
+## Sets: football locker room, metro concourse with fare gates (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_locker_room` | 11.51 x 6.12 x 2.88 | illuminate, locker, shower, tactic | [jpg](../preview/ka_set_locker_room.jpg) |
+| `ka_set_concourse` | 20.15 x 12.15 x 3.48 | board, escalator, gates, illuminate | [jpg](../preview/ka_set_concourse.jpg) |

@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_concourse` | - | - | [jpg](../preview/ka_set_concourse.jpg) |
-| `ka_set_locker_room` | - | - | [jpg](../preview/ka_set_locker_room.jpg) |
+| `ka_set_country_store` | - | - | [jpg](../preview/ka_set_country_store.jpg) |
+| `ka_set_strawberry_farm` | - | - | [jpg](../preview/ka_set_strawberry_farm.jpg) |

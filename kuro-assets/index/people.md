@@ -1,4 +1,4 @@
-# 사람·캐릭터 / People & characters (109)
+# 사람·캐릭터 / People & characters (115)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -189,3 +189,14 @@
 | `ka_human_hq_band_guitarist` | 0.57 x 0.36 x 1.80 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_band_guitarist.jpg) |
 | `ka_human_hq_skater_girl` | 0.47 x 0.42 x 1.61 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_skater_girl.jpg) |
 | `ka_human_hq_streamer_guy` | 0.57 x 0.40 x 1.77 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_streamer_guy.jpg) |
+
+## HQ rigged drama cast 9 (taxi driver, tarot reader, football player, dabang madam, toll attendant, matchmaker) (6)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq_taxi_driver` | 0.53 x 0.38 x 1.78 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_taxi_driver.jpg) |
+| `ka_human_hq_tarot_reader` | 0.48 x 0.45 x 1.65 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_tarot_reader.jpg) |
+| `ka_human_hq_football_player` | 0.58 x 0.36 x 1.83 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_football_player.jpg) |
+| `ka_human_hq_dabang_madam` | 0.47 x 0.38 x 1.61 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_dabang_madam.jpg) |
+| `ka_human_hq_toll_attendant` | 0.48 x 0.49 x 1.68 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_toll_attendant.jpg) |
+| `ka_human_hq_matchmaker` | 0.50 x 0.46 x 1.67 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_matchmaker.jpg) |
