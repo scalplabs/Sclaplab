@@ -1,5 +1,5 @@
 {
- "total": 1825,
+ "total": 1829,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 432,
+   "count": 436,
    "page": "index/sets.md"
   },
   {
@@ -38933,6 +38933,102 @@
    "size_mb": 1.63
   },
   {
+   "name": "ka_set_tunnel",
+   "group": "Sets: two-lane road tunnel, outdoor tennis court",
+   "module": "a_set_tunnel_tennis",
+   "size_m": [
+    144.16,
+    12.8,
+    7.34
+   ],
+   "clips": [
+    "traffic",
+    "fans",
+    "illuminate",
+    "flicker"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_tunnel.glb",
+   "preview": "preview/ka_set_tunnel.jpg",
+   "has_preview": true,
+   "size_mb": 1.68
+  },
+  {
+   "name": "ka_set_tennis_court",
+   "group": "Sets: two-lane road tunnel, outdoor tennis court",
+   "module": "a_set_tunnel_tennis",
+   "size_m": [
+    40.07,
+    23.4,
+    9.34
+   ],
+   "clips": [
+    "illuminate",
+    "machine",
+    "rally",
+    "score"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_tennis_court.glb",
+   "preview": "preview/ka_set_tennis_court.jpg",
+   "has_preview": true,
+   "size_mb": 1.1
+  },
+  {
+   "name": "ka_set_hotel_lobby",
+   "group": "Sets: grand hotel lobby with chandelier, wedding hall pyebaek room",
+   "module": "a_set_hotellobby_pyebaek",
+   "size_m": [
+    20.3,
+    16.05,
+    7.08
+   ],
+   "clips": [
+    "cart",
+    "sparkle",
+    "illuminate",
+    "revolve"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_hotel_lobby.glb",
+   "preview": "preview/ka_set_hotel_lobby.jpg",
+   "has_preview": true,
+   "size_mb": 1.09
+  },
+  {
+   "name": "ka_set_pyebaek",
+   "group": "Sets: grand hotel lobby with chandelier, wedding hall pyebaek room",
+   "module": "a_set_hotellobby_pyebaek",
+   "size_m": [
+    6.12,
+    5.12,
+    2.98
+   ],
+   "clips": [
+    "lantern",
+    "illuminate",
+    "candles",
+    "throw"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_pyebaek.glb",
+   "preview": "preview/ka_set_pyebaek.jpg",
+   "has_preview": true,
+   "size_mb": 0.63
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -41776,7 +41872,7 @@
    "size_mb": 12.84
   },
   {
-   "name": "ka_set_tennis_court",
+   "name": "ka_set_arrivals_hall",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -41785,13 +41881,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_tennis_court.glb",
-   "preview": "preview/ka_set_tennis_court.jpg",
-   "has_preview": true,
-   "size_mb": 1.1
+   "glb": "glb/ka_set_arrivals_hall.glb",
+   "preview": "preview/ka_set_arrivals_hall.jpg",
+   "has_preview": false,
+   "size_mb": 0.75
   },
   {
-   "name": "ka_set_tunnel",
+   "name": "ka_set_passport_control",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -41800,10 +41896,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_tunnel.glb",
-   "preview": "preview/ka_set_tunnel.jpg",
-   "has_preview": true,
-   "size_mb": 1.68
+   "glb": "glb/ka_set_passport_control.glb",
+   "preview": "preview/ka_set_passport_control.jpg",
+   "has_preview": false,
+   "size_mb": 0.73
   },
   {
    "name": "ka_set_yeouido_named",

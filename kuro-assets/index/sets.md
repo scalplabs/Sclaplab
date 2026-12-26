@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (432)
+# 실내 세트·방 / Rooms & walk-in sets (436)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -11,6 +11,7 @@
 ![sets 7](../index/sheets/sets_7.jpg)
 ![sets 8](../index/sheets/sets_8.jpg)
 ![sets 9](../index/sheets/sets_9.jpg)
+![sets 10](../index/sheets/sets_10.jpg)
 
 ## Rooms (cutaway interiors) (10)
 
@@ -1143,3 +1144,17 @@
 |---|---|---|---|
 | `ka_set_bridge_walk` | 300.00 x 200.00 x 70.00 | boat, traffic, lamps, illuminate | [jpg](../preview/ka_set_bridge_walk.jpg) |
 | `ka_set_model_house` | 16.20 x 12.20 x 5.08 | spin, diorama, illuminate, screen | [jpg](../preview/ka_set_model_house.jpg) |
+
+## Sets: two-lane road tunnel, outdoor tennis court (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_tunnel` | 144.16 x 12.80 x 7.34 | traffic, fans, illuminate, flicker | [jpg](../preview/ka_set_tunnel.jpg) |
+| `ka_set_tennis_court` | 40.07 x 23.40 x 9.34 | illuminate, machine, rally, score | [jpg](../preview/ka_set_tennis_court.jpg) |
+
+## Sets: grand hotel lobby with chandelier, wedding hall pyebaek room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_hotel_lobby` | 20.30 x 16.05 x 7.08 | cart, sparkle, illuminate, revolve | [jpg](../preview/ka_set_hotel_lobby.jpg) |
+| `ka_set_pyebaek` | 6.12 x 5.12 x 2.98 | lantern, illuminate, candles, throw | [jpg](../preview/ka_set_pyebaek.jpg) |
