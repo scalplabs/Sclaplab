@@ -1,5 +1,5 @@
 {
- "total": 1596,
+ "total": 1600,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 266,
+   "count": 270,
    "page": "index/sets.md"
   },
   {
@@ -35056,21 +35056,98 @@
   },
   {
    "name": "ka_set_bridal_room",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "group": "Walk-in sets: bride waiting room, luxury dress room",
+   "module": "a_set_bridal_closet",
+   "size_m": [
+    7.15,
+    5.38,
+    3.28
+   ],
+   "clips": [
+    "door",
+    "sparkle",
+    "illuminate"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
    "glb": "glb/ka_set_bridal_room.glb",
    "preview": "preview/ka_set_bridal_room.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 2.65
   },
   {
    "name": "ka_set_dressroom",
+   "group": "Walk-in sets: bride waiting room, luxury dress room",
+   "module": "a_set_bridal_closet",
+   "size_m": [
+    6.15,
+    5.15,
+    2.98
+   ],
+   "clips": [
+    "illuminate",
+    "safe"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_dressroom.glb",
+   "preview": "preview/ka_set_dressroom.jpg",
+   "has_preview": true,
+   "size_mb": 1.57
+  },
+  {
+   "name": "ka_set_bus_interior",
+   "group": "Walk-in sets: city bus interior, countryside house yard",
+   "module": "a_set_bus_country",
+   "size_m": [
+    90.0,
+    14.0,
+    6.0
+   ],
+   "clips": [
+    "illuminate",
+    "stop",
+    "doors",
+    "ride"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_bus_interior.glb",
+   "preview": "preview/ka_set_bus_interior.jpg",
+   "has_preview": true,
+   "size_mb": 1.82
+  },
+  {
+   "name": "ka_set_country_house",
+   "group": "Walk-in sets: city bus interior, countryside house yard",
+   "module": "a_set_bus_country",
+   "size_m": [
+    103.5,
+    81.0,
+    27.6
+   ],
+   "clips": [
+    "wind",
+    "gate",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_country_house.glb",
+   "preview": "preview/ka_set_country_house.jpg",
+   "has_preview": true,
+   "size_mb": 1.47
+  },
+  {
+   "name": "ka_set_shaman",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -35079,10 +35156,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_dressroom.glb",
-   "preview": "preview/ka_set_dressroom.jpg",
+   "glb": "glb/ka_set_shaman.glb",
+   "preview": "preview/ka_set_shaman.jpg",
    "has_preview": false,
-   "size_mb": 1.57
+   "size_mb": 1.83
+  },
+  {
+   "name": "ka_set_temple_hall",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_temple_hall.glb",
+   "preview": "preview/ka_set_temple_hall.jpg",
+   "has_preview": false,
+   "size_mb": 3.47
   },
   {
    "name": "ka_set_yeouido_named",

@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_bridal_room` | - | - | - |
-| `ka_set_dressroom` | - | - | - |
+| `ka_set_shaman` | - | - | - |
+| `ka_set_temple_hall` | - | - | - |

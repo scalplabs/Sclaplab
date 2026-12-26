@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (266)
+# 실내 세트·방 / Rooms & walk-in sets (270)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -559,3 +559,17 @@
 |---|---|---|---|
 | `ka_set_hanjeongsik` | 8.00 x 9.59 x 3.22 | doors, illuminate, steam | [jpg](../preview/ka_set_hanjeongsik.jpg) |
 | `ka_set_lawfirm` | 38.08 x 80.00 x 40.00 | blinds, illuminate | [jpg](../preview/ka_set_lawfirm.jpg) |
+
+## Walk-in sets: bride waiting room, luxury dress room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_bridal_room` | 7.15 x 5.38 x 3.28 | door, sparkle, illuminate | [jpg](../preview/ka_set_bridal_room.jpg) |
+| `ka_set_dressroom` | 6.15 x 5.15 x 2.98 | illuminate, safe | [jpg](../preview/ka_set_dressroom.jpg) |
+
+## Walk-in sets: city bus interior, countryside house yard (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_bus_interior` | 90.00 x 14.00 x 6.00 | illuminate, stop, doors, ride | [jpg](../preview/ka_set_bus_interior.jpg) |
+| `ka_set_country_house` | 103.50 x 81.00 x 27.60 | wind, gate, illuminate | [jpg](../preview/ka_set_country_house.jpg) |
