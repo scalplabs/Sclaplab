@@ -2,6 +2,7 @@
 phone (hand to ear, talking), drink (cup to mouth), slap (backhand swing), point (points ahead), arms_crossed, cry (hands over face),
 shock (hands to head), clap.  Called after the base clips and expressions exist (a_human_hq3.human_hq3)."""
 import bpy, math
+PI_ = math.pi
 import numpy as np
 from mathutils import Vector, Matrix
 from rig import bone_clip
@@ -37,6 +38,12 @@ def add_actions(rt):
             e = bpy.data.objects.new(f'ik_{nm}_{s}', None); bpy.context.scene.collection.objects.link(e); d[s] = e
         c = arm.pose.bones[f'forearm.{s}'].constraints.new('IK')
         c.target = tg[s]; c.pole_target = pl[s]; c.chain_count = 2; c.use_tail = True
+    ltg, lpl = {}, {}
+    for s in 'LR':
+        for d, nm in ((ltg, 'ltgt'), (lpl, 'lpole')):
+            e = bpy.data.objects.new(f'ik_{nm}_{s}', None); bpy.context.scene.collection.objects.link(e); d[s] = e
+        c = arm.pose.bones[f'shin.{s}'].constraints.new('IK')
+        c.target = ltg[s]; c.pole_target = lpl[s]; c.chain_count = 2; c.use_tail = True; c.influence = 0
     for pb in arm.pose.bones: pb.rotation_mode = 'XYZ'
     def reset():
         for pb in arm.pose.bones: pb.rotation_euler = (0, 0, 0); pb.location = (0, 0, 0); pb.scale = (1, 1, 1)
@@ -51,11 +58,31 @@ def add_actions(rt):
             c.pole_angle = k * math.pi / 36; bpy.context.view_layer.update()
             e = np.array(arm.pose.bones[f'forearm.{s}'].head); err = np.linalg.norm(e - el)
             if best is None or err < best[0]: best = (err, c.pole_angle)
-        c.pole_angle = best[1]
+        c.pole_angle = best[1]; c.influence = 1
+    for s in 'LR':
+        c = arm.pose.bones[f'shin.{s}'].constraints['IK']; c.influence = 1
+        kn = H(f'shin.{s}'); an = H(f'foot.{s}'); hp = H(f'thigh.{s}')
+        ltg[s].location = world(an); lpl[s].location = world(kn + np.array([0, -.5, 0]))
+        best = None
+        for k in range(-36, 36):
+            c.pole_angle = k * math.pi / 36; bpy.context.view_layer.update()
+            e = np.array(arm.pose.bones[f'shin.{s}'].head); err = np.linalg.norm(e - kn)
+            if best is None or err < best[0]: best = (err, c.pole_angle)
+        c.pole_angle = best[1]; c.influence = 0
+    hips_rest = arm.data.bones['hips'].matrix_local.to_3x3()
     def pose(spec):
         """spec: {'L'/'R': wrist position (armature space) or None, 'pL'/'pR': pole position, 'rot': {bone: euler}} -> {bone: euler}"""
         reset()
         for b, v in spec.get('rot', {}).items(): arm.pose.bones[b].rotation_euler = v
+        if 'drop' in spec:                                   # world-space hips offset -> hips local location
+            arm.pose.bones['hips'].location = hips_rest.inverted() @ Vector(spec['drop'])
+        if 'hips_local' in spec: arm.pose.bones['hips'].location = spec['hips_local']
+        for s in 'LR':
+            c = arm.pose.bones[f'shin.{s}'].constraints['IK']
+            if spec.get('F' + s) is None: c.influence = 0
+            else:
+                c.influence = 1; ltg[s].location = world(spec['F' + s])
+                lpl[s].location = world(spec.get('k' + s, ((1 if s == 'L' else -1) * .1, -1.0, .5)))
         for s in 'LR':
             c = arm.pose.bones[f'forearm.{s}'].constraints['IK']
             if spec.get(s) is None:
@@ -67,6 +94,13 @@ def add_actions(rt):
                 pl[s].location = world(spec.get('p' + s, (sx * .6, .25, 1.05)))
         bpy.context.view_layer.update()
         out = dict(spec.get('rot', {}))
+        if 'drop' in spec or 'hips_local' in spec: out['__hips_loc'] = tuple(arm.pose.bones['hips'].location)
+        for s in 'LR':
+            if spec.get('F' + s) is None: continue
+            for b in ('thigh', 'shin'):
+                pb = arm.pose.bones[f'{b}.{s}']
+                m = arm.convert_space(pose_bone=pb, matrix=pb.matrix, from_space='POSE', to_space='LOCAL')
+                out[f'{b}.{s}'] = tuple(m.to_euler('XYZ'))
         for s in 'LR':
             if spec.get(s) is None:
                 for b in ('upper_arm', 'forearm'): out[f'{b}.{s}'] = arm.pose.bones[f'{b}.{s}'].rotation_euler[:]
@@ -86,6 +120,9 @@ def add_actions(rt):
         return r
     def bake(name, keys, d, loc=None):
         poses = [(t, pose(sp)) for t, sp in keys]
+        if any('__hips_loc' in p for _, p in poses):
+            loc = dict(loc or {}); loc['hips'] = [(t, p.get('__hips_loc', (0, 0, 0))) for t, p in poses]
+            for _, p in poses: p.pop('__hips_loc', None)
         names = set(); [names.update(p.keys()) for _, p in poses]
         rot = {}
         for n in names:
@@ -137,6 +174,43 @@ def add_actions(rt):
     c_ = {'L': (.025, -.32, 1.26), 'R': (-.025, -.32, 1.26), 'pL': (.5, 0, 1.0), 'pR': (-.5, 0, 1.0), 'rot': F(.1)}
     ks = [(0, {})] + [(.3 + .25 * i, c_ if i % 2 else o_) for i in range(7)] + [(2.0, {})]
     bake('clap', ks, 2.0)
+    # kneel and beg (4 s): drop to both knees, hands pressed together, bowing
+    kz = .5 - H('hips')[2]
+    kn = {'drop': (0, 0, kz + .02), 'FL': (.1, .36, .085), 'FR': (-.1, .36, .085), 'kL': (.12, -1, .1), 'kR': (-.12, -1, .1)}
+    def kspec(bow, z_hands):
+        sp = dict(kn); sp.update({'L': (.03, -.27, z_hands), 'R': (-.03, -.27, z_hands), 'pL': (.5, .1, .5), 'pR': (-.5, .1, .5),
+                                  'rot': {**F(.05), 'spine': (bow * .5, 0, 0), 'chest': (bow * .4, 0, 0), 'head': (bow * .6, 0, 0),
+                                          'foot.L': (1.0, 0, 0), 'foot.R': (1.0, 0, 0)}})
+        return sp
+    hz = 1.21 + kz
+    bake('kneel', [(0, {}), (.9, kspec(.05, hz)), (1.6, kspec(.35, hz - .08)), (2.2, kspec(.1, hz)), (2.8, kspec(.38, hz - .08)), (3.4, kspec(.1, hz)), (4.0, kspec(.1, hz))], 4.0)
+    # bow (2.6 s): polite 90-degree insa, hands together in front
+    def bspec(e):
+        return {'L': (.04, -.18 - .3 * e, 1.0 - .2 * e), 'R': (-.04, -.18 - .3 * e, 1.0 - .2 * e), 'pL': (.5, .2, .9), 'pR': (-.5, .2, .9),
+                'rot': {**F(.15), 'spine': (.55 * e, 0, 0), 'chest': (.5 * e, 0, 0), 'neck': (.1 * e, 0, 0)}}
+    bake('bow', [(0, {}), (.4, bspec(.3)), (.9, bspec(1)), (1.7, bspec(1)), (2.2, bspec(.3)), (2.6, {})], 2.6)
+    # punch (1.2 s): right straight
+    bake('punch', [(0, {}), (.3, {'R': (-.17, -.12, 1.38), 'pR': (-.5, .3, 1.0), 'L': (.14, -.18, 1.38), 'pL': (.5, .3, 1.0), 'rot': {**F(1.4, thumb=.8), 'chest': (0, 0, .18)}}),
+                   (.45, {'R': (-.15, -.5, 1.4), 'pR': (-.55, .0, 1.1), 'L': (.14, -.18, 1.38), 'pL': (.5, .3, 1.0), 'rot': {**F(1.4, thumb=.8), 'chest': (0, 0, -.22)}}),
+                   (.7, {'R': (-.17, -.12, 1.38), 'pR': (-.5, .3, 1.0), 'L': (.14, -.18, 1.38), 'pL': (.5, .3, 1.0), 'rot': {**F(1.4, thumb=.8), 'chest': (0, 0, .1)}}), (1.2, {})], 1.2)
+    # lie on the back (3 s, holds): for beds, floors, hospital scenes
+    lb = {'rot': {'hips': (-PI_ / 2, 0, 0), 'head': (.12, 0, 0), **F(.25)}, 'drop': (0, 0, .12 - H('hips')[2])}
+    lb2 = {'rot': {'hips': (-PI_ / 2, 0, 0), 'head': (.12, 0, 0), 'chest': (-.03, 0, 0), **F(.25)}, 'drop': (0, 0, .12 - H('hips')[2])}
+    bake('lie_back', [(0, lb), (1.5, lb2), (3.0, lb)], 3.0)
+    # typing at a desk (4 s, seated like sit_idle: seat 0.45 m, keyboard at 0.74 m about 0.35 m in front)
+    SEATP = {'thigh.L': (1.45, 0, .05), 'thigh.R': MR((1.45, 0, .05)), 'shin.L': (-1.5, 0, 0), 'shin.R': MR((-1.5, 0, 0)), 'foot.L': (.05, 0, 0), 'foot.R': MR((.05, 0, 0)),
+             'spine': (.12, 0, 0), 'head': (.18, 0, 0)}
+    seat_loc = (0, -.39, -.1)
+    def tspec(k):
+        fl = {}
+        for s_ in 'LR':
+            for q, n in enumerate(FING):
+                c = .35 + (.35 if (q + k + (s_ == 'R')) % 3 == 0 else 0)
+                for i in (1, 2, 3): fl[f'f_{n}{i}.{s_}'] = (c, 0, 0)
+        return {'L': (.16, -.34, .77), 'R': (-.16, -.34, .77), 'pL': (.5, .1, .6), 'pR': (-.5, .1, .6), 'rot': {**SEATP, **fl}, 'hips_local': seat_loc}
+    poses = []
+    for k in range(9): poses.append((k * .5, tspec(k)))
+    bake('type', poses, 4.0)
     # grip bones: palm point, oriented so a held object's +z points up and +y forward when the forearm is level at the chest
     hold = {}
     for s_, x in (('R', -.14), ('L', .14)):
@@ -159,4 +233,6 @@ def add_actions(rt):
     for s in 'LR':
         pbf = arm.pose.bones[f'forearm.{s}']; pbf.constraints.remove(pbf.constraints['IK'])
         bpy.data.objects.remove(tg[s]); bpy.data.objects.remove(pl[s])
+        pbs = arm.pose.bones[f'shin.{s}']; pbs.constraints.remove(pbs.constraints['IK'])
+        bpy.data.objects.remove(ltg[s]); bpy.data.objects.remove(lpl[s])
     reset()
