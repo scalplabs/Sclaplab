@@ -637,6 +637,14 @@ def human_hq3(rt):
         elif CFG['hat'] == 'chef':
             hm = mat('HQ_ChefHat', 0xf6f6f4, 0, .8, ntex='fabric_red_nrm.jpg', nstr=.4)
             o = lathe('chef_hat', [(0, -.01), (.088, -.01), (.09, .07), (.115, .15), (.11, .2), (.07, .225), (0, .23)], (0, float(PJ['head-2'][1]) + .005, hz - .045), hm, rt, 48)
+        elif CFG['hat'] == 'cap':
+            hc_ = CFG.get('hat_col', 0x1a1a1e)
+            hm = mat(f'HQ_Cap{hc_:06x}', hc_, 0, .7, ntex='fabric_red_nrm.jpg', nstr=.4)
+            y0 = float(PJ['head-2'][1]) + .006
+            o = lathe('cap_crown', [(0, .118), (.055, .112), (.094, .085), (.112, .04), (.116, .0), (.115, -.012), (0, -.012)], (0, y0, hz - .078), hm, rt, 48)
+            vis = sculpt('cap_brim', [E((0, y0 - .16, hz - .082), 1, (.09, .075, .006))], rt, hm, res=.003)
+            btn = sphere('cap_button', .009, (0, y0, hz + .042), hm, rt, 10, 8)
+            for ob_ in (vis, btn): A.rigid(ob_, arm, 'head')
         else:
             hm = mat('HQ_Helmet', 0xf2f2f0, 0, .25, coat=.8)
             o = lathe('helmet', [(0, .16), (.06, .155), (.105, .12), (.122, .06), (.124, .0), (.118, -.03), (.105, -.035), (0, -.035)], (0, float(PJ['head-2'][1]) + .006, hz - .072), hm, rt, 48, close_bot=False)
