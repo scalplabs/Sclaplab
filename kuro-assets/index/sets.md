@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (426)
+# 실내 세트·방 / Rooms & walk-in sets (428)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1122,3 +1122,10 @@
 |---|---|---|---|
 | `ka_set_control_room` | 8.12 x 6.12 x 3.08 | clock, illuminate, onair, cut | [jpg](../preview/ka_set_control_room.jpg) |
 | `ka_set_observatory` | 80.40 x 80.40 x 40.00 | illuminate, spin, scope, city | [jpg](../preview/ka_set_observatory.jpg) |
+
+## Sets: apartment entrance lobby with lifts and mailboxes, school corridor (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_apt_lobby` | 9.20 x 7.64 x 3.28 | doors, panel, lift, illuminate | [jpg](../preview/ka_set_apt_lobby.jpg) |
+| `ka_set_school_hall` | 24.20 x 3.40 x 3.08 | door, curtain, flicker, illuminate | [jpg](../preview/ka_set_school_hall.jpg) |

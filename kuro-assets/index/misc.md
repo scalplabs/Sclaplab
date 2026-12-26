@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_apt_lobby` | - | - | - |
-| `ka_set_school_hall` | - | - | - |
+| `ka_set_driving_test` | - | - | [jpg](../preview/ka_set_driving_test.jpg) |
+| `ka_set_surgery_wait` | - | - | [jpg](../preview/ka_set_surgery_wait.jpg) |

@@ -1,5 +1,5 @@
 {
- "total": 1819,
+ "total": 1821,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 426,
+   "count": 428,
    "page": "index/sets.md"
   },
   {
@@ -38789,6 +38789,54 @@
    "size_mb": 1.85
   },
   {
+   "name": "ka_set_apt_lobby",
+   "group": "Sets: apartment entrance lobby with lifts and mailboxes, school corridor",
+   "module": "a_set_aptlobby_schoolhall",
+   "size_m": [
+    9.2,
+    7.64,
+    3.28
+   ],
+   "clips": [
+    "doors",
+    "panel",
+    "lift",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_apt_lobby.glb",
+   "preview": "preview/ka_set_apt_lobby.jpg",
+   "has_preview": true,
+   "size_mb": 2.8
+  },
+  {
+   "name": "ka_set_school_hall",
+   "group": "Sets: apartment entrance lobby with lifts and mailboxes, school corridor",
+   "module": "a_set_aptlobby_schoolhall",
+   "size_m": [
+    24.2,
+    3.4,
+    3.08
+   ],
+   "clips": [
+    "door",
+    "curtain",
+    "flicker",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_school_hall.glb",
+   "preview": "preview/ka_set_school_hall.jpg",
+   "has_preview": true,
+   "size_mb": 1.94
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -41632,7 +41680,7 @@
    "size_mb": 12.84
   },
   {
-   "name": "ka_set_apt_lobby",
+   "name": "ka_set_driving_test",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -41641,13 +41689,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_apt_lobby.glb",
-   "preview": "preview/ka_set_apt_lobby.jpg",
-   "has_preview": false,
-   "size_mb": 2.8
+   "glb": "glb/ka_set_driving_test.glb",
+   "preview": "preview/ka_set_driving_test.jpg",
+   "has_preview": true,
+   "size_mb": 2.45
   },
   {
-   "name": "ka_set_school_hall",
+   "name": "ka_set_surgery_wait",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -41656,10 +41704,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_school_hall.glb",
-   "preview": "preview/ka_set_school_hall.jpg",
-   "has_preview": false,
-   "size_mb": 1.94
+   "glb": "glb/ka_set_surgery_wait.glb",
+   "preview": "preview/ka_set_surgery_wait.jpg",
+   "has_preview": true,
+   "size_mb": 1.25
   },
   {
    "name": "ka_set_yeouido_named",
