@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_boutique` | - | - | - |
-| `ka_set_nightclub` | - | - | - |
+| `ka_set_indoor_pool` | - | - | - |
+| `ka_set_news_studio` | - | - | - |

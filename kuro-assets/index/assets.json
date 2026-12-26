@@ -1,5 +1,5 @@
 {
- "total": 1588,
+ "total": 1590,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 258,
+   "count": 260,
    "page": "index/sets.md"
   },
   {
@@ -34871,22 +34871,54 @@
    "size_mb": 1.25
   },
   {
-   "name": "ka_set_boutique",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "name": "ka_set_nightclub",
+   "group": "Walk-in sets: nightclub, luxury boutique",
+   "module": "a_set_club_boutique",
+   "size_m": [
+    22.64,
+    14.39,
+    5.08
+   ],
+   "clips": [
+    "floor",
+    "led_wall",
+    "lasers",
+    "illuminate",
+    "strobe"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_nightclub.glb",
+   "preview": "preview/ka_set_nightclub.jpg",
+   "has_preview": true,
+   "size_mb": 2.82
+  },
+  {
+   "name": "ka_set_boutique",
+   "group": "Walk-in sets: nightclub, luxury boutique",
+   "module": "a_set_club_boutique",
+   "size_m": [
+    10.15,
+    7.16,
+    3.68
+   ],
+   "clips": [
+    "display",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
    "glb": "glb/ka_set_boutique.glb",
    "preview": "preview/ka_set_boutique.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 3.19
   },
   {
-   "name": "ka_set_nightclub",
+   "name": "ka_set_indoor_pool",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -34895,10 +34927,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_nightclub.glb",
-   "preview": "preview/ka_set_nightclub.jpg",
+   "glb": "glb/ka_set_indoor_pool.glb",
+   "preview": "preview/ka_set_indoor_pool.jpg",
    "has_preview": false,
-   "size_mb": 2.82
+   "size_mb": 4.08
+  },
+  {
+   "name": "ka_set_news_studio",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_news_studio.glb",
+   "preview": "preview/ka_set_news_studio.jpg",
+   "has_preview": false,
+   "size_mb": 1.84
   },
   {
    "name": "ka_set_yeouido_named",

@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (258)
+# 실내 세트·방 / Rooms & walk-in sets (260)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -531,3 +531,10 @@
 |---|---|---|---|
 | `ka_set_cvs` | 30.00 x 21.06 x 3.05 | door, pos, illuminate | [jpg](../preview/ka_set_cvs.jpg) |
 | `ka_set_pocha` | 20.00 x 14.00 x 5.09 | sway, illuminate, steam | [jpg](../preview/ka_set_pocha.jpg) |
+
+## Walk-in sets: nightclub, luxury boutique (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_nightclub` | 22.64 x 14.39 x 5.08 | floor, led_wall, lasers, illuminate, strobe | [jpg](../preview/ka_set_nightclub.jpg) |
+| `ka_set_boutique` | 10.15 x 7.16 x 3.68 | display, illuminate | [jpg](../preview/ka_set_boutique.jpg) |
