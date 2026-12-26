@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (262)
+# 실내 세트·방 / Rooms & walk-in sets (264)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -545,3 +545,10 @@
 |---|---|---|---|
 | `ka_set_news_studio` | 14.20 x 12.00 x 5.08 | cameras, illuminate, onair | [jpg](../preview/ka_set_news_studio.jpg) |
 | `ka_set_indoor_pool` | 120.00 x 46.10 x 50.00 | illuminate, underwater, ripple | [jpg](../preview/ka_set_indoor_pool.jpg) |
+
+## Walk-in sets: hospital VIP suite, screen-golf room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_vip_ward` | 39.08 x 80.00 x 40.00 | curtain, illuminate, flatline, ecg | [jpg](../preview/ka_set_vip_ward.jpg) |
+| `ka_set_screen_golf` | 6.15 x 8.15 x 3.08 | swing, illuminate | [jpg](../preview/ka_set_screen_golf.jpg) |

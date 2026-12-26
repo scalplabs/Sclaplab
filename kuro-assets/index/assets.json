@@ -1,5 +1,5 @@
 {
- "total": 1592,
+ "total": 1594,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 262,
+   "count": 264,
    "page": "index/sets.md"
   },
   {
@@ -34964,22 +34964,53 @@
    "size_mb": 4.08
   },
   {
-   "name": "ka_set_screen_golf",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "name": "ka_set_vip_ward",
+   "group": "Walk-in sets: hospital VIP suite, screen-golf room",
+   "module": "a_set_vipward_golf",
+   "size_m": [
+    39.08,
+    80.0,
+    40.0
+   ],
+   "clips": [
+    "curtain",
+    "illuminate",
+    "flatline",
+    "ecg"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_vip_ward.glb",
+   "preview": "preview/ka_set_vip_ward.jpg",
+   "has_preview": true,
+   "size_mb": 2.46
+  },
+  {
+   "name": "ka_set_screen_golf",
+   "group": "Walk-in sets: hospital VIP suite, screen-golf room",
+   "module": "a_set_vipward_golf",
+   "size_m": [
+    6.15,
+    8.15,
+    3.08
+   ],
+   "clips": [
+    "swing",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
    "glb": "glb/ka_set_screen_golf.glb",
    "preview": "preview/ka_set_screen_golf.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 1.83
   },
   {
-   "name": "ka_set_vip_ward",
+   "name": "ka_set_hanjeongsik",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -34988,10 +35019,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_vip_ward.glb",
-   "preview": "preview/ka_set_vip_ward.jpg",
+   "glb": "glb/ka_set_hanjeongsik.glb",
+   "preview": "preview/ka_set_hanjeongsik.jpg",
    "has_preview": false,
-   "size_mb": 2.46
+   "size_mb": 2.89
+  },
+  {
+   "name": "ka_set_lawfirm",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_lawfirm.glb",
+   "preview": "preview/ka_set_lawfirm.jpg",
+   "has_preview": false,
+   "size_mb": 5.07
   },
   {
    "name": "ka_set_yeouido_named",

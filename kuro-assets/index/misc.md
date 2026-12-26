@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_screen_golf` | - | - | - |
-| `ka_set_vip_ward` | - | - | - |
+| `ka_set_hanjeongsik` | - | - | - |
+| `ka_set_lawfirm` | - | - | - |
