@@ -1,4 +1,4 @@
-# 탈것·건설 / Vehicles & construction (62)
+# 탈것·건설 / Vehicles & construction (68)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -96,3 +96,19 @@
 | `ka_hd_luxury_sedan` | 2.30 x 5.42 x 1.63 | drive | [jpg](../preview/ka_hd_luxury_sedan.jpg) |
 | `ka_hd_sports_car` | 2.22 x 4.67 x 1.31 | drive | [jpg](../preview/ka_hd_sports_car.jpg) |
 | `ka_hd_ambulance` | 2.40 x 5.64 x 2.85 | drive, open | [jpg](../preview/ka_hd_ambulance.jpg) |
+
+## HD trucks 2: fire engine, garbage truck, food truck (3)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_hd_fire_truck` | 2.99 x 8.61 x 3.28 | drive, shutters, ladder | [jpg](../preview/ka_hd_fire_truck.jpg) |
+| `ka_hd_garbage_truck` | 2.89 x 8.86 x 2.97 | drive, lift | [jpg](../preview/ka_hd_garbage_truck.jpg) |
+| `ka_hd_food_truck` | 2.66 x 4.55 x 2.81 | open, drive | [jpg](../preview/ka_hd_food_truck.jpg) |
+
+## HD vans: parcel box truck, black minivan, camper van (3)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_hd_parcel_truck` | 2.31 x 4.77 x 2.75 | open, drive | [jpg](../preview/ka_hd_parcel_truck.jpg) |
+| `ka_hd_minivan` | 2.36 x 5.22 x 2.06 | slide, drive | [jpg](../preview/ka_hd_minivan.jpg) |
+| `ka_hd_camper_van` | 3.23 x 6.62 x 2.74 | camp, drive | [jpg](../preview/ka_hd_camper_van.jpg) |

@@ -1,5 +1,5 @@
 {
- "total": 1609,
+ "total": 1615,
  "categories": [
   {
    "id": "people",
@@ -47,7 +47,7 @@
    "id": "vehicles",
    "ko": "탈것·건설",
    "en": "Vehicles & construction",
-   "count": 62,
+   "count": 68,
    "page": "index/vehicles.md"
   },
   {
@@ -35257,82 +35257,140 @@
    "size_mb": 0.83
   },
   {
-   "name": "ka_hd_camper_van",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_hd_camper_van.glb",
-   "preview": "preview/ka_hd_camper_van.jpg",
-   "has_preview": false,
-   "size_mb": 0.81
-  },
-  {
    "name": "ka_hd_fire_truck",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "group": "HD trucks 2: fire engine, garbage truck, food truck",
+   "module": "a_props_hd_trucks2",
+   "size_m": [
+    2.99,
+    8.61,
+    3.28
+   ],
+   "clips": [
+    "drive",
+    "shutters",
+    "ladder"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "vehicles",
+   "category_ko": "탈것·건설",
+   "category_en": "Vehicles & construction",
    "glb": "glb/ka_hd_fire_truck.glb",
    "preview": "preview/ka_hd_fire_truck.jpg",
    "has_preview": true,
    "size_mb": 1.02
   },
   {
-   "name": "ka_hd_food_truck",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_hd_food_truck.glb",
-   "preview": "preview/ka_hd_food_truck.jpg",
-   "has_preview": true,
-   "size_mb": 0.72
-  },
-  {
    "name": "ka_hd_garbage_truck",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "group": "HD trucks 2: fire engine, garbage truck, food truck",
+   "module": "a_props_hd_trucks2",
+   "size_m": [
+    2.89,
+    8.86,
+    2.97
+   ],
+   "clips": [
+    "drive",
+    "lift"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "vehicles",
+   "category_ko": "탈것·건설",
+   "category_en": "Vehicles & construction",
    "glb": "glb/ka_hd_garbage_truck.glb",
    "preview": "preview/ka_hd_garbage_truck.jpg",
    "has_preview": true,
    "size_mb": 0.91
   },
   {
-   "name": "ka_hd_minivan",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "name": "ka_hd_food_truck",
+   "group": "HD trucks 2: fire engine, garbage truck, food truck",
+   "module": "a_props_hd_trucks2",
+   "size_m": [
+    2.66,
+    4.55,
+    2.81
+   ],
+   "clips": [
+    "open",
+    "drive"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_hd_minivan.glb",
-   "preview": "preview/ka_hd_minivan.jpg",
-   "has_preview": false,
-   "size_mb": 0.8
+   "category": "vehicles",
+   "category_ko": "탈것·건설",
+   "category_en": "Vehicles & construction",
+   "glb": "glb/ka_hd_food_truck.glb",
+   "preview": "preview/ka_hd_food_truck.jpg",
+   "has_preview": true,
+   "size_mb": 0.72
   },
   {
    "name": "ka_hd_parcel_truck",
+   "group": "HD vans: parcel box truck, black minivan, camper van",
+   "module": "a_props_hd_vans",
+   "size_m": [
+    2.31,
+    4.77,
+    2.75
+   ],
+   "clips": [
+    "open",
+    "drive"
+   ],
+   "swappable": [],
+   "category": "vehicles",
+   "category_ko": "탈것·건설",
+   "category_en": "Vehicles & construction",
+   "glb": "glb/ka_hd_parcel_truck.glb",
+   "preview": "preview/ka_hd_parcel_truck.jpg",
+   "has_preview": true,
+   "size_mb": 0.9
+  },
+  {
+   "name": "ka_hd_minivan",
+   "group": "HD vans: parcel box truck, black minivan, camper van",
+   "module": "a_props_hd_vans",
+   "size_m": [
+    2.36,
+    5.22,
+    2.06
+   ],
+   "clips": [
+    "slide",
+    "drive"
+   ],
+   "swappable": [],
+   "category": "vehicles",
+   "category_ko": "탈것·건설",
+   "category_en": "Vehicles & construction",
+   "glb": "glb/ka_hd_minivan.glb",
+   "preview": "preview/ka_hd_minivan.jpg",
+   "has_preview": true,
+   "size_mb": 0.8
+  },
+  {
+   "name": "ka_hd_camper_van",
+   "group": "HD vans: parcel box truck, black minivan, camper van",
+   "module": "a_props_hd_vans",
+   "size_m": [
+    3.23,
+    6.62,
+    2.74
+   ],
+   "clips": [
+    "camp",
+    "drive"
+   ],
+   "swappable": [],
+   "category": "vehicles",
+   "category_ko": "탈것·건설",
+   "category_en": "Vehicles & construction",
+   "glb": "glb/ka_hd_camper_van.glb",
+   "preview": "preview/ka_hd_camper_van.jpg",
+   "has_preview": true,
+   "size_mb": 0.81
+  },
+  {
+   "name": "ka_human_hq_bodyguard",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -35341,10 +35399,85 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_hd_parcel_truck.glb",
-   "preview": "preview/ka_hd_parcel_truck.jpg",
+   "glb": "glb/ka_human_hq_bodyguard.glb",
+   "preview": "preview/ka_human_hq_bodyguard.jpg",
    "has_preview": false,
-   "size_mb": 0.9
+   "size_mb": 12.96
+  },
+  {
+   "name": "ka_human_hq_bride",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_bride.glb",
+   "preview": "preview/ka_human_hq_bride.jpg",
+   "has_preview": false,
+   "size_mb": 25.49
+  },
+  {
+   "name": "ka_human_hq_chairman",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_chairman.glb",
+   "preview": "preview/ka_human_hq_chairman.jpg",
+   "has_preview": false,
+   "size_mb": 12.86
+  },
+  {
+   "name": "ka_human_hq_groom",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_groom.glb",
+   "preview": "preview/ka_human_hq_groom.jpg",
+   "has_preview": false,
+   "size_mb": 12.97
+  },
+  {
+   "name": "ka_human_hq_prisoner",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_prisoner.glb",
+   "preview": "preview/ka_human_hq_prisoner.jpg",
+   "has_preview": false,
+   "size_mb": 12.33
+  },
+  {
+   "name": "ka_human_hq_secretary",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_secretary.glb",
+   "preview": "preview/ka_human_hq_secretary.jpg",
+   "has_preview": false,
+   "size_mb": 16.57
   },
   {
    "name": "ka_set_yeouido_named",

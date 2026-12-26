@@ -8,9 +8,9 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_hd_camper_van` | - | - | - |
-| `ka_hd_fire_truck` | - | - | [jpg](../preview/ka_hd_fire_truck.jpg) |
-| `ka_hd_food_truck` | - | - | [jpg](../preview/ka_hd_food_truck.jpg) |
-| `ka_hd_garbage_truck` | - | - | [jpg](../preview/ka_hd_garbage_truck.jpg) |
-| `ka_hd_minivan` | - | - | - |
-| `ka_hd_parcel_truck` | - | - | - |
+| `ka_human_hq_bodyguard` | - | - | - |
+| `ka_human_hq_bride` | - | - | - |
+| `ka_human_hq_chairman` | - | - | - |
+| `ka_human_hq_groom` | - | - | - |
+| `ka_human_hq_prisoner` | - | - | - |
+| `ka_human_hq_secretary` | - | - | - |

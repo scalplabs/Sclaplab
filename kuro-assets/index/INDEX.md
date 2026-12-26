@@ -1,7 +1,7 @@
 # KURO 에셋 카테고리 색인 / asset index
 
-모델 **1609개**를 18개 카테고리로 나눴어요. 파일 위치(`glb/`, `preview/`)는 그대로라서 기존 장면 코드는 바뀌지 않아요.
-**1609 assets** in 18 categories. Files stay in `glb/` and `preview/`, so existing scene paths keep working.
+모델 **1615개**를 18개 카테고리로 나눴어요. 파일 위치(`glb/`, `preview/`)는 그대로라서 기존 장면 코드는 바뀌지 않아요.
+**1615 assets** in 18 categories. Files stay in `glb/` and `preview/`, so existing scene paths keep working.
 
 | 카테고리 | category | id | 개수 | page |
 |---|---|---|---|---|
@@ -11,7 +11,7 @@
 | 집·가구·생활 | Home, furniture & daily life | `home` | 84 | [home.md](home.md) |
 | 사무실·학교·공부 | Office, school & study | `office_school` | 74 | [office_school.md](office_school.md) |
 | 한국 문화·전통 | Korean culture & heritage | `korean` | 56 | [korean.md](korean.md) |
-| 탈것·건설 | Vehicles & construction | `vehicles` | 62 | [vehicles.md](vehicles.md) |
+| 탈것·건설 | Vehicles & construction | `vehicles` | 68 | [vehicles.md](vehicles.md) |
 | 도시·거리·가게 | City, street & shopfronts | `city` | 48 | [city.md](city.md) |
 | 건물·랜드마크 | Buildings & landmarks | `buildings` | 104 | [buildings.md](buildings.md) |
 | 실내 세트·방 | Rooms & walk-in sets | `sets` | 272 | [sets.md](sets.md) |
