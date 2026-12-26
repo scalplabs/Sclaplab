@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (398)
+# 실내 세트·방 / Rooms & walk-in sets (400)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1024,3 +1024,10 @@
 |---|---|---|---|
 | `ka_set_baggage_claim` | 22.20 x 14.20 x 5.08 | carousel, doors, screen, illuminate | [jpg](../preview/ka_set_baggage_claim.jpg) |
 | `ka_set_squad_room` | 10.12 x 7.12 x 2.88 | phone, illuminate, string, blinds | [jpg](../preview/ka_set_squad_room.jpg) |
+
+## Sets: parcel sorting hub with conveyor, side-dish banchan shop (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_parcel_hub` | 16.25 x 15.62 x 6.08 | conveyor, illuminate, scanner, shutter | [jpg](../preview/ka_set_parcel_hub.jpg) |
+| `ka_set_banchan_shop` | 6.14 x 5.91 x 3.00 | illuminate, lid, scale, steam | [jpg](../preview/ka_set_banchan_shop.jpg) |

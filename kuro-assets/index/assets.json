@@ -1,5 +1,5 @@
 {
- "total": 1785,
+ "total": 1789,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 398,
+   "count": 400,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 2,
+   "count": 4,
    "page": "index/misc.md"
   }
  ],
@@ -38117,6 +38117,54 @@
    "size_mb": 2.37
   },
   {
+   "name": "ka_set_parcel_hub",
+   "group": "Sets: parcel sorting hub with conveyor, side-dish banchan shop",
+   "module": "a_set_parcel_banchan",
+   "size_m": [
+    16.25,
+    15.62,
+    6.08
+   ],
+   "clips": [
+    "conveyor",
+    "illuminate",
+    "scanner",
+    "shutter"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_parcel_hub.glb",
+   "preview": "preview/ka_set_parcel_hub.jpg",
+   "has_preview": true,
+   "size_mb": 1.93
+  },
+  {
+   "name": "ka_set_banchan_shop",
+   "group": "Sets: parcel sorting hub with conveyor, side-dish banchan shop",
+   "module": "a_set_parcel_banchan",
+   "size_m": [
+    6.14,
+    5.91,
+    3.0
+   ],
+   "clips": [
+    "illuminate",
+    "lid",
+    "scale",
+    "steam"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_banchan_shop.glb",
+   "preview": "preview/ka_set_banchan_shop.jpg",
+   "has_preview": true,
+   "size_mb": 2.02
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -40666,7 +40714,7 @@
    "size_mb": 16.56
   },
   {
-   "name": "ka_set_banchan_shop",
+   "name": "ka_set_blood_center",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -40675,13 +40723,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_banchan_shop.glb",
-   "preview": "preview/ka_set_banchan_shop.jpg",
-   "has_preview": false,
-   "size_mb": 2.01
+   "glb": "glb/ka_set_blood_center.glb",
+   "preview": "preview/ka_set_blood_center.jpg",
+   "has_preview": true,
+   "size_mb": 2.56
   },
   {
-   "name": "ka_set_parcel_hub",
+   "name": "ka_set_guard_post",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -40690,10 +40738,40 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_parcel_hub.glb",
-   "preview": "preview/ka_set_parcel_hub.jpg",
+   "glb": "glb/ka_set_guard_post.glb",
+   "preview": "preview/ka_set_guard_post.jpg",
+   "has_preview": true,
+   "size_mb": 4.08
+  },
+  {
+   "name": "ka_set_gukbap",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_gukbap.glb",
+   "preview": "preview/ka_set_gukbap.jpg",
    "has_preview": false,
-   "size_mb": 1.93
+   "size_mb": 2.11
+  },
+  {
+   "name": "ka_set_pingpong",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_pingpong.glb",
+   "preview": "preview/ka_set_pingpong.jpg",
+   "has_preview": false,
+   "size_mb": 2.03
   },
   {
    "name": "ka_set_yeouido_named",
