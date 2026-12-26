@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (354)
+# 실내 세트·방 / Rooms & walk-in sets (358)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -869,3 +869,17 @@
 |---|---|---|---|
 | `ka_set_photobooth` | 6.12 x 5.12 x 2.88 | curtain, flash, illuminate, print | [jpg](../preview/ka_set_photobooth.jpg) |
 | `ka_set_icecream` | 5.12 x 4.13 x 2.78 | illuminate, flicker, lid, kiosk | [jpg](../preview/ka_set_icecream.jpg) |
+
+## Sets: cat cafe, painting atelier (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_catcafe` | 9.12 x 7.38 x 3.34 | tail, nap, jump, illuminate | [jpg](../preview/ka_set_catcafe.jpg) |
+| `ka_set_atelier` | 8.15 x 6.15 x 3.68 | blind, paint, illuminate | [jpg](../preview/ka_set_atelier.jpg) |
+
+## Sets: raw-fish restaurant, greenhouse cafe (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_hoe_restaurant` | 11.15 x 8.15 x 3.08 | illuminate, net, bubbles, swim | [jpg](../preview/ka_set_hoe_restaurant.jpg) |
+| `ka_set_greenhouse` | 12.10 x 8.37 x 5.10 | sway, illuminate, mist | [jpg](../preview/ka_set_greenhouse.jpg) |
