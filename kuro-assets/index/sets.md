@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (246)
+# 실내 세트·방 / Rooms & walk-in sets (248)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -489,3 +489,10 @@
 |---|---|---|---|
 | `ka_set_warehouse` | 24.30 x 16.47 x 8.85 | swing, flicker, open | [jpg](../preview/ka_set_warehouse.jpg) |
 | `ka_set_pier` | 1810.00 x 1810.00 x 1000.00 | bob, illuminate, ripple | [jpg](../preview/ka_set_pier.jpg) |
+
+## Walk-in sets: supermarket, pharmacy (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_mart` | 18.00 x 15.07 x 5.00 | beep, doors, illuminate | [jpg](../preview/ka_set_mart.jpg) |
+| `ka_set_pharmacy` | 10.00 x 9.07 x 4.00 | sign, illuminate | [jpg](../preview/ka_set_pharmacy.jpg) |

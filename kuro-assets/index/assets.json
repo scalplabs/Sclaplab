@@ -1,5 +1,5 @@
 {
- "total": 1574,
+ "total": 1576,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 246,
+   "count": 248,
    "page": "index/sets.md"
   },
   {
@@ -30078,7 +30078,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -30087,7 +30092,7 @@
    "glb": "glb/ka_human_hq.glb",
    "preview": "preview/ka_human_hq.jpg",
    "has_preview": true,
-   "size_mb": 11.09
+   "size_mb": 11.43
   },
   {
    "name": "ka_fish_stall",
@@ -31126,7 +31131,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -31135,7 +31145,7 @@
    "glb": "glb/ka_human_hq_woman.glb",
    "preview": "preview/ka_human_hq_woman.jpg",
    "has_preview": true,
-   "size_mb": 15.78
+   "size_mb": 16.13
   },
   {
    "name": "ka_human_hq_suit",
@@ -31170,7 +31180,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -31179,7 +31194,7 @@
    "glb": "glb/ka_human_hq_suit.glb",
    "preview": "preview/ka_human_hq_suit.jpg",
    "has_preview": true,
-   "size_mb": 12.53
+   "size_mb": 12.88
   },
   {
    "name": "ka_human_hq_senior",
@@ -31214,7 +31229,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -31223,7 +31243,7 @@
    "glb": "glb/ka_human_hq_senior.glb",
    "preview": "preview/ka_human_hq_senior.jpg",
    "has_preview": true,
-   "size_mb": 12.0
+   "size_mb": 12.34
   },
   {
    "name": "ka_human_hq_schoolgirl",
@@ -31258,7 +31278,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -31267,7 +31292,7 @@
    "glb": "glb/ka_human_hq_schoolgirl.glb",
    "preview": "preview/ka_human_hq_schoolgirl.jpg",
    "has_preview": true,
-   "size_mb": 15.63
+   "size_mb": 15.98
   },
   {
    "name": "ka_human_hq_schoolboy",
@@ -31302,7 +31327,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -31311,7 +31341,7 @@
    "glb": "glb/ka_human_hq_schoolboy.glb",
    "preview": "preview/ka_human_hq_schoolboy.jpg",
    "has_preview": true,
-   "size_mb": 12.54
+   "size_mb": 12.89
   },
   {
    "name": "ka_human_hq_chef",
@@ -31346,7 +31376,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -31355,7 +31390,7 @@
    "glb": "glb/ka_human_hq_chef.glb",
    "preview": "preview/ka_human_hq_chef.jpg",
    "has_preview": true,
-   "size_mb": 12.11
+   "size_mb": 12.45
   },
   {
    "name": "ka_human_hq_rider",
@@ -31390,7 +31425,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -31399,7 +31439,7 @@
    "glb": "glb/ka_human_hq_rider.glb",
    "preview": "preview/ka_human_hq_rider.jpg",
    "has_preview": true,
-   "size_mb": 9.7
+   "size_mb": 10.05
   },
   {
    "name": "ka_human_hq_doctor",
@@ -31434,7 +31474,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -31443,7 +31488,7 @@
    "glb": "glb/ka_human_hq_doctor.glb",
    "preview": "preview/ka_human_hq_doctor.jpg",
    "has_preview": true,
-   "size_mb": 12.54
+   "size_mb": 12.89
   },
   {
    "name": "ka_human_hq_nurse",
@@ -31478,7 +31523,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -31487,7 +31537,7 @@
    "glb": "glb/ka_human_hq_nurse.glb",
    "preview": "preview/ka_human_hq_nurse.jpg",
    "has_preview": true,
-   "size_mb": 15.78
+   "size_mb": 16.12
   },
   {
    "name": "ka_human_hq_police",
@@ -31522,7 +31572,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -31531,7 +31586,7 @@
    "glb": "glb/ka_human_hq_police.glb",
    "preview": "preview/ka_human_hq_police.jpg",
    "has_preview": true,
-   "size_mb": 11.81
+   "size_mb": 12.16
   },
   {
    "name": "ka_human_hq_grandma",
@@ -31575,7 +31630,7 @@
    "glb": "glb/ka_human_hq_grandma.glb",
    "preview": "preview/ka_human_hq_grandma.jpg",
    "has_preview": true,
-   "size_mb": 11.9
+   "size_mb": 12.25
   },
   {
    "name": "ka_human_hq_office_woman",
@@ -31619,7 +31674,7 @@
    "glb": "glb/ka_human_hq_office_woman.glb",
    "preview": "preview/ka_human_hq_office_woman.jpg",
    "has_preview": true,
-   "size_mb": 25.74
+   "size_mb": 26.08
   },
   {
    "name": "ka_human_hq_worker",
@@ -34461,6 +34516,51 @@
    "preview": "preview/ka_human_hq_young_mom.jpg",
    "has_preview": true,
    "size_mb": 25.35
+  },
+  {
+   "name": "ka_set_mart",
+   "group": "Walk-in sets: supermarket, pharmacy",
+   "module": "a_set_mart_pharmacy",
+   "size_m": [
+    18.0,
+    15.07,
+    5.0
+   ],
+   "clips": [
+    "beep",
+    "doors",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_mart.glb",
+   "preview": "preview/ka_set_mart.jpg",
+   "has_preview": true,
+   "size_mb": 19.94
+  },
+  {
+   "name": "ka_set_pharmacy",
+   "group": "Walk-in sets: supermarket, pharmacy",
+   "module": "a_set_mart_pharmacy",
+   "size_m": [
+    10.0,
+    9.07,
+    4.0
+   ],
+   "clips": [
+    "sign",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_pharmacy.glb",
+   "preview": "preview/ka_set_pharmacy.jpg",
+   "has_preview": true,
+   "size_mb": 1.47
   },
   {
    "name": "ka_set_yeouido_named",
