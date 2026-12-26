@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (290)
+# 실내 세트·방 / Rooms & walk-in sets (292)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -644,3 +644,10 @@
 |---|---|---|---|
 | `ka_set_bunsik_hall` | 6.12 x 5.12 x 2.78 | steam, illuminate | [jpg](../preview/ka_set_bunsik_hall.jpg) |
 | `ka_set_photo_studio` | 8.12 x 6.12 x 3.58 | flash, shutter, illuminate | [jpg](../preview/ka_set_photo_studio.jpg) |
+
+## Sets: forest campsite, independent bookstore (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_campsite` | 103.53 x 104.18 x 50.32 | tent, illuminate, fire | [jpg](../preview/ka_set_campsite.jpg) |
+| `ka_set_bookstore` | 8.12 x 6.12 x 3.42 | ladder, illuminate | [jpg](../preview/ka_set_bookstore.jpg) |

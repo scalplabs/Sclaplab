@@ -1,5 +1,5 @@
 {
- "total": 1647,
+ "total": 1649,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 290,
+   "count": 292,
    "page": "index/sets.md"
   },
   {
@@ -35603,6 +35603,51 @@
    "size_mb": 0.53
   },
   {
+   "name": "ka_set_campsite",
+   "group": "Sets: forest campsite, independent bookstore",
+   "module": "a_set_camp_books",
+   "size_m": [
+    103.53,
+    104.18,
+    50.32
+   ],
+   "clips": [
+    "tent",
+    "illuminate",
+    "fire"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_campsite.glb",
+   "preview": "preview/ka_set_campsite.jpg",
+   "has_preview": true,
+   "size_mb": 2.78
+  },
+  {
+   "name": "ka_set_bookstore",
+   "group": "Sets: forest campsite, independent bookstore",
+   "module": "a_set_camp_books",
+   "size_m": [
+    8.12,
+    6.12,
+    3.42
+   ],
+   "clips": [
+    "ladder",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_bookstore.glb",
+   "preview": "preview/ka_set_bookstore.jpg",
+   "has_preview": true,
+   "size_mb": 5.37
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -36682,7 +36727,7 @@
    "size_mb": 12.76
   },
   {
-   "name": "ka_set_bookstore",
+   "name": "ka_set_claw_arcade",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36691,13 +36736,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_bookstore.glb",
-   "preview": "preview/ka_set_bookstore.jpg",
+   "glb": "glb/ka_set_claw_arcade.glb",
+   "preview": "preview/ka_set_claw_arcade.jpg",
    "has_preview": false,
-   "size_mb": 5.37
+   "size_mb": 2.62
   },
   {
-   "name": "ka_set_campsite",
+   "name": "ka_set_hagwon",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36706,10 +36751,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_campsite.glb",
-   "preview": "preview/ka_set_campsite.jpg",
+   "glb": "glb/ka_set_hagwon.glb",
+   "preview": "preview/ka_set_hagwon.jpg",
    "has_preview": false,
-   "size_mb": 2.79
+   "size_mb": 1.23
   },
   {
    "name": "ka_set_yeouido_named",

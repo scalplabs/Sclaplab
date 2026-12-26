@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_bookstore` | - | - | - |
-| `ka_set_campsite` | - | - | - |
+| `ka_set_claw_arcade` | - | - | - |
+| `ka_set_hagwon` | - | - | - |
