@@ -386,6 +386,11 @@ def human_hq3(rt):
     for _ in range(45 if not SUIT else 0):
         _acc = np.zeros_like(P0); np.add.at(_acc, _E[:, 0], P0[_E[:, 1]]); np.add.at(_acc, _E[:, 1], P0[_E[:, 0]])
         P0 = P0 + (_acc / np.maximum(_cnt, 1)[:, None] - P0) * (.8 * _w)[:, None]
+    # pants/skirts bridge the crotch front instead of printing it
+    _w2 = smoothstep(.74, .8, P0[:, 2]) * smoothstep(.97, .9, P0[:, 2]) * (P0[:, 1] < .0) * smoothstep(.09, .05, np.abs(P0[:, 0]))
+    for _ in range(30):
+        _acc = np.zeros_like(P0); np.add.at(_acc, _E[:, 0], P0[_E[:, 1]]); np.add.at(_acc, _E[:, 1], P0[_E[:, 0]])
+        P0 = P0 + (_acc / np.maximum(_cnt, 1)[:, None] - P0) * (.7 * _w2)[:, None]
     set_verts(cloth_src, P0); N0 = vnormals(cloth_src); P0 = verts(cloth_src)
     def grow(name, vmask, off_fn, mat_list, mat_fn=None, after=None, cuts=(), trim_fn=None):
         ob = cloth_src.copy(); ob.data = cloth_src.data.copy(); ob.name = name; link(ob, rt)
