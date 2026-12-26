@@ -176,8 +176,11 @@ Drama cast 2 (`src/a_human_hq7.py`): `ka_human_hq_chairman` (older man, silver h
 `ka_human_hq_secretary` (black skirt suit, dark bob), `ka_human_hq_bodyguard` (tall, heavy build, black suit and tie),
 `ka_human_hq_groom` (black suit, black tie), `ka_human_hq_bride` (white floor-length gown, long hair) and
 `ka_human_hq_prisoner` (blue-grey uniform).
+Drama cast 3 (`src/a_human_hq8.py`): `ka_human_hq_detective` (beige trench coat over a dark suit), `ka_human_hq_anchor`
+(red jacket, navy skirt), `ka_human_hq_doctor_woman` (white coat), `ka_human_hq_grandpa` (white hair, brown knit),
+`ka_human_hq_idol` (white jacket over black, bleached hair) and `ka_human_hq_housekeeper` (knit and apron).
 
-All 32 HQ people (Dec 26) share 29 clips: the 10 base clips above, six expressions, eight drama gestures and five whole-body actions.
+All 38 HQ people (Dec 26) share 29 clips: the 10 base clips above, six expressions, eight drama gestures and five whole-body actions.
 - Expressions (`src/human_expr.py`): `smile`, `laugh`, `angry`, `shout`, `sad`, `surprised`. The face shapes are glTF morph
   targets named `smile`, `angry`, `sad`, `surprised` on the skin (and brows), so you can also mix them over any other clip by
   setting `mesh.morphTargetInfluences[mesh.morphTargetDictionary['smile']] = 0.8` (e.g. `talk` + smile).
