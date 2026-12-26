@@ -74,6 +74,7 @@ if inside:
     p = cam.location * .5 + (tgt if not fly else cam.location) * .5 + Vector((0, 0, 2.5))
     L = bpy.data.objects.new('fill', bpy.data.lights.new('fill', 'POINT')); sc.collection.objects.link(L)
     L.location = p; L.data.energy = float(os.environ.get('FILL', 1200)); L.data.shadow_soft_size = 2.0; L.data.color = (1, .9, .78)
+    L.visible_camera = False; L.visible_glossy = False   # the 2 m fill sphere must not show through low ceilings
     sc.view_settings.exposure = float(os.environ.get('EXPO', -.6))
 if os.environ.get('LAMPLIGHTS'):   # a warm spot light under every street-lamp head (night / dusk sets)
     for o in [o for o in bpy.data.objects if o.name.startswith('lamp_') and o.type == 'MESH']:
