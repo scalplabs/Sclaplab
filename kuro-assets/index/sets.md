@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (422)
+# 실내 세트·방 / Rooms & walk-in sets (426)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1108,3 +1108,17 @@
 |---|---|---|---|
 | `ka_set_daycare` | 7.12 x 5.62 x 2.68 | balls, illuminate, mobile, rock | [jpg](../preview/ka_set_daycare.jpg) |
 | `ka_set_street_cart` | 10.00 x 8.45 x 5.23 | awning, bubble, illuminate, steam | [jpg](../preview/ka_set_street_cart.jpg) |
+
+## Sets: four-way crosswalk intersection with signals, wedding-hall buffet banquet (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_crosswalk` | 34.40 x 34.40 x 7.20 | traffic, illuminate, walk, blink | [jpg](../preview/ka_set_crosswalk.jpg) |
+| `ka_set_buffet_hall` | 16.20 x 12.20 x 4.58 | lids, chandelier, illuminate, screen | [jpg](../preview/ka_set_buffet_hall.jpg) |
+
+## Sets: TV broadcast control room, tower observation deck over night city (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_control_room` | 8.12 x 6.12 x 3.08 | clock, illuminate, onair, cut | [jpg](../preview/ka_set_control_room.jpg) |
+| `ka_set_observatory` | 80.40 x 80.40 x 40.00 | illuminate, spin, scope, city | [jpg](../preview/ka_set_observatory.jpg) |
