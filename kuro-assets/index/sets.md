@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (302)
+# 실내 세트·방 / Rooms & walk-in sets (306)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -686,3 +686,17 @@
 |---|---|---|---|
 | `ka_set_ski_slope` | 440.00 x 304.00 x 127.65 | lift, illuminate | [jpg](../preview/ka_set_ski_slope.jpg) |
 | `ka_set_basketball_court` | 54.00 x 50.82 x 40.05 | shot, illuminate | [jpg](../preview/ka_set_basketball_court.jpg) |
+
+## Sets: superyacht aft deck, rooftop helipad with helicopter (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_yacht_deck` | 300.00 x 300.00 x 40.00 | sway, illuminate, waves | [jpg](../preview/ka_set_yacht_deck.jpg) |
+| `ka_set_helipad` | 144.34 x 162.02 x 173.33 | door, rotor, illuminate, windsock | [jpg](../preview/ka_set_helipad.jpg) |
+
+## Sets: private wine cellar, golf course hole (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_wine_cellar` | 8.15 x 6.16 x 5.32 | illuminate, pour | [jpg](../preview/ka_set_wine_cellar.jpg) |
+| `ka_set_golf_hole` | 83.00 x 177.00 x 15.72 | putt, cart, flag | [jpg](../preview/ka_set_golf_hole.jpg) |

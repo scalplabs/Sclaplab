@@ -1,5 +1,5 @@
 {
- "total": 1661,
+ "total": 1667,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 302,
+   "count": 306,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 4,
+   "count": 6,
    "page": "index/misc.md"
   }
  ],
@@ -35873,6 +35873,98 @@
    "size_mb": 2.57
   },
   {
+   "name": "ka_set_yacht_deck",
+   "group": "Sets: superyacht aft deck, rooftop helipad with helicopter",
+   "module": "a_set_yacht_helipad",
+   "size_m": [
+    300.0,
+    300.0,
+    40.0
+   ],
+   "clips": [
+    "sway",
+    "illuminate",
+    "waves"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_yacht_deck.glb",
+   "preview": "preview/ka_set_yacht_deck.jpg",
+   "has_preview": true,
+   "size_mb": 1.41
+  },
+  {
+   "name": "ka_set_helipad",
+   "group": "Sets: superyacht aft deck, rooftop helipad with helicopter",
+   "module": "a_set_yacht_helipad",
+   "size_m": [
+    144.34,
+    162.02,
+    173.33
+   ],
+   "clips": [
+    "door",
+    "rotor",
+    "illuminate",
+    "windsock"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_helipad.glb",
+   "preview": "preview/ka_set_helipad.jpg",
+   "has_preview": true,
+   "size_mb": 0.73
+  },
+  {
+   "name": "ka_set_wine_cellar",
+   "group": "Sets: private wine cellar, golf course hole",
+   "module": "a_set_cellar_golf",
+   "size_m": [
+    8.15,
+    6.16,
+    5.32
+   ],
+   "clips": [
+    "illuminate",
+    "pour"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_wine_cellar.glb",
+   "preview": "preview/ka_set_wine_cellar.jpg",
+   "has_preview": true,
+   "size_mb": 3.79
+  },
+  {
+   "name": "ka_set_golf_hole",
+   "group": "Sets: private wine cellar, golf course hole",
+   "module": "a_set_cellar_golf",
+   "size_m": [
+    83.0,
+    177.0,
+    15.72
+   ],
+   "clips": [
+    "putt",
+    "cart",
+    "flag"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_golf_hole.glb",
+   "preview": "preview/ka_set_golf_hole.jpg",
+   "has_preview": true,
+   "size_mb": 3.78
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -36952,7 +37044,7 @@
    "size_mb": 12.76
   },
   {
-   "name": "ka_set_golf_hole",
+   "name": "ka_human_hq_cleaner",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36961,13 +37053,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_golf_hole.glb",
-   "preview": "preview/ka_set_golf_hole.jpg",
+   "glb": "glb/ka_human_hq_cleaner.glb",
+   "preview": "preview/ka_human_hq_cleaner.jpg",
    "has_preview": false,
-   "size_mb": 3.78
+   "size_mb": 16.37
   },
   {
-   "name": "ka_set_helipad",
+   "name": "ka_human_hq_heiress",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36976,28 +37068,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_helipad.glb",
-   "preview": "preview/ka_set_helipad.jpg",
-   "has_preview": true,
-   "size_mb": 0.73
-  },
-  {
-   "name": "ka_set_wine_cellar",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_wine_cellar.glb",
-   "preview": "preview/ka_set_wine_cellar.jpg",
+   "glb": "glb/ka_human_hq_heiress.glb",
+   "preview": "preview/ka_human_hq_heiress.jpg",
    "has_preview": false,
-   "size_mb": 3.8
+   "size_mb": 26.02
   },
   {
-   "name": "ka_set_yacht_deck",
+   "name": "ka_human_hq_hiker",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -37006,10 +37083,55 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_yacht_deck.glb",
-   "preview": "preview/ka_set_yacht_deck.jpg",
-   "has_preview": true,
-   "size_mb": 1.41
+   "glb": "glb/ka_human_hq_hiker.glb",
+   "preview": "preview/ka_human_hq_hiker.jpg",
+   "has_preview": false,
+   "size_mb": 12.56
+  },
+  {
+   "name": "ka_human_hq_intern_woman",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_intern_woman.glb",
+   "preview": "preview/ka_human_hq_intern_woman.jpg",
+   "has_preview": false,
+   "size_mb": 16.0
+  },
+  {
+   "name": "ka_human_hq_security_guard",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_security_guard.glb",
+   "preview": "preview/ka_human_hq_security_guard.jpg",
+   "has_preview": false,
+   "size_mb": 13.04
+  },
+  {
+   "name": "ka_human_hq_teacher_man",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_teacher_man.glb",
+   "preview": "preview/ka_human_hq_teacher_man.jpg",
+   "has_preview": false,
+   "size_mb": 12.31
   },
   {
    "name": "ka_set_yeouido_named",
