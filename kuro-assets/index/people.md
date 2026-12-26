@@ -1,4 +1,4 @@
-# 사람·캐릭터 / People & characters (79)
+# 사람·캐릭터 / People & characters (85)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -133,3 +133,14 @@
 | `ka_human_hq_grandpa` | 0.53 x 0.33 x 1.67 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_grandpa.jpg) |
 | `ka_human_hq_idol` | 0.58 x 0.39 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_idol.jpg) |
 | `ka_human_hq_housekeeper` | 0.46 x 0.32 x 1.58 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_housekeeper.jpg) |
+
+## HQ rigged drama cast 4 (soldier, college student, barista, woman lawyer, flight attendant, street guy) (6)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq_soldier` | 0.57 x 0.38 x 1.84 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_soldier.jpg) |
+| `ka_human_hq_college_woman` | 0.48 x 0.33 x 1.64 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_college_woman.jpg) |
+| `ka_human_hq_barista` | 0.56 x 0.36 x 1.76 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_barista.jpg) |
+| `ka_human_hq_lawyer_woman` | 0.50 x 0.48 x 1.69 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_lawyer_woman.jpg) |
+| `ka_human_hq_flight_attendant` | 0.50 x 0.48 x 1.69 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_flight_attendant.jpg) |
+| `ka_human_hq_street_guy` | 0.58 x 0.44 x 1.86 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_street_guy.jpg) |
