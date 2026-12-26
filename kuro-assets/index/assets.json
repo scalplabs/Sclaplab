@@ -1,5 +1,5 @@
 {
- "total": 1677,
+ "total": 1679,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 314,
+   "count": 316,
    "page": "index/sets.md"
   },
   {
@@ -36149,6 +36149,52 @@
    "size_mb": 1.98
   },
   {
+   "name": "ka_set_loan_office",
+   "group": "Sets: loan-shark office, herbal medicine clinic",
+   "module": "a_set_loan_hanbang",
+   "size_m": [
+    7.96,
+    8.56,
+    3.24
+   ],
+   "clips": [
+    "fan",
+    "illuminate",
+    "safe"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_loan_office.glb",
+   "preview": "preview/ka_set_loan_office.jpg",
+   "has_preview": true,
+   "size_mb": 3.08
+  },
+  {
+   "name": "ka_set_hanbang",
+   "group": "Sets: loan-shark office, herbal medicine clinic",
+   "module": "a_set_loan_hanbang",
+   "size_m": [
+    8.12,
+    6.12,
+    3.08
+   ],
+   "clips": [
+    "curtain",
+    "drawer",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_hanbang.glb",
+   "preview": "preview/ka_set_hanbang.jpg",
+   "has_preview": true,
+   "size_mb": 3.28
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -37522,7 +37568,7 @@
    "size_mb": 12.56
   },
   {
-   "name": "ka_set_hanbang",
+   "name": "ka_set_bus_terminal",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -37531,13 +37577,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_hanbang.glb",
-   "preview": "preview/ka_set_hanbang.jpg",
+   "glb": "glb/ka_set_bus_terminal.glb",
+   "preview": "preview/ka_set_bus_terminal.jpg",
    "has_preview": false,
-   "size_mb": 3.26
+   "size_mb": 1.45
   },
   {
-   "name": "ka_set_loan_office",
+   "name": "ka_set_moving_day",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -37546,10 +37592,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_loan_office.glb",
-   "preview": "preview/ka_set_loan_office.jpg",
+   "glb": "glb/ka_set_moving_day.glb",
+   "preview": "preview/ka_set_moving_day.jpg",
    "has_preview": false,
-   "size_mb": 3.08
+   "size_mb": 1.94
   },
   {
    "name": "ka_set_yeouido_named",

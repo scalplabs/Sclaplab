@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (314)
+# 실내 세트·방 / Rooms & walk-in sets (316)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -728,3 +728,10 @@
 |---|---|---|---|
 | `ka_set_fire_station` | 20.00 x 17.10 x 6.09 | alarm, illuminate, door | [jpg](../preview/ka_set_fire_station.jpg) |
 | `ka_set_tattoo` | 7.12 x 5.62 x 3.64 | illuminate, neon, machine | [jpg](../preview/ka_set_tattoo.jpg) |
+
+## Sets: loan-shark office, herbal medicine clinic (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_loan_office` | 7.96 x 8.56 x 3.24 | fan, illuminate, safe | [jpg](../preview/ka_set_loan_office.jpg) |
+| `ka_set_hanbang` | 8.12 x 6.12 x 3.08 | curtain, drawer, illuminate | [jpg](../preview/ka_set_hanbang.jpg) |

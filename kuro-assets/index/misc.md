@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_hanbang` | - | - | - |
-| `ka_set_loan_office` | - | - | - |
+| `ka_set_bus_terminal` | - | - | - |
+| `ka_set_moving_day` | - | - | - |
