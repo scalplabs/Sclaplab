@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (248)
+# 실내 세트·방 / Rooms & walk-in sets (250)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -496,3 +496,10 @@
 |---|---|---|---|
 | `ka_set_mart` | 18.00 x 15.07 x 5.00 | beep, doors, illuminate | [jpg](../preview/ka_set_mart.jpg) |
 | `ka_set_pharmacy` | 10.00 x 9.07 x 4.00 | sign, illuminate | [jpg](../preview/ka_set_pharmacy.jpg) |
+
+## Walk-in sets: subway platform with arriving train, executive boardroom (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_subway_platform` | 89.82 x 8.50 x 5.15 | illuminate, doors, arrive | [jpg](../preview/ka_set_subway_platform.jpg) |
+| `ka_set_boardroom` | 220.00 x 93.57 x 80.00 | illuminate, present | [jpg](../preview/ka_set_boardroom.jpg) |

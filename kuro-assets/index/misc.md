@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_boardroom` | - | - | - |
-| `ka_set_subway_platform` | - | - | - |
+| `ka_set_library` | - | - | - |
+| `ka_set_prison` | - | - | - |

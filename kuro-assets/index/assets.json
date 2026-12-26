@@ -1,5 +1,5 @@
 {
- "total": 1578,
+ "total": 1580,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 248,
+   "count": 250,
    "page": "index/sets.md"
   },
   {
@@ -34645,22 +34645,52 @@
    "size_mb": 1.47
   },
   {
-   "name": "ka_set_boardroom",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "name": "ka_set_subway_platform",
+   "group": "Walk-in sets: subway platform with arriving train, executive boardroom",
+   "module": "a_set_platform_board",
+   "size_m": [
+    89.82,
+    8.5,
+    5.15
+   ],
+   "clips": [
+    "illuminate",
+    "doors",
+    "arrive"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_subway_platform.glb",
+   "preview": "preview/ka_set_subway_platform.jpg",
+   "has_preview": true,
+   "size_mb": 1.5
+  },
+  {
+   "name": "ka_set_boardroom",
+   "group": "Walk-in sets: subway platform with arriving train, executive boardroom",
+   "module": "a_set_platform_board",
+   "size_m": [
+    220.0,
+    93.57,
+    80.0
+   ],
+   "clips": [
+    "illuminate",
+    "present"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
    "glb": "glb/ka_set_boardroom.glb",
    "preview": "preview/ka_set_boardroom.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 4.94
   },
   {
-   "name": "ka_set_subway_platform",
+   "name": "ka_set_library",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -34669,10 +34699,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_subway_platform.glb",
-   "preview": "preview/ka_set_subway_platform.jpg",
+   "glb": "glb/ka_set_library.glb",
+   "preview": "preview/ka_set_library.jpg",
    "has_preview": false,
-   "size_mb": 1.5
+   "size_mb": 17.19
+  },
+  {
+   "name": "ka_set_prison",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_prison.glb",
+   "preview": "preview/ka_set_prison.jpg",
+   "has_preview": false,
+   "size_mb": 1.88
   },
   {
    "name": "ka_set_yeouido_named",
