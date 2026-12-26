@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_campus_quad` | - | - | - |
-| `ka_set_ginkgo_road` | - | - | - |
+| `ka_set_infinity_pool` | - | - | [jpg](../preview/ka_set_infinity_pool.jpg) |
+| `ka_set_ski_lodge` | - | - | [jpg](../preview/ka_set_ski_lodge.jpg) |

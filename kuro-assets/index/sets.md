@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (444)
+# 실내 세트·방 / Rooms & walk-in sets (446)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1186,3 +1186,10 @@
 |---|---|---|---|
 | `ka_set_exam_hall` | 13.09 x 10.00 x 4.00 | clock, curtain, pages, illuminate | [jpg](../preview/ka_set_exam_hall.jpg) |
 | `ka_set_piloti_parking` | 14.00 x 10.81 x 11.99 | door, illuminate, flicker, sensor | [jpg](../preview/ka_set_piloti_parking.jpg) |
+
+## Sets: university lawn with cherry blossom, autumn ginkgo-lined road (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_campus_quad` | 60.00 x 53.00 x 10.05 | sway, flag, illuminate, petals | [jpg](../preview/ka_set_campus_quad.jpg) |
+| `ka_set_ginkgo_road` | 142.08 x 30.00 x 9.23 | traffic, leaves, sway, illuminate | [jpg](../preview/ka_set_ginkgo_road.jpg) |

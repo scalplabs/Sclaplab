@@ -1,5 +1,5 @@
 {
- "total": 1843,
+ "total": 1845,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 444,
+   "count": 446,
    "page": "index/sets.md"
   },
   {
@@ -39221,6 +39221,54 @@
    "size_mb": 0.88
   },
   {
+   "name": "ka_set_campus_quad",
+   "group": "Sets: university lawn with cherry blossom, autumn ginkgo-lined road",
+   "module": "a_set_campus_ginkgo",
+   "size_m": [
+    60.0,
+    53.0,
+    10.05
+   ],
+   "clips": [
+    "sway",
+    "flag",
+    "illuminate",
+    "petals"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_campus_quad.glb",
+   "preview": "preview/ka_set_campus_quad.jpg",
+   "has_preview": true,
+   "size_mb": 4.35
+  },
+  {
+   "name": "ka_set_ginkgo_road",
+   "group": "Sets: university lawn with cherry blossom, autumn ginkgo-lined road",
+   "module": "a_set_campus_ginkgo",
+   "size_m": [
+    142.08,
+    30.0,
+    9.23
+   ],
+   "clips": [
+    "traffic",
+    "leaves",
+    "sway",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_ginkgo_road.glb",
+   "preview": "preview/ka_set_ginkgo_road.jpg",
+   "has_preview": true,
+   "size_mb": 5.88
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -42358,7 +42406,7 @@
    "size_mb": 16.11
   },
   {
-   "name": "ka_set_campus_quad",
+   "name": "ka_set_infinity_pool",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -42367,13 +42415,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_campus_quad.glb",
-   "preview": "preview/ka_set_campus_quad.jpg",
-   "has_preview": false,
-   "size_mb": 4.35
+   "glb": "glb/ka_set_infinity_pool.glb",
+   "preview": "preview/ka_set_infinity_pool.jpg",
+   "has_preview": true,
+   "size_mb": 1.18
   },
   {
-   "name": "ka_set_ginkgo_road",
+   "name": "ka_set_ski_lodge",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -42382,10 +42430,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_ginkgo_road.glb",
-   "preview": "preview/ka_set_ginkgo_road.jpg",
-   "has_preview": false,
-   "size_mb": 5.88
+   "glb": "glb/ka_set_ski_lodge.glb",
+   "preview": "preview/ka_set_ski_lodge.jpg",
+   "has_preview": true,
+   "size_mb": 0.76
   },
   {
    "name": "ka_set_yeouido_named",
