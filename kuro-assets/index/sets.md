@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (292)
+# 실내 세트·방 / Rooms & walk-in sets (294)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -651,3 +651,10 @@
 |---|---|---|---|
 | `ka_set_campsite` | 103.53 x 104.18 x 50.32 | tent, illuminate, fire | [jpg](../preview/ka_set_campsite.jpg) |
 | `ka_set_bookstore` | 8.12 x 6.12 x 3.42 | ladder, illuminate | [jpg](../preview/ka_set_bookstore.jpg) |
+
+## Sets: cram school classroom, claw-machine arcade (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_hagwon` | 10.11 x 6.18 x 2.78 | illuminate, screen | [jpg](../preview/ka_set_hagwon.jpg) |
+| `ka_set_claw_arcade` | 6.12 x 6.12 x 2.88 | claw, illuminate, neon | [jpg](../preview/ka_set_claw_arcade.jpg) |
