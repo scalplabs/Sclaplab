@@ -1,5 +1,5 @@
 {
- "total": 1691,
+ "total": 1697,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 322,
+   "count": 326,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 2,
+   "count": 4,
    "page": "index/misc.md"
   }
  ],
@@ -36334,6 +36334,98 @@
    "size_mb": 3.38
   },
   {
+   "name": "ka_set_quiz_show",
+   "group": "Sets: TV quiz-show stage, school cafeteria",
+   "module": "a_set_quiz_cafeteria",
+   "size_m": [
+    16.2,
+    13.13,
+    7.08
+   ],
+   "clips": [
+    "reveal",
+    "illuminate",
+    "buzzer"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_quiz_show.glb",
+   "preview": "preview/ka_set_quiz_show.jpg",
+   "has_preview": true,
+   "size_mb": 1.15
+  },
+  {
+   "name": "ka_set_cafeteria",
+   "group": "Sets: TV quiz-show stage, school cafeteria",
+   "module": "a_set_quiz_cafeteria",
+   "size_m": [
+    20.1,
+    30.0,
+    8.0
+   ],
+   "clips": [
+    "illuminate",
+    "tray",
+    "lid"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_cafeteria.glb",
+   "preview": "preview/ka_set_cafeteria.jpg",
+   "has_preview": true,
+   "size_mb": 1.57
+  },
+  {
+   "name": "ka_set_principal",
+   "group": "Sets: school principal office, school nurse office",
+   "module": "a_set_principal_nurse",
+   "size_m": [
+    14.0,
+    10.07,
+    6.0
+   ],
+   "clips": [
+    "blinds",
+    "illuminate",
+    "tea"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_principal.glb",
+   "preview": "preview/ka_set_principal.jpg",
+   "has_preview": true,
+   "size_mb": 2.97
+  },
+  {
+   "name": "ka_set_nurse_office",
+   "group": "Sets: school principal office, school nurse office",
+   "module": "a_set_principal_nurse",
+   "size_m": [
+    11.08,
+    12.0,
+    6.0
+   ],
+   "clips": [
+    "curtain",
+    "illuminate",
+    "cabinet"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_nurse_office.glb",
+   "preview": "preview/ka_set_nurse_office.jpg",
+   "has_preview": true,
+   "size_mb": 1.93
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -38001,7 +38093,7 @@
    "size_mb": 12.43
   },
   {
-   "name": "ka_set_cafeteria",
+   "name": "ka_set_apt_yard",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38010,13 +38102,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_cafeteria.glb",
-   "preview": "preview/ka_set_cafeteria.jpg",
-   "has_preview": true,
-   "size_mb": 1.48
+   "glb": "glb/ka_set_apt_yard.glb",
+   "preview": "preview/ka_set_apt_yard.jpg",
+   "has_preview": false,
+   "size_mb": 3.29
   },
   {
-   "name": "ka_set_quiz_show",
+   "name": "ka_set_columbarium",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38025,10 +38117,40 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_quiz_show.glb",
-   "preview": "preview/ka_set_quiz_show.jpg",
+   "glb": "glb/ka_set_columbarium.glb",
+   "preview": "preview/ka_set_columbarium.jpg",
+   "has_preview": false,
+   "size_mb": 3.07
+  },
+  {
+   "name": "ka_set_paddy_road",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_paddy_road.glb",
+   "preview": "preview/ka_set_paddy_road.jpg",
    "has_preview": true,
-   "size_mb": 1.15
+   "size_mb": 6.82
+  },
+  {
+   "name": "ka_set_school_gate",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_school_gate.glb",
+   "preview": "preview/ka_set_school_gate.jpg",
+   "has_preview": true,
+   "size_mb": 2.41
   },
   {
    "name": "ka_set_yeouido_named",

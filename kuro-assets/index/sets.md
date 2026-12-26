@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (322)
+# 실내 세트·방 / Rooms & walk-in sets (326)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -756,3 +756,17 @@
 |---|---|---|---|
 | `ka_set_biolab` | 9.15 x 7.15 x 3.08 | uv, sash, illuminate | [jpg](../preview/ka_set_biolab.jpg) |
 | `ka_set_situation` | 12.15 x 8.15 x 3.68 | alert, illuminate, wall | [jpg](../preview/ka_set_situation.jpg) |
+
+## Sets: TV quiz-show stage, school cafeteria (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_quiz_show` | 16.20 x 13.13 x 7.08 | reveal, illuminate, buzzer | [jpg](../preview/ka_set_quiz_show.jpg) |
+| `ka_set_cafeteria` | 20.10 x 30.00 x 8.00 | illuminate, tray, lid | [jpg](../preview/ka_set_cafeteria.jpg) |
+
+## Sets: school principal office, school nurse office (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_principal` | 14.00 x 10.07 x 6.00 | blinds, illuminate, tea | [jpg](../preview/ka_set_principal.jpg) |
+| `ka_set_nurse_office` | 11.08 x 12.00 x 6.00 | curtain, illuminate, cabinet | [jpg](../preview/ka_set_nurse_office.jpg) |
