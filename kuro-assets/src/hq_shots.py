@@ -33,6 +33,26 @@ def scene():
     sc.render.fps = 30
     return arm, cam, sc
 
+_PROP = []
+def place_prop(arm):
+    """HQ_PROP=glbname:bone:rx,ry,rz:dx,dy,dz -> import once, snap to the bone's current world matrix with that offset"""
+    spec = os.environ.get('HQ_PROP')
+    if not spec: return
+    from mathutils import Matrix, Euler, Vector
+    nm, bone, rot, off = (spec.split(':') + ['0,0,0', '0,0,0'])[:4]
+    if not _PROP:
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=os.path.join(kit.GLB, nm + '.glb'))
+        new = [o for o in bpy.data.objects if o not in before]
+        piv = bpy.data.objects.new('prop_pivot', None); bpy.context.scene.collection.objects.link(piv)
+        for o in new:
+            if o.parent is None: o.parent = piv
+        _PROP.append(piv)
+    piv = _PROP[0]
+    pb = arm.pose.bones[bone]; bpy.context.view_layer.update()
+    M = arm.matrix_world @ pb.matrix
+    piv.matrix_world = M @ Matrix.Translation(Vector([float(v) for v in off.split(',')])) @ Euler([float(v) for v in rot.split(',')]).to_matrix().to_4x4()
+
 def set_clip(arm, clip):
     ad = arm.animation_data
     if ad:
@@ -87,6 +107,7 @@ if __name__ == '__main__':
         name, clip, sec, az, el, tz, dist = p[:7]; lens = float(p[7]) if len(p) > 7 else 50
         set_clip(arm, clip)
         sc.frame_set(int(round(1 + float(sec) * 30)))
+        place_prop(arm)
         aim(cam, float(az), float(el), float(tz), float(dist), lens)
         sc.render.filepath = os.path.join(out, name + '.jpg'); bpy.ops.render.render(write_still=True)
         i += 1

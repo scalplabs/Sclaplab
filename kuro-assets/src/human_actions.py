@@ -11,6 +11,18 @@ def MR(v): return (v[0], -v[1], -v[2])
 BASE_ARM = {'upper_arm.L': (.05, 0, -ARM_DN), 'upper_arm.R': MR((.05, 0, -ARM_DN)), 'forearm.L': (.18, 0, 0), 'forearm.R': (.18, 0, 0)}
 FING = ('index', 'middle', 'ring', 'pinky')
 
+def add_grips(arm):
+    """non-deforming grip.L / grip.R bones in the palm (children of the hands) so props can be parented to a hand"""
+    for o in bpy.context.selected_objects: o.select_set(False)
+    bpy.context.view_layer.objects.active = arm; arm.select_set(True)
+    bpy.ops.object.mode_set(mode='EDIT')
+    eb = arm.data.edit_bones
+    for s in 'LR':
+        h = eb[f'hand.{s}']; f1 = eb[f'f_middle1.{s}'].head if f'f_middle1.{s}' in eb else h.tail
+        c = h.head + (f1 - h.head) * .55
+        g = eb.new(f'grip.{s}'); g.head = c; g.tail = c + (f1 - h.head).normalized() * .05; g.parent = h; g.use_deform = False
+    bpy.ops.object.mode_set(mode='OBJECT')
+
 def add_actions(rt):
     arm = next(o for o in rt.children_recursive if o.type == 'ARMATURE')
     bones = arm.data.bones
@@ -125,6 +137,24 @@ def add_actions(rt):
     c_ = {'L': (.025, -.32, 1.26), 'R': (-.025, -.32, 1.26), 'pL': (.5, 0, 1.0), 'pR': (-.5, 0, 1.0), 'rot': F(.1)}
     ks = [(0, {})] + [(.3 + .25 * i, c_ if i % 2 else o_) for i in range(7)] + [(2.0, {})]
     bake('clap', ks, 2.0)
+    # grip bones: palm point, oriented so a held object's +z points up and +y forward when the forearm is level at the chest
+    hold = {}
+    for s_, x in (('R', -.14), ('L', .14)):
+        pose({s_: (x, -.27, 1.22), 'p' + s_: ((1 if s_ == 'L' else -1) * .45, .1, 1.0)})
+        hold[s_] = arm.pose.bones[f'hand.{s_}'].matrix.copy()
+    reset(); bpy.context.view_layer.update()
+    D = Matrix(((-1, 0, 0), (0, -1, 0), (0, 0, 1))).transposed()        # columns x, y, z of the wanted grip frame
+    for o in bpy.context.selected_objects: o.select_set(False)
+    bpy.context.view_layer.objects.active = arm; arm.select_set(True)
+    bpy.ops.object.mode_set(mode='EDIT')
+    eb = arm.data.edit_bones
+    for s_ in 'LR':
+        h = eb[f'hand.{s_}']; f1 = eb[f'f_middle1.{s_}'].head
+        c = h.head + (f1 - h.head) * .6
+        G = hold[s_].to_3x3().inverted() @ D                                # grip frame relative to the hand
+        R = h.matrix.to_3x3() @ G
+        g = eb.new(f'grip.{s_}'); g.head = c; g.tail = c + R.col[1] * .05; g.align_roll(R.col[2]); g.parent = h; g.use_deform = False
+    bpy.ops.object.mode_set(mode='OBJECT')
     # clean up
     for s in 'LR':
         pbf = arm.pose.bones[f'forearm.{s}']; pbf.constraints.remove(pbf.constraints['IK'])

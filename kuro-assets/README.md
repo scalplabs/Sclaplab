@@ -168,6 +168,23 @@ Everyday crowd: `ka_human_hq_worker` (orange top, yellow hard hat), `ka_human_hq
 `ka_human_hq_ajeossi` (middle-aged man, grey top, khaki trousers), `ka_human_hq_tracksuit` (dark tracksuit with front zip) and
 `ka_human_hq_hoodie` (grey hoodie with hood and drawstrings, jeans).
 
+Kids and drama cast: `ka_human_hq_kid_boy` (1.30 m) and `ka_human_hq_kid_girl` (1.27 m) use the MakeHuman child targets
+(`src/a_human_hq5.py`); `ka_human_hq_teen_boy`, `ka_human_hq_teen_girl` (PE tracksuits), `ka_human_hq_chaebol` (cream suit),
+`ka_human_hq_gangster` (black suit, heavy build), `ka_human_hq_madam` (camel skirt suit, brown bob) and `ka_human_hq_young_mom`
+(knit, apron, long hair) are in `src/a_human_hq6.py`, each with its own face shape from MakeHuman face targets.
+
+All 26 HQ people (Dec 26) share 24 clips: the 10 base clips above, six expressions and eight drama gestures.
+- Expressions (`src/human_expr.py`): `smile`, `laugh`, `angry`, `shout`, `sad`, `surprised`. The face shapes are glTF morph
+  targets named `smile`, `angry`, `sad`, `surprised` on the skin (and brows), so you can also mix them over any other clip by
+  setting `mesh.morphTargetInfluences[mesh.morphTargetDictionary['smile']] = 0.8` (e.g. `talk` + smile).
+- Gestures (`src/human_actions.py`, posed with IK at each person's own head size, then baked): `phone` (hand at the ear,
+  talking, holds), `drink` (cup from chest to mouth and back), `slap` (raise and swing across), `point`, `arms_crossed` (holds),
+  `cry` (hands over the face, sad face), `shock` (hands to the eyes, surprised face), `clap`.
+- Hand props: non-deforming bones `grip.L` / `grip.R` sit in each palm. Parent a prop to the grip bone's node: an upright
+  object (cup, bottle, glass) needs no rotation, its +z points up when the hand is held at the chest; move it down along z so the
+  palm closes around its lower half (`ka_iced_americano`: offset z -0.06). A phone (`ka_smartphone_hero`) at the ear in
+  `phone` uses rotation (90, 0, 90) degrees.
+
 Versions 1-2 (`src/a_human_hq.py`, Dec 23) were sculpted with signed-distance shapes; their notes follow.
 
 A higher-detail, smoothly skinned young man (white crewneck sweatshirt, navy chinos, white sneakers), about 1.78 m.
