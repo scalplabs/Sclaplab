@@ -1,5 +1,5 @@
 {
- "total": 1761,
+ "total": 1763,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 378,
+   "count": 382,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 4,
+   "count": 2,
    "page": "index/misc.md"
   }
  ],
@@ -37638,6 +37638,102 @@
    "size_mb": 1.98
   },
   {
+   "name": "ka_set_pantry",
+   "group": "Sets: office pantry, outdoor smoking booth",
+   "module": "a_set_pantry_smoking",
+   "size_m": [
+    6.12,
+    4.62,
+    2.78
+   ],
+   "clips": [
+    "coffee",
+    "illuminate",
+    "microwave",
+    "water"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_pantry.glb",
+   "preview": "preview/ka_set_pantry.jpg",
+   "has_preview": true,
+   "size_mb": 1.59
+  },
+  {
+   "name": "ka_set_smoking_booth",
+   "group": "Sets: office pantry, outdoor smoking booth",
+   "module": "a_set_pantry_smoking",
+   "size_m": [
+    10.0,
+    7.41,
+    9.1
+   ],
+   "clips": [
+    "door",
+    "vent",
+    "smoke",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_smoking_booth.glb",
+   "preview": "preview/ka_set_smoking_booth.jpg",
+   "has_preview": true,
+   "size_mb": 1.76
+  },
+  {
+   "name": "ka_set_driver_diner",
+   "group": "Sets: taxi drivers diner, mobile phone shop",
+   "module": "a_set_diner_phoneshop",
+   "size_m": [
+    14.0,
+    12.26,
+    2.81
+   ],
+   "clips": [
+    "coffee",
+    "illuminate",
+    "steam",
+    "tv"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_driver_diner.glb",
+   "preview": "preview/ka_set_driver_diner.jpg",
+   "has_preview": true,
+   "size_mb": 3.18
+  },
+  {
+   "name": "ka_set_phone_shop",
+   "group": "Sets: taxi drivers diner, mobile phone shop",
+   "module": "a_set_diner_phoneshop",
+   "size_m": [
+    8.12,
+    6.13,
+    3.08
+   ],
+   "clips": [
+    "screen",
+    "illuminate",
+    "ticket",
+    "pickup"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_phone_shop.glb",
+   "preview": "preview/ka_set_phone_shop.jpg",
+   "has_preview": true,
+   "size_mb": 1.19
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -39893,7 +39989,7 @@
    "size_mb": 12.55
   },
   {
-   "name": "ka_set_driver_diner",
+   "name": "ka_set_hardware",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -39902,13 +39998,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_driver_diner.glb",
-   "preview": "preview/ka_set_driver_diner.jpg",
+   "glb": "glb/ka_set_hardware.glb",
+   "preview": "preview/ka_set_hardware.jpg",
    "has_preview": false,
-   "size_mb": 3.18
+   "size_mb": 2.31
   },
   {
-   "name": "ka_set_pantry",
+   "name": "ka_set_optician",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -39917,40 +40013,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_pantry.glb",
-   "preview": "preview/ka_set_pantry.jpg",
-   "has_preview": true,
-   "size_mb": 1.59
-  },
-  {
-   "name": "ka_set_phone_shop",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_phone_shop.glb",
-   "preview": "preview/ka_set_phone_shop.jpg",
+   "glb": "glb/ka_set_optician.glb",
+   "preview": "preview/ka_set_optician.jpg",
    "has_preview": false,
-   "size_mb": 1.19
-  },
-  {
-   "name": "ka_set_smoking_booth",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_smoking_booth.glb",
-   "preview": "preview/ka_set_smoking_booth.jpg",
-   "has_preview": true,
-   "size_mb": 1.76
+   "size_mb": 2.99
   },
   {
    "name": "ka_set_yeouido_named",

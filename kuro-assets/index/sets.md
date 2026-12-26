@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (378)
+# 실내 세트·방 / Rooms & walk-in sets (382)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -953,3 +953,17 @@
 |---|---|---|---|
 | `ka_set_comic_cafe` | 9.12 x 7.12 x 2.78 | book, illuminate, curtain, steam | [jpg](../preview/ka_set_comic_cafe.jpg) |
 | `ka_set_stationery` | 6.12 x 5.13 x 2.68 | door, gacha, illuminate | [jpg](../preview/ka_set_stationery.jpg) |
+
+## Sets: office pantry, outdoor smoking booth (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_pantry` | 6.12 x 4.62 x 2.78 | coffee, illuminate, microwave, water | [jpg](../preview/ka_set_pantry.jpg) |
+| `ka_set_smoking_booth` | 10.00 x 7.41 x 9.10 | door, vent, smoke, illuminate | [jpg](../preview/ka_set_smoking_booth.jpg) |
+
+## Sets: taxi drivers diner, mobile phone shop (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_driver_diner` | 14.00 x 12.26 x 2.81 | coffee, illuminate, steam, tv | [jpg](../preview/ka_set_driver_diner.jpg) |
+| `ka_set_phone_shop` | 8.12 x 6.13 x 3.08 | screen, illuminate, ticket, pickup | [jpg](../preview/ka_set_phone_shop.jpg) |
