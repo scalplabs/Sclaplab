@@ -1,5 +1,5 @@
 {
- "total": 1805,
+ "total": 1813,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 416,
+   "count": 420,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 4,
+   "count": 8,
    "page": "index/misc.md"
   }
  ],
@@ -38549,6 +38549,102 @@
    "size_mb": 1.01
   },
   {
+   "name": "ka_set_mountain_shelter",
+   "group": "Sets: mountain shelter hut, passenger ferry cabin (rolls)",
+   "module": "a_set_shelter_ferry",
+   "size_m": [
+    7.4,
+    5.16,
+    2.68
+   ],
+   "clips": [
+    "kettle",
+    "lantern",
+    "illuminate",
+    "fire"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_mountain_shelter.glb",
+   "preview": "preview/ka_set_mountain_shelter.jpg",
+   "has_preview": true,
+   "size_mb": 2.74
+  },
+  {
+   "name": "ka_set_ferry_cabin",
+   "group": "Sets: mountain shelter hut, passenger ferry cabin (rolls)",
+   "module": "a_set_shelter_ferry",
+   "size_m": [
+    30.0,
+    12.0,
+    6.0
+   ],
+   "clips": [
+    "roll",
+    "tv",
+    "illuminate",
+    "sea"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_ferry_cabin.glb",
+   "preview": "preview/ka_set_ferry_cabin.jpg",
+   "has_preview": true,
+   "size_mb": 3.21
+  },
+  {
+   "name": "ka_set_izakaya",
+   "group": "Sets: izakaya pub with skewer grill, band rehearsal room",
+   "module": "a_set_izakaya_bandroom",
+   "size_m": [
+    8.14,
+    5.68,
+    2.78
+   ],
+   "clips": [
+    "grill",
+    "lanterns",
+    "illuminate",
+    "noren"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_izakaya.glb",
+   "preview": "preview/ka_set_izakaya.jpg",
+   "has_preview": true,
+   "size_mb": 3.19
+  },
+  {
+   "name": "ka_set_band_room",
+   "group": "Sets: izakaya pub with skewer grill, band rehearsal room",
+   "module": "a_set_izakaya_bandroom",
+   "size_m": [
+    6.14,
+    5.12,
+    2.68
+   ],
+   "clips": [
+    "drums",
+    "illuminate",
+    "meter",
+    "rec"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_band_room.glb",
+   "preview": "preview/ka_set_band_room.jpg",
+   "has_preview": true,
+   "size_mb": 3.01
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -41098,7 +41194,7 @@
    "size_mb": 16.56
   },
   {
-   "name": "ka_set_band_room",
+   "name": "ka_human_hq_beauty_advisor",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -41107,13 +41203,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_band_room.glb",
-   "preview": "preview/ka_set_band_room.jpg",
+   "glb": "glb/ka_human_hq_beauty_advisor.glb",
+   "preview": "preview/ka_human_hq_beauty_advisor.jpg",
    "has_preview": false,
-   "size_mb": 3.0
+   "size_mb": 23.21
   },
   {
-   "name": "ka_set_ferry_cabin",
+   "name": "ka_human_hq_daycare_teacher",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -41122,28 +41218,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_ferry_cabin.glb",
-   "preview": "preview/ka_set_ferry_cabin.jpg",
-   "has_preview": true,
-   "size_mb": 3.21
-  },
-  {
-   "name": "ka_set_izakaya",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_izakaya.glb",
-   "preview": "preview/ka_set_izakaya.jpg",
+   "glb": "glb/ka_human_hq_daycare_teacher.glb",
+   "preview": "preview/ka_human_hq_daycare_teacher.jpg",
    "has_preview": false,
-   "size_mb": 3.18
+   "size_mb": 16.09
   },
   {
-   "name": "ka_set_mountain_shelter",
+   "name": "ka_human_hq_drummer",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -41152,10 +41233,85 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_mountain_shelter.glb",
-   "preview": "preview/ka_set_mountain_shelter.jpg",
+   "glb": "glb/ka_human_hq_drummer.glb",
+   "preview": "preview/ka_human_hq_drummer.jpg",
+   "has_preview": false,
+   "size_mb": 11.43
+  },
+  {
+   "name": "ka_human_hq_ferry_captain",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_ferry_captain.glb",
+   "preview": "preview/ka_human_hq_ferry_captain.jpg",
+   "has_preview": false,
+   "size_mb": 13.05
+  },
+  {
+   "name": "ka_human_hq_pet_groomer",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_pet_groomer.glb",
+   "preview": "preview/ka_human_hq_pet_groomer.jpg",
+   "has_preview": false,
+   "size_mb": 22.16
+  },
+  {
+   "name": "ka_human_hq_science_teacher",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_science_teacher.glb",
+   "preview": "preview/ka_human_hq_science_teacher.jpg",
+   "has_preview": false,
+   "size_mb": 12.84
+  },
+  {
+   "name": "ka_set_daycare",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_daycare.glb",
+   "preview": "preview/ka_set_daycare.jpg",
    "has_preview": true,
-   "size_mb": 2.74
+   "size_mb": 1.66
+  },
+  {
+   "name": "ka_set_street_cart",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_street_cart.glb",
+   "preview": "preview/ka_set_street_cart.jpg",
+   "has_preview": true,
+   "size_mb": 2.91
   },
   {
    "name": "ka_set_yeouido_named",

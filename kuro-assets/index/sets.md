@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (416)
+# 실내 세트·방 / Rooms & walk-in sets (420)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1087,3 +1087,17 @@
 |---|---|---|---|
 | `ka_set_kimjang` | 12.25 x 10.69 x 3.48 | leaves, illuminate, rub, steam | [jpg](../preview/ka_set_kimjang.jpg) |
 | `ka_set_cosmetics_floor` | 14.20 x 10.20 x 4.28 | screen, spin, illuminate, sparkle | [jpg](../preview/ka_set_cosmetics_floor.jpg) |
+
+## Sets: mountain shelter hut, passenger ferry cabin (rolls) (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_mountain_shelter` | 7.40 x 5.16 x 2.68 | kettle, lantern, illuminate, fire | [jpg](../preview/ka_set_mountain_shelter.jpg) |
+| `ka_set_ferry_cabin` | 30.00 x 12.00 x 6.00 | roll, tv, illuminate, sea | [jpg](../preview/ka_set_ferry_cabin.jpg) |
+
+## Sets: izakaya pub with skewer grill, band rehearsal room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_izakaya` | 8.14 x 5.68 x 2.78 | grill, lanterns, illuminate, noren | [jpg](../preview/ka_set_izakaya.jpg) |
+| `ka_set_band_room` | 6.14 x 5.12 x 2.68 | drums, illuminate, meter, rec | [jpg](../preview/ka_set_band_room.jpg) |
