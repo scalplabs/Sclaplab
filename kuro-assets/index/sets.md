@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (298)
+# 실내 세트·방 / Rooms & walk-in sets (302)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -672,3 +672,17 @@
 |---|---|---|---|
 | `ka_set_xmas_plaza` | 120.00 x 75.00 x 30.00 | illuminate, snow, twinkle | [jpg](../preview/ka_set_xmas_plaza.jpg) |
 | `ka_set_vet_clinic` | 8.12 x 6.12 x 2.78 | kennel, illuminate | [jpg](../preview/ka_set_vet_clinic.jpg) |
+
+## Sets: traditional tea house, garment sewing workshop (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_teahouse` | 15.06 x 8.00 x 4.49 | steam, doors, illuminate | [jpg](../preview/ka_set_teahouse.jpg) |
+| `ka_set_sewing_factory` | 10.45 x 7.12 x 3.08 | fan, illuminate, sew | [jpg](../preview/ka_set_sewing_factory.jpg) |
+
+## Sets: ski slope with chairlift, outdoor basketball court (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_ski_slope` | 440.00 x 304.00 x 127.65 | lift, illuminate | [jpg](../preview/ka_set_ski_slope.jpg) |
+| `ka_set_basketball_court` | 54.00 x 50.82 x 40.05 | shot, illuminate | [jpg](../preview/ka_set_basketball_court.jpg) |

@@ -1,5 +1,5 @@
 {
- "total": 1657,
+ "total": 1661,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 298,
+   "count": 302,
    "page": "index/sets.md"
   },
   {
@@ -35783,6 +35783,96 @@
    "size_mb": 0.74
   },
   {
+   "name": "ka_set_teahouse",
+   "group": "Sets: traditional tea house, garment sewing workshop",
+   "module": "a_set_teahouse_sewing",
+   "size_m": [
+    15.06,
+    8.0,
+    4.49
+   ],
+   "clips": [
+    "steam",
+    "doors",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_teahouse.glb",
+   "preview": "preview/ka_set_teahouse.jpg",
+   "has_preview": true,
+   "size_mb": 1.92
+  },
+  {
+   "name": "ka_set_sewing_factory",
+   "group": "Sets: traditional tea house, garment sewing workshop",
+   "module": "a_set_teahouse_sewing",
+   "size_m": [
+    10.45,
+    7.12,
+    3.08
+   ],
+   "clips": [
+    "fan",
+    "illuminate",
+    "sew"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_sewing_factory.glb",
+   "preview": "preview/ka_set_sewing_factory.jpg",
+   "has_preview": true,
+   "size_mb": 1.12
+  },
+  {
+   "name": "ka_set_ski_slope",
+   "group": "Sets: ski slope with chairlift, outdoor basketball court",
+   "module": "a_set_ski_court",
+   "size_m": [
+    440.0,
+    304.0,
+    127.65
+   ],
+   "clips": [
+    "lift",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_ski_slope.glb",
+   "preview": "preview/ka_set_ski_slope.jpg",
+   "has_preview": true,
+   "size_mb": 2.48
+  },
+  {
+   "name": "ka_set_basketball_court",
+   "group": "Sets: ski slope with chairlift, outdoor basketball court",
+   "module": "a_set_ski_court",
+   "size_m": [
+    54.0,
+    50.82,
+    40.05
+   ],
+   "clips": [
+    "shot",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_basketball_court.glb",
+   "preview": "preview/ka_set_basketball_court.jpg",
+   "has_preview": true,
+   "size_mb": 2.57
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -36862,7 +36952,7 @@
    "size_mb": 12.76
   },
   {
-   "name": "ka_set_basketball_court",
+   "name": "ka_set_golf_hole",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36871,13 +36961,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_basketball_court.glb",
-   "preview": "preview/ka_set_basketball_court.jpg",
+   "glb": "glb/ka_set_golf_hole.glb",
+   "preview": "preview/ka_set_golf_hole.jpg",
    "has_preview": false,
-   "size_mb": 2.57
+   "size_mb": 3.78
   },
   {
-   "name": "ka_set_sewing_factory",
+   "name": "ka_set_helipad",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36886,13 +36976,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_sewing_factory.glb",
-   "preview": "preview/ka_set_sewing_factory.jpg",
+   "glb": "glb/ka_set_helipad.glb",
+   "preview": "preview/ka_set_helipad.jpg",
    "has_preview": true,
-   "size_mb": 1.12
+   "size_mb": 0.73
   },
   {
-   "name": "ka_set_ski_slope",
+   "name": "ka_set_wine_cellar",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36901,13 +36991,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_ski_slope.glb",
-   "preview": "preview/ka_set_ski_slope.jpg",
+   "glb": "glb/ka_set_wine_cellar.glb",
+   "preview": "preview/ka_set_wine_cellar.jpg",
    "has_preview": false,
-   "size_mb": 2.48
+   "size_mb": 3.8
   },
   {
-   "name": "ka_set_teahouse",
+   "name": "ka_set_yacht_deck",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36916,10 +37006,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_teahouse.glb",
-   "preview": "preview/ka_set_teahouse.jpg",
+   "glb": "glb/ka_set_yacht_deck.glb",
+   "preview": "preview/ka_set_yacht_deck.jpg",
    "has_preview": true,
-   "size_mb": 1.92
+   "size_mb": 1.41
   },
   {
    "name": "ka_set_yeouido_named",

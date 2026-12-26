@@ -8,7 +8,7 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_basketball_court` | - | - | - |
-| `ka_set_sewing_factory` | - | - | [jpg](../preview/ka_set_sewing_factory.jpg) |
-| `ka_set_ski_slope` | - | - | - |
-| `ka_set_teahouse` | - | - | [jpg](../preview/ka_set_teahouse.jpg) |
+| `ka_set_golf_hole` | - | - | - |
+| `ka_set_helipad` | - | - | [jpg](../preview/ka_set_helipad.jpg) |
+| `ka_set_wine_cellar` | - | - | - |
+| `ka_set_yacht_deck` | - | - | [jpg](../preview/ka_set_yacht_deck.jpg) |
