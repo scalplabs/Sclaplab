@@ -1,5 +1,5 @@
 {
- "total": 1821,
+ "total": 1825,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 428,
+   "count": 432,
    "page": "index/sets.md"
   },
   {
@@ -38837,6 +38837,102 @@
    "size_mb": 1.94
   },
   {
+   "name": "ka_set_surgery_wait",
+   "group": "Sets: hospital surgery waiting area, driving licence test course",
+   "module": "a_set_surgerywait_drivingtest",
+   "size_m": [
+    10.14,
+    7.58,
+    2.98
+   ],
+   "clips": [
+    "illuminate",
+    "sign",
+    "doors",
+    "status"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_surgery_wait.glb",
+   "preview": "preview/ka_set_surgery_wait.jpg",
+   "has_preview": true,
+   "size_mb": 1.25
+  },
+  {
+   "name": "ka_set_driving_test",
+   "group": "Sets: hospital surgery waiting area, driving licence test course",
+   "module": "a_set_surgerywait_drivingtest",
+   "size_m": [
+    52.0,
+    36.21,
+    7.86
+   ],
+   "clips": [
+    "flag",
+    "illuminate",
+    "board",
+    "signal"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_driving_test.glb",
+   "preview": "preview/ka_set_driving_test.jpg",
+   "has_preview": true,
+   "size_mb": 2.45
+  },
+  {
+   "name": "ka_set_bridge_walk",
+   "group": "Sets: river bridge walkway at night, apartment sales gallery with diorama",
+   "module": "a_set_bridgewalk_modelhouse",
+   "size_m": [
+    300.0,
+    200.0,
+    70.0
+   ],
+   "clips": [
+    "boat",
+    "traffic",
+    "lamps",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_bridge_walk.glb",
+   "preview": "preview/ka_set_bridge_walk.jpg",
+   "has_preview": true,
+   "size_mb": 1.42
+  },
+  {
+   "name": "ka_set_model_house",
+   "group": "Sets: river bridge walkway at night, apartment sales gallery with diorama",
+   "module": "a_set_bridgewalk_modelhouse",
+   "size_m": [
+    16.2,
+    12.2,
+    5.08
+   ],
+   "clips": [
+    "spin",
+    "diorama",
+    "illuminate",
+    "screen"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_model_house.glb",
+   "preview": "preview/ka_set_model_house.jpg",
+   "has_preview": true,
+   "size_mb": 1.63
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -41680,7 +41776,7 @@
    "size_mb": 12.84
   },
   {
-   "name": "ka_set_driving_test",
+   "name": "ka_set_tennis_court",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -41689,13 +41785,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_driving_test.glb",
-   "preview": "preview/ka_set_driving_test.jpg",
+   "glb": "glb/ka_set_tennis_court.glb",
+   "preview": "preview/ka_set_tennis_court.jpg",
    "has_preview": true,
-   "size_mb": 2.45
+   "size_mb": 1.1
   },
   {
-   "name": "ka_set_surgery_wait",
+   "name": "ka_set_tunnel",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -41704,10 +41800,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_surgery_wait.glb",
-   "preview": "preview/ka_set_surgery_wait.jpg",
+   "glb": "glb/ka_set_tunnel.glb",
+   "preview": "preview/ka_set_tunnel.jpg",
    "has_preview": true,
-   "size_mb": 1.25
+   "size_mb": 1.68
   },
   {
    "name": "ka_set_yeouido_named",

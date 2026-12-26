@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (428)
+# 실내 세트·방 / Rooms & walk-in sets (432)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1129,3 +1129,17 @@
 |---|---|---|---|
 | `ka_set_apt_lobby` | 9.20 x 7.64 x 3.28 | doors, panel, lift, illuminate | [jpg](../preview/ka_set_apt_lobby.jpg) |
 | `ka_set_school_hall` | 24.20 x 3.40 x 3.08 | door, curtain, flicker, illuminate | [jpg](../preview/ka_set_school_hall.jpg) |
+
+## Sets: hospital surgery waiting area, driving licence test course (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_surgery_wait` | 10.14 x 7.58 x 2.98 | illuminate, sign, doors, status | [jpg](../preview/ka_set_surgery_wait.jpg) |
+| `ka_set_driving_test` | 52.00 x 36.21 x 7.86 | flag, illuminate, board, signal | [jpg](../preview/ka_set_driving_test.jpg) |
+
+## Sets: river bridge walkway at night, apartment sales gallery with diorama (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_bridge_walk` | 300.00 x 200.00 x 70.00 | boat, traffic, lamps, illuminate | [jpg](../preview/ka_set_bridge_walk.jpg) |
+| `ka_set_model_house` | 16.20 x 12.20 x 5.08 | spin, diorama, illuminate, screen | [jpg](../preview/ka_set_model_house.jpg) |

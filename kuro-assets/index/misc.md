@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_driving_test` | - | - | [jpg](../preview/ka_set_driving_test.jpg) |
-| `ka_set_surgery_wait` | - | - | [jpg](../preview/ka_set_surgery_wait.jpg) |
+| `ka_set_tennis_court` | - | - | [jpg](../preview/ka_set_tennis_court.jpg) |
+| `ka_set_tunnel` | - | - | [jpg](../preview/ka_set_tunnel.jpg) |
