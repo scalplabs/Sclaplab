@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_matchmaker` | - | - | - |
-| `ka_set_redevelop` | - | - | - |
+| `ka_set_drycleaner` | - | - | [jpg](../preview/ka_set_drycleaner.jpg) |
+| `ka_set_fishing_pond` | - | - | [jpg](../preview/ka_set_fishing_pond.jpg) |

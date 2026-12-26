@@ -1,5 +1,5 @@
 {
- "total": 1753,
+ "total": 1755,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 372,
+   "count": 374,
    "page": "index/sets.md"
   },
   {
@@ -35690,7 +35690,7 @@
    "glb": "glb/ka_set_claw_arcade.glb",
    "preview": "preview/ka_set_claw_arcade.jpg",
    "has_preview": true,
-   "size_mb": 2.58
+   "size_mb": 2.61
   },
   {
    "name": "ka_set_motel_room",
@@ -35848,7 +35848,7 @@
    "glb": "glb/ka_set_ski_slope.glb",
    "preview": "preview/ka_set_ski_slope.jpg",
    "has_preview": true,
-   "size_mb": 2.48
+   "size_mb": 2.47
   },
   {
    "name": "ka_set_basketball_court",
@@ -36354,7 +36354,7 @@
    "glb": "glb/ka_set_quiz_show.glb",
    "preview": "preview/ka_set_quiz_show.jpg",
    "has_preview": true,
-   "size_mb": 1.15
+   "size_mb": 1.16
   },
   {
    "name": "ka_set_cafeteria",
@@ -36467,7 +36467,7 @@
    "glb": "glb/ka_set_paddy_road.glb",
    "preview": "preview/ka_set_paddy_road.jpg",
    "has_preview": true,
-   "size_mb": 6.82
+   "size_mb": 6.81
   },
   {
    "name": "ka_set_columbarium",
@@ -37094,7 +37094,7 @@
    "glb": "glb/ka_set_catcafe.glb",
    "preview": "preview/ka_set_catcafe.jpg",
    "has_preview": true,
-   "size_mb": 2.09
+   "size_mb": 2.1
   },
   {
    "name": "ka_set_atelier",
@@ -37494,6 +37494,53 @@
    "preview": "preview/ka_set_interview.jpg",
    "has_preview": true,
    "size_mb": 3.13
+  },
+  {
+   "name": "ka_set_redevelop",
+   "group": "Sets: redevelopment demolition alley, matchmaking agency",
+   "module": "a_set_redevelop_matchmaker",
+   "size_m": [
+    34.0,
+    24.75,
+    40.16
+   ],
+   "clips": [
+    "demolish",
+    "tarp",
+    "illuminate",
+    "flicker"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_redevelop.glb",
+   "preview": "preview/ka_set_redevelop.jpg",
+   "has_preview": true,
+   "size_mb": 2.92
+  },
+  {
+   "name": "ka_set_matchmaker",
+   "group": "Sets: redevelopment demolition alley, matchmaking agency",
+   "module": "a_set_redevelop_matchmaker",
+   "size_m": [
+    9.12,
+    7.12,
+    2.98
+   ],
+   "clips": [
+    "door",
+    "illuminate",
+    "profile"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_matchmaker.glb",
+   "preview": "preview/ka_set_matchmaker.jpg",
+   "has_preview": true,
+   "size_mb": 2.6
   },
   {
    "name": "ka_hd_luxury_sedan",
@@ -39751,7 +39798,7 @@
    "size_mb": 12.55
   },
   {
-   "name": "ka_set_matchmaker",
+   "name": "ka_set_drycleaner",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -39760,13 +39807,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_matchmaker.glb",
-   "preview": "preview/ka_set_matchmaker.jpg",
-   "has_preview": false,
-   "size_mb": 2.6
+   "glb": "glb/ka_set_drycleaner.glb",
+   "preview": "preview/ka_set_drycleaner.jpg",
+   "has_preview": true,
+   "size_mb": 2.59
   },
   {
-   "name": "ka_set_redevelop",
+   "name": "ka_set_fishing_pond",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -39775,10 +39822,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_redevelop.glb",
-   "preview": "preview/ka_set_redevelop.jpg",
-   "has_preview": false,
-   "size_mb": 2.9
+   "glb": "glb/ka_set_fishing_pond.glb",
+   "preview": "preview/ka_set_fishing_pond.jpg",
+   "has_preview": true,
+   "size_mb": 1.62
   },
   {
    "name": "ka_set_yeouido_named",
