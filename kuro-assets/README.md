@@ -194,7 +194,11 @@ Drama cast 6 (`src/a_human_hq11.py`): `ka_human_hq_firefighter` (navy duty zip j
 (pink zip jacket), `ka_human_hq_producer` (long dark coat) and `ka_human_hq_market_vendor` (red apron, short grey hair).
 From cast 6 on, casual tops fall from the bust apex instead of hugging it, and cloth AO is blurred so no dark points print.
 
-All 56 HQ people (Dec 26) share 29 clips: the 10 base clips above, six expressions, eight drama gestures and five whole-body actions.
+Drama cast 7 (`src/a_human_hq12.py`): `ka_human_hq_police_woman` (navy uniform, cap, tie), `ka_human_hq_pilot`
+(navy suit, cap, tie), `ka_human_hq_ceo_woman` (white trouser suit), `ka_human_hq_chef_woman` (whites, chef hat, apron),
+`ka_human_hq_trainer` (black zip jacket, cap) and `ka_human_hq_fitness_woman` (teal zip jacket).
+
+All 62 HQ people (Dec 26) share 29 clips: the 10 base clips above, six expressions, eight drama gestures and five whole-body actions.
 - Expressions (`src/human_expr.py`): `smile`, `laugh`, `angry`, `shout`, `sad`, `surprised`. The face shapes are glTF morph
   targets named `smile`, `angry`, `sad`, `surprised` on the skin (and brows), so you can also mix them over any other clip by
   setting `mesh.morphTargetInfluences[mesh.morphTargetDictionary['smile']] = 0.8` (e.g. `talk` + smile).
