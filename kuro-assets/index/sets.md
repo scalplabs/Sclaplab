@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (256)
+# 실내 세트·방 / Rooms & walk-in sets (258)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -524,3 +524,10 @@
 |---|---|---|---|
 | `ka_set_pcbang` | 14.15 x 9.15 x 3.08 | illuminate, rgb, screens | [jpg](../preview/ka_set_pcbang.jpg) |
 | `ka_set_study_cafe` | 12.15 x 8.15 x 2.88 | lamps, illuminate | [jpg](../preview/ka_set_study_cafe.jpg) |
+
+## Walk-in sets: convenience store, pojangmacha tent bar (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_cvs` | 30.00 x 21.06 x 3.05 | door, pos, illuminate | [jpg](../preview/ka_set_cvs.jpg) |
+| `ka_set_pocha` | 20.00 x 14.00 x 5.09 | sway, illuminate, steam | [jpg](../preview/ka_set_pocha.jpg) |

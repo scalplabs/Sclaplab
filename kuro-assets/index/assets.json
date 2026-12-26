@@ -1,5 +1,5 @@
 {
- "total": 1586,
+ "total": 1588,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 256,
+   "count": 258,
    "page": "index/sets.md"
   },
   {
@@ -34826,21 +34826,52 @@
   },
   {
    "name": "ka_set_cvs",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "group": "Walk-in sets: convenience store, pojangmacha tent bar",
+   "module": "a_set_cvs_pocha",
+   "size_m": [
+    30.0,
+    21.06,
+    3.05
+   ],
+   "clips": [
+    "door",
+    "pos",
+    "illuminate"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
    "glb": "glb/ka_set_cvs.glb",
    "preview": "preview/ka_set_cvs.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 4.9
   },
   {
    "name": "ka_set_pocha",
+   "group": "Walk-in sets: convenience store, pojangmacha tent bar",
+   "module": "a_set_cvs_pocha",
+   "size_m": [
+    20.0,
+    14.0,
+    5.09
+   ],
+   "clips": [
+    "sway",
+    "illuminate",
+    "steam"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_pocha.glb",
+   "preview": "preview/ka_set_pocha.jpg",
+   "has_preview": true,
+   "size_mb": 1.25
+  },
+  {
+   "name": "ka_set_boutique",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -34849,10 +34880,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_pocha.glb",
-   "preview": "preview/ka_set_pocha.jpg",
+   "glb": "glb/ka_set_boutique.glb",
+   "preview": "preview/ka_set_boutique.jpg",
    "has_preview": false,
-   "size_mb": 1.25
+   "size_mb": 3.19
+  },
+  {
+   "name": "ka_set_nightclub",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_nightclub.glb",
+   "preview": "preview/ka_set_nightclub.jpg",
+   "has_preview": false,
+   "size_mb": 2.82
   },
   {
    "name": "ka_set_yeouido_named",

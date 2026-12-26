@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_cvs` | - | - | - |
-| `ka_set_pocha` | - | - | - |
+| `ka_set_boutique` | - | - | - |
+| `ka_set_nightclub` | - | - | - |
