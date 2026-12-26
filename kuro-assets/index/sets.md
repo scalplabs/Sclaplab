@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (384)
+# 실내 세트·방 / Rooms & walk-in sets (388)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -10,6 +10,7 @@
 ![sets 6](../index/sheets/sets_6.jpg)
 ![sets 7](../index/sheets/sets_7.jpg)
 ![sets 8](../index/sheets/sets_8.jpg)
+![sets 9](../index/sheets/sets_9.jpg)
 
 ## Rooms (cutaway interiors) (10)
 
@@ -974,3 +975,17 @@
 |---|---|---|---|
 | `ka_set_hardware` | 9.00 x 7.62 x 2.80 | sway, cutter, illuminate, shutter | [jpg](../preview/ka_set_hardware.jpg) |
 | `ka_set_optician` | 7.12 x 5.13 x 2.88 | chart, illuminate, phoropter | [jpg](../preview/ka_set_optician.jpg) |
+
+## Sets: outpatient consulting room, ultrasound room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_clinic_room` | 5.12 x 4.35 x 2.78 | curtain, illuminate, scan, xray | [jpg](../preview/ka_set_clinic_room.jpg) |
+| `ka_set_ultrasound` | 5.12 x 4.62 x 2.78 | illuminate, scan, heartbeat, print | [jpg](../preview/ka_set_ultrasound.jpg) |
+
+## Sets: tarot and saju cafe, pension barbecue terrace (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_tarot_cafe` | 7.12 x 5.12 x 2.78 | candles, crystal, cards, illuminate | [jpg](../preview/ka_set_tarot_cafe.jpg) |
+| `ka_set_pension_bbq` | 90.00 x 38.00 x 26.00 | illuminate, door, grill, twinkle | [jpg](../preview/ka_set_pension_bbq.jpg) |

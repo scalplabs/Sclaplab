@@ -8,7 +8,7 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_clinic_room` | - | - | [jpg](../preview/ka_set_clinic_room.jpg) |
-| `ka_set_pension_bbq` | - | - | - |
-| `ka_set_tarot_cafe` | - | - | - |
-| `ka_set_ultrasound` | - | - | [jpg](../preview/ka_set_ultrasound.jpg) |
+| `ka_set_construction` | - | - | [jpg](../preview/ka_set_construction.jpg) |
+| `ka_set_dabang` | - | - | - |
+| `ka_set_site_office` | - | - | [jpg](../preview/ka_set_site_office.jpg) |
+| `ka_set_tollgate` | - | - | - |

@@ -1,5 +1,5 @@
 {
- "total": 1767,
+ "total": 1771,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 384,
+   "count": 388,
    "page": "index/sets.md"
   },
   {
@@ -37781,6 +37781,102 @@
    "size_mb": 2.99
   },
   {
+   "name": "ka_set_clinic_room",
+   "group": "Sets: outpatient consulting room, ultrasound room",
+   "module": "a_set_clinic_ultrasound",
+   "size_m": [
+    5.12,
+    4.35,
+    2.78
+   ],
+   "clips": [
+    "curtain",
+    "illuminate",
+    "scan",
+    "xray"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_clinic_room.glb",
+   "preview": "preview/ka_set_clinic_room.jpg",
+   "has_preview": true,
+   "size_mb": 2.03
+  },
+  {
+   "name": "ka_set_ultrasound",
+   "group": "Sets: outpatient consulting room, ultrasound room",
+   "module": "a_set_clinic_ultrasound",
+   "size_m": [
+    5.12,
+    4.62,
+    2.78
+   ],
+   "clips": [
+    "illuminate",
+    "scan",
+    "heartbeat",
+    "print"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_ultrasound.glb",
+   "preview": "preview/ka_set_ultrasound.jpg",
+   "has_preview": true,
+   "size_mb": 1.89
+  },
+  {
+   "name": "ka_set_tarot_cafe",
+   "group": "Sets: tarot and saju cafe, pension barbecue terrace",
+   "module": "a_set_tarot_pension",
+   "size_m": [
+    7.12,
+    5.12,
+    2.78
+   ],
+   "clips": [
+    "candles",
+    "crystal",
+    "cards",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_tarot_cafe.glb",
+   "preview": "preview/ka_set_tarot_cafe.jpg",
+   "has_preview": true,
+   "size_mb": 1.84
+  },
+  {
+   "name": "ka_set_pension_bbq",
+   "group": "Sets: tarot and saju cafe, pension barbecue terrace",
+   "module": "a_set_tarot_pension",
+   "size_m": [
+    90.0,
+    38.0,
+    26.0
+   ],
+   "clips": [
+    "illuminate",
+    "door",
+    "grill",
+    "twinkle"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_pension_bbq.glb",
+   "preview": "preview/ka_set_pension_bbq.jpg",
+   "has_preview": true,
+   "size_mb": 2.54
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -40036,7 +40132,7 @@
    "size_mb": 12.55
   },
   {
-   "name": "ka_set_clinic_room",
+   "name": "ka_set_construction",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -40045,13 +40141,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_clinic_room.glb",
-   "preview": "preview/ka_set_clinic_room.jpg",
+   "glb": "glb/ka_set_construction.glb",
+   "preview": "preview/ka_set_construction.jpg",
    "has_preview": true,
-   "size_mb": 2.03
+   "size_mb": 1.47
   },
   {
-   "name": "ka_set_pension_bbq",
+   "name": "ka_set_dabang",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -40060,13 +40156,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_pension_bbq.glb",
-   "preview": "preview/ka_set_pension_bbq.jpg",
+   "glb": "glb/ka_set_dabang.glb",
+   "preview": "preview/ka_set_dabang.jpg",
    "has_preview": false,
-   "size_mb": 2.54
+   "size_mb": 2.02
   },
   {
-   "name": "ka_set_tarot_cafe",
+   "name": "ka_set_site_office",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -40075,25 +40171,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_tarot_cafe.glb",
-   "preview": "preview/ka_set_tarot_cafe.jpg",
-   "has_preview": false,
-   "size_mb": 1.84
-  },
-  {
-   "name": "ka_set_ultrasound",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_ultrasound.glb",
-   "preview": "preview/ka_set_ultrasound.jpg",
+   "glb": "glb/ka_set_site_office.glb",
+   "preview": "preview/ka_set_site_office.jpg",
    "has_preview": true,
-   "size_mb": 1.89
+   "size_mb": 0.7
+  },
+  {
+   "name": "ka_set_tollgate",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_tollgate.glb",
+   "preview": "preview/ka_set_tollgate.jpg",
+   "has_preview": false,
+   "size_mb": 1.04
   },
   {
    "name": "ka_set_yeouido_named",
