@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (374)
+# 실내 세트·방 / Rooms & walk-in sets (378)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -939,3 +939,17 @@
 |---|---|---|---|
 | `ka_set_redevelop` | 34.00 x 24.75 x 40.16 | demolish, tarp, illuminate, flicker | [jpg](../preview/ka_set_redevelop.jpg) |
 | `ka_set_matchmaker` | 9.12 x 7.12 x 2.98 | door, illuminate, profile | [jpg](../preview/ka_set_matchmaker.jpg) |
+
+## Sets: fishing pond, dry cleaner (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_fishing_pond` | 22.00 x 16.00 x 5.36 | bite, cast, illuminate, ripple | [jpg](../preview/ka_set_fishing_pond.jpg) |
+| `ka_set_drycleaner` | 7.12 x 5.13 x 2.88 | conveyor, iron, illuminate, press | [jpg](../preview/ka_set_drycleaner.jpg) |
+
+## Sets: comic-book cafe, stationery shop (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_comic_cafe` | 9.12 x 7.12 x 2.78 | book, illuminate, curtain, steam | [jpg](../preview/ka_set_comic_cafe.jpg) |
+| `ka_set_stationery` | 6.12 x 5.13 x 2.68 | door, gacha, illuminate | [jpg](../preview/ka_set_stationery.jpg) |
