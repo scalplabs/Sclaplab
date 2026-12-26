@@ -1,5 +1,5 @@
 {
- "total": 1771,
+ "total": 1773,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 388,
+   "count": 392,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 4,
+   "count": 2,
    "page": "index/misc.md"
   }
  ],
@@ -37877,6 +37877,102 @@
    "size_mb": 2.54
   },
   {
+   "name": "ka_set_construction",
+   "group": "Sets: building site with tower crane, container site office",
+   "module": "a_set_construction_office",
+   "size_m": [
+    29.22,
+    31.39,
+    30.12
+   ],
+   "clips": [
+    "beacon",
+    "crane",
+    "hoist",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_construction.glb",
+   "preview": "preview/ka_set_construction.jpg",
+   "has_preview": true,
+   "size_mb": 1.47
+  },
+  {
+   "name": "ka_set_site_office",
+   "group": "Sets: building site with tower crane, container site office",
+   "module": "a_set_construction_office",
+   "size_m": [
+    6.08,
+    2.49,
+    2.48
+   ],
+   "clips": [
+    "cctv",
+    "door",
+    "heater",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_site_office.glb",
+   "preview": "preview/ka_set_site_office.jpg",
+   "has_preview": true,
+   "size_mb": 0.7
+  },
+  {
+   "name": "ka_set_tollgate",
+   "group": "Sets: expressway toll plaza, retro dabang tea room",
+   "module": "a_set_tollgate_dabang",
+   "size_m": [
+    32.0,
+    22.0,
+    14.17
+   ],
+   "clips": [
+    "barrier",
+    "beacon",
+    "illuminate",
+    "signal"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_tollgate.glb",
+   "preview": "preview/ka_set_tollgate.jpg",
+   "has_preview": true,
+   "size_mb": 1.04
+  },
+  {
+   "name": "ka_set_dabang",
+   "group": "Sets: expressway toll plaza, retro dabang tea room",
+   "module": "a_set_tollgate_dabang",
+   "size_m": [
+    8.12,
+    6.12,
+    2.68
+   ],
+   "clips": [
+    "clock",
+    "fish",
+    "illuminate",
+    "steam"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_dabang.glb",
+   "preview": "preview/ka_set_dabang.jpg",
+   "has_preview": true,
+   "size_mb": 2.03
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -40132,7 +40228,7 @@
    "size_mb": 12.55
   },
   {
-   "name": "ka_set_construction",
+   "name": "ka_set_concourse",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -40141,13 +40237,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_construction.glb",
-   "preview": "preview/ka_set_construction.jpg",
+   "glb": "glb/ka_set_concourse.glb",
+   "preview": "preview/ka_set_concourse.jpg",
    "has_preview": true,
-   "size_mb": 1.47
+   "size_mb": 0.96
   },
   {
-   "name": "ka_set_dabang",
+   "name": "ka_set_locker_room",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -40156,40 +40252,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_dabang.glb",
-   "preview": "preview/ka_set_dabang.jpg",
-   "has_preview": false,
-   "size_mb": 2.02
-  },
-  {
-   "name": "ka_set_site_office",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_site_office.glb",
-   "preview": "preview/ka_set_site_office.jpg",
+   "glb": "glb/ka_set_locker_room.glb",
+   "preview": "preview/ka_set_locker_room.jpg",
    "has_preview": true,
-   "size_mb": 0.7
-  },
-  {
-   "name": "ka_set_tollgate",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_tollgate.glb",
-   "preview": "preview/ka_set_tollgate.jpg",
-   "has_preview": false,
-   "size_mb": 1.04
+   "size_mb": 1.68
   },
   {
    "name": "ka_set_yeouido_named",

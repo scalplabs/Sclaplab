@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (388)
+# 실내 세트·방 / Rooms & walk-in sets (392)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -989,3 +989,17 @@
 |---|---|---|---|
 | `ka_set_tarot_cafe` | 7.12 x 5.12 x 2.78 | candles, crystal, cards, illuminate | [jpg](../preview/ka_set_tarot_cafe.jpg) |
 | `ka_set_pension_bbq` | 90.00 x 38.00 x 26.00 | illuminate, door, grill, twinkle | [jpg](../preview/ka_set_pension_bbq.jpg) |
+
+## Sets: building site with tower crane, container site office (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_construction` | 29.22 x 31.39 x 30.12 | beacon, crane, hoist, illuminate | [jpg](../preview/ka_set_construction.jpg) |
+| `ka_set_site_office` | 6.08 x 2.49 x 2.48 | cctv, door, heater, illuminate | [jpg](../preview/ka_set_site_office.jpg) |
+
+## Sets: expressway toll plaza, retro dabang tea room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_tollgate` | 32.00 x 22.00 x 14.17 | barrier, beacon, illuminate, signal | [jpg](../preview/ka_set_tollgate.jpg) |
+| `ka_set_dabang` | 8.12 x 6.12 x 2.68 | clock, fish, illuminate, steam | [jpg](../preview/ka_set_dabang.jpg) |
