@@ -1,5 +1,5 @@
 {
- "total": 1727,
+ "total": 1729,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 352,
+   "count": 354,
    "page": "index/sets.md"
   },
   {
@@ -37025,6 +37025,54 @@
    "size_mb": 2.61
   },
   {
+   "name": "ka_set_photobooth",
+   "group": "Sets: self photo-booth store, unmanned ice-cream shop",
+   "module": "a_set_photobooth_icecream",
+   "size_m": [
+    6.12,
+    5.12,
+    2.88
+   ],
+   "clips": [
+    "curtain",
+    "flash",
+    "illuminate",
+    "print"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_photobooth.glb",
+   "preview": "preview/ka_set_photobooth.jpg",
+   "has_preview": true,
+   "size_mb": 0.76
+  },
+  {
+   "name": "ka_set_icecream",
+   "group": "Sets: self photo-booth store, unmanned ice-cream shop",
+   "module": "a_set_photobooth_icecream",
+   "size_m": [
+    5.12,
+    4.13,
+    2.78
+   ],
+   "clips": [
+    "illuminate",
+    "flicker",
+    "lid",
+    "kiosk"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_icecream.glb",
+   "preview": "preview/ka_set_icecream.jpg",
+   "has_preview": true,
+   "size_mb": 1.07
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -38986,7 +39034,7 @@
    "size_mb": 25.6
   },
   {
-   "name": "ka_set_icecream",
+   "name": "ka_set_atelier",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -38995,13 +39043,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_icecream.glb",
-   "preview": "preview/ka_set_icecream.jpg",
-   "has_preview": false,
-   "size_mb": 1.05
+   "glb": "glb/ka_set_atelier.glb",
+   "preview": "preview/ka_set_atelier.jpg",
+   "has_preview": true,
+   "size_mb": 2.28
   },
   {
-   "name": "ka_set_photobooth",
+   "name": "ka_set_catcafe",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -39010,10 +39058,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_photobooth.glb",
-   "preview": "preview/ka_set_photobooth.jpg",
-   "has_preview": false,
-   "size_mb": 0.76
+   "glb": "glb/ka_set_catcafe.glb",
+   "preview": "preview/ka_set_catcafe.jpg",
+   "has_preview": true,
+   "size_mb": 2.09
   },
   {
    "name": "ka_set_yeouido_named",

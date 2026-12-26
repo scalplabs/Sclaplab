@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (352)
+# 실내 세트·방 / Rooms & walk-in sets (354)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -862,3 +862,10 @@
 |---|---|---|---|
 | `ka_set_kids_cafe` | 14.15 x 10.15 x 4.84 | balls, illuminate, slide, bounce | [jpg](../preview/ka_set_kids_cafe.jpg) |
 | `ka_set_esports` | 24.20 x 18.20 x 10.98 | win, illuminate, lightshow | [jpg](../preview/ka_set_esports.jpg) |
+
+## Sets: self photo-booth store, unmanned ice-cream shop (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_photobooth` | 6.12 x 5.12 x 2.88 | curtain, flash, illuminate, print | [jpg](../preview/ka_set_photobooth.jpg) |
+| `ka_set_icecream` | 5.12 x 4.13 x 2.78 | illuminate, flicker, lid, kiosk | [jpg](../preview/ka_set_icecream.jpg) |

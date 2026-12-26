@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_icecream` | - | - | - |
-| `ka_set_photobooth` | - | - | - |
+| `ka_set_atelier` | - | - | [jpg](../preview/ka_set_atelier.jpg) |
+| `ka_set_catcafe` | - | - | [jpg](../preview/ka_set_catcafe.jpg) |
