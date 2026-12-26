@@ -1,5 +1,5 @@
 {
- "total": 1576,
+ "total": 1578,
  "categories": [
   {
    "id": "people",
@@ -119,6 +119,13 @@
    "en": "HD everyday hero props",
    "count": 102,
    "page": "index/hero.md"
+  },
+  {
+   "id": "misc",
+   "ko": "기타",
+   "en": "Other",
+   "count": 2,
+   "page": "index/misc.md"
   }
  ],
  "assets": [
@@ -31621,7 +31628,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -31665,7 +31677,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -31709,7 +31726,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -31718,7 +31740,7 @@
    "glb": "glb/ka_human_hq_worker.glb",
    "preview": "preview/ka_human_hq_worker.jpg",
    "has_preview": true,
-   "size_mb": 12.07
+   "size_mb": 12.41
   },
   {
    "name": "ka_human_hq_shirt_man",
@@ -31753,7 +31775,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -31762,7 +31789,7 @@
    "glb": "glb/ka_human_hq_shirt_man.glb",
    "preview": "preview/ka_human_hq_shirt_man.jpg",
    "has_preview": true,
-   "size_mb": 11.98
+   "size_mb": 12.33
   },
   {
    "name": "ka_human_hq_ajeossi",
@@ -31797,7 +31824,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -31806,7 +31838,7 @@
    "glb": "glb/ka_human_hq_ajeossi.glb",
    "preview": "preview/ka_human_hq_ajeossi.jpg",
    "has_preview": true,
-   "size_mb": 12.01
+   "size_mb": 12.36
   },
   {
    "name": "ka_human_hq_tracksuit",
@@ -31841,7 +31873,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -31850,7 +31887,7 @@
    "glb": "glb/ka_human_hq_tracksuit.glb",
    "preview": "preview/ka_human_hq_tracksuit.jpg",
    "has_preview": true,
-   "size_mb": 12.06
+   "size_mb": 12.4
   },
   {
    "name": "ka_human_hq_hoodie",
@@ -31885,7 +31922,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -31894,7 +31936,7 @@
    "glb": "glb/ka_human_hq_hoodie.glb",
    "preview": "preview/ka_human_hq_hoodie.jpg",
    "has_preview": true,
-   "size_mb": 12.21
+   "size_mb": 12.55
   },
   {
    "name": "ka_pcbang_station",
@@ -33890,7 +33932,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -33899,7 +33946,7 @@
    "glb": "glb/ka_human_hq_kid_boy.glb",
    "preview": "preview/ka_human_hq_kid_boy.jpg",
    "has_preview": true,
-   "size_mb": 12.01
+   "size_mb": 12.36
   },
   {
    "name": "ka_human_hq_kid_girl",
@@ -33934,7 +33981,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -33943,7 +33995,7 @@
    "glb": "glb/ka_human_hq_kid_girl.glb",
    "preview": "preview/ka_human_hq_kid_girl.jpg",
    "has_preview": true,
-   "size_mb": 15.69
+   "size_mb": 16.04
   },
   {
    "name": "ka_hq_dog_maltese",
@@ -34286,7 +34338,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -34295,7 +34352,7 @@
    "glb": "glb/ka_human_hq_teen_boy.glb",
    "preview": "preview/ka_human_hq_teen_boy.jpg",
    "has_preview": true,
-   "size_mb": 12.0
+   "size_mb": 12.34
   },
   {
    "name": "ka_human_hq_teen_girl",
@@ -34330,7 +34387,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -34339,7 +34401,7 @@
    "glb": "glb/ka_human_hq_teen_girl.glb",
    "preview": "preview/ka_human_hq_teen_girl.jpg",
    "has_preview": true,
-   "size_mb": 15.78
+   "size_mb": 16.13
   },
   {
    "name": "ka_human_hq_chaebol",
@@ -34374,7 +34436,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -34383,7 +34450,7 @@
    "glb": "glb/ka_human_hq_chaebol.glb",
    "preview": "preview/ka_human_hq_chaebol.jpg",
    "has_preview": true,
-   "size_mb": 12.6
+   "size_mb": 12.95
   },
   {
    "name": "ka_human_hq_gangster",
@@ -34418,7 +34485,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -34427,7 +34499,7 @@
    "glb": "glb/ka_human_hq_gangster.glb",
    "preview": "preview/ka_human_hq_gangster.jpg",
    "has_preview": true,
-   "size_mb": 12.59
+   "size_mb": 12.93
   },
   {
    "name": "ka_human_hq_madam",
@@ -34462,7 +34534,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -34471,7 +34548,7 @@
    "glb": "glb/ka_human_hq_madam.glb",
    "preview": "preview/ka_human_hq_madam.jpg",
    "has_preview": true,
-   "size_mb": 16.25
+   "size_mb": 16.59
   },
   {
    "name": "ka_human_hq_young_mom",
@@ -34506,7 +34583,12 @@
     "arms_crossed",
     "cry",
     "shock",
-    "clap"
+    "clap",
+    "kneel",
+    "bow",
+    "punch",
+    "lie_back",
+    "type"
    ],
    "swappable": [],
    "category": "people",
@@ -34515,7 +34597,7 @@
    "glb": "glb/ka_human_hq_young_mom.glb",
    "preview": "preview/ka_human_hq_young_mom.jpg",
    "has_preview": true,
-   "size_mb": 25.35
+   "size_mb": 25.7
   },
   {
    "name": "ka_set_mart",
@@ -34561,6 +34643,36 @@
    "preview": "preview/ka_set_pharmacy.jpg",
    "has_preview": true,
    "size_mb": 1.47
+  },
+  {
+   "name": "ka_set_boardroom",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_boardroom.glb",
+   "preview": "preview/ka_set_boardroom.jpg",
+   "has_preview": false,
+   "size_mb": 4.94
+  },
+  {
+   "name": "ka_set_subway_platform",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_subway_platform.glb",
+   "preview": "preview/ka_set_subway_platform.jpg",
+   "has_preview": false,
+   "size_mb": 1.5
   },
   {
    "name": "ka_set_yeouido_named",

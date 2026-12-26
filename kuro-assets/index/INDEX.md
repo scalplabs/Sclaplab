@@ -1,7 +1,7 @@
 # KURO 에셋 카테고리 색인 / asset index
 
-모델 **1576개**를 17개 카테고리로 나눴어요. 파일 위치(`glb/`, `preview/`)는 그대로라서 기존 장면 코드는 바뀌지 않아요.
-**1576 assets** in 17 categories. Files stay in `glb/` and `preview/`, so existing scene paths keep working.
+모델 **1578개**를 18개 카테고리로 나눴어요. 파일 위치(`glb/`, `preview/`)는 그대로라서 기존 장면 코드는 바뀌지 않아요.
+**1578 assets** in 18 categories. Files stay in `glb/` and `preview/`, so existing scene paths keep working.
 
 | 카테고리 | category | id | 개수 | page |
 |---|---|---|---|---|
@@ -22,6 +22,7 @@
 | 행사·놀이·스포츠·음악 | Events, play, sports & music | `fun` | 155 | [fun.md](fun.md) |
 | 과학·기술·의료 | Science, tech & medical | `science` | 70 | [science.md](science.md) |
 | 고퀄 일상 소품 | HD everyday hero props | `hero` | 102 | [hero.md](hero.md) |
+| 기타 | Other | `misc` | 2 | [misc.md](misc.md) |
 
 ## 찾기 / finding an asset
 
