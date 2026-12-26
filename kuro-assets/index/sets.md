@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (316)
+# 실내 세트·방 / Rooms & walk-in sets (318)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -735,3 +735,10 @@
 |---|---|---|---|
 | `ka_set_loan_office` | 7.96 x 8.56 x 3.24 | fan, illuminate, safe | [jpg](../preview/ka_set_loan_office.jpg) |
 | `ka_set_hanbang` | 8.12 x 6.12 x 3.08 | curtain, drawer, illuminate | [jpg](../preview/ka_set_hanbang.jpg) |
+
+## Sets: moving-day empty apartment, express bus terminal (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_moving_day` | 40.00 x 18.08 x 16.00 | illuminate, flaps, tape | [jpg](../preview/ka_set_moving_day.jpg) |
+| `ka_set_bus_terminal` | 16.20 x 17.10 x 5.09 | board, gate, illuminate | [jpg](../preview/ka_set_bus_terminal.jpg) |

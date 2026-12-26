@@ -1,5 +1,5 @@
 {
- "total": 1679,
+ "total": 1685,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 316,
+   "count": 318,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 2,
+   "count": 6,
    "page": "index/misc.md"
   }
  ],
@@ -36195,6 +36195,52 @@
    "size_mb": 3.28
   },
   {
+   "name": "ka_set_moving_day",
+   "group": "Sets: moving-day empty apartment, express bus terminal",
+   "module": "a_set_moving_terminal",
+   "size_m": [
+    40.0,
+    18.08,
+    16.0
+   ],
+   "clips": [
+    "illuminate",
+    "flaps",
+    "tape"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_moving_day.glb",
+   "preview": "preview/ka_set_moving_day.jpg",
+   "has_preview": true,
+   "size_mb": 1.94
+  },
+  {
+   "name": "ka_set_bus_terminal",
+   "group": "Sets: moving-day empty apartment, express bus terminal",
+   "module": "a_set_moving_terminal",
+   "size_m": [
+    16.2,
+    17.1,
+    5.09
+   ],
+   "clips": [
+    "board",
+    "gate",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_bus_terminal.glb",
+   "preview": "preview/ka_set_bus_terminal.jpg",
+   "has_preview": true,
+   "size_mb": 1.45
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -37568,7 +37614,7 @@
    "size_mb": 12.56
   },
   {
-   "name": "ka_set_bus_terminal",
+   "name": "ka_human_hq_firefighter",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -37577,13 +37623,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_bus_terminal.glb",
-   "preview": "preview/ka_set_bus_terminal.jpg",
+   "glb": "glb/ka_human_hq_firefighter.glb",
+   "preview": "preview/ka_human_hq_firefighter.jpg",
    "has_preview": false,
-   "size_mb": 1.45
+   "size_mb": 12.56
   },
   {
-   "name": "ka_set_moving_day",
+   "name": "ka_human_hq_market_vendor",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -37592,10 +37638,70 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_moving_day.glb",
-   "preview": "preview/ka_set_moving_day.jpg",
+   "glb": "glb/ka_human_hq_market_vendor.glb",
+   "preview": "preview/ka_human_hq_market_vendor.jpg",
    "has_preview": false,
-   "size_mb": 1.94
+   "size_mb": 16.21
+  },
+  {
+   "name": "ka_human_hq_producer",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_producer.glb",
+   "preview": "preview/ka_human_hq_producer.jpg",
+   "has_preview": false,
+   "size_mb": 12.94
+  },
+  {
+   "name": "ka_human_hq_reporter_woman",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_reporter_woman.glb",
+   "preview": "preview/ka_human_hq_reporter_woman.jpg",
+   "has_preview": false,
+   "size_mb": 26.16
+  },
+  {
+   "name": "ka_human_hq_tattoo_artist",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_tattoo_artist.glb",
+   "preview": "preview/ka_human_hq_tattoo_artist.jpg",
+   "has_preview": false,
+   "size_mb": 12.51
+  },
+  {
+   "name": "ka_human_hq_trainee_girl",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_trainee_girl.glb",
+   "preview": "preview/ka_human_hq_trainee_girl.jpg",
+   "has_preview": false,
+   "size_mb": 25.61
   },
   {
    "name": "ka_set_yeouido_named",
