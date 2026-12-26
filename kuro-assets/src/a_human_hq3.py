@@ -378,7 +378,15 @@ def human_hq3(rt):
     cloth_src = body.copy(); cloth_src.data = body.data.copy(); link(cloth_src, rt); cloth_src.modifiers.clear()
     keep_faces(body, ~face_mask(body, hide_v, 'all'))
     # ---- grow clothes
-    N0 = vnormals(cloth_src); P0 = verts(cloth_src)
+    P0 = verts(cloth_src)
+    # clothes drape over the chest: flatten the nipples in the surface the clothes grow from
+    _me = cloth_src.data; _E = np.zeros(len(_me.edges) * 2, np.int32); _me.edges.foreach_get('vertices', _E); _E = _E.reshape(-1, 2)
+    _w = smoothstep(1.08, 1.17, P0[:, 2]) * smoothstep(1.45, 1.36, P0[:, 2]) * (P0[:, 1] < -.02) * smoothstep(.2, .13, np.abs(P0[:, 0]))
+    _cnt = np.zeros(len(P0)); np.add.at(_cnt, _E[:, 0], 1); np.add.at(_cnt, _E[:, 1], 1)
+    for _ in range(45 if not SUIT else 0):
+        _acc = np.zeros_like(P0); np.add.at(_acc, _E[:, 0], P0[_E[:, 1]]); np.add.at(_acc, _E[:, 1], P0[_E[:, 0]])
+        P0 = P0 + (_acc / np.maximum(_cnt, 1)[:, None] - P0) * (.8 * _w)[:, None]
+    set_verts(cloth_src, P0); N0 = vnormals(cloth_src); P0 = verts(cloth_src)
     def grow(name, vmask, off_fn, mat_list, mat_fn=None, after=None, cuts=(), trim_fn=None):
         ob = cloth_src.copy(); ob.data = cloth_src.data.copy(); ob.name = name; link(ob, rt)
         Q = P0 + N0 * off_fn(P0)[:, None]
@@ -411,6 +419,27 @@ def human_hq3(rt):
     COL = {k: np.array(v) for k, v in CFG['col'].items()}
 
     def shirt_after(ob):
+        Q = verts(ob); x, y, z = Q[:, 0], Q[:, 1], Q[:, 2]
+        # fabric bridges the chest: it falls from the bust apex instead of tucking under it (no printed points)
+        reg = (y < -.02) & (np.abs(x) < .19) & (z > 1.0) & (z < 1.48)
+        if reg.sum() > 50 and not SUIT:
+            Qn = Q.copy()
+            for xb in np.arange(-.19, .19, .008):
+                col = reg & (np.abs(x - xb) < .006)
+                if col.sum() < 5: continue
+                i = np.where(col)[0]; ia = i[np.argmin(y[i])]; ya, za = y[ia], z[ia]
+                below = i[z[i] < za]; above = i[z[i] >= za]
+                Qn[below, 1] = np.minimum(y[below], ya + .32 * (za - z[below]) + 3.0 * (za - z[below]) ** 2)
+                Qn[above, 1] = np.minimum(y[above], ya + .25 * (z[above] - za) + 6.0 * (z[above] - za) ** 2)
+            # soften across columns
+            me = ob.data; E_ = np.zeros(len(me.edges) * 2, np.int32); me.edges.foreach_get('vertices', E_); E_ = E_.reshape(-1, 2)
+            cnt = np.zeros(len(Qn)); np.add.at(cnt, E_[:, 0], 1); np.add.at(cnt, E_[:, 1], 1)
+            wv = reg.astype(float) * smoothstep(.19, .15, np.abs(x)) * smoothstep(1.0, 1.06, z) * smoothstep(1.48, 1.42, z)
+            for _ in range(22):
+                acc = np.zeros_like(Qn); np.add.at(acc, E_[:, 0], Qn[E_[:, 1]]); np.add.at(acc, E_[:, 1], Qn[E_[:, 0]])
+                Qn = Qn + (acc / np.maximum(cnt, 1)[:, None] - Qn) * (.5 * wv)[:, None]
+            Qn[:, 1] = np.minimum(Qn[:, 1], Q[:, 1] + .005)   # at most 5 mm inside the original surface (skin there is hidden)
+            set_verts(ob, Qn)
         Q = verts(ob); Nn = vnormals(ob); x, y, z = Q[:, 0], Q[:, 1], Q[:, 2]
         sl = x > 0
         ft = np.where(sl, seg_t(Q, *bd['forearm.L'])[0], seg_t(Q, *bd['forearm.R'])[0])
@@ -704,7 +733,16 @@ def human_hq3(rt):
     tone = P2.skin_colors_head(to_v2(Pb)) * CFG['skin']
     P2.set_vcol(body, tone * (.4 + .6 * ao[body.name][:, None]))
     for ob in cloth_all:
-        me = ob.data; a = .35 + .65 * ao[ob.name] ** 1.2
+        me = ob.data; av = ao[ob.name].astype(float).copy()
+        if len(me.edges):   # blur the cloth AO a little so convex peaks (chest) do not print dark points
+            E_ = np.zeros(len(me.edges) * 2, np.int32); me.edges.foreach_get('vertices', E_); E_ = E_.reshape(-1, 2)
+            cnt = np.zeros(len(av)); np.add.at(cnt, E_[:, 0], 1); np.add.at(cnt, E_[:, 1], 1)
+            for _ in range(6):
+                acc = np.zeros_like(av); np.add.at(acc, E_[:, 0], av[E_[:, 1]]); np.add.at(acc, E_[:, 1], av[E_[:, 0]])
+                av = .5 * av + .5 * acc / np.maximum(cnt, 1)
+            fr = verts(ob); chest = (fr[:, 1] < -.02) & (np.abs(fr[:, 0]) < .19) & (fr[:, 2] > 1.05) & (fr[:, 2] < 1.45)
+            av[chest] = np.maximum(av[chest], np.percentile(av[chest], 75) if chest.sum() > 20 else 0)
+        a = .35 + .65 * av ** 1.2
         mc = np.array([COL[m.name.split('.')[0]] for m in me.materials])
         li = np.zeros(len(me.loops), int); me.loops.foreach_get('vertex_index', li)
         pm = np.zeros(len(me.polygons), int); me.polygons.foreach_get('material_index', pm)
