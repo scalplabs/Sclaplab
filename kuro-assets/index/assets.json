@@ -1,5 +1,5 @@
 {
- "total": 1849,
+ "total": 1859,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 450,
+   "count": 454,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 2,
+   "count": 8,
    "page": "index/misc.md"
   }
  ],
@@ -39365,6 +39365,102 @@
    "size_mb": 2.18
   },
   {
+   "name": "ka_set_phone_booth",
+   "group": "Sets: phone booth on a rainy night street, seaside cliff lookout",
+   "module": "a_set_phonebooth_cliff",
+   "size_m": [
+    24.0,
+    15.0,
+    7.19
+   ],
+   "clips": [
+    "handset",
+    "flicker",
+    "illuminate",
+    "rain"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_phone_booth.glb",
+   "preview": "preview/ka_set_phone_booth.jpg",
+   "has_preview": true,
+   "size_mb": 1.71
+  },
+  {
+   "name": "ka_set_cliff_lookout",
+   "group": "Sets: phone booth on a rainy night street, seaside cliff lookout",
+   "module": "a_set_phonebooth_cliff",
+   "size_m": [
+    400.0,
+    400.0,
+    22.08
+   ],
+   "clips": [
+    "gulls",
+    "illuminate",
+    "waves",
+    "wind"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_cliff_lookout.glb",
+   "preview": "preview/ka_set_cliff_lookout.jpg",
+   "has_preview": true,
+   "size_mb": 2.01
+  },
+  {
+   "name": "ka_set_fan_sign",
+   "group": "Sets: idol fan-signing event hall, idol group dorm living room",
+   "module": "a_set_fansign_idoldorm",
+   "size_m": [
+    16.2,
+    10.2,
+    4.28
+   ],
+   "clips": [
+    "banners",
+    "flash",
+    "illuminate",
+    "sign"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_fan_sign.glb",
+   "preview": "preview/ka_set_fan_sign.jpg",
+   "has_preview": true,
+   "size_mb": 0.77
+  },
+  {
+   "name": "ka_set_idol_dorm",
+   "group": "Sets: idol fan-signing event hall, idol group dorm living room",
+   "module": "a_set_fansign_idoldorm",
+   "size_m": [
+    10.07,
+    6.12,
+    2.68
+   ],
+   "clips": [
+    "illuminate",
+    "laundry",
+    "steam",
+    "tv"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_idol_dorm.glb",
+   "preview": "preview/ka_set_idol_dorm.jpg",
+   "has_preview": true,
+   "size_mb": 1.18
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -42502,7 +42598,7 @@
    "size_mb": 16.11
   },
   {
-   "name": "ka_set_cliff_lookout",
+   "name": "ka_human_hq_bartender",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -42511,13 +42607,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_cliff_lookout.glb",
-   "preview": "preview/ka_set_cliff_lookout.jpg",
+   "glb": "glb/ka_human_hq_bartender.glb",
+   "preview": "preview/ka_human_hq_bartender.jpg",
    "has_preview": true,
-   "size_mb": 2.01
+   "size_mb": 12.92
   },
   {
-   "name": "ka_set_phone_booth",
+   "name": "ka_human_hq_fisherman",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -42526,10 +42622,100 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_phone_booth.glb",
-   "preview": "preview/ka_set_phone_booth.jpg",
+   "glb": "glb/ka_human_hq_fisherman.glb",
+   "preview": "preview/ka_human_hq_fisherman.jpg",
    "has_preview": true,
-   "size_mb": 1.71
+   "size_mb": 12.54
+  },
+  {
+   "name": "ka_human_hq_idol_boy",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_idol_boy.glb",
+   "preview": "preview/ka_human_hq_idol_boy.jpg",
+   "has_preview": true,
+   "size_mb": 12.96
+  },
+  {
+   "name": "ka_human_hq_idol_girl",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_idol_girl.glb",
+   "preview": "preview/ka_human_hq_idol_girl.jpg",
+   "has_preview": true,
+   "size_mb": 22.66
+  },
+  {
+   "name": "ka_human_hq_paramedic",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_paramedic.glb",
+   "preview": "preview/ka_human_hq_paramedic.jpg",
+   "has_preview": true,
+   "size_mb": 12.47
+  },
+  {
+   "name": "ka_human_hq_ski_instructor",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_ski_instructor.glb",
+   "preview": "preview/ka_human_hq_ski_instructor.jpg",
+   "has_preview": true,
+   "size_mb": 22.3
+  },
+  {
+   "name": "ka_set_crash_scene",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_crash_scene.glb",
+   "preview": "preview/ka_set_crash_scene.jpg",
+   "has_preview": true,
+   "size_mb": 1.35
+  },
+  {
+   "name": "ka_set_hospital_roof",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_hospital_roof.glb",
+   "preview": "preview/ka_set_hospital_roof.jpg",
+   "has_preview": true,
+   "size_mb": 1.67
   },
   {
    "name": "ka_set_yeouido_named",

@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (450)
+# 실내 세트·방 / Rooms & walk-in sets (454)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1207,3 +1207,17 @@
 |---|---|---|---|
 | `ka_set_courthouse_front` | 60.00 x 52.00 x 15.85 | doors, flags, flash, illuminate | [jpg](../preview/ka_set_courthouse_front.jpg) |
 | `ka_set_prison_gate` | 60.00 x 40.00 x 12.68 | gate, illuminate, searchlight, wind | [jpg](../preview/ka_set_prison_gate.jpg) |
+
+## Sets: phone booth on a rainy night street, seaside cliff lookout (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_phone_booth` | 24.00 x 15.00 x 7.19 | handset, flicker, illuminate, rain | [jpg](../preview/ka_set_phone_booth.jpg) |
+| `ka_set_cliff_lookout` | 400.00 x 400.00 x 22.08 | gulls, illuminate, waves, wind | [jpg](../preview/ka_set_cliff_lookout.jpg) |
+
+## Sets: idol fan-signing event hall, idol group dorm living room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_fan_sign` | 16.20 x 10.20 x 4.28 | banners, flash, illuminate, sign | [jpg](../preview/ka_set_fan_sign.jpg) |
+| `ka_set_idol_dorm` | 10.07 x 6.12 x 2.68 | illuminate, laundry, steam, tv | [jpg](../preview/ka_set_idol_dorm.jpg) |
