@@ -1,5 +1,5 @@
 {
- "total": 1749,
+ "total": 1751,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 368,
+   "count": 370,
    "page": "index/sets.md"
   },
   {
@@ -36984,7 +36984,7 @@
    "size_m": [
     14.15,
     10.15,
-    4.84
+    4.28
    ],
    "clips": [
     "balls",
@@ -37008,7 +37008,7 @@
    "size_m": [
     24.2,
     18.2,
-    10.98
+    10.08
    ],
    "clips": [
     "win",
@@ -37079,7 +37079,7 @@
    "size_m": [
     9.12,
     7.38,
-    3.34
+    2.98
    ],
    "clips": [
     "tail",
@@ -37141,7 +37141,7 @@
    "glb": "glb/ka_set_hoe_restaurant.glb",
    "preview": "preview/ka_set_hoe_restaurant.jpg",
    "has_preview": true,
-   "size_mb": 2.92
+   "size_mb": 2.91
   },
   {
    "name": "ka_set_greenhouse",
@@ -37210,7 +37210,7 @@
    "glb": "glb/ka_set_lighthouse.glb",
    "preview": "preview/ka_set_lighthouse.jpg",
    "has_preview": true,
-   "size_mb": 3.07
+   "size_mb": 3.06
   },
   {
    "name": "ka_set_underground_mall",
@@ -37219,7 +37219,7 @@
    "size_m": [
     35.0,
     11.9,
-    4.54
+    3.08
    ],
    "clips": [
     "illuminate",
@@ -37398,6 +37398,54 @@
    "preview": "preview/ka_set_homeshopping.jpg",
    "has_preview": true,
    "size_mb": 0.62
+  },
+  {
+   "name": "ka_set_chicken_pub",
+   "group": "Sets: fried-chicken beer pub, taekwondo gym",
+   "module": "a_set_chicken_taekwondo",
+   "size_m": [
+    9.12,
+    6.13,
+    2.88
+   ],
+   "clips": [
+    "fryer",
+    "illuminate",
+    "cheers",
+    "tv"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_chicken_pub.glb",
+   "preview": "preview/ka_set_chicken_pub.jpg",
+   "has_preview": true,
+   "size_mb": 2.18
+  },
+  {
+   "name": "ka_set_taekwondo",
+   "group": "Sets: fried-chicken beer pub, taekwondo gym",
+   "module": "a_set_chicken_taekwondo",
+   "size_m": [
+    12.12,
+    8.12,
+    3.28
+   ],
+   "clips": [
+    "break",
+    "bag",
+    "kick",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_taekwondo.glb",
+   "preview": "preview/ka_set_taekwondo.jpg",
+   "has_preview": true,
+   "size_mb": 1.85
   },
   {
    "name": "ka_hd_luxury_sedan",
@@ -39655,7 +39703,7 @@
    "size_mb": 12.55
   },
   {
-   "name": "ka_set_chicken_pub",
+   "name": "ka_set_banjiha",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -39664,13 +39712,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_chicken_pub.glb",
-   "preview": "preview/ka_set_chicken_pub.jpg",
+   "glb": "glb/ka_set_banjiha.glb",
+   "preview": "preview/ka_set_banjiha.jpg",
    "has_preview": false,
-   "size_mb": 2.18
+   "size_mb": 1.99
   },
   {
-   "name": "ka_set_taekwondo",
+   "name": "ka_set_interview",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -39679,10 +39727,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_taekwondo.glb",
-   "preview": "preview/ka_set_taekwondo.jpg",
+   "glb": "glb/ka_set_interview.glb",
+   "preview": "preview/ka_set_interview.jpg",
    "has_preview": false,
-   "size_mb": 1.85
+   "size_mb": 3.13
   },
   {
    "name": "ka_set_yeouido_named",

@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_chicken_pub` | - | - | - |
-| `ka_set_taekwondo` | - | - | - |
+| `ka_set_banjiha` | - | - | - |
+| `ka_set_interview` | - | - | - |

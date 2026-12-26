@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (368)
+# 실내 세트·방 / Rooms & walk-in sets (370)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -860,8 +860,8 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_kids_cafe` | 14.15 x 10.15 x 4.84 | balls, illuminate, slide, bounce | [jpg](../preview/ka_set_kids_cafe.jpg) |
-| `ka_set_esports` | 24.20 x 18.20 x 10.98 | win, illuminate, lightshow | [jpg](../preview/ka_set_esports.jpg) |
+| `ka_set_kids_cafe` | 14.15 x 10.15 x 4.28 | balls, illuminate, slide, bounce | [jpg](../preview/ka_set_kids_cafe.jpg) |
+| `ka_set_esports` | 24.20 x 18.20 x 10.08 | win, illuminate, lightshow | [jpg](../preview/ka_set_esports.jpg) |
 
 ## Sets: self photo-booth store, unmanned ice-cream shop (2)
 
@@ -874,7 +874,7 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_catcafe` | 9.12 x 7.38 x 3.34 | tail, nap, jump, illuminate | [jpg](../preview/ka_set_catcafe.jpg) |
+| `ka_set_catcafe` | 9.12 x 7.38 x 2.98 | tail, nap, jump, illuminate | [jpg](../preview/ka_set_catcafe.jpg) |
 | `ka_set_atelier` | 8.15 x 6.15 x 3.68 | blind, paint, illuminate | [jpg](../preview/ka_set_atelier.jpg) |
 
 ## Sets: raw-fish restaurant, greenhouse cafe (2)
@@ -895,7 +895,7 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_underground_mall` | 35.00 x 11.90 x 4.54 | illuminate, shutter, ticker | [jpg](../preview/ka_set_underground_mall.jpg) |
+| `ka_set_underground_mall` | 35.00 x 11.90 x 3.08 | illuminate, shutter, ticker | [jpg](../preview/ka_set_underground_mall.jpg) |
 | `ka_set_nail_salon` | 6.12 x 4.63 x 2.78 | illuminate, uv, polish | [jpg](../preview/ka_set_nail_salon.jpg) |
 
 ## Sets: snowy hanok-village alley at night, pilates studio (2)
@@ -918,3 +918,10 @@
 |---|---|---|---|
 | `ka_set_postpartum_room` | 6.12 x 4.63 x 2.78 | mobile, bed, illuminate, curtain | [jpg](../preview/ka_set_postpartum_room.jpg) |
 | `ka_set_homeshopping` | 12.20 x 8.20 x 5.08 | tally, illuminate, orders, turntable | [jpg](../preview/ka_set_homeshopping.jpg) |
+
+## Sets: fried-chicken beer pub, taekwondo gym (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_chicken_pub` | 9.12 x 6.13 x 2.88 | fryer, illuminate, cheers, tv | [jpg](../preview/ka_set_chicken_pub.jpg) |
+| `ka_set_taekwondo` | 12.12 x 8.12 x 3.28 | break, bag, kick, illuminate | [jpg](../preview/ka_set_taekwondo.jpg) |
