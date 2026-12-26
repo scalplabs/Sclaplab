@@ -244,7 +244,7 @@ def streamer(rt):
     lights.scale = OFF
     D_ = 4.0
     clip(lights, 'illuminate', 'scale', [(0, OFF), (.3, OFF), (.35, (1, 1, 1)), (D_, (1, 1, 1))])
-    clip(lit, 'onair', 'scale', [(t, (1, 1, 1) if int(t * 2) % 2 == 0 else OFF) for t in [i / 4 for i in range(16)]] + [(D_, OFF2)])
+    clip(lit, 'onair', 'scale', [(0, OFF)] + [(t, (1, 1, 1) if int(t * 2) % 2 == 0 else OFF) for t in [i / 4 for i in range(1, 16)]] + [(D_, OFF2)])
     clip(ledA, 'onair', 'scale', [(0, (1, 1, 1)), (2.0, (1, 1, 1)), (2.05, OFF), (D_, OFF2)])
     clip(ledB, 'onair', 'scale', [(0, OFF), (2.0, OFF), (2.05, (1, 1, 1)), (D_, (1, 1, 1))])
     clip(alert, 'donation', 'scale', [(0, OFF), (.5, OFF), (.8, (1.15, 1.15, 1.15)), (.95, (1, 1, 1)), (3.2, (1, 1, 1)), (3.5, OFF), (D_, OFF2)])

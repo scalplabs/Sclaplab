@@ -164,7 +164,7 @@ def ambulance_in(rt):
     lights.scale = OFF
     D_ = 4.0
     clip(lights, 'illuminate', 'scale', [(0, OFF), (.3, OFF), (.35, (1, 1, 1)), (D_, (1, 1, 1))])
-    clip(siren, 'siren', 'scale', [(t, (1, 1, 1) if int(t * 4) % 2 == 0 else OFF) for t in [i / 8 for i in range(33)]])
+    clip(siren, 'siren', 'scale', [(0, OFF)] + [(t, (1, 1, 1) if int(t * 4) % 2 == 0 else OFF) for t in [i / 8 for i in range(1, 33)]])
     clip(box_, 'bump', 'rotation_euler', [(t, (.012 * math.sin(t * 7), .008 * math.sin(t * 5.3), 0)) for t in [i / 8 for i in range(33)]])
     for dn, sy in doors: clip(dn, 'doors', 'rotation_euler', [(0, (0, 0, 0)), (.4, (0, 0, 0)), (2.0, (0, 0, sy * 1.6)), (D_, (0, 0, sy * 1.6))])
     return rt
