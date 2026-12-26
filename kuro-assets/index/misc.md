@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_library` | - | - | - |
-| `ka_set_prison` | - | - | - |
+| `ka_set_bathroom` | - | - | - |
+| `ka_set_gallery` | - | - | - |

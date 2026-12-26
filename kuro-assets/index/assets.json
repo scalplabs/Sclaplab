@@ -1,5 +1,5 @@
 {
- "total": 1580,
+ "total": 1582,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 250,
+   "count": 252,
    "page": "index/sets.md"
   },
   {
@@ -34691,21 +34691,51 @@
   },
   {
    "name": "ka_set_library",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
+   "group": "Walk-in sets: university library, prison cell block + visiting room",
+   "module": "a_set_library_prison",
+   "size_m": [
+    22.08,
+    16.0,
+    6.0
+   ],
+   "clips": [
+    "lamps",
+    "illuminate"
+   ],
    "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
    "glb": "glb/ka_set_library.glb",
    "preview": "preview/ka_set_library.jpg",
-   "has_preview": false,
+   "has_preview": true,
    "size_mb": 17.19
   },
   {
    "name": "ka_set_prison",
+   "group": "Walk-in sets: university library, prison cell block + visiting room",
+   "module": "a_set_library_prison",
+   "size_m": [
+    14.2,
+    9.2,
+    3.08
+   ],
+   "clips": [
+    "cell",
+    "illuminate",
+    "flicker"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_prison.glb",
+   "preview": "preview/ka_set_prison.jpg",
+   "has_preview": true,
+   "size_mb": 1.88
+  },
+  {
+   "name": "ka_set_bathroom",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -34714,10 +34744,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_prison.glb",
-   "preview": "preview/ka_set_prison.jpg",
+   "glb": "glb/ka_set_bathroom.glb",
+   "preview": "preview/ka_set_bathroom.jpg",
    "has_preview": false,
-   "size_mb": 1.88
+   "size_mb": 3.0
+  },
+  {
+   "name": "ka_set_gallery",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_gallery.glb",
+   "preview": "preview/ka_set_gallery.jpg",
+   "has_preview": false,
+   "size_mb": 2.36
   },
   {
    "name": "ka_set_yeouido_named",
