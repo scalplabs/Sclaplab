@@ -1,7 +1,7 @@
 # KURO 에셋 카테고리 색인 / asset index
 
-모델 **1675개**를 18개 카테고리로 나눴어요. 파일 위치(`glb/`, `preview/`)는 그대로라서 기존 장면 코드는 바뀌지 않아요.
-**1675 assets** in 18 categories. Files stay in `glb/` and `preview/`, so existing scene paths keep working.
+모델 **1677개**를 18개 카테고리로 나눴어요. 파일 위치(`glb/`, `preview/`)는 그대로라서 기존 장면 코드는 바뀌지 않아요.
+**1677 assets** in 18 categories. Files stay in `glb/` and `preview/`, so existing scene paths keep working.
 
 | 카테고리 | category | id | 개수 | page |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@
 | 탈것·건설 | Vehicles & construction | `vehicles` | 68 | [vehicles.md](vehicles.md) |
 | 도시·거리·가게 | City, street & shopfronts | `city` | 48 | [city.md](city.md) |
 | 건물·랜드마크 | Buildings & landmarks | `buildings` | 104 | [buildings.md](buildings.md) |
-| 실내 세트·방 | Rooms & walk-in sets | `sets` | 310 | [sets.md](sets.md) |
+| 실내 세트·방 | Rooms & walk-in sets | `sets` | 314 | [sets.md](sets.md) |
 | 여의도 | Yeouido city set | `yeouido` | 16 | [yeouido.md](yeouido.md) |
 | 자연·날씨·우주 | Nature, weather & space | `nature` | 83 | [nature.md](nature.md) |
 | 연출 효과·전환·인포그래픽 | FX, transitions & infographics | `fx` | 150 | [fx.md](fx.md) |
@@ -22,7 +22,7 @@
 | 행사·놀이·스포츠·음악 | Events, play, sports & music | `fun` | 155 | [fun.md](fun.md) |
 | 과학·기술·의료 | Science, tech & medical | `science` | 70 | [science.md](science.md) |
 | 고퀄 일상 소품 | HD everyday hero props | `hero` | 102 | [hero.md](hero.md) |
-| 기타 | Other | `misc` | 4 | [misc.md](misc.md) |
+| 기타 | Other | `misc` | 2 | [misc.md](misc.md) |
 
 ## 찾기 / finding an asset
 

@@ -1,5 +1,5 @@
 {
- "total": 1675,
+ "total": 1677,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 310,
+   "count": 314,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 4,
+   "count": 2,
    "page": "index/misc.md"
   }
  ],
@@ -36057,6 +36057,98 @@
    "size_mb": 3.62
   },
   {
+   "name": "ka_set_boxing_gym",
+   "group": "Sets: boxing gym with ring, forensic morgue",
+   "module": "a_set_boxing_morgue",
+   "size_m": [
+    12.15,
+    9.15,
+    4.08
+   ],
+   "clips": [
+    "bag",
+    "illuminate",
+    "bell"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_boxing_gym.glb",
+   "preview": "preview/ka_set_boxing_gym.jpg",
+   "has_preview": true,
+   "size_mb": 3.04
+  },
+  {
+   "name": "ka_set_morgue",
+   "group": "Sets: boxing gym with ring, forensic morgue",
+   "module": "a_set_boxing_morgue",
+   "size_m": [
+    9.2,
+    6.12,
+    2.88
+   ],
+   "clips": [
+    "drawer",
+    "illuminate",
+    "flicker"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_morgue.glb",
+   "preview": "preview/ka_set_morgue.jpg",
+   "has_preview": true,
+   "size_mb": 1.17
+  },
+  {
+   "name": "ka_set_fire_station",
+   "group": "Sets: fire station truck bay, tattoo studio",
+   "module": "a_set_fire_tattoo",
+   "size_m": [
+    20.0,
+    17.1,
+    6.09
+   ],
+   "clips": [
+    "alarm",
+    "illuminate",
+    "door"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_fire_station.glb",
+   "preview": "preview/ka_set_fire_station.jpg",
+   "has_preview": true,
+   "size_mb": 1.47
+  },
+  {
+   "name": "ka_set_tattoo",
+   "group": "Sets: fire station truck bay, tattoo studio",
+   "module": "a_set_fire_tattoo",
+   "size_m": [
+    7.12,
+    5.62,
+    3.64
+   ],
+   "clips": [
+    "illuminate",
+    "neon",
+    "machine"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_tattoo.glb",
+   "preview": "preview/ka_set_tattoo.jpg",
+   "has_preview": true,
+   "size_mb": 1.98
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -37430,7 +37522,7 @@
    "size_mb": 12.56
   },
   {
-   "name": "ka_set_boxing_gym",
+   "name": "ka_set_hanbang",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -37439,28 +37531,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_boxing_gym.glb",
-   "preview": "preview/ka_set_boxing_gym.jpg",
-   "has_preview": true,
-   "size_mb": 3.04
-  },
-  {
-   "name": "ka_set_fire_station",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_fire_station.glb",
-   "preview": "preview/ka_set_fire_station.jpg",
+   "glb": "glb/ka_set_hanbang.glb",
+   "preview": "preview/ka_set_hanbang.jpg",
    "has_preview": false,
-   "size_mb": 1.45
+   "size_mb": 3.26
   },
   {
-   "name": "ka_set_morgue",
+   "name": "ka_set_loan_office",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -37469,25 +37546,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_morgue.glb",
-   "preview": "preview/ka_set_morgue.jpg",
-   "has_preview": true,
-   "size_mb": 1.17
-  },
-  {
-   "name": "ka_set_tattoo",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_tattoo.glb",
-   "preview": "preview/ka_set_tattoo.jpg",
+   "glb": "glb/ka_set_loan_office.glb",
+   "preview": "preview/ka_set_loan_office.jpg",
    "has_preview": false,
-   "size_mb": 1.96
+   "size_mb": 3.08
   },
   {
    "name": "ka_set_yeouido_named",

@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (310)
+# 실내 세트·방 / Rooms & walk-in sets (314)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -714,3 +714,17 @@
 |---|---|---|---|
 | `ka_set_dance_studio` | 10.12 x 8.12 x 3.08 | illuminate, speaker, party | [jpg](../preview/ka_set_dance_studio.jpg) |
 | `ka_set_recording_studio` | 8.12 x 8.81 x 2.88 | faders, record, illuminate | [jpg](../preview/ka_set_recording_studio.jpg) |
+
+## Sets: boxing gym with ring, forensic morgue (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_boxing_gym` | 12.15 x 9.15 x 4.08 | bag, illuminate, bell | [jpg](../preview/ka_set_boxing_gym.jpg) |
+| `ka_set_morgue` | 9.20 x 6.12 x 2.88 | drawer, illuminate, flicker | [jpg](../preview/ka_set_morgue.jpg) |
+
+## Sets: fire station truck bay, tattoo studio (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_fire_station` | 20.00 x 17.10 x 6.09 | alarm, illuminate, door | [jpg](../preview/ka_set_fire_station.jpg) |
+| `ka_set_tattoo` | 7.12 x 5.62 x 3.64 | illuminate, neon, machine | [jpg](../preview/ka_set_tattoo.jpg) |
