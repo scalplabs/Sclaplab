@@ -1,5 +1,5 @@
 {
- "total": 1789,
+ "total": 1791,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 400,
+   "count": 404,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 4,
+   "count": 2,
    "page": "index/misc.md"
   }
  ],
@@ -38165,6 +38165,102 @@
    "size_mb": 2.02
   },
   {
+   "name": "ka_set_guard_post",
+   "group": "Sets: army base guard post gate, blood donation centre",
+   "module": "a_set_guardpost_blood",
+   "size_m": [
+    24.08,
+    16.17,
+    7.79
+   ],
+   "clips": [
+    "barrier",
+    "searchlight",
+    "flag",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_guard_post.glb",
+   "preview": "preview/ka_set_guard_post.jpg",
+   "has_preview": true,
+   "size_mb": 4.08
+  },
+  {
+   "name": "ka_set_blood_center",
+   "group": "Sets: army base guard post gate, blood donation centre",
+   "module": "a_set_guardpost_blood",
+   "size_m": [
+    9.12,
+    6.12,
+    2.78
+   ],
+   "clips": [
+    "illuminate",
+    "shaker",
+    "bag",
+    "tv"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_blood_center.glb",
+   "preview": "preview/ka_set_blood_center.jpg",
+   "has_preview": true,
+   "size_mb": 2.56
+  },
+  {
+   "name": "ka_set_gukbap",
+   "group": "Sets: 24-hour gukbap restaurant with cauldrons, table-tennis club",
+   "module": "a_set_gukbap_pingpong",
+   "size_m": [
+    8.14,
+    6.16,
+    2.88
+   ],
+   "clips": [
+    "bubble",
+    "ladle",
+    "illuminate",
+    "steam"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_gukbap.glb",
+   "preview": "preview/ka_set_gukbap.jpg",
+   "has_preview": true,
+   "size_mb": 2.11
+  },
+  {
+   "name": "ka_set_pingpong",
+   "group": "Sets: 24-hour gukbap restaurant with cauldrons, table-tennis club",
+   "module": "a_set_gukbap_pingpong",
+   "size_m": [
+    12.8,
+    8.14,
+    3.68
+   ],
+   "clips": [
+    "rally",
+    "illuminate",
+    "score",
+    "robot"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_pingpong.glb",
+   "preview": "preview/ka_set_pingpong.jpg",
+   "has_preview": true,
+   "size_mb": 2.03
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -40714,7 +40810,7 @@
    "size_mb": 16.56
   },
   {
-   "name": "ka_set_blood_center",
+   "name": "ka_set_public_restroom",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -40723,13 +40819,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_blood_center.glb",
-   "preview": "preview/ka_set_blood_center.jpg",
+   "glb": "glb/ka_set_public_restroom.glb",
+   "preview": "preview/ka_set_public_restroom.jpg",
    "has_preview": true,
-   "size_mb": 2.56
+   "size_mb": 0.55
   },
   {
-   "name": "ka_set_guard_post",
+   "name": "ka_set_underpass",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -40738,40 +40834,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_guard_post.glb",
-   "preview": "preview/ka_set_guard_post.jpg",
+   "glb": "glb/ka_set_underpass.glb",
+   "preview": "preview/ka_set_underpass.jpg",
    "has_preview": true,
-   "size_mb": 4.08
-  },
-  {
-   "name": "ka_set_gukbap",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_gukbap.glb",
-   "preview": "preview/ka_set_gukbap.jpg",
-   "has_preview": false,
-   "size_mb": 2.11
-  },
-  {
-   "name": "ka_set_pingpong",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_pingpong.glb",
-   "preview": "preview/ka_set_pingpong.jpg",
-   "has_preview": false,
-   "size_mb": 2.03
+   "size_mb": 1.41
   },
   {
    "name": "ka_set_yeouido_named",

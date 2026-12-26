@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (400)
+# 실내 세트·방 / Rooms & walk-in sets (404)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1031,3 +1031,17 @@
 |---|---|---|---|
 | `ka_set_parcel_hub` | 16.25 x 15.62 x 6.08 | conveyor, illuminate, scanner, shutter | [jpg](../preview/ka_set_parcel_hub.jpg) |
 | `ka_set_banchan_shop` | 6.14 x 5.91 x 3.00 | illuminate, lid, scale, steam | [jpg](../preview/ka_set_banchan_shop.jpg) |
+
+## Sets: army base guard post gate, blood donation centre (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_guard_post` | 24.08 x 16.17 x 7.79 | barrier, searchlight, flag, illuminate | [jpg](../preview/ka_set_guard_post.jpg) |
+| `ka_set_blood_center` | 9.12 x 6.12 x 2.78 | illuminate, shaker, bag, tv | [jpg](../preview/ka_set_blood_center.jpg) |
+
+## Sets: 24-hour gukbap restaurant with cauldrons, table-tennis club (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_gukbap` | 8.14 x 6.16 x 2.88 | bubble, ladle, illuminate, steam | [jpg](../preview/ka_set_gukbap.jpg) |
+| `ka_set_pingpong` | 12.80 x 8.14 x 3.68 | rally, illuminate, score, robot | [jpg](../preview/ka_set_pingpong.jpg) |
