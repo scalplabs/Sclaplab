@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (282)
+# 실내 세트·방 / Rooms & walk-in sets (284)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -615,3 +615,10 @@
 |---|---|---|---|
 | `ka_set_bakery_cafe` | 8.12 x 7.14 x 3.09 | illuminate, door, oven | [jpg](../preview/ka_set_bakery_cafe.jpg) |
 | `ka_set_flower_shop` | 6.12 x 5.12 x 2.88 | cooler, door, illuminate | [jpg](../preview/ka_set_flower_shop.jpg) |
+
+## Sets: omakase sushi bar, army barracks room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_omakase` | 7.12 x 5.12 x 2.78 | illuminate, noren, serve | [jpg](../preview/ka_set_omakase.jpg) |
+| `ka_set_barracks` | 10.15 x 7.59 x 2.78 | illuminate, lockers | [jpg](../preview/ka_set_barracks.jpg) |
