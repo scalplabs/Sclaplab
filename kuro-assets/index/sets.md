@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (260)
+# 실내 세트·방 / Rooms & walk-in sets (262)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -538,3 +538,10 @@
 |---|---|---|---|
 | `ka_set_nightclub` | 22.64 x 14.39 x 5.08 | floor, led_wall, lasers, illuminate, strobe | [jpg](../preview/ka_set_nightclub.jpg) |
 | `ka_set_boutique` | 10.15 x 7.16 x 3.68 | display, illuminate | [jpg](../preview/ka_set_boutique.jpg) |
+
+## Walk-in sets: TV news studio, hotel indoor pool (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_news_studio` | 14.20 x 12.00 x 5.08 | cameras, illuminate, onair | [jpg](../preview/ka_set_news_studio.jpg) |
+| `ka_set_indoor_pool` | 120.00 x 46.10 x 50.00 | illuminate, underwater, ripple | [jpg](../preview/ka_set_indoor_pool.jpg) |
