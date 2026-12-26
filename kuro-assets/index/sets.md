@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (420)
+# 실내 세트·방 / Rooms & walk-in sets (422)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1101,3 +1101,10 @@
 |---|---|---|---|
 | `ka_set_izakaya` | 8.14 x 5.68 x 2.78 | grill, lanterns, illuminate, noren | [jpg](../preview/ka_set_izakaya.jpg) |
 | `ka_set_band_room` | 6.14 x 5.12 x 2.68 | drums, illuminate, meter, rec | [jpg](../preview/ka_set_band_room.jpg) |
+
+## Sets: daycare classroom with toys, street snack cart (tteokbokki) (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_daycare` | 7.12 x 5.62 x 2.68 | balls, illuminate, mobile, rock | [jpg](../preview/ka_set_daycare.jpg) |
+| `ka_set_street_cart` | 10.00 x 8.45 x 5.23 | awning, bubble, illuminate, steam | [jpg](../preview/ka_set_street_cart.jpg) |

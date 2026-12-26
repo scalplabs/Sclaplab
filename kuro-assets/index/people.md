@@ -1,4 +1,4 @@
-# 사람·캐릭터 / People & characters (115)
+# 사람·캐릭터 / People & characters (121)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -200,3 +200,14 @@
 | `ka_human_hq_dabang_madam` | 0.47 x 0.38 x 1.61 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_dabang_madam.jpg) |
 | `ka_human_hq_toll_attendant` | 0.48 x 0.49 x 1.68 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_toll_attendant.jpg) |
 | `ka_human_hq_matchmaker` | 0.50 x 0.46 x 1.67 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_matchmaker.jpg) |
+
+## HQ rigged drama cast 10 (daycare teacher, beauty advisor, ferry captain, pet groomer, drummer, science teacher) (6)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq_daycare_teacher` | 0.47 x 0.33 x 1.62 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_daycare_teacher.jpg) |
+| `ka_human_hq_beauty_advisor` | 0.49 x 0.48 x 1.67 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_beauty_advisor.jpg) |
+| `ka_human_hq_ferry_captain` | 0.55 x 0.40 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_ferry_captain.jpg) |
+| `ka_human_hq_pet_groomer` | 0.48 x 0.33 x 1.64 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_pet_groomer.jpg) |
+| `ka_human_hq_drummer` | 0.57 x 0.36 x 1.79 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_drummer.jpg) |
+| `ka_human_hq_science_teacher` | 0.57 x 0.42 x 1.76 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_science_teacher.jpg) |
