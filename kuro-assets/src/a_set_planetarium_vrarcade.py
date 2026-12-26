@@ -41,9 +41,9 @@ def planetarium(rt):
     R = 7.0
     rr = random.Random(2071)
     uv_box(box('floor', (16, 16, .04), (0, 0, -.02), mat('PL_Floor', 0x1a1c24, 0, .8), rt), 2.0)
-    wall_ring = cyl('ring_wall', R + .2, 1.6, (0, 0, 0), mat('PL_Wall', 0x1a1e2a, 0, .7), rt, 64)
+    wall_ring = lathe('ring_wall', [(R + .2, 0), (R + .2, 1.6), (R, 1.6), (R, 0)], (0, 0, 0), mat('PL_Wall', 0x1a1e2a, 0, .7, double=True), rt, 64, close_top=False, close_bot=False)
     sky = node('sky', rt, (0, 0, 1.6))
-    dome = lathe('dome', [(R, 0)] + [(R * math.cos(a), R * math.sin(a)) for a in [i * PI / 2 / 16 for i in range(1, 17)]], (0, 0, 0), mat('PL_Sky2', 0x0a0e1e, 0, .9, emit=0x0a1030, emit_s=.6, double=True), sky, 64)
+    dome = lathe('dome', [(R, 0)] + [(R * math.cos(a), R * math.sin(a)) for a in [i * PI / 2 / 16 for i in range(1, 17)]], (0, 0, 0), mat('PL_Sky2', 0x0a0e1e, 0, .9, emit=0x0a1030, emit_s=.6, double=True), sky, 64, close_top=False, close_bot=False)
     starm = [glow('PL_StarW', 0xffffff, 18), glow('PL_StarB', 0xc8d8ff, 14), glow('PL_StarY', 0xfff0c8, 14)]
     pts = []
     for k in range(700):
