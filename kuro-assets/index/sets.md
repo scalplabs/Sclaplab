@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (278)
+# 실내 세트·방 / Rooms & walk-in sets (280)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -601,3 +601,10 @@
 |---|---|---|---|
 | `ka_set_beach` | 240.00 x 231.36 x 20.24 | illuminate, waves | [jpg](../preview/ka_set_beach.jpg) |
 | `ka_set_summit` | 700.00 x 700.00 x 108.04 | wind | [jpg](../preview/ka_set_summit.jpg) |
+
+## Sets: hospital operating room, high-speed train cabin (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_operating_room` | 7.12 x 10.21 x 3.08 | illuminate, ecg, flatline, sign_on, lights_on | [jpg](../preview/ka_set_operating_room.jpg) |
+| `ka_set_ktx_cabin` | 80.00 x 9.00 x 5.00 | door, illuminate, travel | [jpg](../preview/ka_set_ktx_cabin.jpg) |

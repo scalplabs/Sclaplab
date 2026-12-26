@@ -8,5 +8,5 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_ktx_cabin` | - | - | - |
-| `ka_set_operating_room` | - | - | - |
+| `ka_set_bakery_cafe` | - | - | - |
+| `ka_set_flower_shop` | - | - | - |

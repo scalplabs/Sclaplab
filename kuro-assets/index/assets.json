@@ -1,5 +1,5 @@
 {
- "total": 1629,
+ "total": 1631,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 278,
+   "count": 280,
    "page": "index/sets.md"
   },
   {
@@ -35327,6 +35327,54 @@
    "size_mb": 3.01
   },
   {
+   "name": "ka_set_operating_room",
+   "group": "Sets: hospital operating room, high-speed train cabin",
+   "module": "a_set_or_ktx",
+   "size_m": [
+    7.12,
+    10.21,
+    3.08
+   ],
+   "clips": [
+    "illuminate",
+    "ecg",
+    "flatline",
+    "sign_on",
+    "lights_on"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_operating_room.glb",
+   "preview": "preview/ka_set_operating_room.jpg",
+   "has_preview": true,
+   "size_mb": 1.51
+  },
+  {
+   "name": "ka_set_ktx_cabin",
+   "group": "Sets: hospital operating room, high-speed train cabin",
+   "module": "a_set_or_ktx",
+   "size_m": [
+    80.0,
+    9.0,
+    5.0
+   ],
+   "clips": [
+    "door",
+    "illuminate",
+    "travel"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_ktx_cabin.glb",
+   "preview": "preview/ka_set_ktx_cabin.jpg",
+   "has_preview": true,
+   "size_mb": 3.33
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -36112,7 +36160,7 @@
    "size_mb": 16.18
   },
   {
-   "name": "ka_set_ktx_cabin",
+   "name": "ka_set_bakery_cafe",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36121,13 +36169,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_ktx_cabin.glb",
-   "preview": "preview/ka_set_ktx_cabin.jpg",
+   "glb": "glb/ka_set_bakery_cafe.glb",
+   "preview": "preview/ka_set_bakery_cafe.jpg",
    "has_preview": false,
-   "size_mb": 3.33
+   "size_mb": 2.28
   },
   {
-   "name": "ka_set_operating_room",
+   "name": "ka_set_flower_shop",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36136,10 +36184,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_operating_room.glb",
-   "preview": "preview/ka_set_operating_room.jpg",
+   "glb": "glb/ka_set_flower_shop.glb",
+   "preview": "preview/ka_set_flower_shop.jpg",
    "has_preview": false,
-   "size_mb": 1.49
+   "size_mb": 3.67
   },
   {
    "name": "ka_set_yeouido_named",
