@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (306)
+# 실내 세트·방 / Rooms & walk-in sets (310)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -700,3 +700,17 @@
 |---|---|---|---|
 | `ka_set_wine_cellar` | 8.15 x 6.16 x 5.32 | illuminate, pour | [jpg](../preview/ka_set_wine_cellar.jpg) |
 | `ka_set_golf_hole` | 83.00 x 177.00 x 15.72 | putt, cart, flag | [jpg](../preview/ka_set_golf_hole.jpg) |
+
+## Sets: botanical glasshouse, idol backstage dressing room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_botanical` | 16.17 x 10.20 x 8.58 | illuminate, mist, sway | [jpg](../preview/ka_set_botanical.jpg) |
+| `ka_set_backstage` | 7.12 x 5.12 x 2.78 | illuminate, monitor, onair | [jpg](../preview/ka_set_backstage.jpg) |
+
+## Sets: dance practice studio, recording studio (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_dance_studio` | 10.12 x 8.12 x 3.08 | illuminate, speaker, party | [jpg](../preview/ka_set_dance_studio.jpg) |
+| `ka_set_recording_studio` | 8.12 x 8.81 x 2.88 | faders, record, illuminate | [jpg](../preview/ka_set_recording_studio.jpg) |

@@ -1,5 +1,5 @@
 {
- "total": 1671,
+ "total": 1675,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 306,
+   "count": 310,
    "page": "index/sets.md"
   },
   {
@@ -35965,6 +35965,98 @@
    "size_mb": 3.78
   },
   {
+   "name": "ka_set_botanical",
+   "group": "Sets: botanical glasshouse, idol backstage dressing room",
+   "module": "a_set_greenhouse_backstage",
+   "size_m": [
+    16.17,
+    10.2,
+    8.58
+   ],
+   "clips": [
+    "illuminate",
+    "mist",
+    "sway"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_botanical.glb",
+   "preview": "preview/ka_set_botanical.jpg",
+   "has_preview": true,
+   "size_mb": 2.41
+  },
+  {
+   "name": "ka_set_backstage",
+   "group": "Sets: botanical glasshouse, idol backstage dressing room",
+   "module": "a_set_greenhouse_backstage",
+   "size_m": [
+    7.12,
+    5.12,
+    2.78
+   ],
+   "clips": [
+    "illuminate",
+    "monitor",
+    "onair"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_backstage.glb",
+   "preview": "preview/ka_set_backstage.jpg",
+   "has_preview": true,
+   "size_mb": 1.16
+  },
+  {
+   "name": "ka_set_dance_studio",
+   "group": "Sets: dance practice studio, recording studio",
+   "module": "a_set_dance_record",
+   "size_m": [
+    10.12,
+    8.12,
+    3.08
+   ],
+   "clips": [
+    "illuminate",
+    "speaker",
+    "party"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_dance_studio.glb",
+   "preview": "preview/ka_set_dance_studio.jpg",
+   "has_preview": true,
+   "size_mb": 0.48
+  },
+  {
+   "name": "ka_set_recording_studio",
+   "group": "Sets: dance practice studio, recording studio",
+   "module": "a_set_dance_record",
+   "size_m": [
+    8.12,
+    8.81,
+    2.88
+   ],
+   "clips": [
+    "faders",
+    "record",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_recording_studio.glb",
+   "preview": "preview/ka_set_recording_studio.jpg",
+   "has_preview": true,
+   "size_mb": 3.62
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -37338,7 +37430,7 @@
    "size_mb": 12.56
   },
   {
-   "name": "ka_set_backstage",
+   "name": "ka_set_boxing_gym",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -37347,13 +37439,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_backstage.glb",
-   "preview": "preview/ka_set_backstage.jpg",
+   "glb": "glb/ka_set_boxing_gym.glb",
+   "preview": "preview/ka_set_boxing_gym.jpg",
    "has_preview": true,
-   "size_mb": 1.16
+   "size_mb": 3.04
   },
   {
-   "name": "ka_set_botanical",
+   "name": "ka_set_fire_station",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -37362,13 +37454,28 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_botanical.glb",
-   "preview": "preview/ka_set_botanical.jpg",
+   "glb": "glb/ka_set_fire_station.glb",
+   "preview": "preview/ka_set_fire_station.jpg",
+   "has_preview": false,
+   "size_mb": 1.45
+  },
+  {
+   "name": "ka_set_morgue",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_morgue.glb",
+   "preview": "preview/ka_set_morgue.jpg",
    "has_preview": true,
-   "size_mb": 2.41
+   "size_mb": 1.17
   },
   {
-   "name": "ka_set_dance_studio",
+   "name": "ka_set_tattoo",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -37377,25 +37484,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_dance_studio.glb",
-   "preview": "preview/ka_set_dance_studio.jpg",
+   "glb": "glb/ka_set_tattoo.glb",
+   "preview": "preview/ka_set_tattoo.jpg",
    "has_preview": false,
-   "size_mb": 0.48
-  },
-  {
-   "name": "ka_set_recording_studio",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_recording_studio.glb",
-   "preview": "preview/ka_set_recording_studio.jpg",
-   "has_preview": false,
-   "size_mb": 3.62
+   "size_mb": 1.96
   },
   {
    "name": "ka_set_yeouido_named",

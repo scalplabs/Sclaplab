@@ -8,7 +8,7 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_backstage` | - | - | [jpg](../preview/ka_set_backstage.jpg) |
-| `ka_set_botanical` | - | - | [jpg](../preview/ka_set_botanical.jpg) |
-| `ka_set_dance_studio` | - | - | - |
-| `ka_set_recording_studio` | - | - | - |
+| `ka_set_boxing_gym` | - | - | [jpg](../preview/ka_set_boxing_gym.jpg) |
+| `ka_set_fire_station` | - | - | - |
+| `ka_set_morgue` | - | - | [jpg](../preview/ka_set_morgue.jpg) |
+| `ka_set_tattoo` | - | - | - |
