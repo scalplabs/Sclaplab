@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (274)
+# 실내 세트·방 / Rooms & walk-in sets (278)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -587,3 +587,17 @@
 |---|---|---|---|
 | `ka_set_apt_corridor` | 17.08 x 6.68 x 2.58 | elevator, illuminate, doorlock | [jpg](../preview/ka_set_apt_corridor.jpg) |
 | `ka_set_stairwell` | 3.00 x 6.41 x 6.77 | door, illuminate, flicker | [jpg](../preview/ka_set_stairwell.jpg) |
+
+## Sets: VIP casino room, roadside gas station (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_casino` | 14.20 x 10.20 x 4.28 | illuminate, roulette, slots | [jpg](../preview/ka_set_casino.jpg) |
+| `ka_set_gas_station` | 60.00 x 28.00 x 6.26 | illuminate, price | [jpg](../preview/ka_set_gas_station.jpg) |
+
+## Sets: east-coast beach, mountain summit (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_beach` | 240.00 x 231.36 x 20.24 | illuminate, waves | [jpg](../preview/ka_set_beach.jpg) |
+| `ka_set_summit` | 700.00 x 700.00 x 108.04 | wind | [jpg](../preview/ka_set_summit.jpg) |

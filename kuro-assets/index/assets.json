@@ -1,5 +1,5 @@
 {
- "total": 1627,
+ "total": 1629,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 274,
+   "count": 278,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 4,
+   "count": 2,
    "page": "index/misc.md"
   }
  ],
@@ -35239,6 +35239,94 @@
    "size_mb": 0.48
   },
   {
+   "name": "ka_set_casino",
+   "group": "Sets: VIP casino room, roadside gas station",
+   "module": "a_set_casino_gas",
+   "size_m": [
+    14.2,
+    10.2,
+    4.28
+   ],
+   "clips": [
+    "illuminate",
+    "roulette",
+    "slots"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_casino.glb",
+   "preview": "preview/ka_set_casino.jpg",
+   "has_preview": true,
+   "size_mb": 3.79
+  },
+  {
+   "name": "ka_set_gas_station",
+   "group": "Sets: VIP casino room, roadside gas station",
+   "module": "a_set_casino_gas",
+   "size_m": [
+    60.0,
+    28.0,
+    6.26
+   ],
+   "clips": [
+    "illuminate",
+    "price"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_gas_station.glb",
+   "preview": "preview/ka_set_gas_station.jpg",
+   "has_preview": true,
+   "size_mb": 0.47
+  },
+  {
+   "name": "ka_set_beach",
+   "group": "Sets: east-coast beach, mountain summit",
+   "module": "a_set_beach_summit",
+   "size_m": [
+    240.0,
+    231.36,
+    20.24
+   ],
+   "clips": [
+    "illuminate",
+    "waves"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_beach.glb",
+   "preview": "preview/ka_set_beach.jpg",
+   "has_preview": true,
+   "size_mb": 2.86
+  },
+  {
+   "name": "ka_set_summit",
+   "group": "Sets: east-coast beach, mountain summit",
+   "module": "a_set_beach_summit",
+   "size_m": [
+    700.0,
+    700.0,
+    108.04
+   ],
+   "clips": [
+    "wind"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_summit.glb",
+   "preview": "preview/ka_set_summit.jpg",
+   "has_preview": true,
+   "size_mb": 3.01
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -36024,7 +36112,7 @@
    "size_mb": 16.18
   },
   {
-   "name": "ka_set_beach",
+   "name": "ka_set_ktx_cabin",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36033,13 +36121,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_beach.glb",
-   "preview": "preview/ka_set_beach.jpg",
+   "glb": "glb/ka_set_ktx_cabin.glb",
+   "preview": "preview/ka_set_ktx_cabin.jpg",
    "has_preview": false,
-   "size_mb": 2.79
+   "size_mb": 3.33
   },
   {
-   "name": "ka_set_casino",
+   "name": "ka_set_operating_room",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36048,40 +36136,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_casino.glb",
-   "preview": "preview/ka_set_casino.jpg",
-   "has_preview": true,
-   "size_mb": 3.79
-  },
-  {
-   "name": "ka_set_gas_station",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_gas_station.glb",
-   "preview": "preview/ka_set_gas_station.jpg",
-   "has_preview": true,
-   "size_mb": 0.47
-  },
-  {
-   "name": "ka_set_summit",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_summit.glb",
-   "preview": "preview/ka_set_summit.jpg",
+   "glb": "glb/ka_set_operating_room.glb",
+   "preview": "preview/ka_set_operating_room.jpg",
    "has_preview": false,
-   "size_mb": 2.61
+   "size_mb": 1.49
   },
   {
    "name": "ka_set_yeouido_named",
