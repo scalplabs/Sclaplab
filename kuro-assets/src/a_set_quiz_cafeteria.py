@@ -148,6 +148,9 @@ def cafeteria(rt):
         else:
             box(f'bin_{nm}', (.9, .55, .12), (x, .05, .86), steel, sv)
             box(f'food_{nm}', (.84, .5, .03), (x, .05, .93), mat(f'CF_Food_{nm}', c, 0, .6, ntex='fabric_gray_nrm.jpg', nstr=1.5), sv)
+            rr = random.Random(k * 13)
+            for q in range(9):
+                sphere(f'food_{nm}_m{q}', rr.uniform(.09, .14), (x + rr.uniform(-.3, .3), .05 + rr.uniform(-.16, .16), .935), mat(f'CF_Food_{nm}', c, 0, .6, ntex='fabric_gray_nrm.jpg', nstr=1.5), sv, 10, 6, scale=(1, 1, rr.uniform(.25, .45)))
         stick(f'ladle{k}', (x + .2, -.15, .93), (x + .3, .1, 1.15), .008, M_satin(), sv, 6)
     ts = node('traystack', rt, (-4.6, Y1 - 1.9, 0))
     box('ts_cart', (.6, .45, .8), (0, 0, .4), steel, ts)
