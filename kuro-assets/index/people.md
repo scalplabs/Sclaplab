@@ -1,4 +1,4 @@
-# 사람·캐릭터 / People & characters (73)
+# 사람·캐릭터 / People & characters (79)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -122,3 +122,14 @@
 | `ka_human_hq_groom` | 0.62 x 0.38 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_groom.jpg) |
 | `ka_human_hq_bride` | 1.01 x 1.03 x 1.65 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_bride.jpg) |
 | `ka_human_hq_prisoner` | 0.56 x 0.36 x 1.76 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_prisoner.jpg) |
+
+## HQ rigged drama cast 3 (detective, news anchor, woman doctor, grandpa, idol, housekeeper) (6)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq_detective` | 0.58 x 0.43 x 1.80 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_detective.jpg) |
+| `ka_human_hq_anchor` | 0.49 x 0.44 x 1.68 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_anchor.jpg) |
+| `ka_human_hq_doctor_woman` | 0.49 x 0.51 x 1.65 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_doctor_woman.jpg) |
+| `ka_human_hq_grandpa` | 0.53 x 0.33 x 1.67 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_grandpa.jpg) |
+| `ka_human_hq_idol` | 0.58 x 0.39 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_idol.jpg) |
+| `ka_human_hq_housekeeper` | 0.46 x 0.32 x 1.58 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_housekeeper.jpg) |
