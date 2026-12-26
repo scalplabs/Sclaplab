@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (284)
+# 실내 세트·방 / Rooms & walk-in sets (288)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -622,3 +622,17 @@
 |---|---|---|---|
 | `ka_set_omakase` | 7.12 x 5.12 x 2.78 | illuminate, noren, serve | [jpg](../preview/ka_set_omakase.jpg) |
 | `ka_set_barracks` | 10.15 x 7.59 x 2.78 | illuminate, lockers | [jpg](../preview/ka_set_barracks.jpg) |
+
+## Sets: penthouse kitchen, university dorm room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_luxury_kitchen` | 38.11 x 80.00 x 40.00 | hob, illuminate, fridge | [jpg](../preview/ka_set_luxury_kitchen.jpg) |
+| `ka_set_dorm_room` | 8.00 x 8.57 x 5.00 | blinds, illuminate, lamps | [jpg](../preview/ka_set_dorm_room.jpg) |
+
+## Sets: rooftop room with terrace, private detective office (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_oktap` | 90.00 x 90.00 x 25.01 | illuminate, wind, door | [jpg](../preview/ka_set_oktap.jpg) |
+| `ka_set_detective_office` | 8.00 x 11.11 x 6.00 | fan, illuminate, neon | [jpg](../preview/ka_set_detective_office.jpg) |

@@ -1,5 +1,5 @@
 {
- "total": 1637,
+ "total": 1643,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 284,
+   "count": 288,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 4,
+   "count": 6,
    "page": "index/misc.md"
   }
  ],
@@ -35466,6 +35466,98 @@
    "size_mb": 1.75
   },
   {
+   "name": "ka_set_luxury_kitchen",
+   "group": "Sets: penthouse kitchen, university dorm room",
+   "module": "a_set_kitchen_dorm",
+   "size_m": [
+    38.11,
+    80.0,
+    40.0
+   ],
+   "clips": [
+    "hob",
+    "illuminate",
+    "fridge"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_luxury_kitchen.glb",
+   "preview": "preview/ka_set_luxury_kitchen.jpg",
+   "has_preview": true,
+   "size_mb": 1.02
+  },
+  {
+   "name": "ka_set_dorm_room",
+   "group": "Sets: penthouse kitchen, university dorm room",
+   "module": "a_set_kitchen_dorm",
+   "size_m": [
+    8.0,
+    8.57,
+    5.0
+   ],
+   "clips": [
+    "blinds",
+    "illuminate",
+    "lamps"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_dorm_room.glb",
+   "preview": "preview/ka_set_dorm_room.jpg",
+   "has_preview": true,
+   "size_mb": 2.45
+  },
+  {
+   "name": "ka_set_oktap",
+   "group": "Sets: rooftop room with terrace, private detective office",
+   "module": "a_set_oktap_detective",
+   "size_m": [
+    90.0,
+    90.0,
+    25.01
+   ],
+   "clips": [
+    "illuminate",
+    "wind",
+    "door"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_oktap.glb",
+   "preview": "preview/ka_set_oktap.jpg",
+   "has_preview": true,
+   "size_mb": 1.47
+  },
+  {
+   "name": "ka_set_detective_office",
+   "group": "Sets: rooftop room with terrace, private detective office",
+   "module": "a_set_oktap_detective",
+   "size_m": [
+    8.0,
+    11.11,
+    6.0
+   ],
+   "clips": [
+    "fan",
+    "illuminate",
+    "neon"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_detective_office.glb",
+   "preview": "preview/ka_set_detective_office.jpg",
+   "has_preview": true,
+   "size_mb": 1.93
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -36251,7 +36343,7 @@
    "size_mb": 16.18
   },
   {
-   "name": "ka_set_detective_office",
+   "name": "ka_human_hq_barista",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36260,13 +36352,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_detective_office.glb",
-   "preview": "preview/ka_set_detective_office.jpg",
+   "glb": "glb/ka_human_hq_barista.glb",
+   "preview": "preview/ka_human_hq_barista.jpg",
    "has_preview": false,
-   "size_mb": 1.92
+   "size_mb": 12.42
   },
   {
-   "name": "ka_set_dorm_room",
+   "name": "ka_human_hq_college_woman",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -36275,40 +36367,70 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_dorm_room.glb",
-   "preview": "preview/ka_set_dorm_room.jpg",
-   "has_preview": true,
-   "size_mb": 2.45
-  },
-  {
-   "name": "ka_set_luxury_kitchen",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_luxury_kitchen.glb",
-   "preview": "preview/ka_set_luxury_kitchen.jpg",
-   "has_preview": true,
-   "size_mb": 1.02
-  },
-  {
-   "name": "ka_set_oktap",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_oktap.glb",
-   "preview": "preview/ka_set_oktap.jpg",
+   "glb": "glb/ka_human_hq_college_woman.glb",
+   "preview": "preview/ka_human_hq_college_woman.jpg",
    "has_preview": false,
-   "size_mb": 1.47
+   "size_mb": 25.6
+  },
+  {
+   "name": "ka_human_hq_flight_attendant",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_flight_attendant.glb",
+   "preview": "preview/ka_human_hq_flight_attendant.jpg",
+   "has_preview": false,
+   "size_mb": 16.56
+  },
+  {
+   "name": "ka_human_hq_lawyer_woman",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_lawyer_woman.glb",
+   "preview": "preview/ka_human_hq_lawyer_woman.jpg",
+   "has_preview": false,
+   "size_mb": 26.04
+  },
+  {
+   "name": "ka_human_hq_soldier",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_soldier.glb",
+   "preview": "preview/ka_human_hq_soldier.jpg",
+   "has_preview": false,
+   "size_mb": 12.5
+  },
+  {
+   "name": "ka_human_hq_street_guy",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_street_guy.glb",
+   "preview": "preview/ka_human_hq_street_guy.jpg",
+   "has_preview": false,
+   "size_mb": 12.75
   },
   {
    "name": "ka_set_yeouido_named",
