@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (466)
+# 실내 세트·방 / Rooms & walk-in sets (468)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1263,3 +1263,10 @@
 |---|---|---|---|
 | `ka_set_subway_exit` | 30.15 x 15.35 x 11.39 | escalator, illuminate, rain, flicker | [jpg](../preview/ka_set_subway_exit.jpg) |
 | `ka_set_apt_balcony` | 90.00 x 41.82 x 36.00 | city, illuminate, laundry, window | [jpg](../preview/ka_set_apt_balcony.jpg) |
+
+## Sets: drama shooting stage behind the scenes, police lineup room with one-way mirror (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_film_set` | 18.30 x 14.15 x 8.29 | boom, dolly, tally, illuminate | [jpg](../preview/ka_set_film_set.jpg) |
+| `ka_set_police_lineup` | 6.15 x 7.35 x 2.98 | blinds, illuminate, lamps, numbers | [jpg](../preview/ka_set_police_lineup.jpg) |

@@ -1,4 +1,4 @@
-# 사람·캐릭터 / People & characters (133)
+# 사람·캐릭터 / People & characters (139)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -233,3 +233,14 @@
 | `ka_human_hq_bartender` | 0.58 x 0.39 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_bartender.jpg) |
 | `ka_human_hq_idol_boy` | 0.58 x 0.39 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_idol_boy.jpg) |
 | `ka_human_hq_idol_girl` | 0.50 x 0.48 x 1.66 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_idol_girl.jpg) |
+
+## HQ rigged drama cast 13 (film director, radiographer, range instructor, office manager, courier, stage manager) (6)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq_film_director` | 0.59 x 0.38 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_film_director.jpg) |
+| `ka_human_hq_radiographer` | 0.48 x 0.34 x 1.65 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_radiographer.jpg) |
+| `ka_human_hq_range_instructor` | 0.61 x 0.36 x 1.85 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_range_instructor.jpg) |
+| `ka_human_hq_office_manager` | 0.47 x 0.36 x 1.61 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_office_manager.jpg) |
+| `ka_human_hq_courier` | 0.59 x 0.37 x 1.79 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_courier.jpg) |
+| `ka_human_hq_stage_manager` | 0.49 x 0.34 x 1.68 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_stage_manager.jpg) |
