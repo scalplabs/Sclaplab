@@ -1,5 +1,5 @@
 {
- "total": 1931,
+ "total": 1943,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 504,
+   "count": 512,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 6,
+   "count": 10,
    "page": "index/misc.md"
   }
  ],
@@ -40690,6 +40690,202 @@
    "size_mb": 0.7
   },
   {
+   "name": "ka_set_pottery_studio",
+   "group": "Sets: pottery studio with wheels and kiln, terraced green tea plantation",
+   "module": "a_set_pottery_teafield",
+   "size_m": [
+    30.0,
+    13.07,
+    8.0
+   ],
+   "clips": [
+    "bulbs",
+    "kiln",
+    "illuminate",
+    "wheels"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_pottery_studio.glb",
+   "preview": "preview/ka_set_pottery_studio.jpg",
+   "has_preview": true,
+   "size_mb": 1.3
+  },
+  {
+   "name": "ka_set_tea_field",
+   "group": "Sets: pottery studio with wheels and kiln, terraced green tea plantation",
+   "module": "a_set_pottery_teafield",
+   "size_m": [
+    200.0,
+    123.0,
+    31.68
+   ],
+   "clips": [
+    "cedars",
+    "fans",
+    "illuminate",
+    "mist"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_tea_field.glb",
+   "preview": "preview/ka_set_tea_field.jpg",
+   "has_preview": true,
+   "size_mb": 2.66
+  },
+  {
+   "name": "ka_set_post_office",
+   "group": "Sets: neighbourhood post office, bespoke tailor shop with fitting mirror",
+   "module": "a_set_postoffice_tailor",
+   "size_m": [
+    30.0,
+    17.58,
+    3.29
+   ],
+   "clips": [
+    "scale",
+    "door",
+    "illuminate",
+    "queue",
+    "trolley"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_post_office.glb",
+   "preview": "preview/ka_set_post_office.jpg",
+   "has_preview": true,
+   "size_mb": 0.8
+  },
+  {
+   "name": "ka_set_tailor_shop",
+   "group": "Sets: neighbourhood post office, bespoke tailor shop with fitting mirror",
+   "module": "a_set_postoffice_tailor",
+   "size_m": [
+    8.12,
+    6.12,
+    3.08
+   ],
+   "clips": [
+    "lamps",
+    "illuminate",
+    "platform",
+    "needle"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_tailor_shop.glb",
+   "preview": "preview/ka_set_tailor_shop.jpg",
+   "has_preview": true,
+   "size_mb": 0.9
+  },
+  {
+   "name": "ka_set_ramen_shop",
+   "group": "Sets: ramen counter shop with open kitchen, white-water rafting gorge",
+   "module": "a_set_ramenshop_rafting",
+   "size_m": [
+    8.12,
+    6.12,
+    2.96
+   ],
+   "clips": [
+    "baskets",
+    "steam",
+    "lanterns",
+    "illuminate",
+    "noren"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_ramen_shop.glb",
+   "preview": "preview/ka_set_ramen_shop.jpg",
+   "has_preview": true,
+   "size_mb": 1.41
+  },
+  {
+   "name": "ka_set_rafting",
+   "group": "Sets: ramen counter shop with open kitchen, white-water rafting gorge",
+   "module": "a_set_ramenshop_rafting",
+   "size_m": [
+    120.0,
+    40.0,
+    32.23
+   ],
+   "clips": [
+    "foam",
+    "illuminate",
+    "rafts",
+    "paddles",
+    "water"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_rafting.glb",
+   "preview": "preview/ka_set_rafting.jpg",
+   "has_preview": true,
+   "size_mb": 1.18
+  },
+  {
+   "name": "ka_set_flea_market",
+   "group": "Sets: open-air flea market with awning stalls, snow sledding hill",
+   "module": "a_set_fleamarket_sledding",
+   "size_m": [
+    50.0,
+    36.0,
+    5.69
+   ],
+   "clips": [
+    "balloons",
+    "bunting",
+    "illuminate",
+    "awnings"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_flea_market.glb",
+   "preview": "preview/ka_set_flea_market.jpg",
+   "has_preview": true,
+   "size_mb": 2.35
+  },
+  {
+   "name": "ka_set_sledding_hill",
+   "group": "Sets: open-air flea market with awning stalls, snow sledding hill",
+   "module": "a_set_fleamarket_sledding",
+   "size_m": [
+    54.21,
+    78.51,
+    21.9
+   ],
+   "clips": [
+    "illuminate",
+    "lift",
+    "sleds",
+    "snow",
+    "flags"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_sledding_hill.glb",
+   "preview": "preview/ka_set_sledding_hill.jpg",
+   "has_preview": true,
+   "size_mb": 1.14
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -45003,7 +45199,7 @@
    "size_mb": 12.5
   },
   {
-   "name": "ka_set_post_office",
+   "name": "ka_human_hq_lifeguard",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -45012,13 +45208,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_post_office.glb",
-   "preview": "preview/ka_set_post_office.jpg",
+   "glb": "glb/ka_human_hq_lifeguard.glb",
+   "preview": "preview/ka_human_hq_lifeguard.jpg",
    "has_preview": true,
-   "size_mb": 0.8
+   "size_mb": 12.57
   },
   {
-   "name": "ka_set_pottery_studio",
+   "name": "ka_human_hq_postal_worker",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -45027,13 +45223,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_pottery_studio.glb",
-   "preview": "preview/ka_set_pottery_studio.jpg",
+   "glb": "glb/ka_human_hq_postal_worker.glb",
+   "preview": "preview/ka_human_hq_postal_worker.jpg",
    "has_preview": true,
-   "size_mb": 1.3
+   "size_mb": 12.49
   },
   {
-   "name": "ka_set_rafting",
+   "name": "ka_human_hq_potter",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -45042,13 +45238,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_rafting.glb",
-   "preview": "preview/ka_set_rafting.jpg",
+   "glb": "glb/ka_human_hq_potter.glb",
+   "preview": "preview/ka_human_hq_potter.jpg",
    "has_preview": true,
-   "size_mb": 1.18
+   "size_mb": 16.11
   },
   {
-   "name": "ka_set_ramen_shop",
+   "name": "ka_human_hq_rafting_guide",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -45057,13 +45253,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_ramen_shop.glb",
-   "preview": "preview/ka_set_ramen_shop.jpg",
+   "glb": "glb/ka_human_hq_rafting_guide.glb",
+   "preview": "preview/ka_human_hq_rafting_guide.jpg",
    "has_preview": true,
-   "size_mb": 1.41
+   "size_mb": 10.11
   },
   {
-   "name": "ka_set_tailor_shop",
+   "name": "ka_human_hq_tailor",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -45072,13 +45268,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_tailor_shop.glb",
-   "preview": "preview/ka_set_tailor_shop.jpg",
+   "glb": "glb/ka_human_hq_tailor.glb",
+   "preview": "preview/ka_human_hq_tailor.jpg",
    "has_preview": true,
-   "size_mb": 0.9
+   "size_mb": 12.43
   },
   {
-   "name": "ka_set_tea_field",
+   "name": "ka_human_hq_tea_farmer",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -45087,10 +45283,70 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_tea_field.glb",
-   "preview": "preview/ka_set_tea_field.jpg",
+   "glb": "glb/ka_human_hq_tea_farmer.glb",
+   "preview": "preview/ka_human_hq_tea_farmer.jpg",
    "has_preview": true,
-   "size_mb": 2.66
+   "size_mb": 16.27
+  },
+  {
+   "name": "ka_set_archery_range",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_archery_range.glb",
+   "preview": "preview/ka_set_archery_range.jpg",
+   "has_preview": true,
+   "size_mb": 1.64
+  },
+  {
+   "name": "ka_set_cleanroom",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_cleanroom.glb",
+   "preview": "preview/ka_set_cleanroom.jpg",
+   "has_preview": false,
+   "size_mb": 0.82
+  },
+  {
+   "name": "ka_set_mudflat",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_mudflat.glb",
+   "preview": "preview/ka_set_mudflat.jpg",
+   "has_preview": true,
+   "size_mb": 1.12
+  },
+  {
+   "name": "ka_set_stable",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_stable.glb",
+   "preview": "preview/ka_set_stable.jpg",
+   "has_preview": false,
+   "size_mb": 1.31
   },
   {
    "name": "ka_set_yeouido_named",

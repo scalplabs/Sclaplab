@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (504)
+# 실내 세트·방 / Rooms & walk-in sets (512)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1397,3 +1397,31 @@
 |---|---|---|---|
 | `ka_set_bamboo_walk` | 100.44 x 86.00 x 26.89 | leaves, lanterns, illuminate, sway, stream | [jpg](../preview/ka_set_bamboo_walk.jpg) |
 | `ka_set_burger_joint` | 30.00 x 18.58 x 3.55 | door, fryer, grill, illuminate, menus, pickup | [jpg](../preview/ka_set_burger_joint.jpg) |
+
+## Sets: pottery studio with wheels and kiln, terraced green tea plantation (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_pottery_studio` | 30.00 x 13.07 x 8.00 | bulbs, kiln, illuminate, wheels | [jpg](../preview/ka_set_pottery_studio.jpg) |
+| `ka_set_tea_field` | 200.00 x 123.00 x 31.68 | cedars, fans, illuminate, mist | [jpg](../preview/ka_set_tea_field.jpg) |
+
+## Sets: neighbourhood post office, bespoke tailor shop with fitting mirror (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_post_office` | 30.00 x 17.58 x 3.29 | scale, door, illuminate, queue, trolley | [jpg](../preview/ka_set_post_office.jpg) |
+| `ka_set_tailor_shop` | 8.12 x 6.12 x 3.08 | lamps, illuminate, platform, needle | [jpg](../preview/ka_set_tailor_shop.jpg) |
+
+## Sets: ramen counter shop with open kitchen, white-water rafting gorge (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_ramen_shop` | 8.12 x 6.12 x 2.96 | baskets, steam, lanterns, illuminate, noren | [jpg](../preview/ka_set_ramen_shop.jpg) |
+| `ka_set_rafting` | 120.00 x 40.00 x 32.23 | foam, illuminate, rafts, paddles, water | [jpg](../preview/ka_set_rafting.jpg) |
+
+## Sets: open-air flea market with awning stalls, snow sledding hill (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_flea_market` | 50.00 x 36.00 x 5.69 | balloons, bunting, illuminate, awnings | [jpg](../preview/ka_set_flea_market.jpg) |
+| `ka_set_sledding_hill` | 54.21 x 78.51 x 21.90 | illuminate, lift, sleds, snow, flags | [jpg](../preview/ka_set_sledding_hill.jpg) |
