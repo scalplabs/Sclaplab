@@ -21,9 +21,9 @@ MY = dict(mhbase.MIX, **{'macrodetails_asian-male-young': .85, 'macrodetails_cau
                          'face_head_head-oval': .35, 'face_nose_nose-scale-horiz-incr': .1, 'face_chin_chin-prominent-incr': .12,
                          'macrodetails_universal-male-young-averagemuscle-minweight': .15,
                          'macrodetails_universal-male-young-maxmuscle-averageweight': .0,
-                         'face_mouth_mouth-lowerlip-volume-incr': .35})
+                         'face_mouth_mouth-lowerlip-volume-incr': .12})
 VARIANTS = {
-    'ka_human_hq_bike_mechanic': dict(mix=MY, height=1.76, laces=True, hair_col=0x2a1e16, cap_col=0x140e0a, brows=50, skin=.92,
+    'ka_human_hq_bike_mechanic': dict(mix=MY, height=1.76, laces=True, neck_r=.1, neck_dip=.022, hair_col=0x2a1e16, cap_col=0x140e0a, brows=50, skin=.92,
                                       apron=None,
                                       col={'HQ_Shirt': (.9, .9, .9), 'HQ_Tie': (.25, .02, .04), 'HQ_Sweat': (.32, .32, .33), 'HQ_Chino': (.035, .04, .05),
                                            'HQ_Sneaker': (.04, .04, .045), 'HQ_Sole': (.5, .48, .45)}),
@@ -89,7 +89,9 @@ def skin_pass():
 
 _orig_cards = P2.hair_cards
 def denser_cards(rt, m, cap, n=1700, seed=5):
-    return _orig_cards(rt, m, cap, n=int(n * 2.4), seed=seed)
+    st = HAIR_OPTS.get('style', 'side')
+    if st == 'side': return _orig_cards(rt, m, cap, n=int(n * 2.4), seed=seed)
+    return HR.styled_cards(rt, m, cap, n=int(n * 2.4), seed=seed, style=st, recede=HAIR_OPTS.get('recede', 0.0), length=HAIR_OPTS.get('length', 1.0))
 
 SAVED = {}
 _orig_keep, _orig_solid, _orig_tone = H3.keep_faces, H3.solidify, P2.skin_colors_head
@@ -142,6 +144,7 @@ def make(name):
         try: H3.human_hq3(rt)
         finally: hooks_off()
         body = body_of(); arm = HR.find_arm()
+        HR.face_sculpt(body, lip_back=.002, lip_thin=.24, mouth_w=-.01, jaw=.004, chin=.002, nose_bridge=.0012, cheek_hollow=.002)
         L, rough = HR.face_tone(body, skin=H3.CFG['skin'])
         objs = HR.bib_apron(rt, SAVED['shirt'], SAVED.get('pants'), SAVED['full'])
         HR.skin_from(objs, [o for o in (SAVED['shirt'], SAVED.get('pants')) if o], soften_below=(1.0, .45))

@@ -353,8 +353,8 @@ def human_hq3(rt):
     yF, yB = P[sl_, 1].min(), P[sl_, 1].max(); yC = (yF + yB) / 2
     def neckF(Q):
         dy = Q[:, 1] - yC; r = np.hypot(Q[:, 0], dy) + 1e-9; c = -dy / r
-        zl = 1.487 - .034 * np.maximum(c, 0) - .006 * np.maximum(-c, 0)
-        A_, B_ = zl - Q[:, 2], (r - .1) * .6
+        zl = 1.487 - CFG.get('neck_dip', .034) * np.maximum(c, 0) - .006 * np.maximum(-c, 0)
+        A_, B_ = zl - Q[:, 2], (r - CFG.get('neck_r', .1)) * .6
         return (A_ + B_ + np.sqrt((A_ - B_) ** 2 + .006 ** 2)) / 2
     SUIT = CFG['outfit'] == 'suit'
     neckF0 = neckF
@@ -457,7 +457,8 @@ def human_hq3(rt):
         elb = np.exp(-((ft - .02) / .12) ** 2) * (z < 1.3)
         d += .0035 * elb * np.sin(ut * 40 + ft * 60) * (y < np.where(sl, bd['forearm.L'][0][1], bd['forearm.R'][0][1]))
         # hem rib and blousing above it, collar rib
-        d += .004 * smoothstep(HEM + .018, HEM + .002, z) + .0025 * np.sin(z * 160) * smoothstep(.9, .94, z) * smoothstep(1.02, .96, z)
+        if not (SUIT and CFG.get('clean_hem')):
+            d += .004 * smoothstep(HEM + .018, HEM + .002, z) + .0025 * np.sin(z * 160) * smoothstep(.9, .94, z) * smoothstep(1.02, .96, z)
         dc = neckF(Q)
         d += .003 * smoothstep(.016, .003, dc)
         # armpit drape

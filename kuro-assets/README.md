@@ -431,3 +431,14 @@ root forward), `run_stop` (2.4 s, in place: two strides, brake lunge, wobble, re
 meshes (sole error under 1 mm at build time).
 
 Previews: `previews/elevator_cast_v2/`.
+
+### Elevator cast v2, pass 2 (2026-12-28)
+
+Same file names, skeleton and clip names. Per-person bone structure (jaw, cheeks, chin, nose, mouth width),
+thinner lips set back, neutral brows, hair cuts (side part, short, buzz, bowl, swept back with receding temples),
+reading glasses on the science teacher, turn-down shirt collars, knit neck ribs on crew necks, heather/slub fabric
+maps with a crinkle normal, cloth wrinkles, a clean hem band where the jacket/lab coat meets its skirt part,
+security guard in a light-blue uniform shirt with collar, epaulettes, flap pockets, name tag and a plain badge
+(fictional marks only). `button_mash` now reaches a chest-high panel with the index finger out; `sprint` leans
+further forward with bigger arm swings. Mechanic: thinner lips, smooth neck strap. Before/after photos:
+`previews/elevator_cast_v2/pass2/`.

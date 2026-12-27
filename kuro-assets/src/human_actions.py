@@ -323,8 +323,8 @@ def add_actions(rt):
         sh = [(-.25, 0, 0), (-.28, 0, 0), (-.2, 0, 0), (-1.95, 0, 0)]
         ft = [(.15, 0, 0), (-.05, 0, 0), (-.6, 0, 0), (.3, 0, 0)]
         to = [(0, 0, 0), (0, 0, 0), (-.5, 0, 0), (0, 0, 0)]
-        ua = [(-1.0, 0, -ARM_DN + .08), (-.1, 0, -ARM_DN + .12), (1.05, 0, -ARM_DN + .2), (-.1, 0, -ARM_DN + .12)]
-        fa = [(1.25, 0, 0), (1.55, 0, 0), (1.75, 0, 0), (1.55, 0, 0)]
+        ua = [(-1.4, 0, -ARM_DN + .1), (-.15, 0, -ARM_DN + .14), (1.45, 0, -ARM_DN + .24), (-.15, 0, -ARM_DN + .14)]
+        fa = [(1.15, 0, 0), (1.55, 0, 0), (1.8, 0, 0), (1.55, 0, 0)]
         def shift(v): return v[2:] + v[:2]
         keys = {}
         def put(b, vals):
@@ -336,10 +336,10 @@ def add_actions(rt):
         put('foot.L', ft); put('foot.R', shift(ft)); put('toe.L', to); put('toe.R', shift(to))
         put('upper_arm.L', ua); put('upper_arm.R', [MR(v) for v in shift(ua)])
         put('forearm.L', fa); put('forearm.R', shift(fa))
-        put('spine', [(.28, .1, 0), (.3, 0, 0), (.28, -.1, 0), (.3, 0, 0)])
-        put('chest', [(.08, -.16, 0), (.08, 0, 0), (.08, .16, 0), (.08, 0, 0)])
-        put('neck', [(-.1, .05, 0), (-.1, 0, 0), (-.1, -.05, 0), (-.1, 0, 0)])
-        put('head', [(-.2, .06, 0), (-.22, 0, 0), (-.2, -.06, 0), (-.22, 0, 0)])
+        put('spine', [(.56, .12, 0), (.6, 0, 0), (.56, -.12, 0), (.6, 0, 0)])
+        put('chest', [(.2, -.2, 0), (.2, 0, 0), (.2, .2, 0), (.2, 0, 0)])
+        put('neck', [(-.14, .05, 0), (-.14, 0, 0), (-.14, -.05, 0), (-.14, 0, 0)])
+        put('head', [(-.46, .06, 0), (-.48, 0, 0), (-.46, -.06, 0), (-.48, 0, 0)])
         put('hips', [(0, -.12, 0), (0, 0, 0), (0, .12, 0), (0, 0, 0)])
         for s_ in 'LR':
             for n in FING: put(f'f_{n}1.{s_}', [(1.2, 0, 0)] * 4); put(f'f_{n}2.{s_}', [(1.3, 0, 0)] * 4); put(f'f_{n}3.{s_}', [(1.0, 0, 0)] * 4)
@@ -375,13 +375,13 @@ def add_actions(rt):
     act_rs = bone_clip(arm, 'run_stop', k_, {'hips': hl_}, dur=2.4, cyclic=False)
     ground_clip(arm, act_rs)
     # frantic button mashing (2 s, loops): right index jabs a wall panel 6 times a second, body leaning in
-    btn = np.array([-.3, -.42, 1.12])
-    lean = {**F(1.25, 'R', index=0, thumb=.6), **F(.4, 'L'), 'chest': (.08, -.18, 0), 'spine': (.06, -.06, 0), 'head': (.12, -.32, 0), 'neck': (.06, -.1, 0)}
+    btn = np.array([-.24, -.52, 1.24])
+    lean = {**F(1.55, 'R', index=0, thumb=1.05), **F(.4, 'L'), 'chest': (.08, -.18, 0), 'spine': (.06, -.06, 0), 'head': (.12, -.32, 0), 'neck': (.06, -.1, 0)}
     ks = []
     for i in range(13):
         t = i * (2.0 / 12)
         jab = .0 if i % 2 == 0 else .045
-        ks.append((t, {'R': tuple(btn + np.array([.02, .07 - jab, 0])), 'pR': (-.6, .1, .9), 'L': (.19, -.06, .99), 'pL': (.6, .3, 1.1), 'rot': lean}))
+        ks.append((t, {'R': tuple(btn + np.array([.015, .09 - jab, -.01])), 'pR': (-.7, .05, .85), 'L': (.19, -.06, .99), 'pL': (.6, .3, 1.1), 'rot': lean}))
     bake('button_mash', ks, 2.0)
     # trapped: panicky looking around (3 s, loops) - quick head and chest turns, hands up near the chest, a little hop
     hu = {'L': (.12, -.22, 1.28), 'R': (-.12, -.22, 1.28), 'pL': (.55, -.05, 1.0), 'pR': (-.55, -.05, 1.0)}

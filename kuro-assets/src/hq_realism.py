@@ -329,8 +329,10 @@ def face_tone(body, base_rgb=(200, 146, 112), skin=1.0, age=0.0, beard=.2):
         for k in range(3):                                                                                               # forehead
             zz = L['EL'][2] + (.042 + .009 * k) * s
             line(np.array([-.04 * s, nt[1] + .03, zz]), np.array([.04 * s, nt[1] + .03, zz + .002]), .0026, .0012 * age, .2 * age)
+        Eb = edges(body); one = np.ones(len(B))
+        D = laplace(D, Eb, one, 8); dk2 = laplace(dk2[:, None].repeat(3, 1), Eb, one, 8)[:, 0]
         displace(body, D)
-        T = T * (1 - np.clip(dk2, 0, .42))[:, None]
+        T = T * (1 - np.clip(dk2 * .8, 0, .3))[:, None]
         if age > .6:                                                                                                     # age spots
             rr = np.random.default_rng(5)
             for _ in range(int(14 * age)):
@@ -421,7 +423,7 @@ def brow_tex():
                 if a > .5: px[i, j] = (int(40 + 30 * t), int(29 + 22 * t), int(21 + 16 * t), 255)
     return P2._png('hq23_brow_hair.png', (16, 128), fn)
 
-def brow_strands(rt, body, arm, color=0x1b130d, n=260, seed=11, lift=.0145, name='brow_hairs', mat_name='HQ_BrowHair'):
+def brow_strands(rt, body, arm, color=0x1b130d, n=260, seed=11, lift=.0145, name='brow_hairs', mat_name='HQ_BrowHair', arch_h=.0016, tilt=0.0, thick=1.0):
     L = landmarks(body); s = L['de'] / .064
     bv = bvh_of(body); rnd = random.Random(seed)
     m = P2.M_card(mat_name, brow_tex(), color, .55)
@@ -430,16 +432,17 @@ def brow_strands(rt, body, arm, color=0x1b130d, n=260, seed=11, lift=.0145, name
         for k in range(n):
             t = rnd.random() if rnd.random() > .22 else rnd.random() * .22     # extra density at the inner end
             x = sg * (.0112 + .051 * t) * s
-            arch = math.sin(math.pi / 2 * min(t / .64, 1)) if t < .64 else math.cos(math.pi / 2 * (t - .64) / .36 * .8)
-            zc = E[2] + s * (lift + .0068 * arch - .0035 * max(t - .75, 0) / .25)
-            h = s * (.0066 * (1 - t) ** .6 + .0026)
+            if t < .6: prof = .0021 + (arch_h + .0011) * math.sin(math.pi / 2 * t / .6)
+            else: prof = .0032 + arch_h - (arch_h + .0024) * ((t - .6) / .4) ** 1.4
+            zc = E[2] + s * (lift + prof + tilt * (t - .3))
+            h = s * thick * (.0052 * (1 - t) ** .6 + .0026)
             v = rnd.uniform(-.5, .5)
             if abs(v) > .42 and rnd.random() < .6: continue
             zr = zc + v * h
             hit = bv.ray_cast(Vector((x, E[1] - .2, zr)), Vector((0, 1, 0)))
             if hit[0] is None: continue
             root = np.array(hit[0]); nrm = np.array(hit[1]); nrm /= np.linalg.norm(nrm)
-            if t < .14: ang = math.radians(rnd.uniform(38, 60) - 20 * t / .14)
+            if t < .14: ang = math.radians(rnd.uniform(48, 66) - 26 * t / .14)
             else: ang = math.radians(rnd.uniform(8, 22) - 22 * v - 20 * max(t - .7, 0) / .3)
             d = np.array([sg * math.cos(ang), 0, math.sin(ang)]); d = d - (d @ nrm) * nrm; d /= np.linalg.norm(d)
             Lh = s * rnd.uniform(.0055, .0085) * (.8 if t < .18 else 1)
@@ -686,7 +689,16 @@ def bib_apron(rt, shirt, pants, full_body, col=(.16, .1, .055), stitch_col=0xd8c
             path = np.where(free[:, None] > 0, path, sm_p)
         for i in range(n_):
             if not free[i]: q, n = on_body(path[i], 1.0); path[i] = q; nr[i] = n
-        for _ in range(3): nr[1:-1] = .25 * nr[:-2] + .5 * nr[1:-1] + .25 * nr[2:]
+        for it in range(40):
+            sm_p = path.copy(); sm_p[1:-1] = .25 * path[:-2] + .5 * path[1:-1] + .25 * path[2:]
+            path = np.where(free[:, None] > 0, path, sm_p)
+            if it % 4 == 3:
+                for i in range(n_):
+                    if free[i]: continue
+                    q, n = on_body(path[i], 1.0)
+                    if (path[i] - q) @ n < 0: path[i] = q
+                    nr[i] = n
+        for _ in range(12): nr[1:-1] = .25 * nr[:-2] + .5 * nr[1:-1] + .25 * nr[2:]
         objs.append(_ribbon('apron_neckstrap', list(path), list(nr), .018, .0022, strap_m, rt))
     # waist ties
     for sg in (1, -1):
@@ -892,7 +904,7 @@ def jet_helmet(rt, body, arm, col=0xf2f2f0, stripe=0xe84a1a):
         md = o.modifiers.new('arm', 'ARMATURE'); md.object = arm; o.parent = arm
     return out
 
-def rebuild_tie(rt, shirt, arm, col=(.015, .025, .09)):
+def rebuild_tie(rt, shirt, arm, col=(.015, .025, .09), z_tip=1.0):
     """four-in-hand tie lying on the dress shirt: knot tucked into the collar, blade tapering to a point near the belt,
     skinned from the shirt so it follows the torso"""
     o = bpy.data.objects.get('tie')
@@ -903,7 +915,7 @@ def rebuild_tie(rt, shirt, arm, col=(.015, .025, .09)):
         return h[0].y if h[0] is not None else None
     tm = P2.use_vcol(mat('HQ_Tie2', 0xffffff, 0, .38, coat=.25))
     bm = bmesh.new(); rows = []
-    zk_top, zk_bot, z_tip = 1.452, 1.418, 1.0
+    zk_top, zk_bot = 1.452, 1.418
     zs = list(np.linspace(zk_top, zk_bot, 6)) + list(np.linspace(zk_bot - .006, z_tip, 30))
     for i, zz in enumerate(zs):
         knot = zz >= zk_bot - .001
@@ -931,3 +943,321 @@ def rebuild_tie(rt, shirt, arm, col=(.015, .025, .09)):
     stripes = (np.sin((Pt[:, 0] * .7 + Pt[:, 2]) * 260) > .55).astype(float)
     P2.set_vcol(tie, np.array(col)[None, :] * (1 + .9 * stripes[:, None]))
     return tie
+
+# ---------------------------------------------------------------- v2 pass 2: faces, hair styles, collars, uniform kit
+def _followers():
+    return [o for o in bpy.data.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0] is not None
+            and o.data.materials[0].name.split('.')[0] == 'HQ_Brow' and o.name != 'brows']
+
+def face_sculpt(body, lip_back=.0018, lip_thin=.22, mouth_w=0.0, jaw=0.0, cheek=0.0, chin=0.0, nose_len=0.0,
+                nose_bridge=0.0, cheek_hollow=0.0, temple=0.0):
+    """per-person bone structure on top of the MakeHuman targets: lips set back and thinner, mouth width, jaw width,
+    cheek fullness / hollows, chin projection, nose length and bridge height.  The same offsets move the strand brows
+    and moustache (nearest skin vertex), so nothing floats."""
+    L = landmarks(body); s = L['de'] / .064; B = verts(body); x, y, z = B[:, 0], B[:, 1], B[:, 2]
+    zc = L['zc']; nt = L['nose']; EL = L['EL']; yf = L['y_front']
+    front = sm(EL[1] + .03, EL[1] - .005, y)
+    D = np.zeros_like(B)
+    def g(c, sg):
+        return np.exp(-np.sum(((B - np.asarray(c)) / (np.asarray(sg) * s)) ** 2, 1))
+    wm = .0245 * s
+    gl = np.exp(-(np.abs(x) / (wm * 1.3)) ** 4) * np.exp(-((z - zc) / (.015 * s)) ** 2) * sm(yf + .03, yf - .006, y)
+    D[:, 1] += lip_back * gl
+    D[:, 2] -= (z - zc) * lip_thin * gl
+    D[:, 0] += x * mouth_w * gl
+    zj = zc - .036 * s
+    gj = np.exp(-((z - zj) / (.028 * s)) ** 2) * sm(.015 * s, .05 * s, np.abs(x)) * (y < EL[1] + .07) * (z < zc + .004)
+    D[:, 0] += np.sign(x) * jaw * gj
+    for sg in (1, -1):
+        D[:, 0] += sg * cheek * g((sg * .046, EL[1] - .004, EL[2] - .036 * s), (.02, .02, .018))
+        D[:, 1] -= .5 * cheek * g((sg * .046, EL[1] - .004, EL[2] - .036 * s), (.02, .02, .018))
+        D[:, 0] -= sg * cheek_hollow * g((sg * .05, EL[1] + .01, zc + .005), (.012, .02, .014))
+        D[:, 0] -= sg * temple * g((sg * .062, EL[1] + .03, EL[2] + .02 * s), (.012, .025, .02))
+    gc = g((0, yf - .005, zc - .046 * s), (.02, .02, .016))
+    D[:, 1] -= chin * gc; D[:, 2] -= .4 * chin * gc
+    gn = g(nt, (.01, .012, .011))
+    D[:, 2] -= nose_len * gn; D[:, 1] -= .25 * nose_len * gn
+    gb = g((0, nt[1] + .012, (nt[2] + EL[2]) / 2 + .004), (.007, .012, .016))
+    D[:, 1] -= nose_bridge * gb
+    D = laplace(D, edges(body), np.ones(len(B)), 6)
+    displace(body, D)
+    kd = KDTree(len(B))
+    for i, p in enumerate(B): kd.insert(Vector(p), i)
+    kd.balance()
+    for o in _followers():
+        P = verts(o); Do = np.array([D[kd.find(Vector(p))[1]] for p in P]); displace(o, Do)
+    return L
+
+def styled_cards(rt, m, cap, n=4000, seed=5, style='side', recede=0.0, length=1.0):
+    """hair cards in different cuts (same frame as human_parts2.hair_cards): 'buzz', 'swept' (combed straight back),
+    'center' (middle part, falling to both sides), 'bowl' (kid fringe straight down), 'short' (short side part)"""
+    from human_parts2 import _BVH, scalp_surface, hairline_h
+    _BVH[0] = BVHTree.FromObject(cap, bpy.context.evaluated_depsgraph_get())
+    rnd = random.Random(seed); crown = np.array([.012, .06, 1.765])
+    bm = bmesh.new(); uvl = bm.loops.layers.uv.verify()
+    def ok(p):
+        h = float(hairline_h(np.array([abs(p[0])]), np.array([p[1]]))[0]) + .002
+        h += recede * sm(.012, .045, abs(p[0])) * sm(-.02, -.075, p[1])          # receding temples
+        return p[2] > h
+    made = tries = 0
+    while made < n and tries < n * 6:
+        tries += 1
+        u = rnd.uniform(-1, 1); a = rnd.uniform(0, 2 * math.pi)
+        dv = np.array([math.sqrt(1 - u * u) * math.cos(a), math.sqrt(1 - u * u) * math.sin(a), abs(u) * .9 + .1])
+        root, nr = scalp_surface(np.array([0, .02, 1.665]) + dv * .2)
+        if not ok(root): continue
+        top = root[2] > 1.715
+        if style == 'buzz':
+            fl = root - crown; L = rnd.uniform(.006, .011); w = rnd.uniform(.005, .008); segs = 3; lift = .4
+        elif style == 'swept':
+            fl = np.array([.12 * np.sign(root[0]), 1.0, .15]) if top else (root - crown) + np.array([0, .4, 0])
+            L = (rnd.uniform(.05, .075) if top else rnd.uniform(.016, .026)) * length; w = rnd.uniform(.009, .014); segs = 6; lift = 1.1
+        elif style == 'center':
+            fl = np.array([np.sign(root[0] + 1e-4) * 1.0, -.15, -.35]) if top else root - crown
+            L = (rnd.uniform(.05, .075) if top else rnd.uniform(.02, .034)) * length; w = rnd.uniform(.009, .014); segs = 6; lift = 1.0
+        elif style == 'bowl':
+            fl = root - crown
+            if root[1] < -.02 and top: fl = np.array([.05 * root[0] / .05, -.4, -1.0])
+            L = (rnd.uniform(.05, .068) if top else rnd.uniform(.03, .045)) * length; w = rnd.uniform(.009, .013); segs = 6; lift = 1.0
+        else:   # short side part
+            fl = root - crown
+            if top and root[1] < .07: fl = fl + np.array([.05 + .3 * max(-root[0], 0), -.03, 0])
+            L = (rnd.uniform(.028, .042) if top else rnd.uniform(.012, .02)) * length; w = rnd.uniform(.008, .012); segs = 5; lift = .8
+        fl = fl - (fl @ nr) * nr; fl /= np.linalg.norm(fl) + 1e-9
+        pts = []; p = root.copy(); off0 = .0012 + rnd.uniform(0, .003) * lift
+        for i in range(segs + 1):
+            t = i / segs; sp, sn = scalp_surface(p)
+            pts.append((sp + sn * ((off0 + .003 * t * lift) * (1 if top else .5)), sn))
+            fl2 = fl - (fl @ sn) * sn; fl2 /= np.linalg.norm(fl2) + 1e-9
+            p = sp + fl2 * (L / segs)
+            if style in ('bowl', 'center') and p[1] < -.09 and p[2] < 1.705: fl = fl + np.array([0, 0, -.35]); fl /= np.linalg.norm(fl)
+        vs = []
+        for i, (pp, sn) in enumerate(pts):
+            tan = pts[min(i + 1, segs)][0] - pts[max(i - 1, 0)][0]; tan /= np.linalg.norm(tan) + 1e-9
+            side = np.cross(sn, tan); side /= np.linalg.norm(side) + 1e-9
+            ww = w * (1 - .55 * i / segs)
+            vs.append((bm.verts.new(Vector(pp - side * ww / 2)), bm.verts.new(Vector(pp + side * ww / 2))))
+        u0 = rnd.choice((0, .5))
+        for i in range(segs):
+            fc = bm.faces.new((vs[i][0], vs[i][1], vs[i + 1][1], vs[i + 1][0]))
+            for l, uv in zip(fc.loops, ((u0, i / segs), (u0 + .5, i / segs), (u0 + .5, (i + 1) / segs), (u0, (i + 1) / segs))): l[uvl].uv = uv
+        made += 1
+    ob = from_bm('hair_cards', bm, m, rt); shade(ob, True, 0)
+    return ob
+
+def _rig_to(o, arm, bone_w):
+    """bone_w: {bone: weight} for every vertex, or a callable P -> {bone: weights array}"""
+    for vg in list(o.vertex_groups): o.vertex_groups.remove(vg)
+    P = verts(o); W = bone_w(P) if callable(bone_w) else {b: np.full(len(P), w) for b, w in bone_w.items()}
+    for b, w in W.items():
+        vg = o.vertex_groups.new(name=b)
+        for i in np.where(w > 1e-3)[0]: vg.add([int(i)], float(w[i]), 'REPLACE')
+    md = o.modifiers.new('arm', 'ARMATURE'); md.object = arm; o.parent = arm
+
+def shirt_collar(rt, shirt, col, name='shirt_collar', stand=.017, fall=.032, gap=.42, point=.03, spread=1.0):
+    """turn-down shirt collar sewn onto the neckline of `shirt`: a band standing up round the neck and a fall that
+    folds over it, ending in two points at the front; returns the object (skin it from the shirt)"""
+    P = verts(shirt)
+    up = P[P[:, 2] > 1.36]
+    if len(up) < 50: return None
+    cy = float(np.median(up[np.abs(up[:, 0]) < .03, 1])) if (np.abs(up[:, 0]) < .03).any() else 0.0
+    c = np.array([0, cy, 0])
+    r_ = np.hypot(up[:, 0], up[:, 1] - cy); up = up[r_ < .1]
+    if len(up) < 30: return None
+    ang = np.arctan2(up[:, 0], -(up[:, 1] - cy))            # 0 at the front centre
+    th = np.linspace(-math.pi, math.pi, 73)
+    keep = np.abs(th) > gap
+    rows = [[], [], [], []]
+    for t in th:
+        d = np.abs((ang - t + math.pi) % (2 * math.pi) - math.pi); k = np.where(d < .09)[0]
+        if len(k) == 0: k = np.argsort(d)[:3]
+        top = k[np.argsort(up[k, 2])[-3:]]
+        base = up[top].mean(0)
+        rad = base - np.array([0, c[1], base[2]]); rad[2] = 0; rad /= np.linalg.norm(rad) + 1e-9
+        fr = max(0.0, math.cos(t)) ** 2                    # 1 at the front
+        b0 = base + rad * .001
+        b1 = base + np.array([0, 0, stand * (1 - .35 * fr)]) - rad * .002
+        b2 = b1 + rad * .007 + np.array([0, 0, .002])
+        fl = fall * (1 - .25 * fr) + point * max(0.0, math.cos(t) - math.cos(gap + .6)) / (1 - math.cos(gap + .6)) * (abs(t) < gap + .9)
+        b3 = b2 + rad * (fl * spread * .75) + np.array([0, 0, -fl * 1.05])
+        for r_, p_ in zip(rows, (b0, b1, b2, b3)): r_.append(p_)
+    bm = bmesh.new(); V_ = [[bm.verts.new(Vector(p)) for p in r_] for r_ in rows]
+    for i in range(len(th) - 1):
+        if not (keep[i] and keep[i + 1]): continue
+        for r in range(3): bm.faces.new((V_[r][i], V_[r][i + 1], V_[r + 1][i + 1], V_[r + 1][i]))
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+    m = P2.use_vcol(mat('HQ_Collar', 0xffffff, 0, .62, ntex='hq23_fabric_canvas_nrm.jpg', nstr=.5, double=True))
+    ob = from_bm(name, bm, m, rt); shade(ob, True, 60); solidify(ob, .0018, 1); apply_mod_(ob)
+    P2.set_vcol(ob, np.tile(np.array(col), (len(ob.data.vertices), 1)))
+    return ob
+
+def apply_mod_(ob):
+    bpy.context.view_layer.objects.active = ob
+    for o in bpy.context.view_layer.objects: o.select_set(False)
+    ob.select_set(True); bpy.ops.object.modifier_apply(modifier=ob.modifiers[-1].name)
+
+def surface_patch(rt, bvhs, name, centre, size, normal_dir, m, thick=.002, lift=.0015, n=(8, 6), round_=0.0, up=(0, 0, 1)):
+    """a flat rectangle (pocket, flap, name tag, epaulette) laid onto the outermost of `bvhs`, cast along -normal_dir
+    from outside; size = (width, height) in the surface plane, `up` gives the height direction"""
+    c = np.array(centre, float); nd = np.array(normal_dir, float); nd /= np.linalg.norm(nd)
+    upv = np.array(up, float); upv = upv - (upv @ nd) * nd; upv /= np.linalg.norm(upv)
+    sv = np.cross(upv, nd)
+    bm = bmesh.new(); G = []
+    for j in range(n[1] + 1):
+        row = []
+        for i in range(n[0] + 1):
+            u = (i / n[0] - .5) * size[0]; v = (j / n[1] - .5) * size[1]
+            if round_ and j == 0: u *= 1 - round_ * (2 * abs(i / n[0] - .5)) ** 2 * 0
+            o_ = c + sv * u + upv * v + nd * .25
+            best = None
+            for bv in bvhs:
+                h = bv.ray_cast(Vector(o_), Vector(-nd), .5)
+                if h[0] is not None and (best is None or h[3] < best[3]): best = h
+            p = (np.array(best[0]) + np.array(best[1]) * lift) if best is not None else c + sv * u + upv * v
+            row.append(bm.verts.new(Vector(p)))
+        G.append(row)
+    for j in range(n[1]):
+        for i in range(n[0]): bm.faces.new((G[j][i], G[j][i + 1], G[j + 1][i + 1], G[j + 1][i]))
+    ob = from_bm(name, bm, m, rt); shade(ob, True, 40); solidify(ob, thick, 1); apply_mod_(ob)
+    return ob
+
+def glasses(rt, body, arm, frame=0x1c1a18, metal=0.0, w=.025, h=.0175, r=.0016):
+    """rectangular reading glasses: two rims, bridge, nose pads, temples to the ears, clear lenses; rigid on the head"""
+    L = landmarks(body); B = verts(body); EL, ER = L['EL'], L['ER']
+    yl = min(EL[1], ER[1]) - .0215
+    band = (np.abs(B[:, 2] - EL[2]) < .006) & (B[:, 1] > EL[1]) & (B[:, 1] < EL[1] + .06)
+    hw = np.abs(B[band, 0]).max() + .004 if band.sum() else .075
+    fm = mat('HQ_Glasses', frame, metal, .35, coat=.6)
+    lm = mat('HQ_Lens', 0xffffff, 0, .02, transm=1.0, alpha=.15, ior=1.5)
+    out = []
+    for sg, E in ((1, EL), (-1, ER)):
+        cx, cz = E[0] + sg * .002, E[2] - .003
+        ring = []
+        for k in range(40):
+            a = 2 * math.pi * k / 40; ca, sa = math.cos(a), math.sin(a)
+            ex = 3.0                                                     # superellipse (rounded rectangle)
+            xx = w * np.sign(ca) * abs(ca) ** (2 / ex); zz = h * np.sign(sa) * abs(sa) ** (2 / ex)
+            if zz < 0: xx *= 1 - .12 * (-zz / h) * (1 if xx * sg < 0 else .3)
+            ring.append(Vector((cx + xx, yl + .0015 * (xx * sg / w) ** 2, cz + zz)))
+        out.append(tube(f'glasses_rim{sg}', ring, r, fm, rt, 8, closed=True, caps=False))
+        bm = bmesh.new(); vs = [bm.verts.new(p) for p in ring]; bm.faces.new(vs)
+        out.append(from_bm(f'glasses_lens{sg}', bm, lm, rt))
+        t0 = Vector((cx + sg * w * 1.02, yl + .002, cz + h * .6))
+        hinge = Vector((sg * (hw + .002), yl + .012, cz + h * .6))
+        ear = Vector((sg * (hw + .001), E[1] + .072, cz + .003)); tip = Vector((sg * (hw - .006), E[1] + .092, cz - .022))
+        out.append(tube(f'glasses_temple{sg}', [t0, hinge, (hinge + ear) / 2, ear, tip], r * .85, fm, rt, 8))
+        pad = Vector((sg * .009, yl + .009, cz - h * .3))
+        out.append(tube(f'glasses_pad{sg}', [Vector((cx - sg * w * .9, yl, cz - h * .1)), pad], r * .6, fm, rt, 6))
+    br = [Vector((EL[0] + .002 - w * .98, yl, EL[2] + .001)), Vector((0, yl - .003, EL[2] + .006)), Vector((ER[0] - .002 + w * .98, yl, ER[2] + .001))]
+    out.append(tube('glasses_bridge', br, r, fm, rt, 8))
+    for o in out: _rig_to(o, arm, {'head': 1.0})
+    return out
+
+def fold_pass(ob, amp=.0025, seed=1, horiz=1.0, freq=(28, 60), regions=None):
+    """irregular cloth wrinkles: a sum of soft ridges, mostly running round the body (horizontal), stronger where
+    regions (callable P -> weight) say; displaced along the normals"""
+    P = verts(ob); N = vnormals(ob); rng = np.random.default_rng(seed); d = np.zeros(len(P))
+    for k in range(10):
+        f = rng.uniform(*freq); ph = rng.uniform(0, 6.3)
+        v = rng.normal(size=3); v[2] = abs(v[2]) * (1 + 3 * horiz); v[:2] *= .6; v /= np.linalg.norm(v)
+        warp = .02 * np.sin(P @ rng.normal(size=3) * 18 + ph)
+        r = np.sin((P @ v + warp) * f + ph)
+        d += (1 - np.abs(r)) ** 3 - .25
+    d /= 10
+    env = .6 + .4 * np.sin(P @ rng.normal(size=3) * 9)
+    w = regions(P) if regions else 1.0
+    D = N * (amp * d * env * w)[:, None]
+    D = laplace(D, edges(ob), np.ones(len(P)), 2)
+    set_verts(ob, P + D)
+
+def tail_blend(tail, jacket, hem, rt=None, col=None):
+    """hide the seam between a jacket and its separate skirt part: round the body, the tail's top is brought just
+    inside the jacket's hem radius and eases back to its own drape over the next 7 cm, so the jacket overlaps it"""
+    Pj = verts(jacket); P = verts(tail)
+    cy = float(np.median(P[:, 1]))
+    nb = 72; edges_ = np.linspace(-math.pi, math.pi, nb + 1)
+    band = Pj[np.abs(Pj[:, 2] - (hem + .012)) < .01]
+    if len(band) < 20: return
+    aj = np.arctan2(band[:, 0], -(band[:, 1] - cy)); rj = np.hypot(band[:, 0], band[:, 1] - cy)
+    R = np.full(nb, np.nan)
+    for k in range(nb):
+        m = (aj >= edges_[k]) & (aj < edges_[k + 1])
+        if m.any(): R[k] = rj[m].max()
+    ok = ~np.isnan(R)
+    if ok.sum() < 6: return
+    R = np.interp(np.arange(nb), np.where(ok)[0], R[ok], period=nb)
+    for _ in range(3): R = (np.roll(R, 1) + 2 * R + np.roll(R, -1)) / 4
+    at = np.arctan2(P[:, 0], -(P[:, 1] - cy)); rr_ = np.hypot(P[:, 0], P[:, 1] - cy) + 1e-9
+    rtar = np.interp(at, (edges_[:-1] + edges_[1:]) / 2, R, period=2 * math.pi) - .003
+    w = sm(hem - .07, hem - .005, P[:, 2])
+    rn = rr_ * (1 - w) + rtar * w
+    P[:, 0] *= rn / rr_; P[:, 1] = cy + (P[:, 1] - cy) * rn / rr_
+    set_verts(tail, P)
+    # a clean turned hem round the jacket's bottom edge (covers the cut edge and the join)
+    th = (edges_[:-1] + edges_[1:]) / 2
+    zs = [hem - .004, hem + .003, hem + .012, hem + .022]; off = [.0007, .0011, .0009, .0002]
+    bm = bmesh.new(); rows = []
+    for zz, oo in zip(zs, off):
+        rows.append([bm.verts.new((math.sin(a) * (R[k] + oo), cy - math.cos(a) * (R[k] + oo), zz)) for k, a in enumerate(th)])
+    for r in range(len(rows) - 1):
+        for k in range(nb):
+            k2 = (k + 1) % nb; bm.faces.new((rows[r][k], rows[r][k2], rows[r + 1][k2], rows[r + 1][k]))
+    m = jacket.data.materials[0]
+    band = from_bm('jacket_hemband', bm, m, rt); shade(band, True, 60); solidify(band, .0016, 1); apply_mod_(band)
+    if col is not None: P2.set_vcol(band, np.tile(np.array(col, float), (len(band.data.vertices), 1)))
+    return band
+
+def heather_textures(kind, prefix='hqv2'):
+    """the woven fabric set with yarn-level colour variation (heather / slub), wash mottling and a crinkle normal, so
+    garments stop reading as a uniform rubbery surface"""
+    from PIL import Image
+    import pbrgen
+    col, rgh, nrm = f'hq23_{kind}_col.jpg', f'hq23_{kind}_rgh.jpg', f'hq23_{kind}_nrm.jpg'
+    oc, orr, on = f'{prefix}_{kind}_col.jpg', f'{prefix}_{kind}_rgh.jpg', f'{prefix}_{kind}_nrm.jpg'
+    if os.path.exists(os.path.join(TEX, on)): return oc, orr, on
+    rng = np.random.default_rng(77); n = 1024
+    C = np.asarray(Image.open(os.path.join(TEX, col))).astype(float) / 255
+    R = np.asarray(Image.open(os.path.join(TEX, rgh))).astype(float) / 255
+    Nn = np.asarray(Image.open(os.path.join(TEX, nrm))).astype(float) / 255
+    def z(a): return (a - a.mean()) / (a.std() + 1e-9)
+    slub = z(pbrgen.fbm(n, rng, 90, 3, .5, (1.0, 6.0))); mott = z(pbrgen.fbm(n, rng, 3, 4, .6)); fib = z(rng.random((n, n)))
+    lum = 1 + .045 * slub + .03 * mott + .02 * fib
+    Image.fromarray((np.clip(C * lum[:, :, None], 0, 1) * 255).astype(np.uint8)).save(os.path.join(TEX, oc), quality=92)
+    Image.fromarray((np.clip(R + .04 * z(pbrgen.fbm(n, rng, 20, 3, .5))[:, :, None] * .5, 0, 1) * 255).astype(np.uint8)).save(os.path.join(TEX, orr), quality=92)
+    crk = pbrgen.fbm(n, rng, 6, 4, .55, (1.0, 2.5))
+    cn = pbrgen.normal_from(crk * 1.0, 22.0)
+    nn = (Nn - .5) * 2; cc = (np.clip(cn, 0, 1) - .5) * 2
+    o = nn + cc * np.array([1, 1, 0]); o[:, :, 2] = nn[:, :, 2]; o /= np.linalg.norm(o, axis=2, keepdims=True) + 1e-9
+    Image.fromarray((np.clip(o * .5 + .5, 0, 1) * 255).astype(np.uint8)).save(os.path.join(TEX, on), quality=92)
+    return oc, orr, on
+
+def rib_collar(rt, shirt, col, h=.02, name='neck_rib'):
+    """knit rib band round a crew neckline: hides a ragged cut edge and gives the neckline its real thickness"""
+    P = verts(shirt); up = P[P[:, 2] > 1.36]
+    if len(up) < 50: return None
+    cy = float(np.median(up[np.abs(up[:, 0]) < .03, 1])) if (np.abs(up[:, 0]) < .03).any() else 0.0
+    r_ = np.hypot(up[:, 0], up[:, 1] - cy); up = up[r_ < .11]
+    ang = np.arctan2(up[:, 0], -(up[:, 1] - cy))
+    th = np.linspace(-math.pi, math.pi, 97)[:-1]; base = []
+    for t in th:
+        d = np.abs((ang - t + math.pi) % (2 * math.pi) - math.pi); k = np.where(d < .07)[0]
+        if len(k) == 0: k = np.argsort(d)[:3]
+        rr = np.hypot(up[k, 0], up[k, 1] - cy); top = k[np.argsort(rr)[:3]]; base.append(up[top].mean(0))
+    base = np.array(base)
+    for _ in range(4): base = (np.roll(base, 1, 0) + 2 * base + np.roll(base, -1, 0)) / 4
+    rows = []
+    for dz, dr in ((-h * .45, .0035), (0, .0038), (h * .55, -.003), (h * .9, -.008), (h, -.0095)):
+        R = []
+        for p in base:
+            rad = np.array([p[0], p[1] - cy, 0]); rad /= np.linalg.norm(rad) + 1e-9
+            R.append(p + rad * dr + np.array([0, 0, dz]))
+        rows.append(R)
+    bm = bmesh.new(); V_ = [[bm.verts.new(Vector(p)) for p in r] for r in rows]; n = len(th)
+    for r in range(len(rows) - 1):
+        for i in range(n):
+            j = (i + 1) % n; bm.faces.new((V_[r][i], V_[r][j], V_[r + 1][j], V_[r + 1][i]))
+    m = shirt.data.materials[0]
+    ob = from_bm(name, bm, m, rt); shade(ob, True, 60); solidify(ob, .0015, 1); apply_mod_(ob)
+    Q = verts(ob); a = np.arctan2(Q[:, 0], -(Q[:, 1] - cy))
+    P2.set_vcol(ob, np.tile(np.array(col, float), (len(Q), 1)) * (1 - .12 * (np.sin(a * 90) > .3))[:, None])
+    return ob
