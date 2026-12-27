@@ -1,0 +1,135 @@
+h05 1.3 그럼 월급은 어떨까요?
+h06 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+h07 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+h08 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+h01 3.1 일본에는, 이십오년 동안 가격이 안 오른 아이스크림이 있었습니다.
+h03 3.49 그런데 이 아이스크림이, 지금은 구십엔입니다. 일점오배가 됐죠.
+a01 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a02 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a03 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+h02 3.73 천구백구십일년에도 육십엔, 이천십오년에도 육십엔이었죠.
+a04 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a05 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a06 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a08 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a09 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a11 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+h09 2.2 도대체 일본에는, 무슨 일이 있었던 걸까요?
+h04 6.9 오른 건 이것만이 아닙니다. 버블 꼭대기에서 삼만 팔천구백십오였던 일본 주가지수는, 지금 육만을 넘습니다. 여기도 일점오배죠.
+a13 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a14 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a10 1.13 땅과 주식이었죠.
+a15 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a16 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a17 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a18 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b01 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a07 2.93 그래서 일본은행이 꺼낸 카드가, 금리 인하였습니다.
+b02 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b05 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b06 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b07 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b08 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b09 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b11 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b12 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+a12 4.92 땅값이 오르면 담보가 커지고, 담보가 커지면 더 빌릴 수 있고, 그 돈으로 또 땅을 샀습니다.
+b14 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b04 2.93 여기에 정부가, 부동산으로 가는 대출까지 막습니다.
+b15 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b16 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b17 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b18 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c01 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c02 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c04 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b03 5.84 천구백팔십구년 오월부터 천구백구십년 팔월까지, 일년 삼개월 만에 이점오퍼센트에서 육퍼센트로요.
+b13 3.11 그리고 천구백구십칠년 십일월, 더는 못 버티는 곳이 나옵니다.
+c06 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c07 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+b10 4.49 은행은 이걸 바로 털지 못했습니다. 못 갚는 회사에 돈을 더 빌려주며, 버티게 했죠.
+c08 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c09 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c10 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c11 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c12 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c14 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c13 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c15 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c17 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c18 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c20 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c03 3.63 이 기록이 다시 깨진 건, 이천이십사년입니다. 이십칠년이 걸렸죠.
+c22 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c23 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c24 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c19 2.35 이 사람들이 지금, 마흔셋에서 쉰둘입니다.
+c25 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d01 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c05 6.18 크게 데인 회사들은, 돈이 생겨도 빚부터 갚고, 현금을 쌓았습니다. 월급은 한 번 올리면 내리기 어려우니, 아예 안 올렸죠.
+d03 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d04 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d05 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d06 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d07 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d08 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d09 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c16 5.55 게다가 일본 회사는, 졸업하는 해에 신입을 한꺼번에 뽑습니다. 그 한 번을 놓치면, 다시 들어갈 문이 좁았죠.
+d11 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d13 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+c21 5.91 일하는 방식도 바뀌었습니다. 버블이 꺼질 무렵 다섯 명 중 한 명이던 비정규직은, 지금 세 명 중 한 명을 넘습니다.
+d14 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d15 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d16 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d17 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d18 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d02 4.14 이천이십사년 이월, 일본 주가는 삼십사년 만에 버블 때의 기록을 깹니다.
+d19 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d21 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d22 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d24 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d25 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d26 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d20 2.17 다만, 여기서 하나는 정확히 짚어야 합니다.
+d10 5.44 플라자 합의 뒤에 백이십칠엔까지 갔던 환율이, 지금은 백육십일엔입니다. 엔화 값이 그만큼 싸진 거죠.
+g01 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d12 4.84 하지만 일본은, 기름도 밀가루도 사다 쓰는 나라입니다. 엔화가 싸지면, 장바구니가 비싸지죠.
+g02 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g03 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g04 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g05 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g06 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d23 3.13 삼십년 동안 멈춰 있던 월급이, 드디어 움직이기 시작한 겁니다.
+g07 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g08 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g09 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g10 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g11 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g13 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g12 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g15 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g16 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g17 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g20 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g21 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+d27 4.8 한때는 일자리가 없어서 한 세대가 밀려났는데, 지금은 사람이 없어서 회사가 문을 닫는 거죠.
+e02 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+e03 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+e04 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+e05 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g19 3.37 그러니까 지금의 일본은, 가난해졌다기보다, 갈라졌습니다.
+e01 2.78 그리고 일본은 지금, 아주 좁은 줄 위에 서 있습니다.
+e07 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g18 4.35 편의점에서도, 공장에서도, 요양원에서도, 이제 쉽게 만날 수 있는 이웃이 됐습니다.
+e08 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+e09 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+z02 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+z01 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+z03 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+g14 5.99 집은 남아돕니다. 전국에 빈집이 구백만 채, 일곱 채 중 하나꼴이죠. 도쿄 새 아파트는 일억 엔을 넘는데도요.
+z04 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+z05 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+z06 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+z07 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+z08 ERR {'error_code': 'RATE_LIMIT_EXCEEDED', 'message': 'Too many requests'}
+e06 7.31 다음은, 나라입니다. 이천이십칠년 예산안을 보면, 나랏빚을 갚고 이자를 내는 데만, 삼십사조 칠천억 엔이 들어갑니다. 역대 최대죠.
