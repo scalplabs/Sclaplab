@@ -24,3 +24,9 @@ edit/clips/
 build/pipeline/l5/sheet_*.jpg
 build/pipeline/l5/ca/
 build/pipeline/l5/cb/
+build/pipeline/l5/ck*/
+build/pipeline/ov/out/
+build/out/
+build/ep/mix/stems/
+build/ep/mix/*.wav
+edit/목소리/

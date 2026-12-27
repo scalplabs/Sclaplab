@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:P;src:url(../px/Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(../px/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(../px/Pretendard-Black.otf);font-weight:900}
+</style><script>
+/* two flat layers drawn on a transparent 1920x1080 canvas: 글씨 (labels) and 자막 (subtitles) */
+const C=document.createElement('canvas');C.width=1920;C.height=1080;const q=C.getContext('2d');let LOGO=new Image();
+const c01=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3);
+window.ready=(async()=>{for(const w of [600,700,900])await document.fonts.load(w+' 40px P','가A1');LOGO.src='../px/g/logo_white.png';await LOGO.decode();return true})();
+// '앞 ==강조== 뒤' -> runs
+const runs=s=>s.split(/(==.+?==)/).filter(Boolean).map(r=>r.startsWith('==')?[r.slice(2,-2),1]:[r,0]);
+function line(s,x,y,size,al,o,hk){q.font=`900 ${size}px P`;const R=runs(s);const pad=size*.10;const W=R.map(([t,h])=>q.measureText(t).width+(h?pad*2:0));const T=W.reduce((a,b)=>a+b,0);let X=al==='l'?x:al==='r'?x-T:x-T/2;R.forEach(([t,h],i)=>{if(h&&hk>0){q.save();q.shadowColor='transparent';q.fillStyle='#ffe03a';q.beginPath();const w=W[i]*hk;q.moveTo(X-2,y-size*.86);q.lineTo(X+w+3,y-size*.90);q.lineTo(X+w-2,y+size*.17);q.lineTo(X+1,y+size*.21);q.closePath();q.fill();q.restore()}
+  const dr=c=>{q.fillStyle=c;q.fillText(t,X+(h?pad:0),y)};q.textAlign='left';if(o.dark){dr('#15181c')}else{q.save();q.shadowColor='rgba(0,0,0,.62)';q.shadowBlur=size*.22+6;q.shadowOffsetY=2;dr('#fff');dr('#fff');q.restore()}if(h&&hk>0){q.save();q.beginPath();q.rect(X-2,y-size*1.1,W[i]*hk+3,size*1.5);q.clip();q.shadowColor='transparent';dr('#111');q.restore()}X+=W[i]})}
+const POS={왼위:['l',92,250],가운데위:['c',960,190],오른위:['r',1828,190],왼:['l',110,520],가운데:['c',960,540],오른:['r',1810,520],왼아래:['l',110,800],오른아래:['r',1810,800],가운데아래:['c',960,800]};
+window.label=(L)=>{for(const it of L){const {k,hk,o}=it;const [al,px,py]=POS[o.위치||'왼위'];const x=o.x??px;let y=o.y??py;const z=(o.크기||1)*(o.글?.length?108:44);const e=eo(k);q.save();q.globalAlpha=e;q.translate(0,(1-e)*22);if(o.작게위){line(o.작게위,x,y-z*1.12,40,al,{dark:o.어둡게},0)}(o.글||[]).forEach((s,i)=>{line(s,x,y,z,al,{dark:o.어둡게},hk);y+=z*1.22});if(o.작게){q.font='600 38px P';const S=Array.isArray(o.작게)?o.작게:[o.작게];y+=(o.글?.length?-z*1.22+62+z*.16:0);for(const s of S){q.textAlign=al==='l'?'left':al==='r'?'right':'center';if(o.어둡게){q.fillStyle='#22262b';q.fillText(s,x,y)}else{q.save();q.shadowColor='rgba(0,0,0,.75)';q.shadowBlur=12;q.shadowOffsetY=1;q.fillStyle='#fff';q.fillText(s,x,y);q.fillText(s,x,y);q.restore()}y+=52}}q.restore()}};
+window.frame=(L,opt)=>{q.clearRect(0,0,1920,1080);if(opt.logo){q.globalAlpha=.92;q.drawImage(LOGO,92,72,76,76*LOGO.height/LOGO.width);q.globalAlpha=1}label(L);if(opt.end>0){q.globalAlpha=opt.end;const w=230,h=w*LOGO.height/LOGO.width;q.drawImage(LOGO,960-w/2,540-h/2-20,w,h);q.font='600 30px P';q.textAlign='center';q.fillStyle='#fff';q.fillText(opt.endText||'',960,540+h/2+50);q.globalAlpha=1}return C.toDataURL('image/png')};
+window.sub=s=>{q.clearRect(0,0,1920,1080);if(s){q.font='700 50px P';q.textAlign='center';q.lineJoin='round';const L=s.split('\n');L.forEach((l,i)=>{const y=990-(L.length-1-i)*64;q.lineWidth=9;q.strokeStyle='rgba(10,12,15,.82)';q.shadowColor='rgba(0,0,0,.5)';q.shadowBlur=10;q.strokeText(l,960,y);q.shadowColor='transparent';q.fillStyle='#fff';q.fillText(l,960,y)})}return C.toDataURL('image/png')};
+</script>

@@ -27,7 +27,7 @@ BUILD.shop=async g=>{
   const wall=mesh(new THREE.PlaneGeometry(40,22),PTX('plastered_wall_02',3,1.7,{color:0xf3e6c8}),[0,4,-9.4],g);
   // window on the left with real daylight behind frosted panes
   const win=new THREE.Group();win.position.set(-5.6,3.9,-9.2);g.add(win);const wd=PTX('wood_cabinet_worn_long',1,1,{color:0x8a623f});for(const [w,h,x,y] of [[6.6,.34,0,3.2],[6.6,.42,0,-3.2],[.34,6.6,-3.2,0],[.34,6.6,3.2,0],[.2,6.4,0,0],[6.4,.16,0,1.1],[6.4,.16,0,-1.1]])mesh(new THREE.BoxGeometry(w,h,.3),wd,[x,y,0],win);
-  g.pane=new THREE.MeshBasicMaterial({map:noiseTex(256,256,(x,y)=>{const s=lerp(255,214,y)+(fbm(x*5,y*5,2,3)-.5)*46;const l=c01((fbm(x*3.2,y*3.2,8,4)-.44)*5)*c01((y-.18)*2);return [lerp(s,150,l),lerp(s,186,l),lerp(s*.94,128,l)]})});mesh(new THREE.PlaneGeometry(6.3,6.3),g.pane,[0,0,-.08],win,false);
+  g.pane=new THREE.MeshBasicMaterial({map:noiseTex(256,256,(x,y)=>{const s=lerp(255,214,y)+(fbm(x*5,y*5,2,3)-.5)*46;const l=c01((fbm(x*3.2,y*3.2,8,4)-.44)*5)*c01((y-.18)*2);return [lerp(s,150,l),lerp(s,186,l),lerp(s*.94,128,l)]})});g.paneM=mesh(new THREE.PlaneGeometry(6.3,6.3),g.pane,[0,0,-.08],win,false);
   // shelves of old sweets and tins behind the counter
   const shelfM=PTX('wood_cabinet_worn_long',2,.3,{color:0x8d6847});for(const y of [1.2,4.1,6.9])mesh(new THREE.BoxGeometry(12.4,.2,1.9),shelfM,[4.9,y,-8.3],g);for(const x of [-1.25,11])mesh(new THREE.BoxGeometry(.2,9.2,1.9),shelfM,[x,3.6,-8.3],g);
   const pantry=fitTo(await SKF('pantry'),7.4,'x');at(g,pantry,[2.9,1.32,-8.1]);const pan2=fitTo(await SKF('pantry'),6.4,'x');at(g,pan2,[7.6,4.2,-8.1],0);
