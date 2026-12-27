@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (520)
+# 실내 세트·방 / Rooms & walk-in sets (524)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1453,3 +1453,17 @@
 |---|---|---|---|
 | `ka_set_museum_hall` | 24.30 x 18.05 x 12.30 | screens, illuminate, spot, whale | [jpg](../preview/ka_set_museum_hall.jpg) |
 | `ka_set_camper_interior` | 143.40 x 78.00 x 27.24 | fire, illuminate, blinds, fairy, kettle | [jpg](../preview/ka_set_camper_interior.jpg) |
+
+## Sets: amusement park haunted house corridor, small printing shop (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_haunted_house` | 15.14 x 10.15 x 4.60 | drop, fog, swing, illuminate, flicker, wardrobe | [jpg](../preview/ka_set_haunted_house.jpg) |
+| `ka_set_print_shop` | 10.12 x 7.12 x 3.08 | banner, cutter, illuminate, rollers, sheets | [jpg](../preview/ka_set_print_shop.jpg) |
+
+## Sets: neighbourhood baduk (go) club, mountain waterfall with plunge pool (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_baduk_club` | 13.06 x 8.00 x 4.00 | blinds, fan, illuminate, stones, tv | [jpg](../preview/ka_set_baduk_club.jpg) |
+| `ka_set_waterfall` | 60.00 x 60.00 x 21.00 | falls, illuminate, mist, ripples, trees | [jpg](../preview/ka_set_waterfall.jpg) |

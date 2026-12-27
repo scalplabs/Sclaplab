@@ -1,5 +1,5 @@
 {
- "total": 1951,
+ "total": 1959,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 520,
+   "count": 524,
    "page": "index/sets.md"
   },
   {
@@ -124,7 +124,7 @@
    "id": "misc",
    "ko": "기타",
    "en": "Other",
-   "count": 4,
+   "count": 8,
    "page": "index/misc.md"
   }
  ],
@@ -41083,6 +41083,107 @@
    "size_mb": 1.12
   },
   {
+   "name": "ka_set_haunted_house",
+   "group": "Sets: amusement park haunted house corridor, small printing shop",
+   "module": "a_set_haunted_printshop",
+   "size_m": [
+    15.14,
+    10.15,
+    4.6
+   ],
+   "clips": [
+    "drop",
+    "fog",
+    "swing",
+    "illuminate",
+    "flicker",
+    "wardrobe"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_haunted_house.glb",
+   "preview": "preview/ka_set_haunted_house.jpg",
+   "has_preview": true,
+   "size_mb": 1.09
+  },
+  {
+   "name": "ka_set_print_shop",
+   "group": "Sets: amusement park haunted house corridor, small printing shop",
+   "module": "a_set_haunted_printshop",
+   "size_m": [
+    10.12,
+    7.12,
+    3.08
+   ],
+   "clips": [
+    "banner",
+    "cutter",
+    "illuminate",
+    "rollers",
+    "sheets"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_print_shop.glb",
+   "preview": "preview/ka_set_print_shop.jpg",
+   "has_preview": true,
+   "size_mb": 0.65
+  },
+  {
+   "name": "ka_set_baduk_club",
+   "group": "Sets: neighbourhood baduk (go) club, mountain waterfall with plunge pool",
+   "module": "a_set_baduk_waterfall",
+   "size_m": [
+    13.06,
+    8.0,
+    4.0
+   ],
+   "clips": [
+    "blinds",
+    "fan",
+    "illuminate",
+    "stones",
+    "tv"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_baduk_club.glb",
+   "preview": "preview/ka_set_baduk_club.jpg",
+   "has_preview": true,
+   "size_mb": 2.24
+  },
+  {
+   "name": "ka_set_waterfall",
+   "group": "Sets: neighbourhood baduk (go) club, mountain waterfall with plunge pool",
+   "module": "a_set_baduk_waterfall",
+   "size_m": [
+    60.0,
+    60.0,
+    21.0
+   ],
+   "clips": [
+    "falls",
+    "illuminate",
+    "mist",
+    "ripples",
+    "trees"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_waterfall.glb",
+   "preview": "preview/ka_set_waterfall.jpg",
+   "has_preview": true,
+   "size_mb": 1.45
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -45690,7 +45791,7 @@
    "size_mb": 12.57
   },
   {
-   "name": "ka_set_baduk_club",
+   "name": "ka_human_hq_archer",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -45699,28 +45800,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_baduk_club.glb",
-   "preview": "preview/ka_set_baduk_club.jpg",
-   "has_preview": false,
-   "size_mb": 2.24
-  },
-  {
-   "name": "ka_set_haunted_house",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_haunted_house.glb",
-   "preview": "preview/ka_set_haunted_house.jpg",
+   "glb": "glb/ka_human_hq_archer.glb",
+   "preview": "preview/ka_human_hq_archer.jpg",
    "has_preview": true,
-   "size_mb": 1.09
+   "size_mb": 16.08
   },
   {
-   "name": "ka_set_print_shop",
+   "name": "ka_human_hq_baduk_master",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -45729,13 +45815,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_print_shop.glb",
-   "preview": "preview/ka_set_print_shop.jpg",
+   "glb": "glb/ka_human_hq_baduk_master.glb",
+   "preview": "preview/ka_human_hq_baduk_master.jpg",
    "has_preview": true,
-   "size_mb": 0.65
+   "size_mb": 12.96
   },
   {
-   "name": "ka_set_waterfall",
+   "name": "ka_human_hq_dock_worker",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -45744,10 +45830,85 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_waterfall.glb",
-   "preview": "preview/ka_set_waterfall.jpg",
-   "has_preview": false,
-   "size_mb": 1.39
+   "glb": "glb/ka_human_hq_dock_worker.glb",
+   "preview": "preview/ka_human_hq_dock_worker.jpg",
+   "has_preview": true,
+   "size_mb": 12.52
+  },
+  {
+   "name": "ka_human_hq_museum_docent",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_museum_docent.glb",
+   "preview": "preview/ka_human_hq_museum_docent.jpg",
+   "has_preview": true,
+   "size_mb": 16.6
+  },
+  {
+   "name": "ka_human_hq_radio_dj",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_radio_dj.glb",
+   "preview": "preview/ka_human_hq_radio_dj.jpg",
+   "has_preview": true,
+   "size_mb": 25.59
+  },
+  {
+   "name": "ka_human_hq_stable_hand",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_human_hq_stable_hand.glb",
+   "preview": "preview/ka_human_hq_stable_hand.jpg",
+   "has_preview": true,
+   "size_mb": 12.51
+  },
+  {
+   "name": "ka_set_climbing_gym",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_climbing_gym.glb",
+   "preview": "preview/ka_set_climbing_gym.jpg",
+   "has_preview": true,
+   "size_mb": 1.78
+  },
+  {
+   "name": "ka_set_wind_farm",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_wind_farm.glb",
+   "preview": "preview/ka_set_wind_farm.jpg",
+   "has_preview": true,
+   "size_mb": 2.05
   },
   {
    "name": "ka_set_yeouido_named",
