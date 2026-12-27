@@ -21,3 +21,5 @@ const snowM=(rep=30,c=0xffffff)=>{const m=PTX('snow_02',rep,rep,{color:c});retur
 const HEADH=[1.74,1.62,1.76,1.75,1.64,1.80,1.76,1.75];
 // one mortar board per person; J lifts them when they are thrown
 async function capsOn(par,P){const L_=lite(await SKF('gradcap5'),700,.105);const Is=L_.map(({g,m})=>{const mt=m.clone();mt.side=THREE.DoubleSide;if(!mt.map&&mt.color.getHex()===0)mt.color.setHex(0x16181d);const I=new THREE.InstancedMesh(g,mt,P.length);I.castShadow=true;I.frustumCulled=false;par.add(I);return I});const o=new THREE.Object3D();const G={set:f=>{P.forEach((p,i)=>{const h=HEADH[p[4]%8]*(p[5]??1)-.075;const q=f?f(p,i):null;o.position.set(p[0]+Math.sin(p[3])*.02+(q?q[0]:0),p[1]+h+(q?q[1]:0),p[2]+Math.cos(p[3])*.02+(q?q[2]:0));o.rotation.set(q?q[3]:0,p[3],q?q[4]:0);o.updateMatrix();Is.forEach(I=>I.setMatrixAt(i,o.matrix))});Is.forEach(I=>I.instanceMatrix.needsUpdate=true)}};G.set();return G}
+/* moves the whole picture up by px (of 1080) without changing the camera */
+const lift=(px,draw)=>{camA.setViewOffset(1920,1080,0,px,1920,1080);try{draw()}finally{camA.clearViewOffset()}};

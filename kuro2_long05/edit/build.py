@@ -24,7 +24,7 @@ def scenes(ids):
     for i in ids:
         f=f'{CL}/{i}.mp4'
         if os.path.exists(f):os.replace(f,f+'.old')
-    run(['node','shots.js','clip','l5/clips',','.join(ids)],cwd=P,env={**os.environ,'TOTAL':str(TL['total']),'WORKERS':'2'})
+    run(['node','shots.js','clip','l5/clips',','.join(ids)],cwd=P,env={**os.environ,'TOTAL':str(TL['total']),'WORKERS':'3'})
 def text():run(['node','ov/render.js'],cwd=P)
 def cut(i,clean=False):
     c=f'{CL}/{i}.mp4'
