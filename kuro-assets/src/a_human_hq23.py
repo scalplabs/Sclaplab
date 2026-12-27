@@ -20,7 +20,8 @@ BASE = copy.deepcopy(H3.CFG)
 MY = dict(mhbase.MIX, **{'macrodetails_asian-male-young': .85, 'macrodetails_caucasian-male-young': .15,
                          'face_head_head-oval': .35, 'face_nose_nose-scale-horiz-incr': .1, 'face_chin_chin-prominent-incr': .12,
                          'macrodetails_universal-male-young-averagemuscle-minweight': .15,
-                         'macrodetails_universal-male-young-maxmuscle-averageweight': .0})
+                         'macrodetails_universal-male-young-maxmuscle-averageweight': .0,
+                         'face_mouth_mouth-lowerlip-volume-incr': .35})
 VARIANTS = {
     'ka_human_hq_bike_mechanic': dict(mix=MY, height=1.76, laces=True, hair_col=0x2a1e16, cap_col=0x140e0a, brows=50, skin=.92,
                                       apron=None,
@@ -99,11 +100,34 @@ def keep_hook(ob, keep):
         bpy.context.scene.collection.objects.link(c); c.parent = ob.parent; SAVED['full'] = c
     return _orig_keep(ob, keep)
 def solid_hook(ob, t=.002, off=-1):
-    if ob.name == 'sweatshirt': H3.subdivide(ob, 1); HR.refit_shirt(ob, SAVED['full']); SAVED['shirt'] = ob
+    if ob.name == 'sweatshirt': H3.subdivide(ob, 1); HR.refit_shirt(ob, SAVED['full'], suit=H3.CFG.get('outfit') == 'suit'); SAVED['shirt'] = ob
     elif ob.name == 'chinos': HR.refit_pants(ob, SAVED['full']); SAVED['pants'] = ob
     return _orig_solid(ob, t, off)
 def flat_tone(P):
     return np.tile(P2.lin(np.array([200, 146, 112]) / 255.), (len(P), 1))
+
+# eyebrow / moustache strands are made just before the expressions are built, with a material whose base name is
+# HQ_Brow, so human_expr gives them the same shape keys as the skin under them (they move with angry / sad / smile)
+HAIR_OPTS = {}
+import human_expr
+_orig_expr, _orig_brows = human_expr.add_expressions, P2.brow_cards
+def dummy_brows(rt, m, head, n=52, w=.0032):
+    import bmesh
+    from kit import from_bm
+    bm = bmesh.new(); vs = [bm.verts.new(p) for p in ((0, 0, 0), (.001, 0, 0), (0, 0, .001))]; bm.faces.new(vs)
+    return from_bm('brows', bm, m, rt)
+def expr_hook(rt, mix):
+    for o in [o for o in bpy.data.objects if o.name.startswith('brows')]: bpy.data.objects.remove(o)
+    body = body_of(); arm = HR.find_arm()
+    HR.brow_strands(rt, body, arm, mat_name='HQ_Brow.hairs', **HAIR_OPTS.get('brow', {}))
+    if HAIR_OPTS.get('moustache'): HR.mustache(rt, body, arm, mat_name='HQ_Brow.moustache')
+    return _orig_expr(rt, mix)
+def hooks_on():
+    P2.hair_cards = denser_cards; H3.keep_faces = keep_hook; H3.solidify = solid_hook; P2.skin_colors_head = flat_tone
+    P2.brow_cards = dummy_brows; human_expr.add_expressions = expr_hook
+def hooks_off():
+    P2.hair_cards = _orig_cards; H3.keep_faces = _orig_keep; H3.solidify = _orig_solid; P2.skin_colors_head = _orig_tone
+    P2.brow_cards = _orig_brows; human_expr.add_expressions = _orig_expr
 
 def body_of():
     c = [o for o in bpy.data.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith('HQ_Skin')
@@ -113,15 +137,12 @@ def body_of():
 def make(name):
     def fn(rt):
         H3.CFG.clear(); H3.CFG.update(copy.deepcopy(BASE)); H3.CFG.update(copy.deepcopy(VARIANTS[name]))
-        SAVED.clear()
-        P2.hair_cards = denser_cards; H3.keep_faces = keep_hook; H3.solidify = solid_hook; P2.skin_colors_head = flat_tone
+        SAVED.clear(); HAIR_OPTS.clear()
+        hooks_on()
         try: H3.human_hq3(rt)
-        finally:
-            P2.hair_cards = _orig_cards; H3.keep_faces = _orig_keep; H3.solidify = _orig_solid; P2.skin_colors_head = _orig_tone
+        finally: hooks_off()
         body = body_of(); arm = HR.find_arm()
         L, rough = HR.face_tone(body, skin=H3.CFG['skin'])
-        for o in [o for o in bpy.data.objects if o.name.startswith('brows')]: bpy.data.objects.remove(o)
-        HR.brow_strands(rt, body, arm)
         objs = HR.bib_apron(rt, SAVED['shirt'], SAVED.get('pants'), SAVED['full'])
         HR.skin_from(objs, [o for o in (SAVED['shirt'], SAVED.get('pants')) if o], soften_below=(1.0, .45))
         fabric_pass(); skin_pass()

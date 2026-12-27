@@ -411,3 +411,23 @@ Sources are in `src/` (Blender 5.x `bpy` module, Python 3.13).
 - `python3 src/gen_catalog.py` regenerates CATALOG.md.
 - Shared helpers: `kit.py` (materials, meshes, clips, export), `rig.py` (skeletons), `furn.py` (furniture parts),
   `textures*.py` (procedural textures written to `tex/`).
+
+## Elevator cast v2 (2026-12-27)
+
+New files (the old `ka_human_hq_<name>.glb` files are unchanged):
+`glb/ka_human_hq_suit_v2.glb`, `ka_human_hq_ajeossi_v2.glb`, `ka_human_hq_grandma_v2.glb`,
+`ka_human_hq_security_guard_v2.glb`, `ka_human_hq_rider_v2.glb`, `ka_human_hq_kid_boy_v2.glb`,
+`ka_human_hq_science_teacher_v2.glb`. Same skeleton and all old clip names; built by `src/a_human_hq_v2.py`.
+
+What changed: neutral brows (strand brows, no sad tilt), fuller lower lip, age lines on older people,
+ajeossi moustache + belly, grandma white perm + thinner lips, rider open-face helmet clear of the eyes,
+suit/guard/teacher tie rebuilt flat on the shirt (no float, does not poke through the jacket),
+woven fabric maps on clothes, security guard has his own face and navy uniform.
+
+New clips (all characters): `sprint` (0.6 s loop, in place, about 5.5-5.7 m/s root speed if you move the
+root forward), `run_stop` (2.4 s, in place: two strides, brake lunge, wobble, recover),
+`button_mash` (2 s, right index jabbing a panel ~0.4 m in front), `panic_look` (3 s),
+`shrug` (1.6 s), `blink` (0.4 s), `eyes_closed` (2 s hold). Feet are grounded per frame from the shoe
+meshes (sole error under 1 mm at build time).
+
+Previews: `previews/elevator_cast_v2/`.

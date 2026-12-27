@@ -1,0 +1,158 @@
+"""HQ people v2 for the elevator comedy shorts: suit, ajeossi, grandma, security_guard, rider, kid_boy, science_teacher.
+Same KURO skeleton and clip names as v1 (plus sprint, run_stop, button_mash, panic_look, shrug, blink, eyes_closed),
+built with the realism pass first used on the bike mechanic (src/hq_realism.py, src/a_human_hq23.py):
+garments that hang from the chest and seat with seams and drape folds, woven fabric maps, face colour placed from the
+real landmarks of each head, strand eyebrows, baked skin colour / roughness maps, crossed-arm hand wrap.
+Per person: distinct face and body morphs (MakeHuman CC0 targets), age wrinkles for the older ones, moustache and
+belly (ajeossi), white permed hair (grandma), open-face helmet that clears the eyes (rider), a tie that lies on the
+shirt and follows the torso (suit, guard, teacher).  The v1 files are left untouched; these export as *_v2.
+run: python3 a_human_hq_v2.py [name ...]"""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import copy
+import numpy as np
+import bpy
+import a_human_hq3 as H3
+import a_human_hq23 as Q
+import human_parts2 as P2
+import hq_realism as HR
+import mhbase
+from kit import build
+
+import a_human_hq4 as H4, a_human_hq5 as H5, a_human_hq10 as H10, a_human_hq15 as H15
+SRC = {'suit': H4.VARIANTS['ka_human_hq_suit'], 'ajeossi': H4.VARIANTS['ka_human_hq_ajeossi'], 'grandma': H4.VARIANTS['ka_human_hq_grandma'],
+       'rider': H4.VARIANTS['ka_human_hq_rider'], 'kid_boy': H5.VARIANTS['ka_human_hq_kid_boy'],
+       'security_guard': H10.VARIANTS['ka_human_hq_security_guard'], 'science_teacher': H15.VARIANTS['ka_human_hq_science_teacher']}
+LIP = {'face_mouth_mouth-lowerlip-volume-incr': .35}
+def M(base, **f):
+    d = dict(base or mhbase.MIX); d.update(LIP); d.update(f); return d
+
+EXTRA = {   # cfg overrides, face/body morphs, and realism options per person
+    'suit': dict(cfg=dict(height=1.79, hair_col=0x1c1814, cap_col=0x120e0b),
+                 mix=dict(base={'macrodetails_asian-male-young': .8, 'macrodetails_caucasian-male-young': .2,
+                                'macrodetails_proportions_male-young-averagemuscle-averageweight-idealproportions': .7,
+                                'macrodetails_universal-male-young-averagemuscle-minweight': .3},
+                          **{'face_head_head-oval': .6, 'face_chin_chin-prominent-incr': .35, 'face_nose_nose-hump-incr': .35, 'face_nose_nose-scale-vert-incr': .25,
+                             'face_nose_nose-scale-horiz-decr': .2, 'face_cheek_l-cheek-bones-incr': .35, 'face_cheek_r-cheek-bones-incr': .35,
+                             'face_head_head-fat-decr': .4, 'face_eyes_l-eye-height2-incr': .2, 'face_eyes_r-eye-height2-incr': .2}),
+                 age=.1, beard=.22, tie=True, brow=dict(color=0x17110c, n=270)),
+    'ajeossi': dict(cfg=dict(height=1.68),
+                    mix=dict(base={'macrodetails_asian-male-young': .3, 'macrodetails_asian-male-old': .5, 'macrodetails_caucasian-male-old': .2,
+                                   'macrodetails_proportions_male-old-averagemuscle-averageweight-idealproportions': .3,
+                                   'macrodetails_universal-male-old-averagemuscle-maxweight': .9, 'macrodetails_universal-male-young-averagemuscle-maxweight': .7},
+                             **{'face_head_head-square': .45, 'face_head_head-fat-incr': .7, 'face_chin_chin-width-incr': .45, 'face_nose_nose-scale-horiz-incr': .5,
+                                'face_nose_nose-point-width-incr': .5, 'face_eyes_l-eye-scale-decr': .35, 'face_eyes_r-eye-scale-decr': .35,
+                                'face_eyebrows_eyebrows-trans-down': .2, 'face_mouth_mouth-scale-horiz-incr': .2}),
+                    age=.6, beard=.34, moustache=True, belly=.075, brow=dict(color=0x1e1915, n=340, lift=.0132)),
+    'grandma': dict(cfg=dict(height=1.54),
+                    mix=dict(base={'macrodetails_asian-female-old': .85, 'macrodetails_caucasian-female-old': .15,
+                                   'macrodetails_proportions_female-old-averagemuscle-averageweight-idealproportions': .4,
+                                   'macrodetails_universal-female-old-averagemuscle-maxweight': .35},
+                             **{'face_head_head-round': .3, 'face_head_head-fat-incr': .2, 'face_eyes_l-eye-scale-decr': .2, 'face_eyes_r-eye-scale-decr': .2, 'face_mouth_mouth-lowerlip-volume-incr': -.25}),
+                    age=1.0, beard=0.0, perm=True, belly=.03, brow=dict(color=0x8a8580, n=170, lift=.0138)),
+    'security_guard': dict(cfg=dict(height=1.71, hair_col=0x55504a, cap_col=0x3a3632),
+                           mix=dict(base=None, **{'face_head_head-square': .75, 'face_head_head-fat-incr': .5, 'face_chin_chin-width-incr': .35,
+                                                  'face_nose_nose-scale-horiz-incr': .4, 'face_eyes_l-eye-scale-decr': .3, 'face_eyes_r-eye-scale-decr': .3,
+                                                  'face_cheek_l-cheek-bones-incr': .3, 'face_cheek_r-cheek-bones-incr': .3,
+                                                  'macrodetails_universal-male-old-averagemuscle-maxweight': .45}),
+                           col={'HQ_Sweat': (.012, .022, .07), 'HQ_Chino': (.012, .022, .07), 'HQ_Shirt': (.5, .6, .75)},
+                           age=.35, beard=.3, tie=True, brow=dict(color=0x1e1a16, n=300, lift=.014)),
+    'rider': dict(cfg=dict(),
+                  mix=dict(base={'macrodetails_asian-male-young': .85, 'macrodetails_caucasian-male-young': .15,
+                                 'macrodetails_proportions_male-young-averagemuscle-averageweight-idealproportions': .5},
+                           **{'face_head_head-triangular': .3, 'face_eyes_l-eye-scale-incr': .25, 'face_eyes_r-eye-scale-incr': .25,
+                              'face_nose_nose-point-width-incr': .3, 'face_chin_chin-width-decr': .25}),
+                  age=0, beard=.16, helmet=True, brow=dict(color=0x1a130e, n=250)),
+    'kid_boy': dict(cfg=dict(), mix=dict(base=None, **{'face_head_head-round': .3}), age=0, beard=0, brow=dict(color=0x2a2018, n=200, lift=.0135)),
+    'science_teacher': dict(cfg=dict(),
+                            mix=dict(base=None, **{'face_nose_nose-hump-incr': .3, 'face_eyebrows_eyebrows-trans-up': .2, 'face_head_head-fat-decr': .2}),
+                            age=.4, beard=.26, tie=True, brow=dict(color=0x18120d, n=280)),
+}
+FABRIC_SUIT = {'HQ_Sweat': ('fabric_twill', 9.0, 1.0), 'HQ_Chino': ('fabric_twill', 9.0, 1.0), 'HQ_Shirt': ('fabric_canvas', 12.0, .5)}
+
+BELLY = [0.0]
+_orig_morphed = mhbase.morphed
+def belly_morphed(mix=mhbase.MIX, height=1.78):
+    """MakeHuman body plus a rounded belly (pushed forward and a little down, softly blended into the sides)"""
+    B, UV, G, s = _orig_morphed(mix, height)
+    A = BELLY[0]
+    if A > 0:
+        body = np.unique(np.concatenate([np.array(f) for f, _ in G['body']]))
+        H = B[body, 2].max(); zc = .585 * H
+        reg = body[(np.abs(B[body, 2] - zc) < .08 * H) & (np.abs(B[body, 0]) < .16)]
+        yf = B[reg, 1].min(); yb = B[reg, 1].max(); ym = (yf + yb) / 2
+        x, y, z = B[:, 0], B[:, 1], B[:, 2]
+        gz = np.exp(-((z - zc) / (.075 * H)) ** 2); gx = np.exp(-(x / .13) ** 2)
+        front = np.clip((ym - y) / (ym - yf), 0, 1) ** 1.5
+        B[:, 1] -= A * gz * gx * front
+        B[:, 2] -= .25 * A * gz * gx * front * np.clip((zc - z) / (.08 * H) + .5, 0, 1)
+        side = np.clip(1 - np.abs(y - ym) / (yb - ym + 1e-6), 0, 1)
+        B[:, 0] += np.sign(x) * .25 * A * gz * np.exp(-((np.abs(x) - .14) / .05) ** 2) * side
+    return B, UV, G, s
+
+def cfg_for(key):
+    c = copy.deepcopy(SRC[key]); e = EXTRA[key]
+    c.update(copy.deepcopy(e['cfg']))
+    if e.get('col'): c['col'] = dict(c['col'], **e['col'])
+    base = e['mix'].get('base') or c.get('mix')
+    c['mix'] = M(base, **{k: v for k, v in e['mix'].items() if k != 'base'})
+    c['brows'] = 1
+    return c
+
+def make(key):
+    def fn(rt):
+        e = EXTRA[key]
+        H3.CFG.clear(); H3.CFG.update(copy.deepcopy(Q.BASE)); H3.CFG.update(cfg_for(key))
+        if H3.CFG.get('gray'): H3.CFG['card_tex'] = H4.gray_textures(); H3.CFG['cap_tex'] = 'hq_hair_streak_gray.jpg'
+        Q.SAVED.clear(); Q.HAIR_OPTS.clear(); Q.HAIR_OPTS.update(brow=e.get('brow', {}), moustache=e.get('moustache', False))
+        Q.hooks_on(); BELLY[0] = e.get('belly', 0)
+        H3.MH.morphed = belly_morphed
+        try: H3.human_hq3(rt)
+        finally: Q.hooks_off(); H3.MH.morphed = _orig_morphed
+        body = Q.body_of(); arm = HR.find_arm()
+        L, rough = HR.face_tone(body, skin=H3.CFG['skin'], age=e.get('age', 0), beard=e.get('beard', .2))
+        if e.get('perm'):
+            hc = bpy.data.objects.get('hair_cards')
+            if hc: bpy.data.objects.remove(hc)
+            cap = bpy.data.objects.get('hair_cap')
+            if cap: HR.perm_hair(rt, arm, cap)
+        if e.get('helmet'): HR.jet_helmet(rt, body, arm)
+        if e.get('tie') and bpy.data.objects.get('dress_shirt'):
+            tie = HR.rebuild_tie(rt, bpy.data.objects['dress_shirt'], arm, tuple(H3.CFG['col'].get('HQ_Tie', (.02, .03, .08))))
+            HR.skin_from([tie], [bpy.data.objects['dress_shirt']])
+            jk = bpy.data.objects.get('sweatshirt')
+            if jk is not None: clear_tie(jk, tie)
+        old = dict(Q.FABRIC)
+        if H3.CFG.get('outfit') == 'suit': Q.FABRIC.update(FABRIC_SUIT)
+        try: Q.fabric_pass()
+        finally: Q.FABRIC.clear(); Q.FABRIC.update(old)
+        Q.skin_pass()
+        HR.skin_maps(body, rough, f'hqv2_{key}')
+        for a in list(body.data.color_attributes): body.data.color_attributes.remove(a)
+        bpy.data.objects.remove(Q.SAVED['full'])
+    fn.keep_origin = False
+    return fn
+
+def clear_tie(jacket, tie):
+    """the buttoned jacket front must stay in front of the tie (so the tip never shows through when running)"""
+    Pj = HR.verts(jacket); Pt = HR.verts(tie)
+    zs = np.arange(.95, 1.25, .01); ty = []
+    for zz in zs:
+        k = np.abs(Pt[:, 2] - zz) < .006
+        ty.append(Pt[k, 1].min() if k.sum() else np.nan)
+    ty = np.array(ty); ok = ~np.isnan(ty)
+    if ok.sum() < 3: return
+    ty = np.interp(Pj[:, 2], zs[ok], ty[ok])
+    w = HR.sm(.08, .03, np.abs(Pj[:, 0])) * (Pj[:, 2] > .95) * (Pj[:, 2] < 1.25) * (Pj[:, 1] < 0)
+    need = np.clip(Pj[:, 1] - (ty - .005), 0, None)
+    Pj[:, 1] -= need * w
+    HR.set_verts(jacket, Pj)
+
+ASSETS = {f'ka_human_hq_{k}_v2': make(k) for k in EXTRA}
+
+if __name__ == '__main__':
+    import traceback
+    args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+    for n in (args or ASSETS):
+        try: build(n, ASSETS[n])
+        except Exception: traceback.print_exc()

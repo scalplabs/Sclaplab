@@ -12,6 +12,63 @@ def MR(v): return (v[0], -v[1], -v[2])
 BASE_ARM = {'upper_arm.L': (.05, 0, -ARM_DN), 'upper_arm.R': MR((.05, 0, -ARM_DN)), 'forearm.L': (.18, 0, 0), 'forearm.R': (.18, 0, 0)}
 FING = ('index', 'middle', 'ring', 'pinky')
 
+def ground_clip(arm, act, fps=30, report=None, passes=3):
+    """keep the shoe soles on the floor at every frame of an in-place clip with deep knee bends (otherwise the body
+    floats or sinks): the deformed shoe meshes are measured and the hips are keyed up or down at every frame.
+    With report, print how fast the planted foot moves back = the speed to move the root at."""
+    ad = arm.animation_data; sc = bpy.context.scene
+    shoes = [o for o in bpy.data.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0]
+             and o.data.materials[0].name.split('.')[0] in ('HQ_Sneaker', 'HQ_Sole', 'HQ_Shoe', 'HQ_DressShoe')
+             and any(m.type == 'ARMATURE' for m in o.modifiers)]
+    if not shoes: return
+    def low():
+        dg = bpy.context.evaluated_depsgraph_get(); m = 9.0; ys = None
+        for o in shoes:
+            e = o.evaluated_get(dg); me = e.to_mesh()
+            n = len(me.vertices)
+            if n:
+                P = np.zeros(n * 3); me.vertices.foreach_get('co', P); P = P.reshape(-1, 3)
+                M = np.array(o.matrix_world); P = P @ M[:3, :3].T + M[:3, 3]
+                i = int(np.argmin(P[:, 2]))
+                if P[i, 2] < m: m = P[i, 2]; ys = (o.name, P[i, 1])
+            e.to_mesh_clear()
+        return m, ys
+    for pb in arm.pose.bones: pb.rotation_euler = (0, 0, 0); pb.location = (0, 0, 0)
+    ad.action = None; bpy.context.view_layer.update()
+    rest_min = low()[0]
+    ad.action = act
+    def all_fc(a):
+        if hasattr(a, 'fcurves'): return list(a.fcurves)
+        out = []
+        for ly in a.layers:
+            for st in ly.strips:
+                for cb in st.channelbags: out += list(cb.fcurves)
+        return out
+    fc = [f for f in all_fc(act) if f.data_path == 'pose.bones["hips"].location' and f.array_index == 1]
+    if not fc: ad.action = None; return
+    fc = fc[0]
+    f0, f1 = int(round(act.frame_range[0])), int(round(act.frame_range[1]))
+    for _ in range(passes):
+        corr = {}
+        for f in range(f0, f1 + 1):
+            sc.frame_set(f); corr[f] = rest_min - low()[0]
+        for f, d in corr.items():
+            v = fc.evaluate(f) + d
+            kp = fc.keyframe_points.insert(f, v)
+            if kp is not None: kp.interpolation = 'LINEAR'
+        fc.update()
+    err = []
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f); err.append(abs(low()[0] - rest_min))
+    print('GROUND', act.name, 'max sole error m', round(float(max(err)), 4))
+    if report:
+        ys = []
+        for f in range(f0, f1 + 1):
+            sc.frame_set(f); ys.append(low()[1])
+        v = [abs(b[1] - a[1]) * fps for a, b in zip(ys, ys[1:]) if a and b and a[0] == b[0]]
+        print(f'{report}_SPEED m/s', round(float(np.median(v)), 2) if v else None)
+    ad.action = None
+
 def add_grips(arm):
     """non-deforming grip.L / grip.R bones in the palm (children of the hands) so props can be parented to a hand"""
     for o in bpy.context.selected_objects: o.select_set(False)
@@ -254,6 +311,96 @@ def add_actions(rt):
     poses = []
     for k in range(9): poses.append((k * .5, tspec(k)))
     bake('type', poses, 4.0)
+    # ---------------- comedy / chase clips (elevator shorts) ----------------
+    from rig import cyc as _cyc
+    SPR = .6
+    def sprint_keys(d=SPR, t0=0.0, n_cyc=1):
+        """exaggerated sprint, in place: big knee drive, heel to seat, pumping bent arms, forward lean"""
+        def ph(vL, vR=None):
+            vR = vR if vR is not None else [MR(v) for v in vL[2:] + vL[:2]]
+            return vL, vR
+        th = [(.8, 0, 0), (-.05, 0, 0), (-.75, 0, 0), (1.15, 0, 0)]
+        sh = [(-.25, 0, 0), (-.28, 0, 0), (-.2, 0, 0), (-1.95, 0, 0)]
+        ft = [(.15, 0, 0), (-.05, 0, 0), (-.6, 0, 0), (.3, 0, 0)]
+        to = [(0, 0, 0), (0, 0, 0), (-.5, 0, 0), (0, 0, 0)]
+        ua = [(-1.0, 0, -ARM_DN + .08), (-.1, 0, -ARM_DN + .12), (1.05, 0, -ARM_DN + .2), (-.1, 0, -ARM_DN + .12)]
+        fa = [(1.25, 0, 0), (1.55, 0, 0), (1.75, 0, 0), (1.55, 0, 0)]
+        def shift(v): return v[2:] + v[:2]
+        keys = {}
+        def put(b, vals):
+            ks = keys.setdefault(b, [])
+            for c in range(n_cyc):
+                for i, v in enumerate(vals): ks.append((t0 + c * d + d * i / len(vals), v))
+            ks.append((t0 + n_cyc * d, vals[0]))
+        put('thigh.L', th); put('thigh.R', shift(th)); put('shin.L', sh); put('shin.R', shift(sh))
+        put('foot.L', ft); put('foot.R', shift(ft)); put('toe.L', to); put('toe.R', shift(to))
+        put('upper_arm.L', ua); put('upper_arm.R', [MR(v) for v in shift(ua)])
+        put('forearm.L', fa); put('forearm.R', shift(fa))
+        put('spine', [(.28, .1, 0), (.3, 0, 0), (.28, -.1, 0), (.3, 0, 0)])
+        put('chest', [(.08, -.16, 0), (.08, 0, 0), (.08, .16, 0), (.08, 0, 0)])
+        put('neck', [(-.1, .05, 0), (-.1, 0, 0), (-.1, -.05, 0), (-.1, 0, 0)])
+        put('head', [(-.2, .06, 0), (-.22, 0, 0), (-.2, -.06, 0), (-.22, 0, 0)])
+        put('hips', [(0, -.12, 0), (0, 0, 0), (0, .12, 0), (0, 0, 0)])
+        for s_ in 'LR':
+            for n in FING: put(f'f_{n}1.{s_}', [(1.2, 0, 0)] * 4); put(f'f_{n}2.{s_}', [(1.3, 0, 0)] * 4); put(f'f_{n}3.{s_}', [(1.0, 0, 0)] * 4)
+            put(f'f_thumb1.{s_}', [(.6, 0, 0)] * 4)
+        hipsloc = []
+        for c in range(n_cyc):
+            for i, v in enumerate([(0, -.04, 0), (0, .03, 0), (0, -.04, 0), (0, .03, 0)]): hipsloc.append((t0 + c * d + d * i / 4, v))
+        hipsloc.append((t0 + n_cyc * d, (0, -.04, 0)))
+        return keys, hipsloc
+    k_, hl_ = sprint_keys()
+    k_['lid.L'] = [(0, (0, 0, 0)), (SPR, (0, 0, 0))]; k_['lid.R'] = list(k_['lid.L'])
+    act_sprint = bone_clip(arm, 'sprint', k_, {'hips': hl_}, dur=SPR)
+    ground_clip(arm, act_sprint, report='SPRINT')
+    # run and slam the brakes (2.4 s): two sprint strides, lean back with the front leg braced, arms flung forward, wobble, recover
+    k_, hl_ = sprint_keys(SPR, 0.0, 2)
+    brake = {'thigh.L': (.95, 0, 0), 'shin.L': (-.08, 0, 0), 'foot.L': (-.35, 0, 0), 'thigh.R': (-.35, 0, 0), 'shin.R': (-1.0, 0, 0), 'foot.R': (.2, 0, 0),
+             'spine': (-.28, 0, 0), 'chest': (-.12, 0, 0), 'neck': (.12, 0, 0), 'head': (.18, 0, 0),
+             'upper_arm.L': (1.35, 0, -ARM_DN + .45), 'upper_arm.R': MR((1.35, 0, -ARM_DN + .45)), 'forearm.L': (.35, 0, 0), 'forearm.R': (.35, 0, 0),
+             'toe.L': (0, 0, 0), 'toe.R': (0, 0, 0), 'hips': (0, 0, 0)}
+    wob = dict(brake); wob.update({'spine': (-.2, 0, 0), 'upper_arm.L': (1.6, 0, -ARM_DN + .65), 'upper_arm.R': MR((1.1, 0, -ARM_DN + .3)), 'chest': (-.06, .08, 0)})
+    rest_ = {b: (0, 0, 0) for b in brake}
+    rest_.update({'upper_arm.L': (.05, 0, -ARM_DN), 'upper_arm.R': MR((.05, 0, -ARM_DN)), 'forearm.L': (.18, 0, 0), 'forearm.R': (.18, 0, 0)})
+    tb = 2 * SPR
+    for b in brake:
+        k_.setdefault(b, [(0, (0, 0, 0))])
+        k_[b] = [kv for kv in k_[b] if kv[0] <= tb] + [(tb + .14, brake[b]), (tb + .45, wob[b]), (tb + .7, brake[b]), (2.4, rest_[b])]
+    for s_ in 'LR':
+        for n in FING:
+            for i in (1, 2, 3): k_[f'f_{n}{i}.{s_}'] = [kv for kv in k_[f'f_{n}{i}.{s_}'] if kv[0] <= tb] + [(tb + .14, (.1, 0, 0)), (2.4, (.14 * (1 + .15 * FING.index(n)), 0, 0))]
+        k_[f'f_thumb1.{s_}'] = [kv for kv in k_[f'f_thumb1.{s_}'] if kv[0] <= tb] + [(tb + .14, (.1, 0, 0)), (2.4, (.1, 0, 0))]
+    hl_ = [kv for kv in hl_ if kv[0] <= tb] + [(tb + .14, (0, -.09, 0)), (tb + .45, (0, -.07, 0)), (tb + .7, (0, -.085, 0)), (2.4, (0, 0, 0))]
+    k_['lid.L'] = [(0, (0, 0, 0)), (tb + .1, (0, 0, 0)), (tb + .18, (-.95, 0, 0)), (tb + .3, (0, 0, 0)), (2.4, (0, 0, 0))]; k_['lid.R'] = list(k_['lid.L'])
+    act_rs = bone_clip(arm, 'run_stop', k_, {'hips': hl_}, dur=2.4, cyclic=False)
+    ground_clip(arm, act_rs)
+    # frantic button mashing (2 s, loops): right index jabs a wall panel 6 times a second, body leaning in
+    btn = np.array([-.3, -.42, 1.12])
+    lean = {**F(1.25, 'R', index=0, thumb=.6), **F(.4, 'L'), 'chest': (.08, -.18, 0), 'spine': (.06, -.06, 0), 'head': (.12, -.32, 0), 'neck': (.06, -.1, 0)}
+    ks = []
+    for i in range(13):
+        t = i * (2.0 / 12)
+        jab = .0 if i % 2 == 0 else .045
+        ks.append((t, {'R': tuple(btn + np.array([.02, .07 - jab, 0])), 'pR': (-.6, .1, .9), 'L': (.19, -.06, .99), 'pL': (.6, .3, 1.1), 'rot': lean}))
+    bake('button_mash', ks, 2.0)
+    # trapped: panicky looking around (3 s, loops) - quick head and chest turns, hands up near the chest, a little hop
+    hu = {'L': (.12, -.22, 1.28), 'R': (-.12, -.22, 1.28), 'pL': (.55, -.05, 1.0), 'pR': (-.55, -.05, 1.0)}
+    looks = [(0, 0), (.35, .55), (.8, .5), (1.05, -.6), (1.6, -.55), (1.85, .25), (2.2, .3), (2.5, -.1), (3.0, 0)]
+    ks = []
+    for t, yv in looks:
+        sp = dict(hu); sp['L'] = tuple(np.array(hu['L']) + np.array([0, 0, .02 * math.sin(t * 9)])); sp['R'] = tuple(np.array(hu['R']) + np.array([0, 0, .02 * math.cos(t * 9)]))
+        sp['rot'] = {**F(.55), 'head': (-.05, yv, 0), 'neck': (0, yv * .4, 0), 'chest': (-.03, yv * .25, 0)}
+        ks.append((t, sp))
+    loc = {'hips': [(0, (0, 0, 0)), (1.0, (0, .025, 0)), (1.15, (0, 0, 0)), (2.0, (0, .02, 0)), (2.12, (0, 0, 0)), (3.0, (0, 0, 0))]}
+    if 'fx_surprised' in arm.pose.bones: loc['fx_surprised'] = [(0, (0, .06, 0)), (3.0, (0, .06, 0))]
+    bake('panic_look', ks, 3.0, loc)
+    # shrug (1.6 s): shoulders up, forearms out with the palms up, head tilt
+    sh_ = {'L': (.36, -.22, 1.2), 'R': (-.36, -.22, 1.2), 'pL': (.45, .3, .75), 'pR': (-.45, .3, .75),
+           'rot': {**F(.12), 'shoulder.L': (0, 0, .5), 'shoulder.R': MR((0, 0, .5)), 'hand.L': (0, -1.1, 0), 'hand.R': MR((0, -1.1, 0)), 'head': (0, 0, .16), 'neck': (-.05, 0, 0)}}
+    bake('shrug', [(0, {}), (.35, sh_), (1.05, sh_), (1.6, {})], 1.6)
+    # blink (0.4 s) and eyes closed (2 s hold)
+    bone_clip(arm, 'blink', {'lid.L': [(0, (0, 0, 0)), (.12, (-.95, 0, 0)), (.24, (0, 0, 0)), (.4, (0, 0, 0))], 'lid.R': [(0, (0, 0, 0)), (.12, (-.95, 0, 0)), (.24, (0, 0, 0)), (.4, (0, 0, 0))]}, dur=.4)
+    bone_clip(arm, 'eyes_closed', {'lid.L': [(0, (0, 0, 0)), (.25, (-.95, 0, 0)), (2.0, (-.95, 0, 0))], 'lid.R': [(0, (0, 0, 0)), (.25, (-.95, 0, 0)), (2.0, (-.95, 0, 0))]}, dur=2.0, cyclic=False)
     # grip bones: palm point, oriented so a held object's +z points up and +y forward when the forearm is level at the chest
     hold = {}
     for s_, x in (('R', -.14), ('L', .14)):
