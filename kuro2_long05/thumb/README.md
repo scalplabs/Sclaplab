@@ -1,4 +1,4 @@
 # long05 썸네일 (1280x720)
 - `node make.js`로 A, B, C를 다시 뽑는다. 문구는 `make.js` 위쪽 `T`에서 고친다.
 - `bg/bubble88_gemini.png`: 사용자가 준 제미나이 생성 이미지. `bg/despair_cut.png`: Pixabay 2617866을 누끼 딴 것.
-- 글꼴: Black Han Sans (OFL, `fonts/LICENSE`).
+- 글꼴: Noto Sans KR Black (OFL, `fonts/LICENSE`).
