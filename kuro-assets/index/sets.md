@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (512)
+# 실내 세트·방 / Rooms & walk-in sets (516)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1425,3 +1425,17 @@
 |---|---|---|---|
 | `ka_set_flea_market` | 50.00 x 36.00 x 5.69 | balloons, bunting, illuminate, awnings | [jpg](../preview/ka_set_flea_market.jpg) |
 | `ka_set_sledding_hill` | 54.21 x 78.51 x 21.90 | illuminate, lift, sleds, snow, flags | [jpg](../preview/ka_set_sledding_hill.jpg) |
+
+## Sets: tidal mudflat with boardwalk, traditional Korean archery range (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_mudflat` | 300.00 x 109.00 x 11.66 | crabs, gulls, illuminate, nets, tide | [jpg](../preview/ka_set_mudflat.jpg) |
+| `ka_set_archery_range` | 42.12 x 171.39 x 11.22 | arrow, flag, illuminate, pines | [jpg](../preview/ka_set_archery_range.jpg) |
+
+## Sets: semiconductor fab cleanroom, horse stable with riding arena (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_cleanroom` | 20.15 x 14.15 x 4.28 | shower, illuminate, pods, screens, towers | [jpg](../preview/ka_set_cleanroom.jpg) |
+| `ka_set_stable` | 60.00 x 50.00 x 7.05 | heads, tails, flags, illuminate | [jpg](../preview/ka_set_stable.jpg) |

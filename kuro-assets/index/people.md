@@ -1,4 +1,4 @@
-# 사람·캐릭터 / People & characters (151)
+# 사람·캐릭터 / People & characters (157)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -267,3 +267,14 @@
 | `ka_human_hq_mourner` | 0.49 x 0.47 x 1.63 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_mourner.jpg) |
 | `ka_human_hq_ground_crew` | 0.60 x 0.38 x 1.83 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_ground_crew.jpg) |
 | `ka_human_hq_burglar` | 0.59 x 0.38 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_burglar.jpg) |
+
+## HQ rigged drama cast 16 (potter, tea farmer, postal worker, tailor, rafting guide, lifeguard) (6)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq_potter` | 0.48 x 0.33 x 1.65 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_potter.jpg) |
+| `ka_human_hq_tea_farmer` | 0.46 x 0.36 x 1.62 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_tea_farmer.jpg) |
+| `ka_human_hq_postal_worker` | 0.59 x 0.37 x 1.79 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_postal_worker.jpg) |
+| `ka_human_hq_tailor` | 0.57 x 0.34 x 1.71 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_tailor.jpg) |
+| `ka_human_hq_rafting_guide` | 0.61 x 0.36 x 1.89 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_rafting_guide.jpg) |
+| `ka_human_hq_lifeguard` | 0.61 x 0.39 x 1.86 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_lifeguard.jpg) |
