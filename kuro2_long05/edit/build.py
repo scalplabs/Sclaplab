@@ -8,7 +8,7 @@
 import json,os,subprocess,sys,hashlib,shutil
 from concurrent.futures import ThreadPoolExecutor
 E=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(E);P=R+'/build/pipeline';M=R+'/build/ep/mix';CL=P+'/l5/clips';O=R+'/build/out';os.makedirs(O+'/cuts',exist_ok=True)
-TL=json.load(open(P+'/l5/timeline.json'));IDS=[s['id'] for s in TL['segments']]
+TL=json.load(open(P+'/l5/timeline.json'));IDS=[s[0] for s in json.load(open(P+'/l5/shots.json'))];VO=[s['id'] for s in TL['segments']]
 def run(c,**k):return subprocess.run(c,check=True,**k)
 def key(*fs):
     h=hashlib.md5()
@@ -34,7 +34,7 @@ def cut(i,clean=False):
     n=int(subprocess.check_output(['ffprobe','-v','error','-select_streams','v','-count_packets','-show_entries','stream=nb_read_packets','-of','csv=p=0',c]).decode().strip().strip(','))
     run(['ffmpeg','-y','-v','error','-i',c,'-f','concat','-safe','0','-i',g+'/list.txt','-f','concat','-safe','0','-i',s+'/list.txt','-filter_complex','[1:v]fps=30,format=rgba[a];[2:v]fps=30,format=rgba[b];[0:v][a]overlay=eof_action=repeat[x];[x][b]overlay=eof_action=repeat,format=yuv420p[v]','-map','[v]','-frames:v',str(n),'-r','30','-c:v','libx264','-preset','veryfast','-crf','16','-threads','2',o+'.t.mp4']);os.replace(o+'.t.mp4',o);done('cut_'+i,k);print('컷',i,flush=True);return o
 def sound():
-    vo=[f'{E}/목소리/{i}.wav' for i in IDS];k=key(E+'/소리.json',M+'/mix.py',*vo)
+    vo=[f'{E}/목소리/{i}.wav' for i in VO];k=key(E+'/소리.json',M+'/mix.py',*vo)
     if stale('sound',k) or not os.path.exists(M+'/mix.wav'):run([sys.executable,M+'/mix.py']);done('sound',k)
 def join(fs,o):
     open(O+'/list.txt','w').write(''.join(f"file '{f}'\n" for f in fs))
