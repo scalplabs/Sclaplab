@@ -8,8 +8,9 @@ normal).  LIGHTS lists the real light sources for hero_render.py.
 Clips: 'illuminate', 'wheel' (the wheel in the stand spins), 'shutter' (the shutter box rolls), 'neon' (the window
 sign blinks), 'fan' (the desk fan turns).  run: python3 a_set_bike_shop_hq.py"""
 import sys, os, math, random
+import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import bpy
+import bpy, bmesh
 from mathutils import Vector
 from kit import *
 from kit import uv_box
@@ -86,6 +87,48 @@ def clock_fn(im, d):
     d.line([(cx, cy), (cx + .22 * W * math.sin(4.2), cy - .22 * H_ * math.cos(4.2))], fill=(20, 20, 20), width=10)
     d.line([(cx, cy), (cx + .34 * W * math.sin(1.1), cy - .34 * H_ * math.cos(1.1))], fill=(20, 20, 20), width=6)
 
+def counter_devices(ctr):
+    """card terminal on its swivel stand and a thermal receipt printer with a paper tail"""
+    from a_set_platform_board import sign as _sign
+    blk = mat('BKS2_TermBody', 0x1a1a1c, 0, .35, coat=.25); grey = mat('BKS2_TermGrey', 0x3a3a3e, 0, .5)
+    t = node('card_terminal', ctr, (.05, .08, 1.04), (0, 0, PI + .25))
+    cyl('ct_stand', .055, .012, (0, 0, 0), blk, t, 32); bevel(t.children[-1], .003, 2)
+    T('ct_neck', (0, 0, .012), (0, .01, .045), .012, grey, t, 12)
+    tb = node('ct_tilt', t, (0, .012, .05), (-.55, 0, 0))
+    body = rbox('ct_body', (.078, .165, .028), (0, 0, .014), blk, tb, .009)
+    rbox('ct_screen_bez', (.064, .062, .002), (0, -.042, .0285), mat('BKS2_Bezel', 0x050505, 0, .2, coat=.8), tb, .003)
+    plane_uv('ct_screen', .056, .05, (0, -.042, .0297), mat('BKS2_TermScr', 0xffffff, 0, .25, tex=_tex('bks2_term.jpg', (220, 200), term_fn), emit=0xffffff, emit_tex=True, emit_s=.7), tb, rot=(-PI / 2, 0, PI))
+    for r_ in range(4):
+        for c_ in range(3):
+            k = r_ * 3 + c_
+            col = 0xc83228 if (r_ == 3 and c_ == 0) else (0xe0b020 if (r_ == 3 and c_ == 1) else (0x2a9a4a if (r_ == 3 and c_ == 2) else 0x2c2c30))
+            rbox(f'ct_key{k}', (.017, .011, .003), (.021 - .021 * c_, .006 + .014 * r_, .0295), mat(f'BKS2_Key{col:06x}', col, 0, .45), tb, .0015)
+    rbox('ct_slot', (.06, .006, .004), (0, .083, .0175), mat('BKS2_Hole', 0x050505, 0, .8), tb, .001)
+    # receipt printer: rounded body, clamshell lid seam, paper exit, feed button with LED, paper tail curling out
+    pr = node('receipt_printer', ctr, (.27, .1, 1.04), (0, 0, PI - .1))
+    wht = mat('BKS2_Printer', 0xe8e6e0, 0, .45); dk = mat('BKS2_PrinterDk', 0x2a2a2c, 0, .5)
+    rbox('rp_body', (.145, .19, .11), (0, 0, .055), wht, pr, .016)
+    rbox('rp_lid', (.137, .11, .012), (0, .035, .108), wht, pr, .008)
+    rbox('rp_seam', (.139, .002, .006), (0, -.021, .104), dk, pr, .001)
+    rbox('rp_mouth', (.1, .008, .004), (0, -.025, .113), dk, pr, .001)
+    rbox('rp_front', (.12, .004, .05), (0, -.095, .045), dk, pr, .004)
+    cyl('rp_btn', .007, .004, (.045, -.098, .085), wht, pr, 16, rot=(PI / 2, 0, 0))
+    sphere('rp_led', .002, (.03, -.097, .085), mat('BKS2_LedG', 0x30ff60, 0, .3, emit=0x30ff60, emit_s=4), pr, 8, 6)
+    pts = [(0, -.024 - .02 * math.sin(a) * .6, .113 + .05 * math.sin(a * .9) - .02 * a) for a in np.linspace(0, 2.2, 14)]
+    bm = bmesh.new(); rows = []
+    for p in pts:
+        rows.append((bm.verts.new((-.04, p[1], p[2])), bm.verts.new((.04, p[1], p[2]))))
+    for i in range(len(rows) - 1): bm.faces.new((rows[i][0], rows[i][1], rows[i + 1][1], rows[i + 1][0]))
+    from kit import from_bm
+    tail = from_bm('rp_paper', bm, mat('BKS2_Receipt', 0xf6f6f2, 0, .7, double=True), pr); shade(tail, True, 0)
+    _sign('rp_logo', ['KURO'], .04, .01, (0, -.0975, .025), (90, 90, 90), (232, 230, 224), pr, fs=40, emit=0, res=(160, 40))
+
+def term_fn(im, d):
+    W, H = im.size; f = ImageFont.truetype(FK, 20); f2 = ImageFont.truetype(FK, 34); f3 = ImageFont.truetype(FK, 16)
+    d.rectangle([0, 0, W, H], fill=(18, 40, 72)); d.rectangle([0, 0, W, 34], fill=(30, 90, 170))
+    d.text((10, 6), 'KURO PAY', fill=(255, 255, 255), font=f); d.text((14, 58), '결제 금액', fill=(180, 200, 230), font=f3)
+    d.text((14, 84), '15,000원', fill=(255, 255, 255), font=f2); d.text((14, 160), '카드를 대거나 꽂아 주세요', fill=(150, 190, 240), font=f3)
+
 def bike_shop_hq(rt):
     rr = random.Random(2471)
     LIGHTS.clear()
@@ -117,8 +160,13 @@ def bike_shop_hq(rt):
     for o in tiles: uv_box(o, .6, (rr.random(), rr.random()))
     bpy.context.view_layer.update(); join('ceiling_tiles', tiles, rt)
     gl = []
-    for i in range(16): gl.append(box(f'tbx{i}', (.024, 6, .03), (X0 + .6 * i, 0, H - .03), grid_m, rt))
-    for j in range(11): gl.append(box(f'tby{j}', (9, .024, .03), (0, Y0 + .6 * j, H - .03), grid_m, rt))
+    # real T-bar: a 24 mm flange 1 mm thick at the tile face with a thin web above it (tiles sit on the flange)
+    for i in range(16):
+        gl.append(box(f'tbx{i}', (.024, 6, .0012), (X0 + .6 * i, 0, H - .0156), grid_m, rt))
+        gl.append(box(f'tbxw{i}', (.004, 6, .03), (X0 + .6 * i, 0, H + .0), grid_m, rt))
+    for j in range(11):
+        gl.append(box(f'tby{j}', (9, .024, .0012), (0, Y0 + .6 * j, H - .0156), grid_m, rt))
+        gl.append(box(f'tbyw{j}', (9, .004, .03), (0, Y0 + .6 * j, H + .0), grid_m, rt))
     bpy.context.view_layer.update(); join('ceiling_grid', gl, rt)
     for (px, py) in panels:
         pn = node(f'led{px}{py}', rt, (px, py, H - .02))
@@ -273,7 +321,10 @@ def bike_shop_hq(rt):
     # tyre rack
     tr = node('tyrerack', rt, (X1 - .1, 1.75, 1.8), (0, 0, -PI / 2))
     for k in range(2): T(f'tr_arm{k}', (-.3 + .6 * k, 0, 0), (-.3 + .6 * k, -.25, .04), .008, M_steel(), tr, 8)
-    for k in range(6): tools_hq.folded_tyre(f'ftyre{k}', tr, (-.3 + .6 * (k % 2), -.05 - .03 * (k // 2), -.2), (PI / 2, 0, .05 * k))
+    # each folded tyre hangs over its arm: the inside top of the bundle rests on the steel rod
+    for k in range(6):
+        yy = -.06 - .045 * (k // 2); zarm = .04 * (-yy / .25)
+        tools_hq.folded_tyre(f'ftyre{k}', tr, (-.3 + .6 * (k % 2) + .01 * (k // 2), yy, zarm - (.15 - .012 - .006)), (PI / 2, 0, .04 * (k - 2.5)), R=.15)
     # repair stand with a road bike
     stand, head = tools_hq.repair_stand('stand', rt, (2.8, -1.6, 0), (0, 0, PI / 2 + .3), 0x2a6ad8, 1.28)
     sb, sb_wf, sb_wr = bike_hq.road_bike('stbike', head, 0xf0f0f0, 0x1a1a1a)
@@ -316,8 +367,7 @@ def bike_shop_hq(rt):
     cyl('pos_base', .08, .01, (0, 0, 0), M_black_alu(), mon, 24); T('pos_neck', (0, 0, .01), (0, .02, .2), .015, M_black_alu(), mon, 10)
     rbox('pos_scr', (.36, .025, .25), (0, .03, .27), M_black_alu(), mon, .006, rot=(-.2, 0, 0))
     plane_uv('pos_disp', .33, .21, (0, .016, .27), mat('BKS2_Screen', 0xffffff, 0, .3, tex=_tex('bks2_screen.jpg', (440, 290), screen_fn), emit=0xffffff, emit_tex=True, emit_s=.9), mon, rot=(-.2, 0, 0))
-    rbox('card_term', (.08, .16, .05), (.0, .05, 1.065), M_black_alu(), ctr, .01, rot=(.3, 0, 0))
-    rbox('rcpt', (.12, .16, .1), (.25, .1, 1.09), mat('BKS2_Plast', 0xf0f0ee, 0, .4), ctr, .012)
+    counter_devices(ctr)
     rbox('cashdrawer', (.42, .42, .1), (-.45, .05, .9), M_black_alu(), ctr, .006)
     for k in range(5): rbox(f'paper{k}', (.21, .297, .001), (.55 + rr.uniform(-.02, .02), -.05 + rr.uniform(-.02, .02), 1.041 + k * .0012), mat('BKS2_Paper', 0xf4f4f0, 0, .8), ctr, .0005, rot=(0, 0, rr.uniform(-.1, .1)))
     T('pen', (.4, -.15, 1.045), (.52, -.12, 1.045), .004, mat('BKS2_Pen', 0x1a3a8a, 0, .4), ctr, 8)

@@ -12,15 +12,18 @@ import a_human_hq3 as H3
 import human_parts2 as P2
 import mhbase
 import pbrgen
+import hq_realism as HR
+import numpy as np
 from kit import build, TEX
 
 BASE = copy.deepcopy(H3.CFG)
 MY = dict(mhbase.MIX, **{'macrodetails_asian-male-young': .85, 'macrodetails_caucasian-male-young': .15,
                          'face_head_head-oval': .35, 'face_nose_nose-scale-horiz-incr': .1, 'face_chin_chin-prominent-incr': .12,
-                         'macrodetails_universal-male-young-averagemuscle-minweight': .15})
+                         'macrodetails_universal-male-young-averagemuscle-minweight': .15,
+                         'macrodetails_universal-male-young-maxmuscle-averageweight': .0})
 VARIANTS = {
     'ka_human_hq_bike_mechanic': dict(mix=MY, height=1.76, laces=True, hair_col=0x2a1e16, cap_col=0x140e0a, brows=50, skin=.92,
-                                      apron=(1.06, .6, .03, .02, 0, (.16, .1, .055)),
+                                      apron=None,
                                       col={'HQ_Shirt': (.9, .9, .9), 'HQ_Tie': (.25, .02, .04), 'HQ_Sweat': (.32, .32, .33), 'HQ_Chino': (.035, .04, .05),
                                            'HQ_Sneaker': (.04, .04, .045), 'HQ_Sole': (.5, .48, .45)}),
 }
@@ -80,20 +83,52 @@ def skin_pass():
     ri = _img(nt, fn, True); ni = _img(nt, 'hq23_skin_pores_nrm.jpg', True)
     for n in (ri, ni): nt.links.new(mp.outputs['Vector'], n.inputs['Vector'])
     sep = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(ri.outputs['Color'], sep.inputs['Color']); nt.links.new(sep.outputs['Green'], b.inputs['Roughness'])
-    nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = .25
+    nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = .55
     nt.links.new(ni.outputs['Color'], nm.inputs['Color']); nt.links.new(nm.outputs['Normal'], b.inputs['Normal'])
 
 _orig_cards = P2.hair_cards
 def denser_cards(rt, m, cap, n=1700, seed=5):
     return _orig_cards(rt, m, cap, n=int(n * 2.4), seed=seed)
 
+SAVED = {}
+_orig_keep, _orig_solid, _orig_tone = H3.keep_faces, H3.solidify, P2.skin_colors_head
+def keep_hook(ob, keep):
+    """keep an untrimmed copy of the body (the cloth fitting needs the skin under the clothes)"""
+    if 'full' not in SAVED and ob.name.startswith('mh_body') and len(keep) == len(ob.data.polygons):
+        c = ob.copy(); c.data = ob.data.copy(); c.modifiers.clear(); c.name = 'hq23_fullbody'
+        bpy.context.scene.collection.objects.link(c); c.parent = ob.parent; SAVED['full'] = c
+    return _orig_keep(ob, keep)
+def solid_hook(ob, t=.002, off=-1):
+    if ob.name == 'sweatshirt': H3.subdivide(ob, 1); HR.refit_shirt(ob, SAVED['full']); SAVED['shirt'] = ob
+    elif ob.name == 'chinos': HR.refit_pants(ob, SAVED['full']); SAVED['pants'] = ob
+    return _orig_solid(ob, t, off)
+def flat_tone(P):
+    return np.tile(P2.lin(np.array([200, 146, 112]) / 255.), (len(P), 1))
+
+def body_of():
+    c = [o for o in bpy.data.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith('HQ_Skin')
+         and o.name != 'hq23_fullbody']
+    return max(c, key=lambda o: len(o.data.vertices))
+
 def make(name):
     def fn(rt):
         H3.CFG.clear(); H3.CFG.update(copy.deepcopy(BASE)); H3.CFG.update(copy.deepcopy(VARIANTS[name]))
-        P2.hair_cards = denser_cards
+        SAVED.clear()
+        P2.hair_cards = denser_cards; H3.keep_faces = keep_hook; H3.solidify = solid_hook; P2.skin_colors_head = flat_tone
         try: H3.human_hq3(rt)
-        finally: P2.hair_cards = _orig_cards
+        finally:
+            P2.hair_cards = _orig_cards; H3.keep_faces = _orig_keep; H3.solidify = _orig_solid; P2.skin_colors_head = _orig_tone
+        body = body_of(); arm = HR.find_arm()
+        L, rough = HR.face_tone(body, skin=H3.CFG['skin'])
+        for o in [o for o in bpy.data.objects if o.name.startswith('brows')]: bpy.data.objects.remove(o)
+        HR.brow_strands(rt, body, arm)
+        objs = HR.bib_apron(rt, SAVED['shirt'], SAVED.get('pants'), SAVED['full'])
+        HR.skin_from(objs, [o for o in (SAVED['shirt'], SAVED.get('pants')) if o], soften_below=(1.0, .45))
         fabric_pass(); skin_pass()
+        HR.skin_maps(body, rough, 'hq23')
+        for a in list(body.data.color_attributes): body.data.color_attributes.remove(a)
+        bpy.data.objects.remove(SAVED['full'])
+        print('HQ23 lips z', round(float(L['zc']), 4), 'eyes z', round(float(L['EL'][2]), 4), 'nose', np.round(L['nose'], 4))
     fn.keep_origin = False
     return fn
 

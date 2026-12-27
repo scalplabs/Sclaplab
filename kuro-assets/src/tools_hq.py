@@ -217,9 +217,9 @@ def helmet(name, parent, loc, rot=(0, 0, 0), col=0xd82a2a, seed=1):
 def folded_tyre(name, parent, loc, rot=(0, 0, 0), R=.2):
     """a folding tyre in its packed figure-of-eight bundle, hanging"""
     g = node(name, parent, loc, rot)
-    torus_uv(f'{name}_t', R, .012, M_rubber(), g, 64, 10, 22, axis='z', sx=1.0)
-    g.children[0].scale = (1, .45, 1)
-    box(f'{name}_band', (.04, .06, .03), (0, 0, 0), mat('TL_Band', 0xe8d070, 0, .6), g)
+    for k in range(3):   # a folding tyre packs into three stacked loops; the paper band wraps them at the bottom
+        torus_uv(f'{name}_t{k}', R * (1 - .035 * k), .011, M_rubber(), g, 72, 10, 22, axis='z', loc=(0, -.0, (k - 1) * .021), sx=1.0)
+    box(f'{name}_band', (.05, .03, .075), (0, -R, 0), mat('TL_Band', 0xe8d070, 0, .6), g)
     return g
 
 def tube_box(name, parent, loc, rot=(0, 0, 0), size='700x25-32', col=(30, 80, 170)):

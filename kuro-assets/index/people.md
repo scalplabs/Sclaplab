@@ -1,4 +1,4 @@
-# 사람·캐릭터 / People & characters (157)
+# 사람·캐릭터 / People & characters (164)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -278,3 +278,20 @@
 | `ka_human_hq_tailor` | 0.57 x 0.34 x 1.71 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_tailor.jpg) |
 | `ka_human_hq_rafting_guide` | 0.61 x 0.36 x 1.89 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_rafting_guide.jpg) |
 | `ka_human_hq_lifeguard` | 0.61 x 0.39 x 1.86 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_lifeguard.jpg) |
+
+## HQ rigged drama cast 17 (baduk master, radio DJ, archer, stable hand, museum docent, dock worker) (6)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq_baduk_master` | 0.56 x 0.34 x 1.69 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_baduk_master.jpg) |
+| `ka_human_hq_radio_dj` | 0.48 x 0.34 x 1.66 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_radio_dj.jpg) |
+| `ka_human_hq_archer` | 0.49 x 0.34 x 1.69 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_archer.jpg) |
+| `ka_human_hq_stable_hand` | 0.59 x 0.38 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_stable_hand.jpg) |
+| `ka_human_hq_museum_docent` | 0.49 x 0.48 x 1.64 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_museum_docent.jpg) |
+| `ka_human_hq_dock_worker` | 0.60 x 0.38 x 1.84 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_dock_worker.jpg) |
+
+## HQ person, realism pass: bike mechanic (woven fabric maps, apron, dense hair, skin pores) (1)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq_bike_mechanic` | 0.59 x 0.37 x 1.77 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_bike_mechanic.jpg) |

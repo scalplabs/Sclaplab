@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (524)
+# 실내 세트·방 / Rooms & walk-in sets (532)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -13,6 +13,7 @@
 ![sets 9](../index/sheets/sets_9.jpg)
 ![sets 10](../index/sheets/sets_10.jpg)
 ![sets 11](../index/sheets/sets_11.jpg)
+![sets 12](../index/sheets/sets_12.jpg)
 
 ## Rooms (cutaway interiors) (10)
 
@@ -1467,3 +1468,36 @@
 |---|---|---|---|
 | `ka_set_baduk_club` | 13.06 x 8.00 x 4.00 | blinds, fan, illuminate, stones, tv | [jpg](../preview/ka_set_baduk_club.jpg) |
 | `ka_set_waterfall` | 60.00 x 60.00 x 21.00 | falls, illuminate, mist, ripples, trees | [jpg](../preview/ka_set_waterfall.jpg) |
+
+## Sets: indoor bouldering gym, coastal hill wind farm (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_climbing_gym` | 20.08 x 10.15 x 5.09 | chalk, board, lamps, illuminate, holds | [jpg](../preview/ka_set_climbing_gym.jpg) |
+| `ka_set_wind_farm` | 2000.00 x 1421.85 x 252.57 | clouds, grass, illuminate, sheep, beacons, rotors | [jpg](../preview/ka_set_wind_farm.jpg) |
+
+## Sets: seaside sea-salt farm with evaporation pans, mountain observatory telescope dome (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_salt_farm` | 1200.00 x 870.00 x 5.11 | heaps, illuminate, shimmer, rake, reeds, wheel | [jpg](../preview/ka_set_salt_farm.jpg) |
+| `ka_set_telescope_dome` | 120.00 x 120.00 x 132.09 | screens, dome, slit, illuminate, meteor, scope | [jpg](../preview/ka_set_telescope_dome.jpg) |
+
+## Sets: hot-air balloon festival field (1)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_balloon_field` | 802.25 x 547.52 x 181.58 | burners, inflate, rise, flags, illuminate, mist | [jpg](../preview/ka_set_balloon_field.jpg) |
+
+## Set (hero quality): bicycle shop with real-geometry bikes, tool wall and repair stand (1)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_bike_shop` | 16.00 x 19.65 x 9.15 | fan, illuminate, neon, wheel | [jpg](../preview/ka_set_bike_shop.jpg) |
+
+## Sets: glass-floored suspension skywalk over a gorge, street shoe-repair booth (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_skywalk` | 611.31 x 553.96 x 264.11 | clouds, sway, lights, flags, illuminate, river | [jpg](../preview/ka_set_skywalk.jpg) |
+| `ka_set_cobbler_booth` | 12.00 x 15.20 x 5.18 | heater, hammer, brush, radio, illuminate | [jpg](../preview/ka_set_cobbler_booth.jpg) |

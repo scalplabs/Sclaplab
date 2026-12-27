@@ -93,7 +93,11 @@ def add_actions(rt):
                 sx = 1 if s == 'L' else -1
                 pl[s].location = world(spec.get('p' + s, (sx * .6, .25, 1.05)))
         bpy.context.view_layer.update()
+        if spec.get('wrap'):
+            wrap_hands(spec)
         out = dict(spec.get('rot', {}))
+        for s in 'LR':
+            if spec.get('wrap') and f'hand.{s}' in WRAPPED: out[f'hand.{s}'] = WRAPPED[f'hand.{s}']
         if 'drop' in spec or 'hips_local' in spec: out['__hips_loc'] = tuple(arm.pose.bones['hips'].location)
         for s in 'LR':
             if spec.get('F' + s) is None: continue
@@ -110,6 +114,44 @@ def add_actions(rt):
                 m = arm.convert_space(pose_bone=pb, matrix=pb.matrix, from_space='POSE', to_space='LOCAL')
                 out[f'{b}.{s}'] = tuple(m.to_euler('XYZ'))
         return out
+    WRAPPED = {}
+    def wrap_hands(spec):
+        """crossed arms: turn each hand (roll + bend) so the palm and curled fingers rest on the opposite upper arm,
+        and slide the wrist targets so the palm reaches it"""
+        WRAPPED.clear()
+        tipb = {s: f'f_middle3.{s}' if f'f_middle3.{s}' in arm.pose.bones else f'f_middle1.{s}' for s in 'LR'}
+        def ua_seg(o):
+            pb = arm.pose.bones[f'upper_arm.{o}']; return np.array(pb.head), np.array(pb.tail)
+        def dist_seg(p, a, b):
+            ab = b - a; t = np.clip((p - a) @ ab / (ab @ ab), 0, 1); return np.linalg.norm(p - (a + t * ab)), a + t * ab
+        R_ARM = spec.get('arm_r', .045)
+        for it in range(3):
+            for s in 'LR':
+                o = 'R' if s == 'L' else 'L'
+                a, b = ua_seg(o)
+                wr = np.array(arm.pose.bones[f'hand.{s}'].head)
+                d, c = dist_seg(wr, a + .45 * (b - a), a + .85 * (b - a))
+                want = spec.get('palm', .075) + R_ARM
+                if abs(d - want) > .004:
+                    dirv = (wr - c) / (d + 1e-9); new = c + dirv * want
+                    arm.pose.bones[f'hand.{s}'].rotation_euler = (0, 0, 0)
+                    tg[s].location = world(new); bpy.context.view_layer.update()
+        for s in 'LR':
+            o = 'R' if s == 'L' else 'L'
+            a, b = ua_seg(o); pb = arm.pose.bones[f'hand.{s}']
+            wr = np.array(pb.head)
+            best = None
+            for rx in np.linspace(-1.0, 1.0, 7):
+                for rz in np.linspace(-1.2, 1.2, 9):
+                    for ry in (-.7, 0, .7):
+                        pb.rotation_euler = (rx, ry, rz); bpy.context.view_layer.update()
+                        tip = np.array(arm.pose.bones[tipb[s]].tail); kn = np.array(arm.pose.bones[tipb[s]].head)
+                        dt, _ = dist_seg(tip, a, b); dk, _ = dist_seg(kn, a, b)
+                        err = abs(dt - R_ARM * .7) + .6 * abs(dk - R_ARM * 1.15) + .02 * (abs(rx) + abs(rz))
+                        if dt < R_ARM * .45: err += .05
+                        if best is None or err < best[0]: best = (err, (rx, ry, rz))
+            pb.rotation_euler = best[1]; WRAPPED[f'hand.{s}'] = best[1]
+        bpy.context.view_layer.update()
     def fingers(curl, side='LR', index=None, thumb=.1):
         r = {}
         for s in side:
@@ -156,7 +198,8 @@ def add_actions(rt):
     bake('point', [(0, {}), (.4, {'R': pt, 'pR': (-.5, 0, 1.2), 'rot': {**F(1.3, 'R', index=0, thumb=.6), 'head': (0, 0, -.05)}}),
                    (1.6, {'R': pt, 'pR': (-.5, 0, 1.2), 'rot': {**F(1.3, 'R', index=0, thumb=.6), 'head': (0, 0, -.05)}}), (2.0, {})], 2.0)
     # arms crossed (3 s, holds)
-    ac = {'L': (-.13, -.2, 1.2), 'R': (.13, -.23, 1.23), 'pL': (.45, -.1, 1.1), 'pR': (-.45, -.1, 1.1), 'rot': {**F(.5), 'head': (-.04, 0, 0)}}
+    ac = {'L': (-.12, -.155, 1.145), 'R': (.12, -.195, 1.225), 'pL': (.5, -.3, 1.0), 'pR': (-.5, -.35, 1.08), 'wrap': True,
+          'rot': {**F(.62), 'head': (-.04, 0, 0)}}
     bake('arms_crossed', [(0, {}), (.6, ac), (3.0, ac)], 3.0)
     # cry (3.5 s): hands over the face, head down, sad face
     cr = {'L': mouth + np.array([.07, -.1, -.03]), 'R': mouth + np.array([-.07, -.1, -.03]), 'pL': (.4, -.1, 1.1), 'pR': (-.4, -.1, 1.1),

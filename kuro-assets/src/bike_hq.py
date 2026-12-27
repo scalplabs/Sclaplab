@@ -5,6 +5,7 @@ drop bar with hoods and bar tape, saddle with rails.  City bike: step-through fr
 chain guard, rear rack, wire basket, kickstand, upright bar and bell.  Kids bike: 16 inch wheels.
 Each bike is joined into a few meshes (frame, parts, two wheel groups) so copies are cheap (clone())."""
 import math, random
+import numpy as np
 import bpy, bmesh
 from mathutils import Vector, Matrix
 from kit import mat, box, cyl, sphere, lathe, tube, bezier_pts, extrude_shape, mesh_obj, shade, bevel, join, uv_box, dup, link
@@ -78,6 +79,155 @@ def gear_x(name, teeth, r_root, r_tip, thick, m, parent, hole=None, x=0.0):
     o.rotation_euler = (0, 0, PI / 2); o.location = (x, 0, 0)
     uv_box(o, .1)
     return o
+
+def tooth_pts(t, rp, rs=.0041, h=.0047, per=14):
+    """real sprocket outline: a roller seat (circle of the roller radius centred on the pitch circle) between every
+    pair of teeth, flanks rising to a rounded tip"""
+    da = 2 * PI / t; phs = math.asin(min(rs / rp, .99)) * .9
+    out = []
+    for k in range(t):
+        c = k * da
+        for i in range(per):
+            ph = -da / 2 + da * i / per
+            a = abs(ph)
+            if a < phs:
+                r = rp * math.cos(a) - math.sqrt(max(rs * rs - (rp * math.sin(a)) ** 2, 0))
+            else:
+                re = rp * math.cos(phs) - math.sqrt(max(rs * rs - (rp * math.sin(phs)) ** 2, 0))
+                u = (a - phs) / (da / 2 - phs)
+                r = re + (rp + h - re) * math.sin(PI / 2 * u) ** .75 - .0006 * u ** 6
+            out.append((r * math.cos(c + ph), r * math.sin(c + ph)))
+    return out
+
+def sprocket_x(name, teeth, thick, m, parent, hole=None, x=0.0, h=.0047, bev=.00045):
+    rp = .0127 / (2 * math.sin(PI / teeth))
+    o = extrude_shape(name, tooth_pts(teeth, rp, h=h, per=14 if teeth < 40 else 10), thick, m, parent)
+    if hole:
+        c = cyl(name + '_cut', hole, thick * 4, (0, -thick * 2, 0), None, parent, 64, rot=(-PI / 2, 0, 0))
+        bpy.context.view_layer.update()
+        from kit import boolean
+        boolean(o, c)
+    if bev: bevel(o, bev, 2, 30)
+    shade(o, True, 30)
+    o.rotation_euler = (0, 0, PI / 2); o.location = (x, 0, 0)
+    uv_box(o, .1)
+    return o
+
+def taper(name, a, b, r0, r1, m, parent, n=18):
+    """tapered round tube from a (radius r0) to b (radius r1)"""
+    a, b = Vector(a), Vector(b); d = b - a
+    o = cyl(name, r0, d.length, tuple(a), m, parent, n, r2=r1)
+    o.rotation_euler = Vector((0, 0, 1)).rotation_difference(d.normalized()).to_euler()
+    return o
+
+def loft_x(name, sections, m, parent, smooth=True):
+    """loft closed rounded-rectangle sections; each section = (centre Vector, half-width along y, half-thick along x,
+    corner radius); sections run along z in the part's local frame"""
+    bm = bmesh.new(); rings = []
+    for c, hw, ht, rc in sections:
+        rc = min(rc, hw * .95, ht * .95); ring = []
+        for q in range(4):
+            cx_ = (ht - rc) * (1 if q in (0, 3) else -1); cy_ = (hw - rc) * (1 if q in (0, 1) else -1)
+            for j in range(5):
+                a = PI / 2 * q + PI / 2 * j / 4
+                ring.append(bm.verts.new(Vector(c) + Vector((cx_ + rc * math.cos(a), cy_ + rc * math.sin(a), 0))))
+        rings.append(ring)
+    for i in range(len(rings) - 1):
+        A, B = rings[i], rings[i + 1]; n = len(A)
+        for j in range(n): bm.faces.new((A[j], A[(j + 1) % n], B[(j + 1) % n], B[j]))
+    bm.faces.new(rings[0][::-1]); bm.faces.new(rings[-1])
+    from kit import from_bm
+    o = from_bm(name, bm, m, parent); shade(o, True, 50); uv_box(o, .05)
+    return o
+
+def crank_arm(name, parent, sx, L=.1725):
+    """forged hollow-look crank arm: wide boss at the spindle, tapering I-section, bowed outward to the pedal eye"""
+    m = mat('BK2_CrankBlack', 0x0f0f11, .55, .3, coat=.15)
+    secs = []
+    for i in range(23):
+        v = i / 22
+        w = .0185 * (1 - v) + .0115 * v + .004 * math.exp(-((v - .0) / .12) ** 2) + .003 * math.exp(-((v - 1) / .08) ** 2)
+        t = .0085 * (1 - v) + .0062 * v
+        secs.append((Vector((sx * .006 * v * v, 0, -L * v)), w, t, .0036))
+    o = loft_x(f'{name}_arm', secs, m, parent)
+    o.rotation_euler = (0, 0, 0)
+    boss = cyl(f'{name}_boss', .0205, .019, (-.0095, 0, 0), m, parent, 36, rot=(0, PI / 2, 0)); bevel(boss, .0025, 3, 30)
+    eye = cyl(f'{name}_eye', .0128, .0158, (sx * .006 - .0079, 0, -L), m, parent, 28, rot=(0, PI / 2, 0)); bevel(eye, .002, 3, 30)
+    ins = cyl(f'{name}_ins', .0075, .0162, (sx * .006 - .0081, 0, -L), M_alu(), parent, 20, rot=(0, PI / 2, 0))
+    cap = cyl(f'{name}_cap', .011, .004, (sx * .0115 - .002, 0, 0), M_alu(), parent, 24, rot=(0, PI / 2, 0)); bevel(cap, .0008, 2, 30)
+    hexr = cyl(f'{name}_hex', .005, .003, (sx * .0135 - .0015, 0, 0), mat('BK2_Hole', 0x050505, 0, .8), parent, 6, rot=(0, PI / 2, 0))
+    return [o, boss, eye, ins, cap, hexr]
+
+def pedal(name, parent, sx):
+    """clipless road pedal: spindle, body with steel contact plate, rear spring cage"""
+    pb_m = mat('BK2_PedalBody', 0x18181a, .2, .35, coat=.3)
+    out = [T(f'{name}_spin', (0, 0, 0), (sx * .058, 0, 0), .006, M_steel(), parent, 12)]
+    out.append(rbox(f'{name}_body', (.062, .068, .014), (sx * .052, 0, 0), pb_m, parent, .006))
+    out.append(rbox(f'{name}_plate', (.044, .03, .003), (sx * .052, -.006, .0078), M_alu(), parent, .0012))
+    out.append(rbox(f'{name}_hook', (.05, .012, .018), (sx * .052, .03, .006), pb_m, parent, .004))
+    out.append(rbox(f'{name}_cage', (.046, .016, .014), (sx * .052, -.03, .003), pb_m, parent, .004))
+    out.append(cyl(f'{name}_hub', .0095, .022, (sx * .012 - .011, 0, 0), M_alu(), parent, 16, rot=(0, PI / 2, 0)))
+    return out
+
+def rear_derailleur(name, parent, ra, ju, jl, x=.044):
+    """hanger, B-knuckle, parallelogram links with pivot pins, P-knuckle, two-plate cage round the jockey wheels,
+    limit screws, barrel adjuster and the cable housing"""
+    blk = mat('BK2_RDBlack', 0x141416, .5, .32, coat=.2); out = []
+    hb = Vector((x + .024, ra.y - .006, ra.z - .03))
+    hp = [(0, .01), (.01, .006), (.004, -.03), (-.008, -.034), (-.012, -.004)]
+    out.append(plate_yz(f'{name}_hanger', [(ra.y + u, ra.z + v) for u, v in hp], .004, M_alu(), parent, (x + .026, 0, 0), bev=.0008))
+    bk = loft_x(f'{name}_bk', [(Vector((hb.x, hb.y + .002, hb.z + .006)), .011, .009, .004), (Vector((hb.x, hb.y + .004, hb.z - .01)), .012, .011, .005),
+                                (Vector((hb.x, hb.y + .007, hb.z - .024)), .0105, .0115, .005)], blk, parent)
+    out.append(bk)
+    for dz, dy in ((0, 0), (-.016, .005)):
+        out.append(cyl(f'{name}_bpin{dz}', .0042, .026, (hb.x - .013, hb.y + dy, hb.z + dz), M_alu(), parent, 14, rot=(0, PI / 2, 0)))
+    for k in range(2):
+        out.append(cyl(f'{name}_ls{k}', .0019, .008, (hb.x - .004 + .006 * k, hb.y - .01, hb.z + .006), M_steel(), parent, 8, rot=(PI / 2, 0, 0)))
+    out.append(cyl(f'{name}_barrel', .0045, .014, (hb.x + .002, hb.y - .006, hb.z + .008), mat('BK2_Barrel', 0x2a2a2e, .6, .3), parent, 14, rot=(PI / 2 - .5, 0, 0)))
+    pk = Vector((x + .016, ju[0] - .004, ju[1] + .02))
+    for xo, wv in ((.011, .0065), (-.004, .0055)):
+        a = Vector((hb.x + xo - .01, hb.y + .006, hb.z - .026)); b = Vector((pk.x + xo - .004, pk.y, pk.z + .004))
+        d = b - a
+        secs = [(a + d * t, wv * (1 - .2 * math.sin(PI * t)), .0016, .0012) for t in np.linspace(0, 1, 9)]
+        lk = loft_x(f'{name}_link{xo}', [(Vector((0, 0, -d.length * t)), w_, h_, rc_) for (c_, w_, h_, rc_), t in zip(secs, np.linspace(0, 1, 9))], blk, parent)
+        lk.location = a; lk.rotation_euler = Vector((0, 0, -1)).rotation_difference(d.normalized()).to_euler(); out.append(lk)
+        for pnt in (a, b): out.append(cyl(f'{name}_lp{xo}{pnt.z:.3f}', .0026, .0045, (pnt.x - .00225, pnt.y, pnt.z), M_alu(), parent, 10, rot=(0, PI / 2, 0)))
+    out.append(loft_x(f'{name}_pk', [(Vector((pk.x - .004, pk.y, pk.z + .01)), .0085, .009, .004), (Vector((pk.x - .004, pk.y, pk.z - .012)), .009, .0095, .004)], blk, parent))
+    # cage plates: capsule round both jockeys
+    def capsule(r1, r2, n=18):
+        (y1, z1), (y2, z2) = ju, jl; ang = math.atan2(z2 - z1, y2 - y1); pts = []
+        for i in range(n + 1):
+            a = ang + PI / 2 + PI * i / n; pts.append((y2 + r2 * math.cos(a), z2 + r2 * math.sin(a)))
+        for i in range(n + 1):
+            a = ang - PI / 2 + PI * i / n; pts.append((y1 + r1 * math.cos(a), z1 + r1 * math.sin(a)))
+        return pts
+    out.append(plate_yz(f'{name}_cage_o', capsule(.0185, .0205), .0022, blk, parent, (x + .0075, 0, 0), bev=.0006))
+    out.append(plate_yz(f'{name}_cage_i', capsule(.0165, .0185), .0018, M_alu(), parent, (x - .0068, 0, 0), bev=.0005))
+    for k, (jy, jz) in enumerate((ju, jl)):
+        out.append(cyl(f'{name}_jb{k}', .0058, .019, (x - .0095, jy, jz), M_alu(), parent, 16, rot=(0, PI / 2, 0)))
+        out.append(cyl(f'{name}_jbh{k}', .0026, .0205, (x - .0102, jy, jz), mat('BK2_Hole', 0x050505, 0, .8), parent, 6, rot=(0, PI / 2, 0)))
+    # cable housing from the chainstay into the barrel
+    c0 = Vector((x + .006, ra.y + .09, ra.z + .01)); c3 = Vector((hb.x + .002, hb.y - .012, hb.z + .02))
+    out.append(tube(f'{name}_housing', bezier_pts([c0, c0 + Vector((.006, -.05, -.004)), c3 + Vector((0, .0, .045)), c3], 18), .0026, M_plastic(), parent, 8))
+    return out
+
+def front_derailleur(name, parent, bb, st_dir, x_ring=.046, r_ring=.1062):
+    """braze-on front derailleur: two cage plates following the big ring, tail bridge, swing arm and mount"""
+    blk = mat('BK2_RDBlack', 0x141416, .5, .32, coat=.2); out = []
+    a_mid = math.atan2(st_dir.z, st_dir.y) - .1
+    def arc(r1, r2, a0, a1, n=14):
+        pts = [(bb.y + r2 * math.cos(a0 + (a1 - a0) * i / n), bb.z + r2 * math.sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
+        pts += [(bb.y + r1 * math.cos(a1 - (a1 - a0) * i / n), bb.z + r1 * math.sin(a1 - (a1 - a0) * i / n)) for i in range(n + 1)]
+        return pts
+    out.append(plate_yz(f'{name}_co', arc(r_ring + .006, r_ring + .03, a_mid - .3, a_mid + .32), .0022, M_alu(), parent, (x_ring + .0095, 0, 0), bev=.0006))
+    out.append(plate_yz(f'{name}_ci', arc(r_ring + .004, r_ring + .022, a_mid - .25, a_mid + .2), .0018, blk, parent, (x_ring - .0105, 0, 0), bev=.0005))
+    tail = Vector((x_ring, bb.y + (r_ring + .016) * math.cos(a_mid - .29), bb.z + (r_ring + .016) * math.sin(a_mid - .29)))
+    out.append(cyl(f'{name}_bridge', .0028, .02, (x_ring - .01, tail.y, tail.z), M_alu(), parent, 10, rot=(0, PI / 2, 0)))
+    top = Vector((x_ring, bb.y + (r_ring + .036) * math.cos(a_mid), bb.z + (r_ring + .036) * math.sin(a_mid)))
+    out.append(loft_x(f'{name}_arm', [(top + Vector((.002, .0, -.006)), .012, .009, .004), (top + Vector((.0, -.002, .014)), .011, .008, .004)], blk, parent))
+    out.append(rbox(f'{name}_mount', (.018, .02, .032), tuple(top + Vector((-.012, -.006, .012))), blk, parent, .004, rot=(math.atan2(st_dir.y, st_dir.z), 0, 0)))
+    out.append(cyl(f'{name}_bolt', .0035, .006, (x_ring + .0105, top.y - .004, top.z + .004), M_alu(), parent, 6, rot=(0, PI / 2, 0)))
+    return out
 
 # ------------------------------------------------------------ wheel
 def wheel(name, parent, center, R_bead=.311, tyre_r=.014, spokes=24, disc=True, rim_depth=.026, deep_col=None, hub_w=.1, tyre_m=None):
@@ -305,8 +455,10 @@ def road_bike(name, parent, col=0xd8d8d4, accent=0x1a1a1a, seed=1):
     fr.append(cyl(f'{name}_bbs', .022, .086, (-.043, bb.y, bb.z), fm, b, 24, rot=(0, PI / 2, 0)))
     for sx in (-1, 1):
         drop = ra + Vector((sx * .066, 0, 0))
-        fr.append(T(f'{name}_cs{sx}', bb + Vector((sx * .03, -.03, -.004)), drop + Vector((0, .01, .002)), .0105, fm, b, 14))
-        fr.append(T(f'{name}_ss{sx}', st_top + Vector((sx * .012, -.002, -.04)), drop + Vector((0, .008, .012)), .0085, fm, b, 14))
+        fr.append(taper(f'{name}_cs{sx}', bb + Vector((sx * .03, -.03, -.004)), drop + Vector((0, .012, .003)), .0118, .0072, fm, b, 20))
+        fr.append(taper(f'{name}_ss{sx}', st_top + Vector((sx * .012, -.002, -.04)), drop + Vector((0, .01, .014)), .0092, .0062, fm, b, 18))
+        bl = sphere(f'{name}_dblend{sx}', .012, tuple(drop + Vector((0, .012, .009))), fm, b, 24, 14, scale=(.62, 1.0, 1.15)); fr.append(bl)
+        fr.append(cyl(f'{name}_axle{sx}', .0085 if sx < 0 else .0075, .01, (sx * .072 - .005, drop.y, drop.z), M_black_alu(), b, 20, rot=(0, PI / 2, 0)))
         dpts = [(.016 * math.cos(t), .016 * math.sin(t)) for t in [PI * .1 + PI * 1.5 * i / 14 for i in range(15)]] + [(.03, .02), (.035, .03), (.01, .028)]
         fr.append(plate_yz(f'{name}_dr{sx}', dpts, .006, fm, b, tuple(drop + Vector((sx * .002, 0, 0))), bev=.0012))
     # fork: crown + curved blades
@@ -337,43 +489,37 @@ def road_bike(name, parent, col=0xd8d8d4, accent=0x1a1a1a, seed=1):
     saddle(f'{name}_saddle', b, tuple(sp_top + Vector((0, 0, .015))), 0)
     # drivetrain
     dr = []
-    dr.append(gear_x(f'{name}_cr50', 50, .0985, .1032, .004, M_steel(), b, hole=.078, x=.046)); dr[-1].location = (.046, bb.y, bb.z)
-    dr.append(gear_x(f'{name}_cr34', 34, .0655, .0703, .004, M_steel(), b, hole=.052, x=.040)); dr[-1].location = (.040, bb.y, bb.z)
-    dr.append(plate_yz(f'{name}_spider', spider_pts(4, .026, .06, PI / 4, 200, 2.2), .007, M_black_alu(), b, (.052, bb.y, bb.z), bev=.0015))
+    dr.append(sprocket_x(f'{name}_cr50', 50, .004, mat('BK2_RingAlu', 0x6c6e72, .9, .32), b, hole=.078, x=.046)); dr[-1].location = (.046, bb.y, bb.z)
+    dr.append(sprocket_x(f'{name}_cr34', 34, .004, mat('BK2_RingAlu', 0x6c6e72, .9, .32), b, hole=.052, x=.040)); dr[-1].location = (.040, bb.y, bb.z)
+    dr.append(plate_yz(f'{name}_spider', spider_pts(4, .026, .06, PI / 4, 200, 2.2), .007, mat('BK2_CrankBlack', 0x0f0f11, .55, .3, coat=.15), b, (.052, bb.y, bb.z), bev=.0015))
     for k in range(4):
         a = PI / 4 + k * PI / 2
         dr.append(cyl(f'{name}_crb{k}', .0045, .012, (.04, bb.y + .057 * math.cos(a), bb.z + .057 * math.sin(a)), M_steel(), b, 12, rot=(0, PI / 2, 0)))
     crank_a = math.radians(35)
     for sx, ang in ((1, crank_a), (-1, crank_a + PI)):
-        arm = node(f'{name}_arm{sx}', b, (sx * .068, bb.y, bb.z), (ang, 0, 0))
-        dr.append(plate_yz(f'{name}_armb{sx}', arm_pts(.1725, .019, .012), .014, M_black_alu(), arm, (0, 0, 0), bev=.003))
-        pd = node(f'{name}_pedal{sx}', arm, (sx * .012, 0, -.1725), (-ang, 0, 0))
-        dr.append(T(f'{name}_pspin{sx}', (0, 0, 0), (sx * .055, 0, 0), .0055, M_steel(), pd, 10))
-        dr.append(rbox(f'{name}_pbody{sx}', (.06, .07, .016), (sx * .05, 0, 0), M_plastic(), pd, .005))
+        arm = node(f'{name}_arm{sx}', b, (sx * .062, bb.y, bb.z), (ang, 0, 0))
+        dr += crank_arm(f'{name}_ca{sx}', arm, sx)
+        pd = node(f'{name}_pedal{sx}', arm, (sx * .016, 0, -.1725), (-ang, 0, 0))
+        dr += pedal(f'{name}_pd{sx}', pd, sx)
     dr.append(cyl(f'{name}_bbx', .012, .14, (-.07, bb.y, bb.z), M_steel(), b, 12, rot=(0, PI / 2, 0)))
+    for sx in (-1, 1): dr.append(cyl(f'{name}_bbcup{sx}', .021, .012, (sx * .049 - .006, bb.y, bb.z), M_black_alu(), b, 24, rot=(0, PI / 2, 0)))
     # cassette on the rear hub
     cogs = [11, 12, 13, 14, 15, 17, 19, 21, 24, 27, 30]
     for k, t in enumerate(cogs):
-        r = .0127 / (2 * math.sin(PI / t))
-        o = gear_x(f'{name}_cog{k}', t, r - .003, r + .0015, .0018, M_steel(), b, hole=.017, x=.0)
+        o = sprocket_x(f'{name}_cog{k}', t, .0018, M_steel(), b, hole=.017, x=.0, h=.0036, bev=.0003)
         o.location = (.058 - k * .0039, ra.y, ra.z)
         dr.append(o)
+    dr.append(cyl(f'{name}_lockring', .0155, .004, (.0605, ra.y, ra.z), M_steel(), b, 24, rot=(0, PI / 2, 0)))
     r17 = .0127 / (2 * math.sin(PI / 17)); r50 = .0127 / (2 * math.sin(PI / 50))
     ju = (ra.y + .006, ra.z - .052); jl = (ra.y + .018, ra.z - .112)
     P = belt([((bb.y, bb.z), r50, 1), ((ra.y, ra.z), r17, 1), (ju, .0165, -1), (jl, .0165, 1)], 64)
     dr += chain(f'{name}_ch', b, P, x=.044)
-    # rear derailleur
-    rd = node(f'{name}_rd', b, (.052, ra.y + .012, ra.z - .082))
-    dr.append(rbox(f'{name}_rdk', (.016, .04, .028), (.004, -.012, .05), M_black_alu(), rd, .006, rot=(.5, 0, 0)))
-    dr.append(cyl(f'{name}_rdb', .006, .02, (-.006, -.02, .068), M_steel(), rd, 10, rot=(0, PI / 2, 0)))
-    for xo in (0, -.016):
-        cg = extrude_shape(f'{name}_rdc{xo}', [(-.012, .04), (.012, .042), (.016, .0), (.01, -.04), (-.006, -.045), (-.014, -.01)], .0025, M_black_alu(), rd)
-        cg.rotation_euler = (0, 0, PI / 2); cg.location = (xo, .006, -.0); dr.append(cg)
+    dr += rear_derailleur(f'{name}_rd', b, ra, ju, jl)
     for k, (jy, jz) in enumerate((ju, jl)):
-        dr.append(gear_x(f'{name}_jk{k}', 11, .0135, .0168, .004, M_plastic(), b, x=.044))
+        dr.append(sprocket_x(f'{name}_jk{k}', 8, .004, M_plastic(), b, x=.044, h=.0035, bev=.0004))
         dr[-1].location = (.044, jy, jz)
-    # front derailleur cage
-    dr.append(rbox(f'{name}_fdc', (.02, .06, .015), (.045, bb.y - .035, bb.z + .11), M_black_alu(), b, .004, rot=(.25, 0, 0)))
+    st_dir = (st_top - bb).normalized()
+    dr += front_derailleur(f'{name}_fd', b, bb, st_dir)
     # disc calipers
     for wa, yy in ((ra, -1), (fa, 1)):
         dr.append(rbox(f'{name}_cal{yy}', (.025, .05, .03), (-.045, wa.y - .02 * yy, wa.z + .072), M_black_alu(), b, .006, rot=(.6 * yy, 0, 0)))
