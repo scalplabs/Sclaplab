@@ -33,3 +33,51 @@
 - "Man In Black With Phone" by suasanakreasi (CC Attribution) https://sketchfab.com/3d-models/man-in-black-with-phone-dca24ddb0a9c4a6cbdb92fff30b5f1ae
 - "Traveling Businessman fbx" by Muntashir Al-Abid (CC Attribution) https://sketchfab.com/3d-models/traveling-businessman-fbx-a42d8857681243559041b2b74af72206
 - "Businessman Checking His Phone" by restore50 (CC Attribution) https://sketchfab.com/3d-models/businessman-checking-his-phone-cdc3dd36b0f74421bb2abf2c6f94bdac
+- "Taxi NYC 1980" by zhe_kan (CC Attribution) https://sketchfab.com/3d-models/taxi-nyc-1980-ebb975dca8c64417b9f7be517297f9ad
+- "Toyota Crown Super Deluxe Mild Hybrid" by Andrasfi Games (CC Attribution) https://sketchfab.com/3d-models/toyota-crown-super-deluxe-mild-hybrid-6e357d856df44d98a615cac1d0c30b56
+- "Old Fridge" by dylanheyes (CC Attribution) https://sketchfab.com/3d-models/old-fridge-68d173f205344455933f861042b99fe3
+- "Dirty Car - Cadillac 75 Sedan 1953" by ROH3D (CC Attribution) https://sketchfab.com/3d-models/dirty-car-cadillac-75-sedan-1953-e08f2486cc0c49a7a2102561fb9b3377
+- "Toyota corolla e70 (1980)" by ditovirnantio (CC Attribution) https://sketchfab.com/3d-models/toyota-corolla-e70-1980-c4d66d21968c41da89114e2300578bc5
+- "Vintage Scales of Justice - Game Prop" by mana5677 (CC Attribution) https://sketchfab.com/3d-models/vintage-scales-of-justice-game-prop-35e04cc167534d7a876112ec1bc87679
+- "Container Ship" by RM02 (CC Attribution) https://sketchfab.com/3d-models/container-ship-aaa41cca946b4a08bc08cf692b7757be
+- "Container scan No. 8" by 3Dystopia (CC Attribution) https://sketchfab.com/3d-models/container-scan-no-8-f237d79d2a934a7589b9d9f1bdc42638
+- "Sea ​​container - Low Poly" by Mozhet_Moroz (CC Attribution) https://sketchfab.com/3d-models/sea-container-low-poly-979114d6e1754f5591735ef3e5e203d4
+- "Abandoned Factory" by Karim.Fares (CC Attribution-NonCommercial) https://sketchfab.com/3d-models/abandoned-factory-23879cef4c464cbfbe4f38436d489972
+- "Japanese Castle" by stephenk232 (CC Attribution) https://sketchfab.com/3d-models/japanese-castle-e071c604d5064980b071735cb693f9e2
+- "Realistic Palm Tree 4 Free" by Next Spring (CC Attribution) https://sketchfab.com/3d-models/realistic-palm-tree-4-free-917c18d6b2d04d33950dea6e20bc074f
+- "Demirchyan St 15, Yerevan — Tiny Yerevan" by 032zolotarev (CC Attribution) https://sketchfab.com/3d-models/demirchyan-st-15-yerevan-tiny-yerevan-6ba1bac5b71d47769bc6a160587641a1
+- "Vault door" by ArtOfOrlando (CC Attribution) https://sketchfab.com/3d-models/vault-door-b7f9cf66195546668d74c2d9d5cfb2b4
+- "Old iron safe" by Kirilllucas (CC Attribution) https://sketchfab.com/3d-models/old-iron-safe-8f5ed6f1b2f0400f8630349e7b484a99
+- "Snack Aisle Shelf 3D Model" by qanitaarif0207 (CC Attribution) https://sketchfab.com/3d-models/snack-aisle-shelf-3d-model-bb33ff49ced440778ebc2a567fab1fc7
+- "Shopping cart" by pamoan10 (CC Attribution-NonCommercial) https://sketchfab.com/3d-models/shopping-cart-1c75c94dbe15458db73006a2bde8ed0e
+- "Shopping Basket (reverse grip)" by filip.ollila (CC Attribution-NoDerivs) https://sketchfab.com/3d-models/shopping-basket-reverse-grip-824257352ed2460f9ac5171bc8d1a0fe
+- "Rustic Vegetable Display Rack 3D Model" by qanitaarif0207 (CC Attribution) https://sketchfab.com/3d-models/rustic-vegetable-display-rack-3d-model-3518e5fe4c4f4edc9bb6d87dae9a7be1
+- "Pepper Crate (Game Ready / 4K PBR)" by Meerschaum Digital (CC Attribution) https://sketchfab.com/3d-models/pepper-crate-game-ready-4k-pbr-690b5725419e4b05938f9a00ce818e78
+- "Metal Folding Chair" by Chen CheHsuan (CC Attribution) https://sketchfab.com/3d-models/metal-folding-chair-7a99fce4bdbd40e1b2949cdeb39a8fba
+- "Leather Office Chair - Low Polygon / Game Ready" by Renend Studio (CC Attribution) https://sketchfab.com/3d-models/leather-office-chair-low-polygon-game-ready-aee7ef0361b848d6b66bd3588fc2190c
+- "Graduation Cap Pro" by mahernahlab (CC Attribution) https://sketchfab.com/3d-models/graduation-cap-pro-48291f7500eb4c34b881ba32bcff2d41
+- "Pigeon #1" by ₦₥₵ ฿₵ (CC Attribution) https://sketchfab.com/3d-models/pigeon-1-640af0b61ea9454da08d4b75cb6bb6ae
+- "Japanese Cherry Tree (medium-Poly)" by Sereib (CC Attribution) https://sketchfab.com/3d-models/japanese-cherry-tree-medium-poly-e0306a4402b44fa08f55aa58518dcb9c
+- "Isosceles Highrise Concept" by VertaScan (CC Attribution) https://sketchfab.com/3d-models/isosceles-highrise-concept-12ae31bfd03b40248f47e505ac41c901
+- "Angled City Skyscraper (PSX)" by Kasugay𓅂 (Free Standard) https://sketchfab.com/3d-models/angled-city-skyscraper-psx-e4d5076aae1c4834b32c37c6dcdf49e4
+- "Japanese Building | CC0" by Lit For 20 (Free Standard) https://sketchfab.com/3d-models/japanese-building-cc0-4bde4dd51a3f4cacabc22324a7d0c62c
+- "Dagashiya shop (Japanese old snack shop)" by Sleepplus (CC Attribution-NonCommercial-NoDerivs) https://sketchfab.com/3d-models/dagashiya-shop-japanese-old-snack-shop-21f564d6a73a4f00ab3af2be56829f6f
+- "Japanese modern town house" by Home Design 3D (CC Attribution-NonCommercial-ShareAlike) https://sketchfab.com/3d-models/japanese-modern-town-house-92211c6a0b66470c860400b68799050c
+- "Japanese Residential Building | Blender" by Lit For 20 (Free Standard) https://sketchfab.com/3d-models/japanese-residential-building-blender-fe92871d50df489fb2f9760def3d4fcf
+- "Boeing 747-8i" by AF267 (CC Attribution) https://sketchfab.com/3d-models/boeing-747-8i-cd1977bedc32412fa1ce2cda23520b84
+- "Boeing 787 Dreamliner" by iSteven (CC Attribution-NonCommercial) https://sketchfab.com/3d-models/boeing-787-dreamliner-3ba8a5275d0e41968b34d367c34e8f0f
+- "Triton Mariner - tanker" by Brian Trepanier (CC Attribution) https://sketchfab.com/3d-models/triton-mariner-tanker-5eefccb5440a492d95ffb9ccf502ada4
+- "Oil Drum" by kubassa (CC Attribution) https://sketchfab.com/3d-models/oil-drum-61b602b7e959408f9c6c5bf6392bc4b7
+- "Classic Park Bench (Low Poly)" by Berk Gedik (CC Attribution) https://sketchfab.com/3d-models/classic-park-bench-low-poly-01a5b64427984632bb44242da3813bb1
+- "Swing Set" by Glowbox 3D (CC Attribution) https://sketchfab.com/3d-models/swing-set-8712f53da0e04736802f1bc84ca7df97
+- "Japanese pub ”whaling ship”：捕鯨船" by kazugoru (CC Attribution) https://sketchfab.com/3d-models/japanese-pub-whaling-ship-de49cd35e4d544f58eb8dbf0cc463e50
+- "Japanese bus "Nagoya City Bus" (Aichi)" by VRC-IW (CC Attribution-NonCommercial) https://sketchfab.com/3d-models/japanese-bus-nagoya-city-bus-aichi-37c0a04a7aef4139b6aa037d17e768e5
+- "Isuzu Erga Mio bus" by own.guest (CC Attribution) https://sketchfab.com/3d-models/isuzu-erga-mio-bus-050e8acd0bbc4da0902a8a874ef10fca
+- "Japanese neon sign set (low poly for background)" by YD Visual (CC Attribution) https://sketchfab.com/3d-models/japanese-neon-sign-set-low-poly-for-background-188e5d8dd2cb4f098871b5dd5f6fa990
+- "Kyoto Cityscene: Bus Stop" by Mikail Karaca (CC Attribution) https://sketchfab.com/3d-models/kyoto-cityscene-bus-stop-5eb07fc3b28f474dbf15b1bbac814c82
+- "National Diet Building (国会議事堂)" by Yuma The Builder (CC Attribution) https://sketchfab.com/3d-models/national-diet-building-fb6bf4f8d8604ba6981475a94e8bf651
+- "Japanese tavern / 居酒屋" by masanaga (CC Attribution-NonCommercial) https://sketchfab.com/3d-models/japanese-tavern-a888f3558dda485c9e6fc5f7ecfae117
+- "Japanese Bakery shop" by xiverra (CC Attribution) https://sketchfab.com/3d-models/japanese-bakery-shop-87cb93f1b80c481d8f36c1c611a11488
+- "Brown Leather Wallet" by Ersan Design (CC Attribution-NonCommercial-ShareAlike) https://sketchfab.com/3d-models/brown-leather-wallet-dcd91921a2a74f69bb92241b6d593725
+- "A20_city_bicycle" by PVE-visp (CC Attribution) https://sketchfab.com/3d-models/a20-city-bicycle-68309018e5dd44bd83a8b1026c6636a0
+- "Revolving entrance - Free 3D Model" by Horrd (CC Attribution) https://sketchfab.com/3d-models/revolving-entrance-free-3d-model-6db8c47745864bb39c13b5e527152450

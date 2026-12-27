@@ -15,3 +15,9 @@ build/pipeline/l5/rv/
 build/pipeline/l5/type/*.png
 !build/pipeline/l5/type/paper.png
 build/pipeline/l5/sty*/
+build/pipeline/m5_slow.log
+build/pipeline/l5/cat*/
+build/pipeline/l5/spd/
+build/pipeline/l5/chk*/
+build/pipeline/l5/clips/
+edit/clips/

@@ -1,0 +1,10 @@
+<!doctype html><html><head><base href="/"></head><body style="margin:0;background:#ddd"><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"./node/node_modules/three/build/three.module.js","three/addons/":"./node/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const L=(new URLSearchParams(location.search).get('m')).split(',');const N=L.length,C=8,W=240,H=220;
+document.body.style.width=C*W+'px';const R=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});R.setSize(C*W,Math.ceil(N/C)*H);R.setScissorTest(true);
+const ld=new GLTFLoader();
+window.renderAt=async()=>{for(let i=0;i<N;i++){const x=i%C*W,y=Math.floor(i/C)*H,yy=Math.ceil(N/C)*H-y-H;R.setViewport(x,yy,W,H);R.setScissor(x,yy,W,H);const S=new T.Scene();S.background=new T.Color(i%2?0xc4c8cc:0xd6d9dc);S.add(new T.HemisphereLight(0xffffff,0x888888,3));const d=new T.DirectionalLight(0xffffff,3);d.position.set(2,4,5);S.add(d);let t='';try{const g=await ld.loadAsync(L[i]);S.add(g.scene);g.scene.updateMatrixWorld(true);const b=new T.Box3().setFromObject(g.scene),s=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3());const r=s.length()/2;const cam=new T.PerspectiveCamera(30,W/H,r/100,r*20);cam.position.copy(c).add(new T.Vector3(.45,.35,1).normalize().multiplyScalar(r/Math.sin(.26)*.92));cam.lookAt(c);R.render(S,cam);t=s.toArray().map(v=>v.toFixed(1)).join('×')}catch(e){t='ERR'}
+const p=document.createElement('div');p.style.cssText=`position:absolute;left:${x+4}px;top:${y+2}px;font:12px sans-serif;color:#b00`;p.innerHTML=L[i].split('/').pop().replace(/\.gl.*/,'')+'<br>'+t;document.body.appendChild(p)}};window.ready=true;
+</script></body></html>
