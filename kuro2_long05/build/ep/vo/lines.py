@@ -2,7 +2,7 @@
 # spoken text (numbers in Hangul) and subtitle text (digits) must have the same number of space tokens
 import os, re
 V = 'tc_654c83085fa2797667b1c590'  # 유성 (Yuseong)
-TEMPO = 1.07
+TEMPO=1.05
 GAP = 0.16
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, '..', '..', '..', 'lines_v3.txt')
