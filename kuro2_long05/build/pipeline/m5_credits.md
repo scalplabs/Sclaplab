@@ -50,7 +50,6 @@
 - "Old iron safe" by Kirilllucas (CC Attribution) https://sketchfab.com/3d-models/old-iron-safe-8f5ed6f1b2f0400f8630349e7b484a99
 - "Snack Aisle Shelf 3D Model" by qanitaarif0207 (CC Attribution) https://sketchfab.com/3d-models/snack-aisle-shelf-3d-model-bb33ff49ced440778ebc2a567fab1fc7
 - "Shopping cart" by pamoan10 (CC Attribution-NonCommercial) https://sketchfab.com/3d-models/shopping-cart-1c75c94dbe15458db73006a2bde8ed0e
-- "Shopping Basket (reverse grip)" by filip.ollila (CC Attribution-NoDerivs) https://sketchfab.com/3d-models/shopping-basket-reverse-grip-824257352ed2460f9ac5171bc8d1a0fe
 - "Rustic Vegetable Display Rack 3D Model" by qanitaarif0207 (CC Attribution) https://sketchfab.com/3d-models/rustic-vegetable-display-rack-3d-model-3518e5fe4c4f4edc9bb6d87dae9a7be1
 - "Pepper Crate (Game Ready / 4K PBR)" by Meerschaum Digital (CC Attribution) https://sketchfab.com/3d-models/pepper-crate-game-ready-4k-pbr-690b5725419e4b05938f9a00ce818e78
 - "Metal Folding Chair" by Chen CheHsuan (CC Attribution) https://sketchfab.com/3d-models/metal-folding-chair-7a99fce4bdbd40e1b2949cdeb39a8fba
@@ -61,7 +60,6 @@
 - "Isosceles Highrise Concept" by VertaScan (CC Attribution) https://sketchfab.com/3d-models/isosceles-highrise-concept-12ae31bfd03b40248f47e505ac41c901
 - "Angled City Skyscraper (PSX)" by Kasugay𓅂 (Free Standard) https://sketchfab.com/3d-models/angled-city-skyscraper-psx-e4d5076aae1c4834b32c37c6dcdf49e4
 - "Japanese Building | CC0" by Lit For 20 (Free Standard) https://sketchfab.com/3d-models/japanese-building-cc0-4bde4dd51a3f4cacabc22324a7d0c62c
-- "Dagashiya shop (Japanese old snack shop)" by Sleepplus (CC Attribution-NonCommercial-NoDerivs) https://sketchfab.com/3d-models/dagashiya-shop-japanese-old-snack-shop-21f564d6a73a4f00ab3af2be56829f6f
 - "Japanese modern town house" by Home Design 3D (CC Attribution-NonCommercial-ShareAlike) https://sketchfab.com/3d-models/japanese-modern-town-house-92211c6a0b66470c860400b68799050c
 - "Japanese Residential Building | Blender" by Lit For 20 (Free Standard) https://sketchfab.com/3d-models/japanese-residential-building-blender-fe92871d50df489fb2f9760def3d4fcf
 - "Boeing 747-8i" by AF267 (CC Attribution) https://sketchfab.com/3d-models/boeing-747-8i-cd1977bedc32412fa1ce2cda23520b84
@@ -81,3 +79,48 @@
 - "Brown Leather Wallet" by Ersan Design (CC Attribution-NonCommercial-ShareAlike) https://sketchfab.com/3d-models/brown-leather-wallet-dcd91921a2a74f69bb92241b6d593725
 - "A20_city_bicycle" by PVE-visp (CC Attribution) https://sketchfab.com/3d-models/a20-city-bicycle-68309018e5dd44bd83a8b1026c6636a0
 - "Revolving entrance - Free 3D Model" by Horrd (CC Attribution) https://sketchfab.com/3d-models/revolving-entrance-free-3d-model-6db8c47745864bb39c13b5e527152450
+- "Asian Themed Low Poly Night City Buildings" by 99.Miles (CC Attribution) https://sketchfab.com/3d-models/asian-themed-low-poly-night-city-buildings-9f0343aff4814b758dc6e905aba5b5e0
+- "Low rise wall to wall office building" by aitortilla01 (CC Attribution) https://sketchfab.com/3d-models/low-rise-wall-to-wall-office-building-1f341f8261af4fb6a0dc910c2aae37a6
+- "Low rise wall to wall office building" by aitortilla01 (CC Attribution) https://sketchfab.com/3d-models/low-rise-wall-to-wall-office-building-dcf171dca9174000a0fa8d44660253d0
+- "Mid rise wall to wall office building" by aitortilla01 (CC Attribution) https://sketchfab.com/3d-models/mid-rise-wall-to-wall-office-building-4d2c3f3450ef4e849056b88b49873ce2
+- "Low rise wall to wall office building" by aitortilla01 (CC Attribution) https://sketchfab.com/3d-models/low-rise-wall-to-wall-office-building-2dd3bdd5e0724eb1b1025a922fa754cf
+- "Plastic Basket" by YIK (CC Attribution) https://sketchfab.com/3d-models/plastic-basket-c674944ba76843b69501b8cdbbfd7fa4
+- "Cash register" by Dester (CC Attribution) https://sketchfab.com/3d-models/cash-register-ac4a966b35da48ddb0621a821c351074
+- "grandpa" by goldextra.web (CC Attribution-NonCommercial-ShareAlike) https://sketchfab.com/3d-models/grandpa-6cf1168dc9e34241aa1b432982abbb5b
+- "Suitcase" by moh1t (CC Attribution) https://sketchfab.com/3d-models/suitcase-af389b9c83c146dd88c3f91246f1fb97
+- "Harbor crane" by MisterH (CC Attribution) https://sketchfab.com/3d-models/harbor-crane-d4d582ebd707426f93f1f5a9cdd0ce03
+- "Pete" by drifter33 (CC Attribution) https://sketchfab.com/3d-models/pete-14cb64770751479094e2ca07fb5e4793
+- "Old Japanese Store" by Frid.blend (CC Attribution) https://sketchfab.com/3d-models/old-japanese-store-d3442a89f7ff43ed9867d305b8951be0
+- "Female Hand" by yanix (CC Attribution) https://sketchfab.com/3d-models/female-hand-0144539af191427fb6b8185a17bac675
+- "Boy with Backpack" by restore50 (CC Attribution) https://sketchfab.com/3d-models/boy-with-backpack-d9155fb011d6493f8668fe3c9e3fb883
+- "Man Sitting" by apexpro (CC Attribution) https://sketchfab.com/3d-models/man-sitting-d8ca320050c6494581c34292356a280b
+- "Free 091 Aya OBJ" by ddd (CC Attribution) https://sketchfab.com/3d-models/free-091-aya-obj-1628ca49728a4d998f7bfed3b2f6d540
+- "JPN Petbottle" by adenotoxin (CC Attribution) https://sketchfab.com/3d-models/jpn-petbottle-efaac575105b4df583642794005a5afd
+- "Packaged-rice" by eeeankole (CC Attribution) https://sketchfab.com/3d-models/packaged-rice-80bf7a55d7b14e27b5955a55ac0b4632
+- "FREE | Fruits and Vegetables Pack (CS2)" by gettan (CC Attribution) https://sketchfab.com/3d-models/free-fruits-and-vegetables-pack-cs2-6706dd502e214389adc3245a3b019258
+- "Strawberry" by gelmi.com.br (CC Attribution) https://sketchfab.com/3d-models/strawberry-dd6a424807614544835c8cc4529d6f0d
+- "umbrella" by kowbassen (CC Attribution) https://sketchfab.com/3d-models/umbrella-99ab368be9eb474d9db3fa84ae68960e
+- "Bouquet / Rose red" by GardenBee (CC Attribution) https://sketchfab.com/3d-models/bouquet-rose-red-f1a984ec17b94cdd860b5e7c4fe40170
+- "Receipt printer - Free 3D Model" by Horrd (CC Attribution) https://sketchfab.com/3d-models/receipt-printer-free-3d-model-b853cb81a18040dd81ba5e49d89e550c
+- "Tokyo Tower" by Tigerar1 (Free Standard) https://sketchfab.com/3d-models/tokyo-tower-95c5b770d1764ab99c145d4bbe725f77
+- "Shinjuku Park Tower (Tokyo)" by aitortilla01 (CC Attribution) https://sketchfab.com/3d-models/shinjuku-park-tower-tokyo-0b53fac684a448349220104e8309956c
+- "Coat hanging on wall" by nathankw (CC Attribution-NonCommercial-ShareAlike) https://sketchfab.com/3d-models/coat-hanging-on-wall-a57b77b112d049baa6b83bf7b104f8c1
+- "Champagne Bottle" by SalrunMacaod (CC Attribution-NonCommercial) https://sketchfab.com/3d-models/champagne-bottle-b1cf459451ae4a33a4aad866d812fdd2
+- "Cyberpunk animated japanese LED neon sign" by YD Visual (CC Attribution) https://sketchfab.com/3d-models/cyberpunk-animated-japanese-led-neon-sign-fab087c62fc3459a8b7664757d980c28
+- "Japanese Neon Street Sign" by McManus Media (CC Attribution) https://sketchfab.com/3d-models/japanese-neon-street-sign-c91524e74c8c463ca3ddf71bc73911db
+- "Japanese Vending Machine" by filadog (CC Attribution) https://sketchfab.com/3d-models/japanese-vending-machine-4768555100004c75b5167d1aa02c683b
+- "[CC0] Newspaper Stack - Ready to Unity HDRP" by karlwirbelwind (CC Attribution) https://sketchfab.com/3d-models/cc0-newspaper-stack-ready-to-unity-hdrp-c4311a0b918643af97904e10c7a34efc
+- "Bag rise" by Garikmrs (CC Attribution) https://sketchfab.com/3d-models/bag-rise-0ea75c0731444be1b47b1a3725a0067c
+- "Realistic Trees Collection" by Jungle Jim (CC Attribution) https://sketchfab.com/3d-models/realistic-trees-collection-fe67c886eebf4bcb988d7c45e69995ad
+- "a street in Japan" by dasy444 (Free Standard) https://sketchfab.com/3d-models/a-street-in-japan-bab46de4e3204226bcd62f050b4a975e
+- "Japanese convenience store scene—For 20k views!!" by Katydid (CC Attribution) https://sketchfab.com/3d-models/japanese-convenience-store-scenefor-20k-views-9d783d55966f4324941a2cc7e2576bb0
+- "Kid Pointing to the Sky" by restore50 (CC Attribution) https://sketchfab.com/3d-models/kid-pointing-to-the-sky-bbaf700d91114bb7ba38692b5bf92e38
+- "Asian Wet Market barbecue street food stall scan" by Alben Tan (CC Attribution) https://sketchfab.com/3d-models/asian-wet-market-barbecue-street-food-stall-scan-89ba4f01b0e048a7b60282c9c4f5a74a
+- "Cabbage" by Meerschaum Digital (CC Attribution) https://sketchfab.com/3d-models/cabbage-654306fc3ae344c7b9e7a9a40faca45b
+- "Theater Stage Curtains" by fuglee (CC Attribution) https://sketchfab.com/3d-models/theater-stage-curtains-8633a0c7ef7540c099d4a1796fc12fef
+- "Singapore Office Skyscraper [FREE]" by 99.Miles (CC Attribution) https://sketchfab.com/3d-models/singapore-office-skyscraper-free-2305f0fe03ba44229a1f768dcb48bd8f
+- "Korean POS Checkout Set (한국 계산대 포스기)" by jjj0605 (CC Attribution) https://sketchfab.com/3d-models/korean-pos-checkout-set-8449da58e7884f07bf4e267d029c56ec
+- "Female hand" by deep3dstudio (CC Attribution-NonCommercial) https://sketchfab.com/3d-models/female-hand-3e9b8ad1942048e3a267d92fb1124d46
+- "Fictional Building 1 [Night Version]" by ProAI360 (Free Standard) https://sketchfab.com/3d-models/fictional-building-1-night-version-e255e8ca76454b04a9e916b685b5e7e8
+- "Modern Chinese Street Lamp" by Cyrus_JS (CC Attribution) https://sketchfab.com/3d-models/modern-chinese-street-lamp-ce9d029fe1c14d01b9193b2c31f7c484
+- "Traffic Cones" by HGowl (CC Attribution) https://sketchfab.com/3d-models/traffic-cones-822f8e30bad4469e808b8c32d9c8aa10

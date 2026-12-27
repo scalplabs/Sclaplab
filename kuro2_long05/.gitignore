@@ -21,3 +21,6 @@ build/pipeline/l5/spd/
 build/pipeline/l5/chk*/
 build/pipeline/l5/clips/
 edit/clips/
+build/pipeline/l5/sheet_*.jpg
+build/pipeline/l5/ca/
+build/pipeline/l5/cb/

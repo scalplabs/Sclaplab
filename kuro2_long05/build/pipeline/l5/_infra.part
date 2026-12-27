@@ -1,10 +1,19 @@
 /* ---------- post-processing: AO + bloom + depth of field ---------- */
 const camR=new THREE.PerspectiveCamera(36,W/H,.05,400);
 const composer=new EffectComposer(R);composer.renderTarget1.samples=composer.renderTarget2.samples=4;const rp=new RenderPass(S,camR);composer.addPass(rp);
-const gtao=new GTAOPass(S,camR,W,H);gtao.updateGtaoMaterial?.({radius:.5,distanceExponent:1,thickness:1,scale:1.2,samples:12});gtao.blendIntensity=.9;composer.addPass(gtao);
+const gtao=new GTAOPass(S,camR,W,H);gtao.updateGtaoMaterial?.({radius:.5,distanceExponent:1,thickness:1,scale:1.2,samples:12});gtao.blendIntensity=.9;{const z=gtao.setSize.bind(gtao);gtao.setSize=(w,h)=>z(w>>1,h>>1);gtao.setSize(W,H)}composer.addPass(gtao); // occlusion at half size: same look, a second less per frame
 const bloom=new UnrealBloomPass(new THREE.Vector2(W,H),.28,.55,.9);composer.addPass(bloom);
 const bokeh=new BokehPass(S,camR,{focus:8,aperture:.0006,maxblur:.006});composer.addPass(bokeh);
 composer.addPass(new OutputPass());
+// lens look: barrel curve with a slight colour fringe, pixel grid, vignette, grain (was a separate python step)
+const {ShaderPass}=await import('three/addons/postprocessing/ShaderPass.js');
+const lens=new ShaderPass({uniforms:{sat:{value:1},con:{value:1},tint:{value:new THREE.Vector3(1,1,1)},tDiffuse:{value:null},seed:{value:0},amt:{value:Q.get('raw')?0:1}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`uniform sampler2D tDiffuse;uniform float seed,amt,sat,con;uniform vec3 tint;varying vec2 u;
+vec2 b(float k){vec2 n=u*2.-1.;float r=dot(n,n);return (n*(1.-k*r)*(1.+k*.55))*.5+.5;}
+float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+void main(){vec4 c0=texture2D(tDiffuse,u);if(amt<.5){gl_FragColor=c0;return;}vec3 c=vec3(texture2D(tDiffuse,b(.040)).r,texture2D(tDiffuse,b(.036)).g,texture2D(tDiffuse,b(.032)).b);
+float K=smoothstep(.13,.30,c.g-c.r)*smoothstep(.20,.42,c.b-c.r)*smoothstep(-.02,.06,c.b-c.g);float Y=dot(c,vec3(.27,.62,.11));vec3 q=mix(vec3(Y),c,sat)*tint;q=(q-.42)*con+.42;c=mix(q,c,K);vec2 p=gl_FragCoord.xy,n=u*2.-1.;
+c*=(1.-.040*(.5+.5*cos(6.28318*p.x/4.5)))*(1.-.060*(.5+.5*cos(6.28318*p.y/6.)))*(1.-.18*max(dot(n,n)-.35,0.));
+float g=h(p+seed*vec2(37.7,91.3))+h(p*1.3+seed*vec2(11.1,57.7))-1.;c+=g*.021;gl_FragColor=vec4(c,1.);}`});composer.addPass(lens);
 function shoot(cam,focus,ap=.0006){camR.copy(cam);camR.updateProjectionMatrix();bokeh.uniforms.focus.value=focus;bokeh.uniforms.aperture.value=ap;composer.render()}
 
 /* ---------- overlay helpers ---------- */
@@ -26,3 +35,7 @@ const env=(k,int=.8,bg=null,blur=0)=>{S.environment=ENV[k];S.environmentIntensit
 const sunAt=(g,d,int=2,col=0xffffff)=>{sun.position.set(g.position.x+d[0],d[1],g.position.z+d[2]);sun.target.position.set(g.position.x,0,g.position.z);sun.intensity=int;sun.color.setHex(col)};
 const camSet=(cam,g,pos,look,fov=36)=>{const nf=Math.min(fov*FOVK,56),kk=Math.tan(fov*Math.PI/360)/Math.tan(nf*Math.PI/360);pos=pos.map((v,i)=>look[i]+(v-look[i])*kk);cam.fov=nf;cam.position.set(g.position.x+pos[0],pos[1],g.position.z+pos[2]);cam.lookAt(g.position.x+look[0],look[1],g.position.z+look[2]);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);return Math.hypot(pos[0]-look[0],pos[1]-look[1],pos[2]-look[2])};
 
+
+// colour by era. the sky-blue of the ice bar is left alone in every one of them
+const GRADE={now:[1.06,1.02,[1,1,1]],gold:[1.10,1.04,[1.05,1.0,.92]],crash:[.52,1.07,[.95,.99,1.05]],cold:[.40,1.03,[.94,.995,1.065]],dusk:[.86,1.04,[1.02,1.0,.98]]};
+const GR=k=>{const g=GRADE[k];lens.uniforms.sat.value=g[0];lens.uniforms.con.value=g[1];lens.uniforms.tint.value.set(...g[2])};
