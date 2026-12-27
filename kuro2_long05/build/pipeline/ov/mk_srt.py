@@ -9,9 +9,13 @@ def cost(g,k):
     if re.match(r'(엔|명|채|날|밖에|버스를|왔습니다|않는|못 )',b) or a in('여섯','인건비를','여유가','흔들며','모자란'):c+=50
     if len(a)==1:c+=6
     return c
+SKIP={'h09':0,'a18':'땅값은,','b16':'저희가'}  # these words are on screen as large text
 for s in S:
+    W=s['words'];k=SKIP.get(s['id'])
+    if k==0:continue
+    if k:W=W[:[k in w['w'] for w in W].index(True)]
     G=[];seg=[]
-    for w in s['words']:
+    for w in W:
         seg.append(w)
         if re.search(r'[.,?!]$',w['w']):G.append(seg);seg=[]
     if seg:G.append(seg)
