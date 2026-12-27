@@ -1,4 +1,4 @@
-# 사람·캐릭터 / People & characters (145)
+# 사람·캐릭터 / People & characters (151)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -256,3 +256,14 @@
 | `ka_human_hq_wedding_guest` | 0.49 x 0.47 x 1.64 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_wedding_guest.jpg) |
 | `ka_human_hq_video_owner` | 0.57 x 0.35 x 1.71 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_video_owner.jpg) |
 | `ka_human_hq_boat_attendant` | 0.59 x 0.38 x 1.80 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_boat_attendant.jpg) |
+
+## HQ rigged drama cast 15 (pawnbroker, jockey, bank teller, mourner, apron ground crew, burglar) (6)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_human_hq_pawnbroker` | 0.56 x 0.34 x 1.69 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_pawnbroker.jpg) |
+| `ka_human_hq_jockey` | 0.54 x 0.32 x 1.68 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_jockey.jpg) |
+| `ka_human_hq_bank_teller` | 0.48 x 0.33 x 1.64 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_bank_teller.jpg) |
+| `ka_human_hq_mourner` | 0.49 x 0.47 x 1.63 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_mourner.jpg) |
+| `ka_human_hq_ground_crew` | 0.60 x 0.38 x 1.83 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_ground_crew.jpg) |
+| `ka_human_hq_burglar` | 0.59 x 0.38 x 1.81 | idle, walk, sit_down, stand_up, sit_idle, talk, turn_head, wave, nod, think, smile, laugh, angry, shout, sad, surprised, phone, drink, slap, point, arms_crossed, cry, shock, clap, kneel, bow, punch, lie_back, type | [jpg](../preview/ka_human_hq_burglar.jpg) |

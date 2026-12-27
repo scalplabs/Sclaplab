@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (496)
+# 실내 세트·방 / Rooms & walk-in sets (504)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1369,3 +1369,31 @@
 |---|---|---|---|
 | `ka_set_bank_vault` | 10.60 x 9.00 x 3.08 | alarm, boxes, lasers, illuminate, door | [jpg](../preview/ka_set_bank_vault.jpg) |
 | `ka_set_canola_field` | 200.00 x 97.00 x 13.30 | wind, illuminate, petals, sea, windmill | [jpg](../preview/ka_set_canola_field.jpg) |
+
+## Sets: private jet apron with hangar and red carpet, family burial hill (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_jet_tarmac` | 80.00 x 62.51 x 16.10 | doors, stairs, engines, beacon, illuminate | [jpg](../preview/ka_set_jet_tarmac.jpg) |
+| `ka_set_grave_hill` | 200.00 x 62.81 x 22.40 | birds, incense, illuminate, pines, grass | [jpg](../preview/ka_set_grave_hill.jpg) |
+
+## Sets: back-street pawn shop, horse racing track with grandstand and runners (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_pawn_shop` | 6.12 x 5.12 x 2.78 | tray, fan, illuminate, neon, safe | [jpg](../preview/ka_set_pawn_shop.jpg) |
+| `ka_set_race_track` | 130.00 x 90.00 x 22.10 | flags, gate, race, gallop, illuminate, board | [jpg](../preview/ka_set_race_track.jpg) |
+
+## Sets: outdoor water park with wave pool and slides, drive-in cinema (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_waterpark` | 70.00 x 50.24 x 16.50 | illuminate, parasols, bucket, sprays, river, waves | [jpg](../preview/ka_set_waterpark.jpg) |
+| `ka_set_drive_in` | 90.00 x 70.00 x 21.81 | beam, cars, illuminate, film, neon | [jpg](../preview/ka_set_drive_in.jpg) |
+
+## Sets: bamboo forest walk with pavilion, fast-food burger restaurant (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_bamboo_walk` | 100.44 x 86.00 x 26.89 | leaves, lanterns, illuminate, sway, stream | [jpg](../preview/ka_set_bamboo_walk.jpg) |
+| `ka_set_burger_joint` | 30.00 x 18.58 x 3.55 | door, fryer, grill, illuminate, menus, pickup | [jpg](../preview/ka_set_burger_joint.jpg) |
