@@ -14,3 +14,4 @@ build/pipeline/l5/still*/
 build/pipeline/l5/rv/
 build/pipeline/l5/type/*.png
 !build/pipeline/l5/type/paper.png
+build/pipeline/l5/sty*/

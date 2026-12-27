@@ -8,11 +8,13 @@
 @font-face{font-family:P;src:url(px/Pretendard-Black.otf);font-weight:900}
 @font-face{font-family:NJ;src:url(font5/noto-sans-jp-japanese-900-normal.woff2);font-weight:900}
 @font-face{font-family:YM;src:url(font5/yusei-magic-japanese-400-normal.woff2)}
+@font-face{font-family:NK;src:url(font5/noto-serif-kr-latin-900-normal.woff2);unicode-range:U+0-2FF}
+@font-face{font-family:NK;src:url(font5/noto-serif-kr-korean-900-normal.woff2);unicode-range:U+AC00-D7AF,U+3000-318F}
 @font-face{font-family:SM;src:url(font5/shippori-mincho-japanese-800-normal.woff2)}
 html,body{margin:0;background:#000;overflow:hidden;width:1920px;height:1080px;font-family:P}
 canvas{display:block}
 #ov{position:absolute;left:0;top:0;pointer-events:none}
-#sub{position:absolute;left:0;right:0;top:868px;height:76px;text-align:center;font-weight:700;font-size:56px;white-space:nowrap;letter-spacing:-.5px}
+#sub{position:absolute;left:0;right:0;top:872px;height:76px;text-align:center;font-weight:600;font-size:50px;white-space:nowrap;letter-spacing:-.5px}
 #sub span{display:inline-block;margin:0 11px;paint-order:stroke fill}
 #labs{position:absolute;inset:0;pointer-events:none}
 .lab{position:absolute;white-space:nowrap;text-align:center;transform:translate(-50%,-100%)}
