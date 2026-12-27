@@ -235,7 +235,13 @@ Drama cast 14 (`src/a_human_hq19.py`): `ka_human_hq_baseball_player` (blue cap, 
 `ka_human_hq_boat_attendant` (white cap, orange top). They pair with the ballpark, rehab gym, garden wedding, video rental
 and swan lake sets. Previews: `previews/human_hq/cast14/`.
 
-All 103 HQ people (Dec 27) share 29 clips: the 10 base clips above, six expressions, eight drama gestures and five whole-body actions.
+Drama cast 15 (`src/a_human_hq20.py`): `ka_human_hq_pawnbroker` (older man, dark green top, brown trousers),
+`ka_human_hq_jockey` (red helmet, red silks, white breeches), `ka_human_hq_bank_teller` (bob hair, navy top, grey trousers),
+`ka_human_hq_mourner` (long hair, all black, long skirt), `ka_human_hq_ground_crew` (navy cap, high-vis yellow top) and
+`ka_human_hq_burglar` (black cap, all black). They pair with the pawn shop, race track, bank vault, grave hill and jet
+tarmac sets. Previews: `previews/human_hq/cast15/`.
+
+All 109 HQ people (Dec 27) share 29 clips: the 10 base clips above, six expressions, eight drama gestures and five whole-body actions.
 - Expressions (`src/human_expr.py`): `smile`, `laugh`, `angry`, `shout`, `sad`, `surprised`. The face shapes are glTF morph
   targets named `smile`, `angry`, `sad`, `surprised` on the skin (and brows), so you can also mix them over any other clip by
   setting `mesh.morphTargetInfluences[mesh.morphTargetDictionary['smile']] = 0.8` (e.g. `talk` + smile).
