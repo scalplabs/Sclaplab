@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (480)
+# 실내 세트·방 / Rooms & walk-in sets (484)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -12,6 +12,7 @@
 ![sets 8](../index/sheets/sets_8.jpg)
 ![sets 9](../index/sheets/sets_9.jpg)
 ![sets 10](../index/sheets/sets_10.jpg)
+![sets 11](../index/sheets/sets_11.jpg)
 
 ## Rooms (cutaway interiors) (10)
 
@@ -1312,3 +1313,17 @@
 |---|---|---|---|
 | `ka_set_tank_roof` | 120.00 x 67.30 x 24.00 | fans, beacon, door, illuminate, wind | [jpg](../preview/ka_set_tank_roof.jpg) |
 | `ka_set_video_rental` | 8.12 x 6.12 x 2.78 | curtain, rewind, tv, illuminate | [jpg](../preview/ka_set_video_rental.jpg) |
+
+## Sets: hospital rehabilitation gym, lake park dock with swan pedal boats (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_rehab_gym` | 12.15 x 9.38 x 3.08 | ball, bike, curtain, illuminate, treadmill | [jpg](../preview/ka_set_rehab_gym.jpg) |
+| `ka_set_swan_lake` | 84.98 x 56.43 x 7.77 | illuminate, boats, water, willow | [jpg](../preview/ka_set_swan_lake.jpg) |
+
+## Sets: baseball ballpark infield at night, airport premium lounge (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_ballpark` | 140.00 x 140.00 x 32.83 | pitch, flags, flash, illuminate, scoreboard | [jpg](../preview/ka_set_ballpark.jpg) |
+| `ka_set_airport_lounge` | 200.00 x 130.15 x 10.67 | steam, fids, illuminate, plane | [jpg](../preview/ka_set_airport_lounge.jpg) |

@@ -8,7 +8,7 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_airport_lounge` | - | - | [jpg](../preview/ka_set_airport_lounge.jpg) |
-| `ka_set_ballpark` | - | - | [jpg](../preview/ka_set_ballpark.jpg) |
-| `ka_set_rehab_gym` | - | - | [jpg](../preview/ka_set_rehab_gym.jpg) |
-| `ka_set_swan_lake` | - | - | [jpg](../preview/ka_set_swan_lake.jpg) |
+| `ka_set_cinema_lobby` | - | - | - |
+| `ka_set_cooking_show` | - | - | - |
+| `ka_set_fish_auction` | - | - | [jpg](../preview/ka_set_fish_auction.jpg) |
+| `ka_set_hot_spring` | - | - | [jpg](../preview/ka_set_hot_spring.jpg) |
