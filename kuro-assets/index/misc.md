@@ -8,7 +8,7 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_cinema_lobby` | - | - | - |
-| `ka_set_cooking_show` | - | - | - |
-| `ka_set_fish_auction` | - | - | [jpg](../preview/ka_set_fish_auction.jpg) |
-| `ka_set_hot_spring` | - | - | [jpg](../preview/ka_set_hot_spring.jpg) |
+| `ka_set_auto_repair` | - | - | [jpg](../preview/ka_set_auto_repair.jpg) |
+| `ka_set_hostel_room` | - | - | - |
+| `ka_set_ice_fishing` | - | - | [jpg](../preview/ka_set_ice_fishing.jpg) |
+| `ka_set_lantern_street` | - | - | - |

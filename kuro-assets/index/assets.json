@@ -1,5 +1,5 @@
 {
- "total": 1903,
+ "total": 1907,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 484,
+   "count": 488,
    "page": "index/sets.md"
   },
   {
@@ -40189,6 +40189,106 @@
    "size_mb": 1.47
   },
   {
+   "name": "ka_set_fish_auction",
+   "group": "Sets: dawn fish auction floor at a harbour, outdoor hot spring bath on a snowy night",
+   "module": "a_set_fishauction_hotspring",
+   "size_m": [
+    60.0,
+    48.15,
+    9.65
+   ],
+   "clips": [
+    "forklift",
+    "lamps",
+    "illuminate",
+    "bell",
+    "water"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_fish_auction.glb",
+   "preview": "preview/ka_set_fish_auction.jpg",
+   "has_preview": true,
+   "size_mb": 2.5
+  },
+  {
+   "name": "ka_set_hot_spring",
+   "group": "Sets: dawn fish auction floor at a harbour, outdoor hot spring bath on a snowy night",
+   "module": "a_set_fishauction_hotspring",
+   "size_m": [
+    40.0,
+    40.0,
+    16.81
+   ],
+   "clips": [
+    "lanterns",
+    "illuminate",
+    "snow",
+    "pour",
+    "steam"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_hot_spring.glb",
+   "preview": "preview/ka_set_hot_spring.jpg",
+   "has_preview": true,
+   "size_mb": 1.48
+  },
+  {
+   "name": "ka_set_cooking_show",
+   "group": "Sets: TV cooking competition studio, multiplex cinema lobby with concession",
+   "module": "a_set_cookshow_cinemalobby",
+   "size_m": [
+    14.3,
+    11.75,
+    5.54
+   ],
+   "clips": [
+    "cam",
+    "clock",
+    "gong",
+    "illuminate",
+    "flame"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_cooking_show.glb",
+   "preview": "preview/ka_set_cooking_show.jpg",
+   "has_preview": true,
+   "size_mb": 1.43
+  },
+  {
+   "name": "ka_set_cinema_lobby",
+   "group": "Sets: TV cooking competition studio, multiplex cinema lobby with concession",
+   "module": "a_set_cookshow_cinemalobby",
+   "size_m": [
+    16.15,
+    16.12,
+    4.58
+   ],
+   "clips": [
+    "popcorn",
+    "kiosk",
+    "illuminate",
+    "marquee",
+    "board"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_cinema_lobby.glb",
+   "preview": "preview/ka_set_cinema_lobby.jpg",
+   "has_preview": true,
+   "size_mb": 0.73
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -44208,7 +44308,7 @@
    "size_mb": 12.49
   },
   {
-   "name": "ka_set_cinema_lobby",
+   "name": "ka_set_auto_repair",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -44217,43 +44317,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_cinema_lobby.glb",
-   "preview": "preview/ka_set_cinema_lobby.jpg",
-   "has_preview": false,
-   "size_mb": 0.67
-  },
-  {
-   "name": "ka_set_cooking_show",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_cooking_show.glb",
-   "preview": "preview/ka_set_cooking_show.jpg",
-   "has_preview": false,
-   "size_mb": 1.43
-  },
-  {
-   "name": "ka_set_fish_auction",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_fish_auction.glb",
-   "preview": "preview/ka_set_fish_auction.jpg",
+   "glb": "glb/ka_set_auto_repair.glb",
+   "preview": "preview/ka_set_auto_repair.jpg",
    "has_preview": true,
-   "size_mb": 2.5
+   "size_mb": 1.46
   },
   {
-   "name": "ka_set_hot_spring",
+   "name": "ka_set_hostel_room",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -44262,10 +44332,40 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_hot_spring.glb",
-   "preview": "preview/ka_set_hot_spring.jpg",
+   "glb": "glb/ka_set_hostel_room.glb",
+   "preview": "preview/ka_set_hostel_room.jpg",
+   "has_preview": false,
+   "size_mb": 1.18
+  },
+  {
+   "name": "ka_set_ice_fishing",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_ice_fishing.glb",
+   "preview": "preview/ka_set_ice_fishing.jpg",
    "has_preview": true,
-   "size_mb": 1.48
+   "size_mb": 2.0
+  },
+  {
+   "name": "ka_set_lantern_street",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_lantern_street.glb",
+   "preview": "preview/ka_set_lantern_street.jpg",
+   "has_preview": false,
+   "size_mb": 4.53
   },
   {
    "name": "ka_set_yeouido_named",

@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (484)
+# 실내 세트·방 / Rooms & walk-in sets (488)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1327,3 +1327,17 @@
 |---|---|---|---|
 | `ka_set_ballpark` | 140.00 x 140.00 x 32.83 | pitch, flags, flash, illuminate, scoreboard | [jpg](../preview/ka_set_ballpark.jpg) |
 | `ka_set_airport_lounge` | 200.00 x 130.15 x 10.67 | steam, fids, illuminate, plane | [jpg](../preview/ka_set_airport_lounge.jpg) |
+
+## Sets: dawn fish auction floor at a harbour, outdoor hot spring bath on a snowy night (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_fish_auction` | 60.00 x 48.15 x 9.65 | forklift, lamps, illuminate, bell, water | [jpg](../preview/ka_set_fish_auction.jpg) |
+| `ka_set_hot_spring` | 40.00 x 40.00 x 16.81 | lanterns, illuminate, snow, pour, steam | [jpg](../preview/ka_set_hot_spring.jpg) |
+
+## Sets: TV cooking competition studio, multiplex cinema lobby with concession (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_cooking_show` | 14.30 x 11.75 x 5.54 | cam, clock, gong, illuminate, flame | [jpg](../preview/ka_set_cooking_show.jpg) |
+| `ka_set_cinema_lobby` | 16.15 x 16.12 x 4.58 | popcorn, kiosk, illuminate, marquee, board | [jpg](../preview/ka_set_cinema_lobby.jpg) |
