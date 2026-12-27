@@ -1,0 +1,15 @@
+const IC=new Map();const img=p=>{if(!IC.has(p)){const i=new Image();i.src=p;IC.set(p,i.decode().then(()=>i))}return IC.get(p)};
+const lab2=(x,y,t,s,a)=>`<div class="lab" style="left:${x}px;top:${y}px;opacity:${a}"><div class="t" style="font-size:54px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.85)">${t}</div><div class="u" style="background:#fff"></div><div class="s" style="font-size:26px;color:#e0e0e0;text-shadow:0 2px 6px rgba(0,0,0,.85)">${s}</div></div>`;
+function ringAt(x,y,rx,ry,k){if(k<=0)return;ov.save();ov.strokeStyle='#2f7bff';ov.lineWidth=7;ov.lineCap='round';ov.shadowColor='rgba(0,0,0,.6)';ov.shadowBlur=6;ov.beginPath();ov.ellipse(x,y,rx,ry,.04,.3,.3+k*Math.PI*2.05);ov.stroke();ov.restore()}
+const SCR=[-.128,1.079,-1.489];
+const hh=(t,f,a)=>a*(Math.sin(t*f)*.6+Math.sin(t*f*2.3+1.7)*.4);
+function tvPaper(g,draw){g.fillStyle='#efece4';g.fillRect(0,0,1350,1080);draw(g)}
+let TR=null;const flash=(t,t0,kind='whip')=>{const k=t-t0;if(k>=0&&k<.42)TR={k,kind}};
+function applyTR(){const C=R.domElement;C.style.transform='';C.style.filter='';if(!TR)return;const {k,kind}=TR;TR=null;
+  if(kind==='whip'){const a=1-ease(c01(k/.32));C.style.transform=`translateX(${(-150*a).toFixed(1)}px) scale(${(1+.06*a).toFixed(3)})`;C.style.filter=`blur(${(a*18).toFixed(1)}px)`}
+  else if(kind==='wipe'){const x=lerp(-120,W+260,ease(c01(k/.42)));ov.save();ov.translate(x,H/2);ov.rotate(.07);ov.shadowColor='rgba(0,0,0,.45)';ov.shadowBlur=28;ov.fillStyle='#f6f4ee';ov.fillRect(0,-H,W*1.8,H*2);ov.shadowBlur=0;ov.strokeStyle='#2f7bff';ov.lineWidth=6;ov.beginPath();ov.moveTo(18,-H);ov.lineTo(18,H);ov.stroke();ov.restore()}
+  else{const a=ease(c01(k/.3)),hh2=Math.max(3,H*a);ov.save();ov.fillStyle='#000';ov.fillRect(0,0,W,(H-hh2)/2+1);ov.fillRect(0,(H+hh2)/2-1,W,(H-hh2)/2+2);ov.fillStyle=`rgba(235,240,255,${((1-a)*.85).toFixed(2)})`;ov.fillRect(0,(H-hh2)/2,W,hh2);ov.restore()}}
+const _w=new THREE.Vector3();const wpos=(o,g)=>o.getWorldPosition(_w).clone().sub(g.position);
+function paperCard(x,y,w,h,rot,k,draw){if(k<=0)return;ov.save();ov.translate(x,lerp(y+60,y,ease(k)));ov.rotate(rot);ov.globalAlpha=c01(k*2);ov.shadowColor='rgba(0,0,0,.5)';ov.shadowBlur=24;ov.fillStyle='#f6f4ee';ov.fillRect(-w/2,-h/2,w,h);ov.shadowBlur=0;draw(ov,w,h);ov.restore()}
+const proj=(cam,g,p)=>{const v=new THREE.Vector3(g.position.x+p[0],p[1],g.position.z+p[2]).project(cam);return [(v.x*.5+.5)*W,(-v.y*.5+.5)*H]};
+function camRaw(cam,g,pos,look,fov){cam.fov=fov;cam.position.set(g.position.x+pos[0],pos[1],g.position.z+pos[2]);cam.lookAt(g.position.x+look[0],look[1],g.position.z+look[2]);cam.updateProjectionMatrix();cam.updateMatrixWorld(true)}

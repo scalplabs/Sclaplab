@@ -1,3 +1,16 @@
 build/ep/vo/v1/
 build/ep/vo/vo_norm.wav
 __pycache__/
+build/pipeline/m5/
+build/pipeline/phm/
+build/pipeline/ph5/tex/
+build/pipeline/ph5/hdr/
+build/pipeline/clip5/*/
+build/pipeline/m5_get.log
+build/pipeline/l5/scene*.html
+build/pipeline/l5/full/
+build/pipeline/l5/post/
+build/pipeline/l5/still*/
+build/pipeline/l5/rv/
+build/pipeline/l5/type/*.png
+!build/pipeline/l5/type/paper.png

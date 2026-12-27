@@ -1,0 +1,41 @@
+<!doctype html><html><head><base href="/"><meta charset="utf-8"><style>
+@font-face{font-family:P;src:url(px/Pretendard-SemiBold.otf);font-weight:600}@font-face{font-family:P;src:url(px/Pretendard-Regular.otf);font-weight:400}@font-face{font-family:P;src:url(px/Pretendard-Bold.otf);font-weight:700}@font-face{font-family:P;src:url(px/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:H;src:url(font5/hahmlet-latin-700-normal.woff2);unicode-range:U+0-2FF}@font-face{font-family:H;src:url(font5/hahmlet-korean-700-normal.woff2);unicode-range:U+AC00-D7AF,U+3000-318F}
+@font-face{font-family:N;src:url(font5/noto-serif-kr-latin-900-normal.woff2);unicode-range:U+0-2FF}@font-face{font-family:N;src:url(font5/noto-serif-kr-korean-900-normal.woff2);unicode-range:U+AC00-D7AF,U+3000-318F}
+@font-face{font-family:O;src:url(font5/oswald-latin-600-normal.woff2)}
+body{margin:0;width:1920px;height:1080px;overflow:hidden;position:relative;background:#000}img.bg{position:absolute;inset:0;width:1920px;height:1080px}
+.logo{position:absolute;left:92px;top:72px;width:62px;opacity:.9}.x{position:absolute;white-space:nowrap}
+.sub{position:absolute;left:0;right:0;text-align:center;font-family:P}
+.g{position:absolute;inset:0}
+/* A: serif, quiet, set beside the subject */
+.A .n{font-family:N;color:#fff;letter-spacing:-.03em;line-height:1;text-shadow:0 2px 26px rgba(0,0,0,.5)}.A .l{font-family:P;font-weight:600;color:#fff;opacity:.92;text-shadow:0 1px 10px rgba(0,0,0,.7)}.A .sub{top:930px;font-weight:600;font-size:43px;color:#fff;letter-spacing:-.01em;text-shadow:0 1px 3px rgba(0,0,0,.75),0 2px 16px rgba(0,0,0,.65)}
+/* B: tall numerals with a hairline */
+.B .n{font-family:O;color:#fff;letter-spacing:-.01em;line-height:1;text-shadow:0 4px 34px rgba(0,0,0,.45)}.B .n i{font:700 .42em P;margin-left:.12em}.B .l{font-family:P;font-weight:600;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}.B .r{background:#fff;height:2px;margin:16px 0 20px;opacity:.85}.B .sub{top:930px;font-weight:700;font-size:45px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8),0 2px 16px rgba(0,0,0,.65)}
+/* C: printed paper slip, marker drawn on the paper */
+.C .p{position:absolute;background:#f4efe3 url(l5/type/paper.png);box-shadow:0 14px 34px rgba(0,0,0,.42),0 2px 5px rgba(0,0,0,.35);color:#1c1a17;white-space:nowrap}.C .n{font-family:N;letter-spacing:-.035em;line-height:1;position:relative;display:inline-block}.C .l{font-family:P;font-weight:600;color:#5d564b}.C .sub{top:930px;font-weight:600;font-size:43px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75),0 2px 16px rgba(0,0,0,.65)}
+.mk{position:absolute;mix-blend-mode:multiply;pointer-events:none}
+</style></head><body><img class="bg" id="bg"><div class="g" id="g"></div><img class="logo" id="lg" src="px/g/logo_white.png"><script type="module">
+const Q=new URLSearchParams(location.search),st=Q.get('s'),sc=+Q.get('c');const F=['t_010.30','t_024.00','t_026.00','t_030.10'];
+bg.src=`l5/rv/${F[sc]}.jpg`;g.classList.add(st);const SUB=['1.5배가 됐죠.','2025년은 487만 엔입니다.','28년 동안, 4% 올랐습니다.','일본 사람 절반은 살림이 더 빠듯해졌다고 말합니다.'][sc];
+// a dry felt marker: two passes, ragged ends, streaks
+const mark=(w,h,seed,col,op=1)=>{let s=seed;const r=()=>(s=(s*16807)%2147483647)/2147483647;let P='';for(let i=0;i<26;i++){const y=h*(i+.5)/26,x0=r()*h*.16+Math.abs(i-13)*.35,x1=w-r()*h*.22-Math.abs(i-13)*.3;P+=`<path d="M${x0} ${y+3} Q${w/2} ${y-3+r()*2} ${x1} ${y-2}" stroke="${col}" stroke-opacity="${op*(.72+r()*.28)}" stroke-width="${h/26*1.35}" fill="none"/>`}return `<svg width="${w}" height="${h}" style="overflow:visible">${P}</svg>`};
+const M=(x,y,w,h,seed,col='#ffd92e',op=1,blend='multiply')=>`<div class="mk" style="left:${x}px;top:${y}px;mix-blend-mode:${blend};transform:rotate(-1.2deg)">${mark(w,h,seed,col,op)}</div>`;
+const T=(c,x,y,px,t,e='')=>`<div class="x ${c}" style="left:${x}px;top:${y}px;font-size:${px}px;${e}">${t}</div>`;let h='';
+if(st==='A'){
+ if(sc===0)h=M(1086,276,300,34,7,'#ffd21f',.95,'normal')+T('l',1092,112,34,'60엔에서 90엔')+T('n',1086,158,148,'1.5배');
+ if(sc===1)h=T('l',250,196,36,'1997년')+T('n',246,244,104,'467만 엔')+T('l',1262,196,36,'2025년')+T('n',1258,244,104,'487만 엔');
+ if(sc===2)h=M(262,268,262,36,3,'#ffd21f',.95,'normal')+T('l',266,96,34,'28년 동안 오른 월급')+T('n',260,140,156,'4%');
+ if(sc===3)h=M(104,406,330,38,5,'#ffd21f',.95,'normal')+T('l',110,214,36,'살림에 여유가 없어졌다')+T('n',100,264,172,'54%')+T('l',110,466,25,'일본은행 생활의식 조사, 2026년 9월','font-weight:400');}
+if(st==='B'){
+ if(sc===0)h=T('l',1096,104,32,'60엔 → 90엔')+`<div class="x r" style="left:1096px;top:142px;width:300px"></div>`+T('n',1090,172,196,'1.5<i>배</i>')+M(1092,392,262,16,4,'#ffd21f',1,'normal');
+ if(sc===1)h=[[250,'1997년','467'],[1262,'2025년','487']].map(([x,a,b])=>T('l',x,156,34,a)+`<div class="x r" style="left:${x}px;top:196px;width:400px"></div>`+T('n',x-4,226,156,b+'<i>만 엔</i>')).join('');
+ if(sc===2)h=T('l',266,72,32,'28년 동안')+`<div class="x r" style="left:266px;top:110px;width:320px"></div>`+T('n',262,140,210,'4<i style="font-family:O">%</i>')+M(264,372,200,16,9,'#ffd21f',1,'normal');
+ if(sc===3)h=T('l',110,196,34,'살림에 여유가 없어졌다')+`<div class="x r" style="left:110px;top:238px;width:330px"></div>`+T('n',104,268,236,'54<i style="font-family:O">%</i>')+M(108,528,300,16,6,'#ffd21f',1,'normal')+T('l',110,566,24,'일본은행 생활의식 조사, 2026년 9월','font-weight:400');}
+if(st==='C'){const P=(x,y,rot,pad,inner)=>`<div class="p" style="left:${x}px;top:${y}px;transform:rotate(${rot}deg);padding:${pad}">${inner}</div>`;const N=(px,t,m,seed)=>`<span class="n" style="font-size:${px}px">${m?M(-px*.1,px*.30,m,px*.68,seed):''}<span style="position:relative">${t}</span></span>`;
+ if(sc===0)h=P(1076,104,-2.2,'26px 44px 34px',N(142,'1.5배',344,7));
+ if(sc===1)h=P(196,150,-1.4,'20px 38px 30px',`<div class="l" style="font-size:31px;margin-bottom:12px">1997년</div>`+N(92,'467만 엔',0))+P(1270,150,1.2,'20px 38px 30px',`<div class="l" style="font-size:31px;margin-bottom:12px">2025년</div>`+N(92,'487만 엔',0));
+ if(sc===2)h=P(230,110,-1.6,'20px 44px 34px',`<div class="l" style="font-size:31px;margin-bottom:10px">28년 동안</div>`+N(146,'4%',226,3));
+ if(sc===3)h=P(84,180,-1.8,'26px 46px 30px',`<div class="l" style="font-size:33px;margin-bottom:14px">살림에 여유가 없어졌다</div>`+N(160,'54%',330,5)+`<div class="l" style="font-size:22px;font-weight:400;margin-top:44px">일본은행 생활의식 조사, 2026년 9월</div>`);}
+if(st!=='C'&&sc===0)h='<div class="g" style="background:radial-gradient(520px 330px at 1260px 210px,rgba(20,12,4,.78),rgba(20,12,4,.5) 55%,transparent)"></div>'+h;
+g.innerHTML=h+`<div class="sub">${SUB}</div>`;await document.fonts.ready;for(const f of ['900 50px N','600 50px P','400 50px P','50px O'])await document.fonts.load(f,'1.5배살림');await bg.decode();window.ready=true;window.renderAt=()=>{};
+</script></body></html>

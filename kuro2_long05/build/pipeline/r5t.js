@@ -30,5 +30,5 @@ async function worker(jobs, out) {
   const n = Math.max(1, +(process.env.WORKERS || 1));
   const parts = [...Array(n)].map((_, w) => jobs.filter((_, i) => i % n === w));
   const CH=+(process.env.CHUNK||150);
-  await Promise.all(parts.map(async j => { for (let i=0;i<j.length;i+=CH){ const c=j.slice(i,i+CH); if(!c.length) continue; try{ await worker(c,out); }catch(e){ console.log('WORKER ERR', String(e).slice(0,200)); } } }));
+  await Promise.all(parts.map(async j => { for (let i=0;i<j.length;i+=CH){ const c=j.slice(i,i+CH); if(!c.length) continue; try{ await worker(c,out); }catch(e){ console.log('WORKER ERR', String(e).slice(0,300)); if(process.argv[2]==='test')process.exit(1); } } }));
 })();

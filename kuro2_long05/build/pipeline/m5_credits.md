@@ -1,0 +1,35 @@
+# long05 3D 모델 출처 (Sketchfab)
+
+- "Cash Register" by BumBácBonifác (CC Attribution) https://sketchfab.com/3d-models/cash-register-1e04d7a73a004e2380e2ee715ce7bd06
+- "cash register" by pokhodenkodana (CC Attribution) https://sketchfab.com/3d-models/cash-register-6a886e1e1bf648ae84b688261b491ebc
+- "Low Poly Cash Register" by Ellis Fossett (CC Attribution) https://sketchfab.com/3d-models/low-poly-cash-register-f3a551c2c9be419493830b60f01f617f
+- "Pantry shelf" by austeja (CC Attribution) https://sketchfab.com/3d-models/pantry-shelf-0593225a916e4641b2be059968324264
+- "Brocal Quadra Jar" by Jorge.Figueroa (CC Attribution) https://sketchfab.com/3d-models/brocal-quadra-jar-978cc1d106b04c6791ae45aab557f909
+- "Glass jar" by pranavchavan0937 (CC Attribution) https://sketchfab.com/3d-models/glass-jar-14fd74b0b4b34128816c30657fc8da09
+- "Red Japanese Vending Machine" by Watanuki_San (CC Attribution) https://sketchfab.com/3d-models/red-japanese-vending-machine-a8a6874f62da478f8572554959d3c62e
+- "Japanese street at night" by AFX/CGMotion 3DModel Maker (CC Attribution) https://sketchfab.com/3d-models/japanese-street-at-night-fb1bdcd71a5544d699379d2d13dd1171
+- "Osaka downtown" by matousekfoto (CC Attribution) https://sketchfab.com/3d-models/osaka-downtown-53e0980d555a4af6b921cc00c208e4a3
+- "VR store" by Michael Zhang (CC Attribution) https://sketchfab.com/3d-models/vr-store-387e01d3eba4419da1fba371c6866407
+- "FRIDGADAIRE CHEST FREEZER" by Solis (CC Attribution) https://sketchfab.com/3d-models/fridgadaire-chest-freezer-3ef76426815844fe80cbcfc1b89962f0
+- "Supermarket Drinks Shelf Asset" by Rendevr (CC Attribution) https://sketchfab.com/3d-models/supermarket-drinks-shelf-asset-4f22309bf38e4941a3ea2237ac886acb
+- "Crates and boxes at the back of an Asian store" by Alben Tan (CC Attribution) https://sketchfab.com/3d-models/crates-and-boxes-at-the-back-of-an-asian-store-26f01d69ac8c49b2a4c34e21b68c656f
+- "Low poly - Japanese doorway curtains (Noren)" by JJangdol (CC Attribution) https://sketchfab.com/3d-models/low-poly-japanese-doorway-curtains-noren-a8200e9cbabb4984a415dc5837c21327
+- "[DAE] Final Assignment Milestone: House" by Joan Tieu (CC Attribution) https://sketchfab.com/3d-models/dae-final-assignment-milestone-house-58a9edfc71ab4adc869061d4e5e862d1
+- "LCT 3000 '95 - Low poly model" by Daniel Zhabotinsky (CC Attribution) https://sketchfab.com/3d-models/lct-3000-95-low-poly-model-663a0953c038434a918cb85725c88ffa
+- "90s Retro Office Pack" by MadeByYeshe (CC Attribution) https://sketchfab.com/3d-models/90s-retro-office-pack-dadca97505214b9481d35e22c48e18df
+- "Japanese Traffic Assets" by Erik Kinč (CC Attribution) https://sketchfab.com/3d-models/japanese-traffic-assets-1a4833770ace4df6aecfdabb76e36d60
+- "WIP - Lowpoly People - 1" by Loïc Norgeot (CC Attribution) https://sketchfab.com/3d-models/wip-lowpoly-people-1-8cfd467af4334ea384d854109865f939
+- "WIP - Lowpoly People - 2" by Loïc Norgeot (CC Attribution) https://sketchfab.com/3d-models/wip-lowpoly-people-2-4cf6f452719c4363bab5faddbc221391
+- "Low Detail Animated Crowd" by Shahriar Shahrabi (CC Attribution) https://sketchfab.com/3d-models/low-detail-animated-crowd-4fe76fdec12d456f9b0db06b45cc53d6
+- "Businessman In A Grey Suit" by restore50 (CC Attribution) https://sketchfab.com/3d-models/businessman-in-a-grey-suit-a34a339a648349559c4cbe515fbcc11d
+- "Dennis Posed 004 - Male Standing Business Model" by Renderpeople (CC Attribution) https://sketchfab.com/3d-models/dennis-posed-004-male-standing-business-model-e211ffd52a96416e89c0cc415a388d61
+- "Mei Posed 001 - Female Walking Business Model" by Renderpeople (CC Attribution) https://sketchfab.com/3d-models/mei-posed-001-female-walking-business-model-07f308b81bc045c8917104a72ce2ffe4
+- "Candy" by giselle-duits (CC Attribution) https://sketchfab.com/3d-models/candy-ee67c99242fa420b8bc745dc7e876068
+- "Low-Poly Spiral Candies Pack" by CleanCraft3D (CC Attribution) https://sketchfab.com/3d-models/low-poly-spiral-candies-pack-3c8a77e9679c4dcbba1587f9c750edbb
+- "Laptop" by Aullwen (CC Attribution) https://sketchfab.com/3d-models/laptop-7d870e900889481395b4a575b9fa8c3e
+- "Businessman with Briefcase" by restore50 (CC Attribution) https://sketchfab.com/3d-models/businessman-with-briefcase-537f276fe74d44f3a311ed2529b62f60
+- "Executive On the Move" by restore50 (CC Attribution) https://sketchfab.com/3d-models/executive-on-the-move-694fe4ed93d74f058f86521feccfe7e1
+- "Business Man Standing" by suasanakreasi (CC Attribution) https://sketchfab.com/3d-models/business-man-standing-d9ed9bb7baff4e03af19e439af1dd4d7
+- "Man In Black With Phone" by suasanakreasi (CC Attribution) https://sketchfab.com/3d-models/man-in-black-with-phone-dca24ddb0a9c4a6cbdb92fff30b5f1ae
+- "Traveling Businessman fbx" by Muntashir Al-Abid (CC Attribution) https://sketchfab.com/3d-models/traveling-businessman-fbx-a42d8857681243559041b2b74af72206
+- "Businessman Checking His Phone" by restore50 (CC Attribution) https://sketchfab.com/3d-models/businessman-checking-his-phone-cdc3dd36b0f74421bb2abf2c6f94bdac

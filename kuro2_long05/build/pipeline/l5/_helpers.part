@@ -1,0 +1,15 @@
+const BGU=await import('three/addons/utils/BufferGeometryUtils.js');
+const RC=new THREE.Raycaster();const DOWN=new THREE.Vector3(0,-1,0);
+const hitDown=(objs,x,z,from=30)=>{S.updateMatrixWorld(true);RC.set(new THREE.Vector3(x,from,z),DOWN);return RC.intersectObjects(objs,true)[0]};
+const GRAYF=0x6b6e74;
+function mkCard(g,w,h,tex){const c=new THREE.Group();const side=M(0xeeeeee,.8);const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.008),[side,side,side,side,new THREE.MeshBasicMaterial({map:tex,color:0xd2d2d2}),side]);m.castShadow=true;c.add(m);g.add(c);c.visible=false;c.mesh=m;return c}
+function cardAt(c,k,cam,t,ph=0){c.visible=k>.01;c.scale.setScalar(Math.max(.001,pop(k)));if(cam)c.lookAt(cam.position);c.rotateZ(.05*Math.sin(t*1.2+ph));c.rotateX(.04*Math.sin(t*.8+ph))}
+const blueRing=(g,x,y,rx,ry,rot=.05,lw=7)=>{g.strokeStyle='#1f5fd6';g.lineWidth=lw;g.lineCap='round';g.beginPath();g.ellipse(x,y,rx,ry,rot,0.3,Math.PI*2+.15);g.stroke()};
+const kfont=(g,wt,px)=>g.font=`${wt} ${px}px P`;
+const paper=(g,w,h,head)=>{g.fillStyle='#fbfaf6';g.fillRect(0,0,w,h);g.fillStyle='#7a7a7a';kfont(g,600,26);g.textAlign='left';g.fillText(head,40,55)};
+const rnd0=seed=>{let s=seed;return()=>(s=(s*16807)%2147483647)/2147483647};
+// bake one posed figure into a single geometry, then draw it many times
+function bakeFig(col,poseFn){const f=FIG(col,null);poseFn(f);f.root.updateMatrixWorld(true);const gs=[];
+  f.root.traverse(o=>{if(o.isMesh){const gg=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();for(const k of Object.keys(gg.attributes))if(!['position','normal'].includes(k))gg.deleteAttribute(k);gg.applyMatrix4(o.matrixWorld);gs.push(gg)}});
+  return BGU.mergeGeometries(gs)}
+
