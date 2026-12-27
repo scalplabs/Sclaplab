@@ -1,5 +1,5 @@
 {
- "total": 1885,
+ "total": 1889,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 472,
+   "count": 476,
    "page": "index/sets.md"
   },
   {
@@ -39894,6 +39894,105 @@
    "size_mb": 0.35
   },
   {
+   "name": "ka_set_proposal_rooftop",
+   "group": "Sets: rooftop marriage proposal at night, city bus depot at night",
+   "module": "a_set_proposal_busdepot",
+   "size_m": [
+    160.0,
+    85.3,
+    40.0
+   ],
+   "clips": [
+    "balloons",
+    "candles",
+    "illuminate",
+    "sign",
+    "ring"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_proposal_rooftop.glb",
+   "preview": "preview/ka_set_proposal_rooftop.jpg",
+   "has_preview": true,
+   "size_mb": 1.37
+  },
+  {
+   "name": "ka_set_bus_depot",
+   "group": "Sets: rooftop marriage proposal at night, city bus depot at night",
+   "module": "a_set_proposal_busdepot",
+   "size_m": [
+    40.0,
+    26.0,
+    12.04
+   ],
+   "clips": [
+    "bus",
+    "barrier",
+    "illuminate",
+    "board",
+    "wash"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_bus_depot.glb",
+   "preview": "preview/ka_set_bus_depot.jpg",
+   "has_preview": true,
+   "size_mb": 0.8
+  },
+  {
+   "name": "ka_set_house_gate",
+   "group": "Sets: detached house front gate with intercom, newspaper newsroom",
+   "module": "a_set_housegate_newsroom",
+   "size_m": [
+    30.0,
+    18.89,
+    7.51
+   ],
+   "clips": [
+    "garage",
+    "gate",
+    "intercom",
+    "illuminate",
+    "leaves"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_house_gate.glb",
+   "preview": "preview/ka_set_house_gate.jpg",
+   "has_preview": true,
+   "size_mb": 0.75
+  },
+  {
+   "name": "ka_set_newsroom",
+   "group": "Sets: detached house front gate with intercom, newspaper newsroom",
+   "module": "a_set_housegate_newsroom",
+   "size_m": [
+    18.15,
+    12.15,
+    3.28
+   ],
+   "clips": [
+    "clock",
+    "papers",
+    "illuminate",
+    "tvs"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_newsroom.glb",
+   "preview": "preview/ka_set_newsroom.jpg",
+   "has_preview": true,
+   "size_mb": 1.65
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -43619,7 +43718,7 @@
    "size_mb": 24.12
   },
   {
-   "name": "ka_set_bus_depot",
+   "name": "ka_set_garden_wedding",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -43628,13 +43727,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_bus_depot.glb",
-   "preview": "preview/ka_set_bus_depot.jpg",
+   "glb": "glb/ka_set_garden_wedding.glb",
+   "preview": "preview/ka_set_garden_wedding.jpg",
    "has_preview": true,
-   "size_mb": 0.8
+   "size_mb": 2.88
   },
   {
-   "name": "ka_set_house_gate",
+   "name": "ka_set_tank_roof",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -43643,13 +43742,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_house_gate.glb",
-   "preview": "preview/ka_set_house_gate.jpg",
+   "glb": "glb/ka_set_tank_roof.glb",
+   "preview": "preview/ka_set_tank_roof.jpg",
    "has_preview": false,
-   "size_mb": 0.75
+   "size_mb": 0.73
   },
   {
-   "name": "ka_set_newsroom",
+   "name": "ka_set_trader_room",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -43658,25 +43757,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_newsroom.glb",
-   "preview": "preview/ka_set_newsroom.jpg",
-   "has_preview": false,
-   "size_mb": 1.65
-  },
-  {
-   "name": "ka_set_proposal_rooftop",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_proposal_rooftop.glb",
-   "preview": "preview/ka_set_proposal_rooftop.jpg",
+   "glb": "glb/ka_set_trader_room.glb",
+   "preview": "preview/ka_set_trader_room.jpg",
    "has_preview": true,
-   "size_mb": 1.37
+   "size_mb": 0.77
+  },
+  {
+   "name": "ka_set_video_rental",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_video_rental.glb",
+   "preview": "preview/ka_set_video_rental.jpg",
+   "has_preview": false,
+   "size_mb": 1.06
   },
   {
    "name": "ka_set_yeouido_named",

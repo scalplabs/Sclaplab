@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (472)
+# 실내 세트·방 / Rooms & walk-in sets (476)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1284,3 +1284,17 @@
 |---|---|---|---|
 | `ka_set_graduation_gym` | 24.32 x 16.25 x 9.08 | confetti, illuminate, spot, flags | [jpg](../preview/ka_set_graduation_gym.jpg) |
 | `ka_set_highway_shoulder` | 65.52 x 16.90 x 10.52 | bonnet, hazard, illuminate, traffic | [jpg](../preview/ka_set_highway_shoulder.jpg) |
+
+## Sets: rooftop marriage proposal at night, city bus depot at night (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_proposal_rooftop` | 160.00 x 85.30 x 40.00 | balloons, candles, illuminate, sign, ring | [jpg](../preview/ka_set_proposal_rooftop.jpg) |
+| `ka_set_bus_depot` | 40.00 x 26.00 x 12.04 | bus, barrier, illuminate, board, wash | [jpg](../preview/ka_set_bus_depot.jpg) |
+
+## Sets: detached house front gate with intercom, newspaper newsroom (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_house_gate` | 30.00 x 18.89 x 7.51 | garage, gate, intercom, illuminate, leaves | [jpg](../preview/ka_set_house_gate.jpg) |
+| `ka_set_newsroom` | 18.15 x 12.15 x 3.28 | clock, papers, illuminate, tvs | [jpg](../preview/ka_set_newsroom.jpg) |

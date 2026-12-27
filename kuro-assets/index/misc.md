@@ -8,7 +8,7 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_bus_depot` | - | - | [jpg](../preview/ka_set_bus_depot.jpg) |
-| `ka_set_house_gate` | - | - | - |
-| `ka_set_newsroom` | - | - | - |
-| `ka_set_proposal_rooftop` | - | - | [jpg](../preview/ka_set_proposal_rooftop.jpg) |
+| `ka_set_garden_wedding` | - | - | [jpg](../preview/ka_set_garden_wedding.jpg) |
+| `ka_set_tank_roof` | - | - | - |
+| `ka_set_trader_room` | - | - | [jpg](../preview/ka_set_trader_room.jpg) |
+| `ka_set_video_rental` | - | - | - |
