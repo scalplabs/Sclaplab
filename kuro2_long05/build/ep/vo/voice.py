@@ -2,7 +2,7 @@
 import sys,json,re,wave
 import numpy as np, parselmouth
 from parselmouth.praat import call
-PITCH=-3.0      # semitones
+PITCH=-2.0      # semitones
 def treat(name,out,tail=1.0,pitch=PITCH,src=''):
     s=parselmouth.Sound(src+name+'.wav'); j=json.load(open(src+name+'.json')); T=s.xmax
     man=call(s,'To Manipulation',.01,70,420); pt=call(man,'Extract pitch tier')
