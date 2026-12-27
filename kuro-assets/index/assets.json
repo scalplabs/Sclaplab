@@ -1,5 +1,5 @@
 {
- "total": 1889,
+ "total": 1893,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 476,
+   "count": 480,
    "page": "index/sets.md"
   },
   {
@@ -39993,6 +39993,104 @@
    "size_mb": 1.65
   },
   {
+   "name": "ka_set_garden_wedding",
+   "group": "Sets: outdoor garden wedding, home day-trader room with six-monitor wall",
+   "module": "a_set_gardenwed_traderoom",
+   "size_m": [
+    40.0,
+    30.0,
+    3.85
+   ],
+   "clips": [
+    "fabric",
+    "bubbles",
+    "fountain",
+    "illuminate",
+    "petals"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_garden_wedding.glb",
+   "preview": "preview/ka_set_garden_wedding.jpg",
+   "has_preview": true,
+   "size_mb": 2.88
+  },
+  {
+   "name": "ka_set_trader_room",
+   "group": "Sets: outdoor garden wedding, home day-trader room with six-monitor wall",
+   "module": "a_set_gardenwed_traderoom",
+   "size_m": [
+    5.38,
+    4.12,
+    2.49
+   ],
+   "clips": [
+    "chair",
+    "charts",
+    "ticker",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_trader_room.glb",
+   "preview": "preview/ka_set_trader_room.jpg",
+   "has_preview": true,
+   "size_mb": 0.77
+  },
+  {
+   "name": "ka_set_tank_roof",
+   "group": "Sets: office rooftop with water tanks at night, 1990s video rental shop",
+   "module": "a_set_tankroof_videorental",
+   "size_m": [
+    120.0,
+    67.3,
+    24.0
+   ],
+   "clips": [
+    "fans",
+    "beacon",
+    "door",
+    "illuminate",
+    "wind"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_tank_roof.glb",
+   "preview": "preview/ka_set_tank_roof.jpg",
+   "has_preview": true,
+   "size_mb": 0.73
+  },
+  {
+   "name": "ka_set_video_rental",
+   "group": "Sets: office rooftop with water tanks at night, 1990s video rental shop",
+   "module": "a_set_tankroof_videorental",
+   "size_m": [
+    8.12,
+    6.12,
+    2.78
+   ],
+   "clips": [
+    "curtain",
+    "rewind",
+    "tv",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_video_rental.glb",
+   "preview": "preview/ka_set_video_rental.jpg",
+   "has_preview": true,
+   "size_mb": 1.06
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -43718,7 +43816,7 @@
    "size_mb": 24.12
   },
   {
-   "name": "ka_set_garden_wedding",
+   "name": "ka_set_airport_lounge",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -43727,13 +43825,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_garden_wedding.glb",
-   "preview": "preview/ka_set_garden_wedding.jpg",
+   "glb": "glb/ka_set_airport_lounge.glb",
+   "preview": "preview/ka_set_airport_lounge.jpg",
    "has_preview": true,
-   "size_mb": 2.88
+   "size_mb": 1.47
   },
   {
-   "name": "ka_set_tank_roof",
+   "name": "ka_set_ballpark",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -43742,28 +43840,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_tank_roof.glb",
-   "preview": "preview/ka_set_tank_roof.jpg",
-   "has_preview": false,
-   "size_mb": 0.73
-  },
-  {
-   "name": "ka_set_trader_room",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_trader_room.glb",
-   "preview": "preview/ka_set_trader_room.jpg",
+   "glb": "glb/ka_set_ballpark.glb",
+   "preview": "preview/ka_set_ballpark.jpg",
    "has_preview": true,
-   "size_mb": 0.77
+   "size_mb": 2.03
   },
   {
-   "name": "ka_set_video_rental",
+   "name": "ka_set_rehab_gym",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -43772,10 +43855,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_video_rental.glb",
-   "preview": "preview/ka_set_video_rental.jpg",
-   "has_preview": false,
-   "size_mb": 1.06
+   "glb": "glb/ka_set_rehab_gym.glb",
+   "preview": "preview/ka_set_rehab_gym.jpg",
+   "has_preview": true,
+   "size_mb": 1.12
+  },
+  {
+   "name": "ka_set_swan_lake",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_swan_lake.glb",
+   "preview": "preview/ka_set_swan_lake.jpg",
+   "has_preview": true,
+   "size_mb": 1.59
   },
   {
    "name": "ka_set_yeouido_named",

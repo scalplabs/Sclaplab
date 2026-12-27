@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (476)
+# 실내 세트·방 / Rooms & walk-in sets (480)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1298,3 +1298,17 @@
 |---|---|---|---|
 | `ka_set_house_gate` | 30.00 x 18.89 x 7.51 | garage, gate, intercom, illuminate, leaves | [jpg](../preview/ka_set_house_gate.jpg) |
 | `ka_set_newsroom` | 18.15 x 12.15 x 3.28 | clock, papers, illuminate, tvs | [jpg](../preview/ka_set_newsroom.jpg) |
+
+## Sets: outdoor garden wedding, home day-trader room with six-monitor wall (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_garden_wedding` | 40.00 x 30.00 x 3.85 | fabric, bubbles, fountain, illuminate, petals | [jpg](../preview/ka_set_garden_wedding.jpg) |
+| `ka_set_trader_room` | 5.38 x 4.12 x 2.49 | chair, charts, ticker, illuminate | [jpg](../preview/ka_set_trader_room.jpg) |
+
+## Sets: office rooftop with water tanks at night, 1990s video rental shop (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_tank_roof` | 120.00 x 67.30 x 24.00 | fans, beacon, door, illuminate, wind | [jpg](../preview/ka_set_tank_roof.jpg) |
+| `ka_set_video_rental` | 8.12 x 6.12 x 2.78 | curtain, rewind, tv, illuminate | [jpg](../preview/ka_set_video_rental.jpg) |

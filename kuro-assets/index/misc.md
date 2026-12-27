@@ -8,7 +8,7 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_garden_wedding` | - | - | [jpg](../preview/ka_set_garden_wedding.jpg) |
-| `ka_set_tank_roof` | - | - | - |
-| `ka_set_trader_room` | - | - | [jpg](../preview/ka_set_trader_room.jpg) |
-| `ka_set_video_rental` | - | - | - |
+| `ka_set_airport_lounge` | - | - | [jpg](../preview/ka_set_airport_lounge.jpg) |
+| `ka_set_ballpark` | - | - | [jpg](../preview/ka_set_ballpark.jpg) |
+| `ka_set_rehab_gym` | - | - | [jpg](../preview/ka_set_rehab_gym.jpg) |
+| `ka_set_swan_lake` | - | - | [jpg](../preview/ka_set_swan_lake.jpg) |
