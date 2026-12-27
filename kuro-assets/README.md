@@ -442,3 +442,12 @@ security guard in a light-blue uniform shirt with collar, epaulettes, flap pocke
 (fictional marks only). `button_mash` now reaches a chest-high panel with the index finger out; `sprint` leans
 further forward with bigger arm swings. Mechanic: thinner lips, smooth neck strap. Before/after photos:
 `previews/elevator_cast_v2/pass2/`.
+
+### Elevator cast v2, pass 3 (2026-12-28)
+
+Same file names, skeleton and clip names. Suit and lab coat are now one garment down to the hip: the lower part
+continues the jacket (same colour, texture scale and weights, no waist seam), the suit front curves open below the
+waist button, both have notched lapels, buttons on the front line, hip pockets and a breast pocket. Fabric wrinkles
+are finer, with big folds only at the elbows, armpits and waist. Guard collar lies down round the neck; crew necks
+have a thin knit rib. Eyes differ per person (size, outer-corner tilt, single or double lid) and so do brow
+thickness and spacing. Before/after photos: `previews/elevator_cast_v2/pass3/`.

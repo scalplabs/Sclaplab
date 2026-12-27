@@ -141,7 +141,7 @@ def make(key):
         finally: Q.hooks_off(); H3.MH.morphed = _orig_morphed
         body = Q.body_of(); arm = HR.find_arm()
         HR.face_sculpt(body, **p.get('sculpt', {}))
-        L, rough = HR.face_tone(body, skin=H3.CFG['skin'], age=e.get('age', 0), beard=p.get('beard', e.get('beard', .2)))
+        L, rough = HR.face_tone(body, skin=H3.CFG['skin'], age=e.get('age', 0), beard=p.get('beard', e.get('beard', .2)), crease=p.get('crease', 'soft'))
         if e.get('perm'):
             hc = bpy.data.objects.get('hair_cards')
             if hc: bpy.data.objects.remove(hc)
@@ -150,21 +150,36 @@ def make(key):
         if e.get('helmet'): HR.jet_helmet(rt, body, arm)
         jk = bpy.data.objects.get('sweatshirt'); ds = bpy.data.objects.get('dress_shirt'); pants = bpy.data.objects.get('chinos')
         suit = H3.CFG.get('outfit') == 'suit'
-        if jk is not None: HR.fold_pass(jk, .0011 if suit else .0021, seed=3)
-        if pants is not None: HR.fold_pass(pants, .0017, seed=5)
-        tl = bpy.data.objects.get('jacket_tail')
-        if tl is not None and jk is not None:
-            HR.fold_pass(tl, .0012, seed=7, horiz=.2)
-            hb = HR.tail_blend(tl, jk, H3.CFG.get('hem') or .925, rt, col=tuple(H3.CFG['col'].get('HQ_Sweat', (.5, .5, .5))))
-            if hb is not None: HR.skin_from([hb], [jk])
+        reg = fold_regions(arm)
+        if jk is not None: HR.fold_pass(jk, .0016 if suit else .0022, seed=3, regions=reg, freq=(22, 40))
+        if pants is not None: HR.fold_pass(pants, .0016, seed=5, regions=reg, freq=(22, 40))
         under = ds if ds is not None else jk
         if p.get('collar') and under is not None:
-            colr = HR.shirt_collar(rt, under, tuple(H3.CFG['col'].get('HQ_Shirt' if ds is not None else 'HQ_Sweat', (.9, .9, .9))))
+            colr = HR.shirt_collar(rt, under, tuple(H3.CFG['col'].get('HQ_Shirt' if ds is not None else 'HQ_Sweat', (.9, .9, .9))), body=(Q.SAVED.get('full') or body) if ds is None else None)
             if colr is not None: HR.skin_from([colr], [under])
         if (e.get('tie') or p.get('tie_on')) and under is not None:
-            tie = HR.rebuild_tie(rt, under, arm, tuple(H3.CFG['col'].get('HQ_Tie', (.02, .03, .08))), z_tip=1.0 if ds is None else 1.045)
+            tie = HR.rebuild_tie(rt, under, arm, tuple(H3.CFG['col'].get('HQ_Tie', (.02, .03, .08))), z_tip=1.0 if ds is None else 1.06)
             HR.skin_from([tie], [under])
             if jk is not None and ds is not None: clear_tie(jk, tie)
+        tl = bpy.data.objects.get('jacket_tail')
+        if tl is not None and jk is not None:
+            hem = H3.CFG.get('hem') or .925; jcol = tuple(H3.CFG['col'].get('HQ_Sweat', (.5, .5, .5)))
+            coat = bool(H3.CFG.get('coat'))
+            sk = HR.jacket_skirt(rt, jk, tl, hem, jcol, cutaway=0.0 if coat else .4, z_cut=hem - .035)
+            HR.remove_objects('button')
+            lp = HR.lapels(rt, jk, jcol); HR.skin_from(lp, [jk])
+            bz = [1.18, 1.06, .94, .82, .70] if coat else [1.0, .905]
+            bt = HR.place_buttons(rt, [jk, sk], bz, col=0xe8e6e0 if coat else 0x1a1714)
+            pk = []
+            dark = P2.use_vcol(HR.mat('HQ_PocketFlap', 0xffffff, 0, .6, ntex='hq23_fabric_twill_nrm.jpg', nstr=.6))
+            if coat:
+                for sg in (1, -1): pk.append(HR.surface_patch(rt, [HR.bvh_of(sk)], f'coat_pocket{sg}', (sg * .11, -.3, .79), (.15, .17), (0, -1, 0), dark, .0015, .0012, (8, 8)))
+                pk.append(HR.surface_patch(rt, [HR.bvh_of(jk)], 'coat_breast_pocket', (.09, -.3, 1.26), (.1, .12), (0, -1, 0), dark, .0015, .0012, (6, 6)))
+            else:
+                for sg in (1, -1): pk.append(HR.surface_patch(rt, [HR.bvh_of(sk)], f'hip_flap{sg}', (sg * .112, -.3, .87), (.13, .042), (0, -1, 0), dark, .0008, .0004, (8, 3)))
+                pk.append(HR.surface_patch(rt, [HR.bvh_of(jk)], 'breast_welt', (.09, -.3, 1.3), (.095, .013), (0, -1, 0), dark, .0011, .0007, (6, 2)))
+            for o in pk: P2.set_vcol(o, np.tile(np.array(jcol) * .9, (len(o.data.vertices), 1)))
+            HR.skin_from(pk + bt, [jk, sk])
         if p.get('rib') and jk is not None:
             rb = HR.rib_collar(rt, jk, tuple(H3.CFG['col'].get('HQ_Sweat', (.5, .5, .5))))
             if rb is not None: HR.skin_from([rb], [jk])
@@ -182,6 +197,20 @@ def make(key):
         bpy.data.objects.remove(Q.SAVED['full'])
     fn.keep_origin = False
     return fn
+
+def fold_regions(arm):
+    """big folds only where cloth bunches: elbow crooks, armpits, waist; elsewhere a quarter strength"""
+    mw = arm.matrix_world; pts = []
+    for b in ('forearm.L', 'forearm.R'):
+        if b in arm.data.bones: pts.append((np.array(mw @ arm.data.bones[b].head_local), .07))
+    for b in ('upper_arm.L', 'upper_arm.R'):
+        if b in arm.data.bones: pts.append((np.array(mw @ arm.data.bones[b].head_local) + np.array([0, 0, -.06]), .08))
+    def f(P):
+        w = .22 + np.zeros(len(P))
+        for c, r in pts: w += np.exp(-np.sum((P - c) ** 2, 1) / r ** 2)
+        w += .7 * np.exp(-((P[:, 2] - 1.0) / .05) ** 2)
+        return np.clip(w, 0, 1.2)
+    return f
 
 def guard_kit(rt, shirt, body, arm):
     """uniform details (fictional, no real agency marks): shoulder epaulettes with a button, two flap chest pockets,
@@ -222,8 +251,28 @@ def clear_tie(jacket, tie):
     ty = np.interp(Pj[:, 2], zs[ok], ty[ok])
     w = HR.sm(.08, .03, np.abs(Pj[:, 0])) * (Pj[:, 2] > .95) * (Pj[:, 2] < 1.25) * (Pj[:, 1] < 0)
     need = np.clip(Pj[:, 1] - (ty - .005), 0, None)
-    Pj[:, 1] -= need * w
-    HR.set_verts(jacket, Pj)
+    D = np.zeros_like(Pj); D[:, 1] = -need * w
+    D = HR.laplace(D, HR.edges(jacket), np.ones(len(Pj)), 12)
+    HR.set_verts(jacket, Pj + D)
+
+PASS3 = {   # eyes (size target, outer-corner tilt, double-lid fold) and brow thickness / spacing per person
+    'suit': dict(mix={'face_eyes_l-eye-scale-decr': .12, 'face_eyes_r-eye-scale-decr': .12}, sculpt=dict(eye_tilt=.0014, eye_w=.0006), crease='mono',
+                 brow=dict(thick=.75, inner=.0122, span=.049, arch_h=.0016)),
+    'ajeossi': dict(sculpt=dict(eye_tilt=-.0014), crease='mono', brow=dict(thick=1.45, inner=.0102, span=.053, arch_h=.0006, tail_drop=.003)),
+    'grandma': dict(sculpt=dict(eye_tilt=-.0018, lid_fold=.0006), crease='double', brow=dict(thick=.65, inner=.0128, span=.046, arch_h=.0022)),
+    'security_guard': dict(cfg=dict(neck_r=.1, neck_dip=.02), sculpt=dict(eye_tilt=-.0004), crease='mono',
+                           brow=dict(thick=1.3, inner=.0098, span=.052, arch_h=.0005, tilt=-.0008)),
+    'rider': dict(mix={'face_eyes_l-eye-scale-incr': .1, 'face_eyes_r-eye-scale-incr': .1}, sculpt=dict(eye_tilt=.002, lid_fold=.0007), crease='double',
+                  brow=dict(thick=1.15, inner=.0125, span=.052, arch_h=.002, tilt=.001)),
+    'kid_boy': dict(mix={'face_eyes_l-eye-scale-incr': .35, 'face_eyes_r-eye-scale-incr': .35}, sculpt=dict(lid_fold=.0006), crease='double',
+                    brow=dict(thick=.7, inner=.0128, span=.047, arch_h=.0008, tail_drop=.0008, lift=.0152)),
+    'science_teacher': dict(mix={'face_eyes_l-eye-height2-incr': .3, 'face_eyes_r-eye-height2-incr': .3}, sculpt=dict(eye_tilt=-.0008, lid_fold=.0005), crease='double',
+                            brow=dict(thick=.95, inner=.0118, span=.054, arch_h=.0026)),
+}
+for k_, v_ in PASS3.items():
+    PASS2[k_]['cfg'].update(v_.get('cfg', {})); PASS2[k_]['sculpt'].update(v_.get('sculpt', {}))
+    PASS2[k_].setdefault('brow', {}).update(v_.get('brow', {})); PASS2[k_]['crease'] = v_.get('crease', 'soft')
+    if v_.get('mix'): EXTRA[k_]['mix'].update(v_['mix'])
 
 ASSETS = {f'ka_human_hq_{k}_v2': make(k) for k in EXTRA}
 
