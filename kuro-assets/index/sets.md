@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (468)
+# 실내 세트·방 / Rooms & walk-in sets (472)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1270,3 +1270,17 @@
 |---|---|---|---|
 | `ka_set_film_set` | 18.30 x 14.15 x 8.29 | boom, dolly, tally, illuminate | [jpg](../preview/ka_set_film_set.jpg) |
 | `ka_set_police_lineup` | 6.15 x 7.35 x 2.98 | blinds, illuminate, lamps, numbers | [jpg](../preview/ka_set_police_lineup.jpg) |
+
+## Sets: coin karaoke booth corridor, mechanical tower car park entrance (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_coin_noraebang` | 10.12 x 6.12 x 2.68 | screens, door, illuminate, neon | [jpg](../preview/ka_set_coin_noraebang.jpg) |
+| `ka_set_parking_tower` | 30.00 x 30.00 x 26.54 | illuminate, shutter, warn, turntable, lift | [jpg](../preview/ka_set_parking_tower.jpg) |
+
+## Sets: high-school gym set for graduation day, expressway shoulder at night with broken-down car (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_graduation_gym` | 24.32 x 16.25 x 9.08 | confetti, illuminate, spot, flags | [jpg](../preview/ka_set_graduation_gym.jpg) |
+| `ka_set_highway_shoulder` | 65.52 x 16.90 x 10.52 | bonnet, hazard, illuminate, traffic | [jpg](../preview/ka_set_highway_shoulder.jpg) |

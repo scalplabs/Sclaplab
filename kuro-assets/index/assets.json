@@ -1,5 +1,5 @@
 {
- "total": 1881,
+ "total": 1885,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 468,
+   "count": 472,
    "page": "index/sets.md"
   },
   {
@@ -39797,6 +39797,103 @@
    "size_mb": 0.42
   },
   {
+   "name": "ka_set_coin_noraebang",
+   "group": "Sets: coin karaoke booth corridor, mechanical tower car park entrance",
+   "module": "a_set_coinnorae_parktower",
+   "size_m": [
+    10.12,
+    6.12,
+    2.68
+   ],
+   "clips": [
+    "screens",
+    "door",
+    "illuminate",
+    "neon"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_coin_noraebang.glb",
+   "preview": "preview/ka_set_coin_noraebang.jpg",
+   "has_preview": true,
+   "size_mb": 1.02
+  },
+  {
+   "name": "ka_set_parking_tower",
+   "group": "Sets: coin karaoke booth corridor, mechanical tower car park entrance",
+   "module": "a_set_coinnorae_parktower",
+   "size_m": [
+    30.0,
+    30.0,
+    26.54
+   ],
+   "clips": [
+    "illuminate",
+    "shutter",
+    "warn",
+    "turntable",
+    "lift"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_parking_tower.glb",
+   "preview": "preview/ka_set_parking_tower.jpg",
+   "has_preview": true,
+   "size_mb": 0.29
+  },
+  {
+   "name": "ka_set_graduation_gym",
+   "group": "Sets: high-school gym set for graduation day, expressway shoulder at night with broken-down car",
+   "module": "a_set_gradgym_shoulder",
+   "size_m": [
+    24.32,
+    16.25,
+    9.08
+   ],
+   "clips": [
+    "confetti",
+    "illuminate",
+    "spot",
+    "flags"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_graduation_gym.glb",
+   "preview": "preview/ka_set_graduation_gym.jpg",
+   "has_preview": true,
+   "size_mb": 2.37
+  },
+  {
+   "name": "ka_set_highway_shoulder",
+   "group": "Sets: high-school gym set for graduation day, expressway shoulder at night with broken-down car",
+   "module": "a_set_gradgym_shoulder",
+   "size_m": [
+    65.52,
+    16.9,
+    10.52
+   ],
+   "clips": [
+    "bonnet",
+    "hazard",
+    "illuminate",
+    "traffic"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_highway_shoulder.glb",
+   "preview": "preview/ka_set_highway_shoulder.jpg",
+   "has_preview": true,
+   "size_mb": 0.35
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -43522,7 +43619,7 @@
    "size_mb": 24.12
   },
   {
-   "name": "ka_set_coin_noraebang",
+   "name": "ka_set_bus_depot",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -43531,13 +43628,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_coin_noraebang.glb",
-   "preview": "preview/ka_set_coin_noraebang.jpg",
+   "glb": "glb/ka_set_bus_depot.glb",
+   "preview": "preview/ka_set_bus_depot.jpg",
    "has_preview": true,
-   "size_mb": 1.02
+   "size_mb": 0.8
   },
   {
-   "name": "ka_set_graduation_gym",
+   "name": "ka_set_house_gate",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -43546,13 +43643,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_graduation_gym.glb",
-   "preview": "preview/ka_set_graduation_gym.jpg",
+   "glb": "glb/ka_set_house_gate.glb",
+   "preview": "preview/ka_set_house_gate.jpg",
    "has_preview": false,
-   "size_mb": 2.37
+   "size_mb": 0.75
   },
   {
-   "name": "ka_set_highway_shoulder",
+   "name": "ka_set_newsroom",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -43561,13 +43658,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_highway_shoulder.glb",
-   "preview": "preview/ka_set_highway_shoulder.jpg",
+   "glb": "glb/ka_set_newsroom.glb",
+   "preview": "preview/ka_set_newsroom.jpg",
    "has_preview": false,
-   "size_mb": 0.35
+   "size_mb": 1.65
   },
   {
-   "name": "ka_set_parking_tower",
+   "name": "ka_set_proposal_rooftop",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -43576,10 +43673,10 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_parking_tower.glb",
-   "preview": "preview/ka_set_parking_tower.jpg",
+   "glb": "glb/ka_set_proposal_rooftop.glb",
+   "preview": "preview/ka_set_proposal_rooftop.jpg",
    "has_preview": true,
-   "size_mb": 0.29
+   "size_mb": 1.37
   },
   {
    "name": "ka_set_yeouido_named",

@@ -8,7 +8,7 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_coin_noraebang` | - | - | [jpg](../preview/ka_set_coin_noraebang.jpg) |
-| `ka_set_graduation_gym` | - | - | - |
-| `ka_set_highway_shoulder` | - | - | - |
-| `ka_set_parking_tower` | - | - | [jpg](../preview/ka_set_parking_tower.jpg) |
+| `ka_set_bus_depot` | - | - | [jpg](../preview/ka_set_bus_depot.jpg) |
+| `ka_set_house_gate` | - | - | - |
+| `ka_set_newsroom` | - | - | - |
+| `ka_set_proposal_rooftop` | - | - | [jpg](../preview/ka_set_proposal_rooftop.jpg) |
