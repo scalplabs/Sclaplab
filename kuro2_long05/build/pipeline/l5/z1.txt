@@ -1,0 +1,26 @@
+LOG Failed to load resource: the server responded with a status of 404 (Not Found)
+LOG Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+LOG Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+LOG Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+LOG Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+LOG Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+LOG Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+LOG Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+h02 pantry x cassette_player | overlap 100% | (2.9,1.32,-8.1)
+h02 pantry x long_life_food | overlap 100% | (2.9,1.32,-8.1)
+h02 pantry x pantry | overlap 15% | (2.9,1.32,-8.1)
+h02 pantry x russian_food_cans_01 | overlap 100% | (2.9,1.32,-8.1)
+h02 pantry x russian_food_cans_01 | overlap 37% | (7.6,4.2,-8.1)
+h02 pantry x wall_clock | overlap 19% | (2.9,1.32,-8.1)
+h02 pantry x wicker_basket_01 | overlap 27% | (7.6,4.2,-8.1)
+h02 wall_clock | floats 67.6% | (-0.4,5.35,-9.25)
+h06 FAIL Error: page.evaluate: Target page, context or browser has been closed
+h06 classic_laptop x cassette_player | overlap 100% | (-4.3,0,-0.9)
+h06 classic_laptop x stationery_supplies | overlap 68% | (-4.3,0,-0.9)
+h06 classic_laptop x vintage_stapler | overlap 65% | (-4.3,0,-0.9)
+h06 drawer_cabinet | nothing under it | (-1.2,-4.2,-7.6)
+h06 laptop x desk_lamp_arm_01 | overlap 29% | (4.7,0,-2.4)
+h06 television_02 x cassette_player | overlap 93% | (-5.1,0,-3.6)
+h06 television_02 x classic_laptop | overlap 40% | (-5.1,0,-3.6)
+h06 wall_clock | nothing under it | (2.6,2.6,-8.8)
+h08 FAIL Error: page.evaluate: Target page, context or browser has been closed

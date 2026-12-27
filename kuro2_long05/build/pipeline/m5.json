@@ -1006,5 +1006,21 @@
   "url": "https://sketchfab.com/3d-models/traffic-cones-822f8e30bad4469e808b8c32d9c8aa10",
   "lic": "CC Attribution",
   "tri": 2836
+ },
+ "shibuya1": {
+  "uid": "3ad869e9b8b94651896eb9e323a7bdd7",
+  "title": "Shibuya Scramble Crossing, Tokyo",
+  "by": "Teppei Utsunomiya(Skytone Co., Ltd)",
+  "url": "https://sketchfab.com/3d-models/shibuya-scramble-crossing-tokyo-3ad869e9b8b94651896eb9e323a7bdd7",
+  "lic": "CC Attribution-NonCommercial",
+  "tri": 196882
+ },
+ "shibuya2": {
+  "uid": "4f7afa6519b34c01876a4906dafe6494",
+  "title": "Shibuya Crossing",
+  "by": "zooanzoo",
+  "url": "https://sketchfab.com/3d-models/shibuya-crossing-4f7afa6519b34c01876a4906dafe6494",
+  "lic": "CC Attribution",
+  "tri": 897186
  }
 }

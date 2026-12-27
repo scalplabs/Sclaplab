@@ -1,0 +1,18 @@
+LOG Failed to load resource: the server responded with a status of 404 (Not Found)
+LOG Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+LOG Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+LOG Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+LOG Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+LOG Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+LOG Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+a00 pantry x cassette_player | overlap 100% | (2.9,1.32,-8.1)
+a00 pantry x long_life_food | overlap 100% | (2.9,1.32,-8.1)
+a00 pantry x pantry | overlap 15% | (2.9,1.32,-8.1)
+a00 pantry x russian_food_cans_01 | overlap 100% | (2.9,1.32,-8.1)
+a00 pantry x russian_food_cans_01 | overlap 37% | (7.6,4.2,-8.1)
+a00 pantry x wall_clock | overlap 19% | (2.9,1.32,-8.1)
+a00 pantry x wicker_basket_01 | overlap 27% | (7.6,4.2,-8.1)
+a00 wall_clock | floats 67.6% | (-0.4,5.35,-9.25)
+a02 FAIL Error: page.evaluate: Target page, context or browser has been closed
+a03 FAIL Error: page.evaluate: Target page, context or browser has been closed
+a05 FAIL Error: page.evaluate: Target page, context or browser has been closed

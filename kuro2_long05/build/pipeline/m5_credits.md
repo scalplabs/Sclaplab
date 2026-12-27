@@ -124,3 +124,5 @@
 - "Fictional Building 1 [Night Version]" by ProAI360 (Free Standard) https://sketchfab.com/3d-models/fictional-building-1-night-version-e255e8ca76454b04a9e916b685b5e7e8
 - "Modern Chinese Street Lamp" by Cyrus_JS (CC Attribution) https://sketchfab.com/3d-models/modern-chinese-street-lamp-ce9d029fe1c14d01b9193b2c31f7c484
 - "Traffic Cones" by HGowl (CC Attribution) https://sketchfab.com/3d-models/traffic-cones-822f8e30bad4469e808b8c32d9c8aa10
+- "Shibuya Scramble Crossing, Tokyo" by Teppei Utsunomiya(Skytone Co., Ltd) (CC Attribution-NonCommercial) https://sketchfab.com/3d-models/shibuya-scramble-crossing-tokyo-3ad869e9b8b94651896eb9e323a7bdd7
+- "Shibuya Crossing" by zooanzoo (CC Attribution) https://sketchfab.com/3d-models/shibuya-crossing-4f7afa6519b34c01876a4906dafe6494
