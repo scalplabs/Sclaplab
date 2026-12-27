@@ -1,0 +1,53 @@
+# 추가 50명 (한국어 남성, top50과 겹치지 않음). ssfm-v30, smart, tempo 1.0
+# 대사: 르상티망. 니체는 이걸, 약자가 강자에게 품는 원한이라고 불렀습니다. 그럼 우리는, 왜 남을 미워할까요?
+# 번호  이름  나이  용도  길이  voice_id
+01  윤성 (Yoonsung)  young_adult  Audiobook/Storytelling  9.5s  tc_5ecbbc696b7c780008be50c4
+02  성규 (Sunggyu)  young_adult  Audiobook/Storytelling  7.5s  tc_5ecbbc6099979700087711d8
+03  준상 (Junsang)  young_adult  Audiobook/Storytelling  7.4s  tc_5ecbbc7399979700087711db
+04  최석 (Seok Choi)  middle_age  Audiobook/Storytelling  7.5s  tc_62ce545fb130717df10ea37a
+05  송진섭 스토리텔러 (Storyteller Jinsub)  middle_age  Audiobook/Storytelling  7.9s  tc_65571d1aa52fc0f2872045fa
+06  현우 (HyunWoo)  young_adult  Documentary  6.9s  tc_611c3ef179a97a2c0d326a25
+07  범수 (Bumsoo)  young_adult  Documentary  7.4s  tc_5c3c52cb5827e00008dd7f3b
+08  연우 (Yeonwoo)  young_adult  Documentary  7.1s  tc_5eb55cf1f0b0a700071f89c7
+09  성배 (Sungbae)  middle_age  Documentary  8.6s  tc_5d01a52bbb04140008a23f37
+10  대길 (Daegil)  middle_age  Documentary, News Reporter  8.6s  tc_628d9dac4b8771d984874644
+11  영규 (Youngkyu)  young_adult  Documentary  6.8s  tc_61130cd072f7b1a0c044b7f5
+12  우성 (Woosung)  young_adult  Radio/Podcast  6.8s  tc_668f4f533ea5c6ce5e43fd48
+13  성훈 (Sunghoon)  young_adult  Conversational, Radio/Podcast  9.2s  tc_66627b3a554eb156f28b97a4
+14  성현 (Sunghyun)  young_adult  Radio/Podcast  6.8s  tc_6502c170032896b4d457fe01
+15  무열 (Mooyeol)  young_adult  Radio/Podcast  7.0s  tc_648aaee9248bcd37dad435e6
+16  준호 (Junho)  young_adult  Radio/Podcast  7.2s  tc_632a7588e7c78a412f5a36cd
+17  해준 (Haejun)  middle_age  Radio/Podcast  7.7s  tc_630494401f5003bebbfdafe3
+18  준희 (Junhee)  young_adult  Radio/Podcast  6.5s  tc_625fb02d0aca058a0ca77ee9
+19  성태 (Sungtae)  young_adult  Radio/Podcast  7.9s  tc_625fb090f4a0787f18653516
+20  인성 (Inseong)  young_adult  Radio/Podcast  7.1s  tc_618b18b0d3fbf96c644dbc0d
+21  강일 (Kangil)  young_adult  Radio/Podcast, Announcer  6.4s  tc_68d4b115f0486108a7eefb37
+22  기섭 (Kiseob)  young_adult  Radio/Podcast  7.8s  tc_62a89759695ad26f7fb514d0
+23  두만 (Duman)  young_adult  E-learning/Explainer  8.4s  tc_663343dd0d6c33caad78de6f
+24  문석 (Munseok)  middle_age  E-learning/Explainer  8.0s  tc_65e96af81c42d74c39e6a2f3
+25  재영 (Jaeyoung)  young_adult  E-learning/Explainer  7.7s  tc_65571d3fb22102b993a24350
+26  희준 (Heejoon)  young_adult  E-learning/Explainer  6.9s  tc_6426f7d00e18c1c9fede42d0
+27  창민 (Changmin)  young_adult  E-learning/Explainer  7.7s  tc_63745dcb84d524d8b8478655
+28  상훈 (Sanghoon)  young_adult  E-learning/Explainer  7.7s  tc_636b1d93b58379d5c6b6aef7
+29  정진 (JeongJin)  young_adult  E-learning/Explainer  7.9s  tc_61250adfc84cd70ce86622d0
+30  진혁 (Jinhyuk)  young_adult  E-learning/Explainer  8.5s  tc_5c3c52ca5827e00008dd7f36
+31  지철 (Jicheol)  middle_age  E-learning/Explainer  6.4s  tc_5c789c33dabcfa0008b0a38f
+32  경수 (Kyungsoo)  young_adult  E-learning/Explainer  6.4s  tc_64e72df02909019ec5b8acdd
+33  준규 (Joonkyu)  young_adult  E-learning/Explainer  7.5s  tc_6436dbbb602bde66c6b39504
+34  로운 (Rowoon)  young_adult  TikTok/Reels/Shorts  6.7s  tc_67a447d3c983ca8cea9a78ed
+35  도현 (Dohyun)  young_adult  TikTok/Reels/Shorts  7.0s  tc_66d000ee0742c43c93a0ada1
+36  승호 (Seungho)  young_adult  TikTok/Reels/Shorts  6.6s  tc_66ab0dbe66aaff0a636eaace
+37  봉규 (Bonggyu)  young_adult  TikTok/Reels/Shorts  7.5s  tc_6596849ea3ecaa12a8b13989
+38  승화 (Seunghwa)  middle_age  TikTok/Reels/Shorts  7.0s  tc_645b3ef82c2f52f412ede389
+39  호식 (Hosik)  young_adult  TikTok/Reels/Shorts  7.9s  tc_63c76c6a1c6413ff949de534
+40  도한 (Dohan)  young_adult  TikTok/Reels/Shorts  6.3s  tc_63c76c7f0a9ab6c54f4d36bd
+41  현준 (Hyunjun)  young_adult  Ads/Promotion, TikTok/Reels/Shorts  7.3s  tc_6a6194d59eea84806aea652c
+42  호성 (Hoseong)  middle_age  Conversational  8.4s  tc_6b10f20be4467966f0f4780e
+43  장운 (Jangwoon)  young_adult  Conversational  7.2s  tc_678884b481dfbfa3e4075a18
+44  태민 (Taemin)  young_adult  Conversational  7.4s  tc_66c6ce224dadfe518fbbdef2
+45  이준 (Ijun)  young_adult  Conversational  7.3s  tc_662a05b17419f60500ac5630
+46  영걸 (Yeonggeol)  middle_age  Conversational  7.5s  tc_657139d23be20e08b0e92bae
+47  장호 (Jangho)  middle_age  Conversational  7.4s  tc_656059db8edf4b53b4f35990
+48  평화 (Pyeonghwa)  young_adult  Conversational  6.3s  tc_64d5cd4c35618dd3797c20ed
+49  서준 (Seojoon)  young_adult  Conversational  7.8s  tc_63aaec04428dd87af3757d72
+50  승원 (Seungwon)  young_adult  Conversational  9.1s  tc_62c3de1d7d40f1da9a313332
