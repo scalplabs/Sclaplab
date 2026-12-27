@@ -1,5 +1,5 @@
 {
- "total": 1911,
+ "total": 1915,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 492,
+   "count": 496,
    "page": "index/sets.md"
   },
   {
@@ -40388,6 +40388,105 @@
    "size_mb": 1.19
   },
   {
+   "name": "ka_set_china_rest",
+   "group": "Sets: neighbourhood Chinese restaurant, autumn mountain trail with maples",
+   "module": "a_set_chinarest_mapletrail",
+   "size_m": [
+    20.0,
+    16.95,
+    3.09
+   ],
+   "clips": [
+    "cat",
+    "lanterns",
+    "illuminate",
+    "susan",
+    "wok"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_china_rest.glb",
+   "preview": "preview/ka_set_china_rest.jpg",
+   "has_preview": true,
+   "size_mb": 1.68
+  },
+  {
+   "name": "ka_set_maple_trail",
+   "group": "Sets: neighbourhood Chinese restaurant, autumn mountain trail with maples",
+   "module": "a_set_chinarest_mapletrail",
+   "size_m": [
+    42.41,
+    33.37,
+    9.27
+   ],
+   "clips": [
+    "leaves",
+    "illuminate",
+    "stream",
+    "sway"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_maple_trail.glb",
+   "preview": "preview/ka_set_maple_trail.jpg",
+   "has_preview": true,
+   "size_mb": 2.29
+  },
+  {
+   "name": "ka_set_bank_vault",
+   "group": "Sets: bank underground vault with laser grid, seaside canola flower field",
+   "module": "a_set_bankvault_canola",
+   "size_m": [
+    10.6,
+    9.0,
+    3.08
+   ],
+   "clips": [
+    "alarm",
+    "boxes",
+    "lasers",
+    "illuminate",
+    "door"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_bank_vault.glb",
+   "preview": "preview/ka_set_bank_vault.jpg",
+   "has_preview": true,
+   "size_mb": 0.63
+  },
+  {
+   "name": "ka_set_canola_field",
+   "group": "Sets: bank underground vault with laser grid, seaside canola flower field",
+   "module": "a_set_bankvault_canola",
+   "size_m": [
+    200.0,
+    97.0,
+    13.3
+   ],
+   "clips": [
+    "wind",
+    "illuminate",
+    "petals",
+    "sea",
+    "windmill"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_canola_field.glb",
+   "preview": "preview/ka_set_canola_field.jpg",
+   "has_preview": true,
+   "size_mb": 4.22
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -44407,7 +44506,7 @@
    "size_mb": 12.49
   },
   {
-   "name": "ka_set_bank_vault",
+   "name": "ka_set_grave_hill",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -44416,43 +44515,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_bank_vault.glb",
-   "preview": "preview/ka_set_bank_vault.jpg",
-   "has_preview": false,
-   "size_mb": 0.63
-  },
-  {
-   "name": "ka_set_canola_field",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_canola_field.glb",
-   "preview": "preview/ka_set_canola_field.jpg",
-   "has_preview": false,
-   "size_mb": 2.32
-  },
-  {
-   "name": "ka_set_china_rest",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_china_rest.glb",
-   "preview": "preview/ka_set_china_rest.jpg",
+   "glb": "glb/ka_set_grave_hill.glb",
+   "preview": "preview/ka_set_grave_hill.jpg",
    "has_preview": true,
-   "size_mb": 1.68
+   "size_mb": 0.78
   },
   {
-   "name": "ka_set_maple_trail",
+   "name": "ka_set_jet_tarmac",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -44461,10 +44530,40 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_maple_trail.glb",
-   "preview": "preview/ka_set_maple_trail.jpg",
+   "glb": "glb/ka_set_jet_tarmac.glb",
+   "preview": "preview/ka_set_jet_tarmac.jpg",
    "has_preview": true,
-   "size_mb": 2.29
+   "size_mb": 0.69
+  },
+  {
+   "name": "ka_set_pawn_shop",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_pawn_shop.glb",
+   "preview": "preview/ka_set_pawn_shop.jpg",
+   "has_preview": false,
+   "size_mb": 1.21
+  },
+  {
+   "name": "ka_set_race_track",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_race_track.glb",
+   "preview": "preview/ka_set_race_track.jpg",
+   "has_preview": false,
+   "size_mb": 2.46
   },
   {
    "name": "ka_set_yeouido_named",

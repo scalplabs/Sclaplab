@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (492)
+# 실내 세트·방 / Rooms & walk-in sets (496)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1355,3 +1355,17 @@
 |---|---|---|---|
 | `ka_set_lantern_street` | 90.00 x 120.00 x 30.00 | dragon, illuminate, sway, flicker | [jpg](../preview/ka_set_lantern_street.jpg) |
 | `ka_set_hostel_room` | 6.58 x 5.04 x 2.88 | lamps, curtains, fan, illuminate | [jpg](../preview/ka_set_hostel_room.jpg) |
+
+## Sets: neighbourhood Chinese restaurant, autumn mountain trail with maples (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_china_rest` | 20.00 x 16.95 x 3.09 | cat, lanterns, illuminate, susan, wok | [jpg](../preview/ka_set_china_rest.jpg) |
+| `ka_set_maple_trail` | 42.41 x 33.37 x 9.27 | leaves, illuminate, stream, sway | [jpg](../preview/ka_set_maple_trail.jpg) |
+
+## Sets: bank underground vault with laser grid, seaside canola flower field (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_bank_vault` | 10.60 x 9.00 x 3.08 | alarm, boxes, lasers, illuminate, door | [jpg](../preview/ka_set_bank_vault.jpg) |
+| `ka_set_canola_field` | 200.00 x 97.00 x 13.30 | wind, illuminate, petals, sea, windmill | [jpg](../preview/ka_set_canola_field.jpg) |

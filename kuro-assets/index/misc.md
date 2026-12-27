@@ -8,7 +8,7 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_bank_vault` | - | - | - |
-| `ka_set_canola_field` | - | - | - |
-| `ka_set_china_rest` | - | - | [jpg](../preview/ka_set_china_rest.jpg) |
-| `ka_set_maple_trail` | - | - | [jpg](../preview/ka_set_maple_trail.jpg) |
+| `ka_set_grave_hill` | - | - | [jpg](../preview/ka_set_grave_hill.jpg) |
+| `ka_set_jet_tarmac` | - | - | [jpg](../preview/ka_set_jet_tarmac.jpg) |
+| `ka_set_pawn_shop` | - | - | - |
+| `ka_set_race_track` | - | - | - |
