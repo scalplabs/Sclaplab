@@ -241,7 +241,13 @@ Drama cast 15 (`src/a_human_hq20.py`): `ka_human_hq_pawnbroker` (older man, dark
 `ka_human_hq_burglar` (black cap, all black). They pair with the pawn shop, race track, bank vault, grave hill and jet
 tarmac sets. Previews: `previews/human_hq/cast15/`.
 
-All 109 HQ people (Dec 27) share 29 clips: the 10 base clips above, six expressions, eight drama gestures and five whole-body actions.
+Drama cast 16 (`src/a_human_hq21.py`): `ka_human_hq_potter` (bob hair, clay-brown top, grey trousers),
+`ka_human_hq_tea_farmer` (older woman, pink cap, green top), `ka_human_hq_postal_worker` (navy cap, sky-blue top, navy
+trousers), `ka_human_hq_tailor` (older man, charcoal top, grey trousers), `ka_human_hq_rafting_guide` (white helmet,
+orange top, black trousers) and `ka_human_hq_lifeguard` (red cap, red top, yellow trousers). They pair with the pottery
+studio, tea field, post office, tailor shop, rafting gorge and water park sets. Previews: `previews/human_hq/cast16/`.
+
+All 115 HQ people (Dec 27) share 29 clips: the 10 base clips above, six expressions, eight drama gestures and five whole-body actions.
 - Expressions (`src/human_expr.py`): `smile`, `laugh`, `angry`, `shout`, `sad`, `surprised`. The face shapes are glTF morph
   targets named `smile`, `angry`, `sad`, `surprised` on the skin (and brows), so you can also mix them over any other clip by
   setting `mesh.morphTargetInfluences[mesh.morphTargetDictionary['smile']] = 0.8` (e.g. `talk` + smile).
