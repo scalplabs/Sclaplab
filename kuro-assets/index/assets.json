@@ -1,5 +1,5 @@
 {
- "total": 1907,
+ "total": 1911,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 488,
+   "count": 492,
    "page": "index/sets.md"
   },
   {
@@ -40289,6 +40289,105 @@
    "size_mb": 0.73
   },
   {
+   "name": "ka_set_auto_repair",
+   "group": "Sets: neighbourhood auto repair shop with lift, frozen-river ice fishing festival",
+   "module": "a_set_autorepair_icefish",
+   "size_m": [
+    40.0,
+    30.1,
+    4.59
+   ],
+   "clips": [
+    "wheel",
+    "door",
+    "lift",
+    "illuminate",
+    "spark"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_auto_repair.glb",
+   "preview": "preview/ka_set_auto_repair.jpg",
+   "has_preview": true,
+   "size_mb": 1.46
+  },
+  {
+   "name": "ka_set_ice_fishing",
+   "group": "Sets: neighbourhood auto repair shop with lift, frozen-river ice fishing festival",
+   "module": "a_set_autorepair_icefish",
+   "size_m": [
+    136.0,
+    108.0,
+    30.7
+   ],
+   "clips": [
+    "banners",
+    "rods",
+    "smoke",
+    "illuminate",
+    "sled",
+    "snow"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_ice_fishing.glb",
+   "preview": "preview/ka_set_ice_fishing.jpg",
+   "has_preview": true,
+   "size_mb": 2.0
+  },
+  {
+   "name": "ka_set_lantern_street",
+   "group": "Sets: temple lane at the lotus lantern festival, backpacker hostel bunk room",
+   "module": "a_set_lanternfest_hostel",
+   "size_m": [
+    90.0,
+    120.0,
+    30.0
+   ],
+   "clips": [
+    "dragon",
+    "illuminate",
+    "sway",
+    "flicker"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_lantern_street.glb",
+   "preview": "preview/ka_set_lantern_street.jpg",
+   "has_preview": true,
+   "size_mb": 4.53
+  },
+  {
+   "name": "ka_set_hostel_room",
+   "group": "Sets: temple lane at the lotus lantern festival, backpacker hostel bunk room",
+   "module": "a_set_lanternfest_hostel",
+   "size_m": [
+    6.58,
+    5.04,
+    2.88
+   ],
+   "clips": [
+    "lamps",
+    "curtains",
+    "fan",
+    "illuminate"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_hostel_room.glb",
+   "preview": "preview/ka_set_hostel_room.jpg",
+   "has_preview": true,
+   "size_mb": 1.19
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -44308,7 +44407,7 @@
    "size_mb": 12.49
   },
   {
-   "name": "ka_set_auto_repair",
+   "name": "ka_set_bank_vault",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -44317,28 +44416,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_auto_repair.glb",
-   "preview": "preview/ka_set_auto_repair.jpg",
-   "has_preview": true,
-   "size_mb": 1.46
-  },
-  {
-   "name": "ka_set_hostel_room",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_hostel_room.glb",
-   "preview": "preview/ka_set_hostel_room.jpg",
+   "glb": "glb/ka_set_bank_vault.glb",
+   "preview": "preview/ka_set_bank_vault.jpg",
    "has_preview": false,
-   "size_mb": 1.18
+   "size_mb": 0.63
   },
   {
-   "name": "ka_set_ice_fishing",
+   "name": "ka_set_canola_field",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -44347,25 +44431,40 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_ice_fishing.glb",
-   "preview": "preview/ka_set_ice_fishing.jpg",
-   "has_preview": true,
-   "size_mb": 2.0
-  },
-  {
-   "name": "ka_set_lantern_street",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_lantern_street.glb",
-   "preview": "preview/ka_set_lantern_street.jpg",
+   "glb": "glb/ka_set_canola_field.glb",
+   "preview": "preview/ka_set_canola_field.jpg",
    "has_preview": false,
-   "size_mb": 4.53
+   "size_mb": 2.32
+  },
+  {
+   "name": "ka_set_china_rest",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_china_rest.glb",
+   "preview": "preview/ka_set_china_rest.jpg",
+   "has_preview": true,
+   "size_mb": 1.68
+  },
+  {
+   "name": "ka_set_maple_trail",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_maple_trail.glb",
+   "preview": "preview/ka_set_maple_trail.jpg",
+   "has_preview": true,
+   "size_mb": 2.29
   },
   {
    "name": "ka_set_yeouido_named",

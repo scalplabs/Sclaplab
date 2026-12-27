@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (488)
+# 실내 세트·방 / Rooms & walk-in sets (492)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1341,3 +1341,17 @@
 |---|---|---|---|
 | `ka_set_cooking_show` | 14.30 x 11.75 x 5.54 | cam, clock, gong, illuminate, flame | [jpg](../preview/ka_set_cooking_show.jpg) |
 | `ka_set_cinema_lobby` | 16.15 x 16.12 x 4.58 | popcorn, kiosk, illuminate, marquee, board | [jpg](../preview/ka_set_cinema_lobby.jpg) |
+
+## Sets: neighbourhood auto repair shop with lift, frozen-river ice fishing festival (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_auto_repair` | 40.00 x 30.10 x 4.59 | wheel, door, lift, illuminate, spark | [jpg](../preview/ka_set_auto_repair.jpg) |
+| `ka_set_ice_fishing` | 136.00 x 108.00 x 30.70 | banners, rods, smoke, illuminate, sled, snow | [jpg](../preview/ka_set_ice_fishing.jpg) |
+
+## Sets: temple lane at the lotus lantern festival, backpacker hostel bunk room (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_lantern_street` | 90.00 x 120.00 x 30.00 | dragon, illuminate, sway, flicker | [jpg](../preview/ka_set_lantern_street.jpg) |
+| `ka_set_hostel_room` | 6.58 x 5.04 x 2.88 | lamps, curtains, fan, illuminate | [jpg](../preview/ka_set_hostel_room.jpg) |

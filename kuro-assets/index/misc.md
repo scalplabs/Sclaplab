@@ -8,7 +8,7 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_auto_repair` | - | - | [jpg](../preview/ka_set_auto_repair.jpg) |
-| `ka_set_hostel_room` | - | - | - |
-| `ka_set_ice_fishing` | - | - | [jpg](../preview/ka_set_ice_fishing.jpg) |
-| `ka_set_lantern_street` | - | - | - |
+| `ka_set_bank_vault` | - | - | - |
+| `ka_set_canola_field` | - | - | - |
+| `ka_set_china_rest` | - | - | [jpg](../preview/ka_set_china_rest.jpg) |
+| `ka_set_maple_trail` | - | - | [jpg](../preview/ka_set_maple_trail.jpg) |
