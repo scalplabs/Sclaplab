@@ -247,7 +247,13 @@ trousers), `ka_human_hq_tailor` (older man, charcoal top, grey trousers), `ka_hu
 orange top, black trousers) and `ka_human_hq_lifeguard` (red cap, red top, yellow trousers). They pair with the pottery
 studio, tea field, post office, tailor shop, rafting gorge and water park sets. Previews: `previews/human_hq/cast16/`.
 
-All 115 HQ people (Dec 27) share 29 clips: the 10 base clips above, six expressions, eight drama gestures and five whole-body actions.
+Drama cast 17 (`src/a_human_hq22.py`): `ka_human_hq_baduk_master` (older man, grey hair, charcoal jacket),
+`ka_human_hq_radio_dj` (long hair, black top, dark jeans), `ka_human_hq_archer` (bob, white top, navy trousers),
+`ka_human_hq_stable_hand` (brown cap, olive top, brown trousers), `ka_human_hq_museum_docent` (navy jacket, long navy
+skirt) and `ka_human_hq_dock_worker` (orange cap, safety-orange top, navy trousers). They pair with the baduk club, radio
+booth, archery range, stable, museum hall and container port sets. Previews: `previews/human_hq/cast17/`.
+
+All 121 HQ people (Dec 27) share 29 clips: the 10 base clips above, six expressions, eight drama gestures and five whole-body actions.
 - Expressions (`src/human_expr.py`): `smile`, `laugh`, `angry`, `shout`, `sad`, `surprised`. The face shapes are glTF morph
   targets named `smile`, `angry`, `sad`, `surprised` on the skin (and brows), so you can also mix them over any other clip by
   setting `mesh.morphTargetInfluences[mesh.morphTargetDictionary['smile']] = 0.8` (e.g. `talk` + smile).
