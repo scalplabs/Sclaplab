@@ -1,0 +1,1 @@
+(async()=>{const {composer}=window.__dbg;composer.render=()=>{};const T=window.shotTable();const err=[];for(let n=PART;n<T.length;n+=6){const [id,a]=T[n],b=n+1<T.length?T[n+1][1]:a+3;for(const k of [.05,.5,.95])try{await window.renderAt(a+(b-a)*k)}catch(e){err.push(id+String(e).slice(0,80))}}return [{tt:window.tt(),err}]})()

@@ -29,3 +29,6 @@ build/pipeline/ov/out/
 build/out/
 build/ep/mix/stems/
 build/ep/mix/*.wav
+build/pipeline/l5/dbg_*.jpg
+build/pipeline/l5/v.jpg
+build/pipeline/near*.txt

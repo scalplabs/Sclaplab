@@ -7,6 +7,10 @@ const bokeh=new BokehPass(S,camR,{focus:8,aperture:.0006,maxblur:.006});composer
 composer.addPass(new OutputPass());
 // lens look: barrel curve with a slight colour fringe, vignette, grain (was a separate python step)
 const {ShaderPass}=await import('three/addons/postprocessing/ShaderPass.js');
+// a broken (NaN or infinite) pixel would be smeared into a black block by the bloom: replace it with a good neighbour first
+const mend=new ShaderPass({uniforms:{tDiffuse:{value:null}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`uniform sampler2D tDiffuse;varying vec2 u;
+bool bad(vec4 c){return any(isnan(c))||any(isinf(c));}
+void main(){vec4 c=texture2D(tDiffuse,u);if(bad(c)){vec2 p=1./vec2(textureSize(tDiffuse,0));c=vec4(0.,0.,0.,1.);for(int r=1;r<7;r++){bool ok=false;for(int k=0;k<8;k++){float a=float(k)*.7854;vec4 q=texture2D(tDiffuse,u+vec2(cos(a),sin(a))*float(r)*1.5*p);if(!bad(q)){c=q;ok=true;break;}}if(ok)break;}}gl_FragColor=vec4(clamp(c.rgb,0.,200.),1.);}`});composer.insertPass(mend,2);
 const lens=new ShaderPass({uniforms:{nite:{value:0},sat:{value:1},con:{value:1},tint:{value:new THREE.Vector3(1,1,1)},tDiffuse:{value:null},seed:{value:0},amt:{value:Q.get('raw')?0:1}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`uniform sampler2D tDiffuse;uniform float seed,amt,sat,con,nite;uniform vec3 tint;varying vec2 u;
 vec2 b(float k){vec2 n=u*2.-1.;float r=dot(n,n);return (n*(1.-k*r)*(1.+k*.55))*.5+.5;}
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
