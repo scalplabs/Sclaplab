@@ -1,4 +1,4 @@
-# 실내 세트·방 / Rooms & walk-in sets (516)
+# 실내 세트·방 / Rooms & walk-in sets (520)
 
 [← 전체 목록 / all categories](INDEX.md)
 
@@ -1439,3 +1439,17 @@
 |---|---|---|---|
 | `ka_set_cleanroom` | 20.15 x 14.15 x 4.28 | shower, illuminate, pods, screens, towers | [jpg](../preview/ka_set_cleanroom.jpg) |
 | `ka_set_stable` | 60.00 x 50.00 x 7.05 | heads, tails, flags, illuminate | [jpg](../preview/ka_set_stable.jpg) |
+
+## Sets: container port terminal with gantry cranes and ship, radio DJ booth (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_container_port` | 300.00 x 177.00 x 56.50 | beacons, crane, illuminate, straddle, water | [jpg](../preview/ka_set_container_port.jpg) |
+| `ka_set_radio_booth` | 6.15 x 8.73 x 2.78 | clock, faders, meters, illuminate, onair | [jpg](../preview/ka_set_radio_booth.jpg) |
+
+## Sets: natural history museum hall with skeletons, camper van interior by a lake (2)
+
+| asset | size w x d x h (m) | clips | preview |
+|---|---|---|---|
+| `ka_set_museum_hall` | 24.30 x 18.05 x 12.30 | screens, illuminate, spot, whale | [jpg](../preview/ka_set_museum_hall.jpg) |
+| `ka_set_camper_interior` | 143.40 x 78.00 x 27.24 | fire, illuminate, blinds, fairy, kettle | [jpg](../preview/ka_set_camper_interior.jpg) |

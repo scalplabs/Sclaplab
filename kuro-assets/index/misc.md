@@ -8,7 +8,7 @@
 
 | asset | size w x d x h (m) | clips | preview |
 |---|---|---|---|
-| `ka_set_camper_interior` | - | - | - |
-| `ka_set_container_port` | - | - | [jpg](../preview/ka_set_container_port.jpg) |
-| `ka_set_museum_hall` | - | - | - |
-| `ka_set_radio_booth` | - | - | [jpg](../preview/ka_set_radio_booth.jpg) |
+| `ka_set_baduk_club` | - | - | - |
+| `ka_set_haunted_house` | - | - | [jpg](../preview/ka_set_haunted_house.jpg) |
+| `ka_set_print_shop` | - | - | [jpg](../preview/ka_set_print_shop.jpg) |
+| `ka_set_waterfall` | - | - | - |

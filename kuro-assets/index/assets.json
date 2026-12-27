@@ -1,5 +1,5 @@
 {
- "total": 1947,
+ "total": 1951,
  "categories": [
   {
    "id": "people",
@@ -68,7 +68,7 @@
    "id": "sets",
    "ko": "실내 세트·방",
    "en": "Rooms & walk-in sets",
-   "count": 516,
+   "count": 520,
    "page": "index/sets.md"
   },
   {
@@ -40984,6 +40984,105 @@
    "size_mb": 1.31
   },
   {
+   "name": "ka_set_container_port",
+   "group": "Sets: container port terminal with gantry cranes and ship, radio DJ booth",
+   "module": "a_set_containerport_radio",
+   "size_m": [
+    300.0,
+    177.0,
+    56.5
+   ],
+   "clips": [
+    "beacons",
+    "crane",
+    "illuminate",
+    "straddle",
+    "water"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_container_port.glb",
+   "preview": "preview/ka_set_container_port.jpg",
+   "has_preview": true,
+   "size_mb": 0.97
+  },
+  {
+   "name": "ka_set_radio_booth",
+   "group": "Sets: container port terminal with gantry cranes and ship, radio DJ booth",
+   "module": "a_set_containerport_radio",
+   "size_m": [
+    6.15,
+    8.73,
+    2.78
+   ],
+   "clips": [
+    "clock",
+    "faders",
+    "meters",
+    "illuminate",
+    "onair"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_radio_booth.glb",
+   "preview": "preview/ka_set_radio_booth.jpg",
+   "has_preview": true,
+   "size_mb": 1.26
+  },
+  {
+   "name": "ka_set_museum_hall",
+   "group": "Sets: natural history museum hall with skeletons, camper van interior by a lake",
+   "module": "a_set_museum_camper",
+   "size_m": [
+    24.3,
+    18.05,
+    12.3
+   ],
+   "clips": [
+    "screens",
+    "illuminate",
+    "spot",
+    "whale"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_museum_hall.glb",
+   "preview": "preview/ka_set_museum_hall.jpg",
+   "has_preview": true,
+   "size_mb": 1.54
+  },
+  {
+   "name": "ka_set_camper_interior",
+   "group": "Sets: natural history museum hall with skeletons, camper van interior by a lake",
+   "module": "a_set_museum_camper",
+   "size_m": [
+    143.4,
+    78.0,
+    27.24
+   ],
+   "clips": [
+    "fire",
+    "illuminate",
+    "blinds",
+    "fairy",
+    "kettle"
+   ],
+   "swappable": [],
+   "category": "sets",
+   "category_ko": "실내 세트·방",
+   "category_en": "Rooms & walk-in sets",
+   "glb": "glb/ka_set_camper_interior.glb",
+   "preview": "preview/ka_set_camper_interior.jpg",
+   "has_preview": true,
+   "size_mb": 1.12
+  },
+  {
    "name": "ka_hd_luxury_sedan",
    "group": "HD vehicles 2: chairman limousine, sports car, ambulance",
    "module": "a_props_hd_cars2",
@@ -45591,7 +45690,7 @@
    "size_mb": 12.57
   },
   {
-   "name": "ka_set_camper_interior",
+   "name": "ka_set_baduk_club",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -45600,13 +45699,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_camper_interior.glb",
-   "preview": "preview/ka_set_camper_interior.jpg",
+   "glb": "glb/ka_set_baduk_club.glb",
+   "preview": "preview/ka_set_baduk_club.jpg",
    "has_preview": false,
-   "size_mb": 1.12
+   "size_mb": 2.24
   },
   {
-   "name": "ka_set_container_port",
+   "name": "ka_set_haunted_house",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -45615,13 +45714,13 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_container_port.glb",
-   "preview": "preview/ka_set_container_port.jpg",
+   "glb": "glb/ka_set_haunted_house.glb",
+   "preview": "preview/ka_set_haunted_house.jpg",
    "has_preview": true,
-   "size_mb": 0.97
+   "size_mb": 1.09
   },
   {
-   "name": "ka_set_museum_hall",
+   "name": "ka_set_print_shop",
    "group": "Other",
    "module": "",
    "size_m": null,
@@ -45630,25 +45729,25 @@
    "category": "misc",
    "category_ko": "기타",
    "category_en": "Other",
-   "glb": "glb/ka_set_museum_hall.glb",
-   "preview": "preview/ka_set_museum_hall.jpg",
+   "glb": "glb/ka_set_print_shop.glb",
+   "preview": "preview/ka_set_print_shop.jpg",
+   "has_preview": true,
+   "size_mb": 0.65
+  },
+  {
+   "name": "ka_set_waterfall",
+   "group": "Other",
+   "module": "",
+   "size_m": null,
+   "clips": [],
+   "swappable": [],
+   "category": "misc",
+   "category_ko": "기타",
+   "category_en": "Other",
+   "glb": "glb/ka_set_waterfall.glb",
+   "preview": "preview/ka_set_waterfall.jpg",
    "has_preview": false,
-   "size_mb": 1.54
-  },
-  {
-   "name": "ka_set_radio_booth",
-   "group": "Other",
-   "module": "",
-   "size_m": null,
-   "clips": [],
-   "swappable": [],
-   "category": "misc",
-   "category_ko": "기타",
-   "category_en": "Other",
-   "glb": "glb/ka_set_radio_booth.glb",
-   "preview": "preview/ka_set_radio_booth.jpg",
-   "has_preview": true,
-   "size_mb": 1.26
+   "size_mb": 1.39
   },
   {
    "name": "ka_set_yeouido_named",
