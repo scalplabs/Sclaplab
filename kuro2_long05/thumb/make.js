@@ -10,7 +10,7 @@ const K=.80; // how narrow the letters are drawn
 for(const [k,t] of Object.entries(T)){
 const line=(a,y,s,id)=>['o','f'].map(m=>`<text class="${m} ${id}" data-y=${y} transform="translate(30 ${y}) scale(${K} 1)" font-size=${s} stroke-width=${m=='o'?s*.12+8:s*.018}>${a.map(([x,c])=>`<tspan ${m=='o'?'':`fill="url(#${c})" stroke="url(#${c})"`}>${x}</tspan>`).join('')}</text>`).join('');
 const h=`<link rel=stylesheet href=fonts/900.css><style>*{margin:0}body{width:1280px;height:720px;overflow:hidden;background:#000;font-family:'Noto Sans KR';font-weight:900}
-.bg{position:absolute;inset:0;background:url(bg/bubble88_gemini.png) 50% ${t.man?53:45}%/100% auto;filter:contrast(1.14) saturate(1.32) brightness(1.1)}
+.bg{position:absolute;inset:0;background:url(bg/bubble88_gemini.png) 50% ${t.man?53:38}%/100% auto;filter:contrast(1.14) saturate(1.32) brightness(1.1)}
 .man{position:absolute;right:-50px;bottom:0;height:500px;filter:contrast(1.1) saturate(.8) drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 0 14px #000)}
 .tag{position:absolute;right:24px;top:22px;background:#e8101c;color:#fff;font-size:58px;line-height:1;letter-spacing:-.055em;word-spacing:.02em;padding:9px 24px 15px;transform:scaleX(.86);transform-origin:100% 0}
 svg{position:absolute;inset:0}text{white-space:pre;letter-spacing:-.05em;word-spacing:.02em;stroke-linejoin:round;paint-order:stroke}.o{fill:#000;stroke:#000;filter:drop-shadow(0 5px 9px #000)}</style>
