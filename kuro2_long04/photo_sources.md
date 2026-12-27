@@ -20,4 +20,12 @@
 - conts: Pexels · https://pixabay.com/photos/port-pier-cargo-containers-crate-1845350/
 - closed: geralt · https://pixabay.com/illustrations/board-door-gate-shutters-subway-895399/
 - street: tragrpx · https://pixabay.com/photos/namdaemun-market-myeongdong-seoul-326138/
+- shutst: Morgengry · https://pixabay.com/photos/closed-road-business-load-building-5058843/
+- closeds: nhattienle94 · https://pixabay.com/photos/sign-close-symbol-signing-1549650/
+- stackch: kgoblge · https://pixabay.com/photos/closed-chairs-wet-rain-1707574/
+- seats: oh0725 · https://pixabay.com/photos/chair-seats-airport-4922358/
+- gasnight: ClickerHappy · https://pixabay.com/photos/petrol-gasoline-diesel-gas-2954372/
+- calcp: 777546 · https://pixabay.com/photos/accounting-report-credit-card-761599/
+- vrobot: Digital_Expert · https://pixabay.com/videos/id-88223/
+- vtv: Engin_Akyurt · https://pixabay.com/videos/id-61699/
 - v08, v10, v19, won: kuro2_long01/refs/SOURCES.md 참고

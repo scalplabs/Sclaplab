@@ -15,8 +15,8 @@ MUS=[('M06_cold_electronic_tech',0,SG['a01']-1.0,.07),('M01_investigative_explai
 fx=[('S04_crt_on',.05,.10)]
 fx+=[('S04_crt_on',SG[i]-1.95,.08) for i in ['a01','b01','c01','e01']]
 fx+=[('S01_whoosh',t-.15,.12) for t in [SG['h03'],SG['h06'],SG['a13'],SG['a20'],SG['c03'],SG['c12'],SG['d01'],SG['e04'],SG['e08'],SG['z05']]]
-# newspaper clippings
-NEWS=[1.15,SG['a18'],SG['b10'],SG['c10'],SG['c14'],SG['d03'],WT('e02','KDI는')-.1]+[SG['z03']+d for d in (0,.5,1.0,1.5)]+[WT('z03','이것')]
+# data cards, hand-made newspaper, note page, falling loan flyers
+NEWS=[SG['a18'],SG['c14'],WT('e02','KDI는')-.1,SG['z03']+1.2,WT('z03','이것')]+[SG['c08']+d for d in (0,.25,.5)]
 fx+=[('S12_page_turn',max(0,t-.1),.13) for t in NEWS]
 for i,w in [('h01','1,216억'),('h02','절반이'),('h03','97만'),('h05','80만'),('a03','576조'),('a04','57원은'),('a05','31원은'),('a06','7원입니다.'),('a07','5원은,'),('a09','77%는'),('a10','14%는'),('a11','5조'),
             ('a16','29만'),('a17','9만'),('b04','5.41명,'),('b04','4.85명입니다.'),('b05','1.86명입니다.'),('b07','65%가'),('b07','17%뿐이었죠.'),('b08','21만'),('b09','10만'),('c02','100만'),('c03','15곳이'),
@@ -24,7 +24,7 @@ for i,w in [('h01','1,216억'),('h02','절반이'),('h03','97만'),('h05','80만
     fx.append(('S28_ui_pop',WT(i,w),.10))
 fx+=[('S02_boom_impact',WT('h03','97만')-.05,.06),('S02_boom_impact',WT('b09','절반으로요.'),.07),('S02_boom_impact',WT('c09','1,097조')-.05,.08),
      ('S21_cash_register',WT('a03','576조')+.3,.08),('S21_cash_register',WT('c06','1,286만'),.08),('S29_paper_crumple',WT('c06','정리하고,'),.08),
-     ('S33_ominous_drone',SG['c09']-.2,.07),('S17_crowd_murmur',SG['d03']+1.0,.09),('S17_crowd_murmur',SG['a19'],.05),
+     ('S33_ominous_drone',SG['c09']-.2,.07),('S17_crowd_murmur',SG['d03']-.1,.08),('S17_crowd_murmur',SG['d03']+2.4,.09),('S17_crowd_murmur',SG['a19'],.05),
      ('S02_boom_impact',SG['d04']+1.6,.07),('S02_boom_impact',SG['d05']-.1,.06),('S22_gavel',WT('d12','양극화라고'),.06),('S06_riser',SG['e01']-3.2,.05),
      ('S06_riser',WT('e05','2년쯤')-2.2,.05),('S14_clock_tick',SG['e08'],.10),('S14_clock_tick',WT('e04','시간입니다.')-.1,.08),('S05_crt_off',WT('c15','처음이')-.1,.08),('S05_crt_off',TL['voice_end']+.5 if 'voice_end' in TL else TOT-9.5,.07)]
 ins=[os.path.join(H,'../vo/vo_fx.wav')]
