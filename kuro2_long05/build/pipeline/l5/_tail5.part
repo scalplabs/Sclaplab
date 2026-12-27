@@ -19,5 +19,5 @@ window.audit=async t=>{await window.renderAt(t);S.updateMatrixWorld(true);const 
   return out};
 // surfaces that share a plane flip when only the depth precision changes: draw twice and compare
 window.zfight=async t=>{await window.renderAt(t);const n0=camA.near;const w=960,h=540;const get=n=>{camA.near=n;camA.updateProjectionMatrix();R.setRenderTarget(null);R.render(S,camA);const c=document.createElement('canvas');c.width=w;c.height=h;const q=c.getContext('2d',{willReadFrequently:true});q.drawImage(R.domElement,0,0,w,h);return [c,q.getImageData(0,0,w,h)]};const [c,a]=get(n0),[,b]=get(n0*1.31),[,d]=get(n0*.77);camA.near=n0;camA.updateProjectionMatrix();let n=0,x0=w,y0=h,x1=0,y1=0;const q=c.getContext('2d'),I=q.getImageData(0,0,w,h);for(let i=0;i<w*h;i++){let m=0;for(let k=0;k<3;k++)m=Math.max(m,Math.abs(a.data[i*4+k]-b.data[i*4+k]),Math.abs(a.data[i*4+k]-d.data[i*4+k]));if(m>22){n++;const x=i%w,y=i/w|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);I.data[i*4]=255;I.data[i*4+1]=0;I.data[i*4+2]=255}}q.putImageData(I,0,0);return {n,box:n?[x0,y0,x1,y1]:null,img:n>40?c.toDataURL('image/jpeg',.85):null}};
-window.__dbg={R,composer,S};window.ready=true;
+window.__dbg={R,composer,S,camA};window.ready=true;
 </script></body></html>

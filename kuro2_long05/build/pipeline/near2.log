@@ -1,0 +1,13 @@
+LOG Failed to load resource: the server responded with a status of 404 (Not Found)
+LOG THREE.GLTFLoader: Unknown extension "KHR_materials_pbrSpecularGlossiness".
+LOG THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+LOG THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+LOG THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+LOG THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+LOG THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+LOG THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+LOG THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+LOG THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+"a16 near 1.50 {\"-0.1,13.4\":[3]}"
+"c24 near 1.05 {\"0.0,10.5\":[0,1,2,3,4,5,6,7,8],\"-1.2,9.7\":[4,4,4,5,5,5,6,6,6]}"
+"d02 near 1.40 {\"-0.1,13.4\":[0,1,2,3,4,5,6]}"

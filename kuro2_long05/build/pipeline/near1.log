@@ -1,0 +1,14 @@
+LOG Failed to load resource: the server responded with a status of 404 (Not Found)
+LOG THREE.GLTFLoader: Unknown extension "KHR_materials_pbrSpecularGlossiness".
+LOG THREE.GLTFLoader: Unknown extension "KHR_materials_pbrSpecularGlossiness".
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: Target crashed 
+    at /home/user/Sclaplab/kuro2_long05/build/pipeline/dbg.js:4:53 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v22.23.5
