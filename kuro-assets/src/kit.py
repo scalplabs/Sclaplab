@@ -361,7 +361,7 @@ def join(name, obs, parent=None):
     """join meshes (applies modifiers first). Keeps materials."""
     obs = [o for o in obs if o]
     dg = bpy.context.evaluated_depsgraph_get()
-    bm = bmesh.new(); mats = []
+    bm = bmesh.new(); mats = []; temps = []
     for o in obs:
         ev = o.evaluated_get(dg)
         me = bpy.data.meshes.new_from_object(ev)
@@ -370,12 +370,10 @@ def join(name, obs, parent=None):
         for m in me.materials:
             if m not in mats: mats.append(m)
             mi.append(mats.index(m))
-        tmp = bmesh.new(); tmp.from_mesh(me)
-        for f in tmp.faces: f.material_index = mi[f.material_index] if mi else 0
-        tm = bpy.data.meshes.new('tmp'); tmp.to_mesh(tm); tmp.free()
-        bm.from_mesh(tm)
-        bpy.data.meshes.remove(tm); bpy.data.meshes.remove(me)
-    for o in obs: bpy.data.objects.remove(o, do_unlink=True)
+        for p in me.polygons: p.material_index = mi[p.material_index] if mi else 0
+        bm.from_mesh(me)
+        temps.append(me)
+    bpy.data.batch_remove(obs + temps)   # one pass: removing one by one is O(scene) each
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     for m in mats: me.materials.append(m)
     ob = bpy.data.objects.new(name, me); link(ob, parent)

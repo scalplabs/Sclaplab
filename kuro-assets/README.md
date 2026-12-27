@@ -294,6 +294,18 @@ Moving parts are separate named nodes with their pivot at the hinge, so you can 
 (`obj.getObjectByName('lid').rotation.x = ...`). Cutaway rooms name each door clip separately (e.g. `open_l0`,
 `open_r1`, `open_end` in the hallway). The subway car's `roof` node can be hidden for top-down shots.
 
+## Hero-quality sets (close-up ready)
+
+`ka_set_bike_shop` was rebuilt for close-ups (`src/a_set_bike_shop_hq.py`, bikes in `src/bike_hq.py`, tools in
+`src/tools_hq.py`). The bikes use real 54 cm road geometry (wheelbase 973 mm, chainstays 410 mm, 73/73 degrees),
+a real chain (figure-of-eight plates, rollers, pins), 2x11 cassette, disc rotors, 24 laced spokes, drop bar with hoods
+and gumwall tyres. Materials are tileable PBR sets from `src/pbrgen.py` (albedo, roughness, normal; no photos).
+The real light sources are saved next to the GLB as `glb/ka_set_bike_shop.lights.json`; render with
+`python3 src/set_render.py ka_set_bike_shop out.jpg 1600 128 "x,y,z/tx,ty,tz/lens"` (area lights, HDRI through the
+glazing, skin subsurface, optional `FSTOP=`). `glb/ka_set_bike_shop_lite.glb` is a decimated copy for wide shots.
+Its shop mechanic is `ka_human_hq_bike_mechanic` (`src/a_human_hq23.py`: woven fabric maps with wrinkles, canvas
+apron, denser hair, skin pore map). Previews and before/after sheets: `previews/hero_bikeshop/`.
+
 ## Swappable materials (screens, boards, pages)
 
 Materials listed under "swappable materials" in CATALOG.md have clean 0–1 UVs across their face, so you can put

@@ -225,7 +225,8 @@ def balloon_field(rt):
     return rt
 
 for f in (bike_shop, balloon_field): f.keep_origin = True
-ASSETS = {'ka_set_bike_shop': bike_shop, 'ka_set_balloon_field': balloon_field}
+# the bike shop was rebuilt at hero quality in a_set_bike_shop_hq.py (same asset name); this first version is kept as code only
+ASSETS = {'ka_set_balloon_field': balloon_field}
 
 if __name__ == '__main__':
     import traceback
