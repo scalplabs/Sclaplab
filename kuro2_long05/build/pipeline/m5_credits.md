@@ -126,3 +126,4 @@
 - "Traffic Cones" by HGowl (CC Attribution) https://sketchfab.com/3d-models/traffic-cones-822f8e30bad4469e808b8c32d9c8aa10
 - "Shibuya Scramble Crossing, Tokyo" by Teppei Utsunomiya(Skytone Co., Ltd) (CC Attribution-NonCommercial) https://sketchfab.com/3d-models/shibuya-scramble-crossing-tokyo-3ad869e9b8b94651896eb9e323a7bdd7
 - "Shibuya Crossing" by zooanzoo (CC Attribution) https://sketchfab.com/3d-models/shibuya-crossing-4f7afa6519b34c01876a4906dafe6494
+- "Glove 2" by Rzyas (CC Attribution) https://sketchfab.com/3d-models/glove-2-bb2e9ed896914999b8a5ba1ef99127bc
