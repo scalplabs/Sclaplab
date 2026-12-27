@@ -150,9 +150,10 @@ def make(key):
         if e.get('helmet'): HR.jet_helmet(rt, body, arm)
         jk = bpy.data.objects.get('sweatshirt'); ds = bpy.data.objects.get('dress_shirt'); pants = bpy.data.objects.get('chinos')
         suit = H3.CFG.get('outfit') == 'suit'
-        reg = fold_regions(arm)
+        reg = fold_regions(arm, .25 if suit else .7)
         if jk is not None: HR.fold_pass(jk, .0016 if suit else .0022, seed=3, regions=reg, freq=(22, 40))
         if pants is not None: HR.fold_pass(pants, .0016, seed=5, regions=reg, freq=(22, 40))
+        if jk is not None and not suit and p.get('collar'): print('NECKFLAPS', HR.trim_neck_flaps(jk))
         under = ds if ds is not None else jk
         if p.get('collar') and under is not None:
             colr = HR.shirt_collar(rt, under, tuple(H3.CFG['col'].get('HQ_Shirt' if ds is not None else 'HQ_Sweat', (.9, .9, .9))), body=(Q.SAVED.get('full') or body) if ds is None else None)
@@ -165,20 +166,25 @@ def make(key):
         if tl is not None and jk is not None:
             hem = H3.CFG.get('hem') or .925; jcol = tuple(H3.CFG['col'].get('HQ_Sweat', (.5, .5, .5)))
             coat = bool(H3.CFG.get('coat'))
-            sk = HR.jacket_skirt(rt, jk, tl, hem, jcol, cutaway=0.0 if coat else .4, z_cut=hem - .035)
+            sk = HR.jacket_skirt(rt, jk, tl, hem, jcol, cutaway=0.0 if coat else .4, z_cut=hem - .035, coat=coat)
             HR.remove_objects('button')
             lp = HR.lapels(rt, jk, jcol); HR.skin_from(lp, [jk])
+            fe = HR.front_edge(rt, [jk, sk], jcol, z_top=1.125, z_bot=(hem - .035) if not coat else float(HR.verts(sk)[:, 2].min()) + .01)
+            if fe is not None: HR.skin_from([fe], [jk, sk])
             bz = [1.18, 1.06, .94, .82, .70] if coat else [1.0, .905]
             bt = HR.place_buttons(rt, [jk, sk], bz, col=0xe8e6e0 if coat else 0x1a1714)
             pk = []
-            dark = P2.use_vcol(HR.mat('HQ_PocketFlap', 0xffffff, 0, .6, ntex='hq23_fabric_twill_nrm.jpg', nstr=.6))
+            dark = P2.use_vcol(HR.mat('HQ_PocketFlap', 0xffffff, 0, .7, ntex='hq23_fabric_twill_nrm.jpg', nstr=.4))
+            welt = HR.mat('HQ_PocketWelt', 0x0a0908, 0, .8)
             if coat:
                 for sg in (1, -1): pk.append(HR.surface_patch(rt, [HR.bvh_of(sk)], f'coat_pocket{sg}', (sg * .11, -.3, .79), (.15, .17), (0, -1, 0), dark, .0015, .0012, (8, 8)))
                 pk.append(HR.surface_patch(rt, [HR.bvh_of(jk)], 'coat_breast_pocket', (.09, -.3, 1.26), (.1, .12), (0, -1, 0), dark, .0015, .0012, (6, 6)))
             else:
-                for sg in (1, -1): pk.append(HR.surface_patch(rt, [HR.bvh_of(sk)], f'hip_flap{sg}', (sg * .112, -.3, .87), (.13, .042), (0, -1, 0), dark, .0008, .0004, (8, 3)))
-                pk.append(HR.surface_patch(rt, [HR.bvh_of(jk)], 'breast_welt', (.09, -.3, 1.3), (.095, .013), (0, -1, 0), dark, .0011, .0007, (6, 2)))
-            for o in pk: P2.set_vcol(o, np.tile(np.array(jcol) * .9, (len(o.data.vertices), 1)))
+                for sg in (1, -1):
+                    pk.append(HR.surface_patch(rt, [HR.bvh_of(sk)], f'hip_welt{sg}', (sg * .112, -.3, .892), (.132, .004), (0, -1, 0), welt, .0006, .0003, (8, 1)))
+                    pk.append(HR.surface_patch(rt, [HR.bvh_of(sk)], f'hip_flap{sg}', (sg * .112, -.3, .87), (.13, .042), (0, -1, 0), dark, .0026, .0008, (10, 4)))
+                pk.append(HR.surface_patch(rt, [HR.bvh_of(jk)], 'breast_welt', (.09, -.3, 1.3), (.095, .014), (0, -1, 0), dark, .0022, .0008, (8, 2)))
+            for o in pk: HR.stitch_vcol(o, jcol)
             HR.skin_from(pk + bt, [jk, sk])
         if p.get('rib') and jk is not None:
             rb = HR.rib_collar(rt, jk, tuple(H3.CFG['col'].get('HQ_Sweat', (.5, .5, .5))))
@@ -198,7 +204,7 @@ def make(key):
     fn.keep_origin = False
     return fn
 
-def fold_regions(arm):
+def fold_regions(arm, waist=.7):
     """big folds only where cloth bunches: elbow crooks, armpits, waist; elsewhere a quarter strength"""
     mw = arm.matrix_world; pts = []
     for b in ('forearm.L', 'forearm.R'):
@@ -208,7 +214,7 @@ def fold_regions(arm):
     def f(P):
         w = .22 + np.zeros(len(P))
         for c, r in pts: w += np.exp(-np.sum((P - c) ** 2, 1) / r ** 2)
-        w += .7 * np.exp(-((P[:, 2] - 1.0) / .05) ** 2)
+        w += waist * np.exp(-((P[:, 2] - 1.0) / .05) ** 2)
         return np.clip(w, 0, 1.2)
     return f
 
@@ -223,13 +229,13 @@ def guard_kit(rt, shirt, body, arm):
     gold = HR.mat('HQ_UniformBrass', 0xc8a050, 1, .3)
     out = []
     for sg in (1, -1):
-        sel = (np.abs(P[:, 0] - sg * .125) < .01) & (P[:, 2] > 1.35)
+        sel = (np.abs(P[:, 0] - sg * .135) < .01) & (P[:, 2] > 1.35) & (P[:, 2] < 1.49) & (np.abs(P[:, 1] - np.median(P[:, 1])) < .06)
         if sel.sum() == 0: continue
         top = P[sel][np.argmax(P[sel][:, 2])]
-        out.append(HR.surface_patch(rt, bv, f'epaulette{sg}', (sg * .125, top[1], top[2]), (.05, .115), (0, 0, 1), navy, .003, .0012, (4, 10), up=(1, 0, 0)))
-        sel2 = (np.abs(P[:, 0] - sg * .075) < .006) & (P[:, 2] > 1.3)
+        out.append(HR.surface_patch(rt, bv, f'epaulette{sg}', (sg * .135, top[1], top[2]), (.046, .085), (0, 0, 1), navy, .0025, .0009, (4, 10), up=(1, 0, 0)))
+        sel2 = (np.abs(P[:, 0] - sg * .1) < .006) & (P[:, 2] > 1.3) & (P[:, 2] < 1.5) & (np.abs(P[:, 1] - np.median(P[:, 1])) < .06)
         bt = P[sel2][np.argmax(P[sel2][:, 2])] if sel2.sum() else top
-        out.append(sphere(f'epaulette_btn{sg}', .006, (sg * .08, bt[1], bt[2] + .006), gold, rt, 10, 8))
+        out.append(sphere(f'epaulette_btn{sg}', .0055, (sg * .1, bt[1], bt[2] + .0045), gold, rt, 10, 8))
         out.append(HR.surface_patch(rt, bv, f'chest_pocket{sg}', (sg * .088, -.3, 1.282), (.086, .096), (0, -1, 0), flapm, .0015, .0012, (8, 8)))
         out.append(HR.surface_patch(rt, bv, f'pocket_flap{sg}', (sg * .088, -.3, 1.338), (.092, .032), (0, -1, 0), navy, .002, .004, (8, 3)))
         out.append(HR.surface_patch(rt, bv, f'pocket_btn_tab{sg}', (sg * .088, -.3, 1.328), (.011, .011), (0, -1, 0), gold, .002, .0065, (2, 2)))

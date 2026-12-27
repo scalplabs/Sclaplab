@@ -451,3 +451,11 @@ waist button, both have notched lapels, buttons on the front line, hip pockets a
 are finer, with big folds only at the elbows, armpits and waist. Guard collar lies down round the neck; crew necks
 have a thin knit rib. Eyes differ per person (size, outer-corner tilt, single or double lid) and so do brow
 thickness and spacing. Before/after photos: `previews/elevator_cast_v2/pass3/`.
+
+### Elevator cast v2, final pass (2026-12-28)
+
+Same file names, skeleton and clip names. Suit and lab coat: the jacket body falls straight from the chest to the
+hips and blends into the lower part over 7 cm, so there is no waist step; a closing edge runs from the bottom of the
+lapel to the hem; suit hip pockets have thick flaps with top-stitching and a welt opening. Guard: shirt strips that
+ran up the neck are trimmed, the collar band wraps the neck and its fall lies on the shirt, epaulettes sit flat on
+the shoulders. Photos: `previews/elevator_cast_v2/pass4/`.

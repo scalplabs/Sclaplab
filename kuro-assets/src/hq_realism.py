@@ -1090,9 +1090,10 @@ def shirt_collar(rt, shirt, col, name='shirt_collar', stand=.017, fall=.032, gap
         b0 = base + rad * .001
         b1 = base + np.array([0, 0, stand * (1 - .35 * fr)]) - rad * .002
         if bvb is not None:                                      # the band wraps the neck, not the wide neckline
-            h = bvb.find_nearest(Vector(b1), .08)
-            if h[0] is not None:
-                q = np.array(h[0]) + np.array(h[1]) * .0045
+            o_ = np.array([0, cy, b1[2]])
+            h = bvb.ray_cast(Vector(o_), Vector(rad), .2)
+            if h[0] is not None and np.linalg.norm(np.array(h[0]) - o_) < .085:
+                q = np.array(h[0]) + rad * .004
                 b1 = np.array([q[0], q[1], b1[2]])
         b2 = b1 + rad * .006 + np.array([0, 0, .002])
         fl = fall * (1 - .25 * fr) + point * max(0.0, math.cos(t) - math.cos(gap + .6)) / (1 - math.cos(gap + .6)) * (abs(t) < gap + .9)
@@ -1101,7 +1102,7 @@ def shirt_collar(rt, shirt, col, name='shirt_collar', stand=.017, fall=.032, gap
             h = bvs_.find_nearest(Vector(b3), .05)
             if h[0] is not None:
                 n_ = np.array(h[1]); q = np.array(h[0])
-                if (b3 - q) @ n_ < .002: b3 = q + n_ * .002
+                b3 = q + n_ * .0022
         for r_, p_ in zip(rows, (b0, b1, b2, b3)): r_.append(p_)
     bm = bmesh.new(); V_ = [[bm.verts.new(Vector(p)) for p in r_] for r_ in rows]
     for i in range(len(th) - 1):
@@ -1135,7 +1136,10 @@ def surface_patch(rt, bvhs, name, centre, size, normal_dir, m, thick=.002, lift=
             for bv in bvhs:
                 h = bv.ray_cast(Vector(o_), Vector(-nd), .5)
                 if h[0] is not None and (best is None or h[3] < best[3]): best = h
-            p = (np.array(best[0]) + np.array(best[1]) * lift) if best is not None else c + sv * u + upv * v
+            if best is None:
+                q0 = c + sv * u + upv * v; hn = bvhs[0].find_nearest(Vector(q0), .1)
+                p = (np.array(hn[0]) + np.array(hn[1]) * lift) if hn[0] is not None else q0
+            else: p = np.array(best[0]) + np.array(best[1]) * lift
             row.append(bm.verts.new(Vector(p)))
         G.append(row)
     for j in range(n[1]):
@@ -1285,9 +1289,9 @@ def rib_collar(rt, shirt, col, h=.015, name='neck_rib'):
     return ob
 
 # ---------------------------------------------------------------- pass 3: one-piece jacket / lab coat
-def _ring_radius(P, cy, z, nb=96, tol=.006):
+def _ring_radius(P, cy, z, nb=96, tol=.006, keep=None):
     th = np.linspace(-math.pi, math.pi, nb + 1); c = (th[:-1] + th[1:]) / 2
-    band = P[np.abs(P[:, 2] - z) < tol]
+    band = P[(np.abs(P[:, 2] - z) < tol) & (keep if keep is not None else True)]
     if len(band) < 10: return None, c
     a = np.arctan2(band[:, 0], -(band[:, 1] - cy)); r = np.hypot(band[:, 0], band[:, 1] - cy)
     R = np.full(nb, np.nan)
@@ -1313,25 +1317,51 @@ def _uv_density(ob):
             if d3 > 1e-5: r.append(d2 / d3)
     return float(np.median(r)) if r else .4
 
-def jacket_skirt(rt, jacket, tail, hem, col, cutaway=0.0, zb=None, name='jacket_skirt', z_cut=None):
+def jacket_skirt(rt, jacket, tail, hem, col, cutaway=0.0, zb=None, name='jacket_skirt', z_cut=None, coat=False):
     """replace the separate tail with a skirt that continues the jacket: it starts tucked just inside the jacket a few
     cm above the hem, comes out flush (half a millimetre), and hangs from there over the hips and seat (the old
     tail's envelope sets the minimum girth). The two front edges meet at the centre line; cutaway > 0 curves them
     apart below z_cut (suit). Same UV density and vertex colour as the jacket, so the cloth reads as one piece;
     weights come from the jacket at the top and the old tail lower down"""
     Pj = verts(jacket); Pt = verts(tail)
+    torso = group_w(jacket, ('upper_arm', 'forearm', 'hand', 'f_', 'shoulder')) < .05
     cy = float(np.median(Pt[:, 1])); zb = zb if zb is not None else float(Pt[:, 2].min()) + .003
     nb = 96; z_top = hem + .03
-    zs = list(np.linspace(z_top, hem - .005, 7)) + list(np.linspace(hem - .015, zb, 26))
-    R0, th = _ring_radius(Pj, cy, hem + .012)
+    # the jacket's lower body hangs straight from the chest toward the hips instead of nipping into the waist, so
+    # there is no crease where it meets the skirt: per angle, a straight line from z1 down to the hip girth at z2
+    z1, z2 = hem + .14, hem - .06
+    Rtop, th0 = _ring_radius(Pj, cy, z1, keep=torso); Rhip, _ = _ring_radius(Pt, cy, z2, tol=.01)
+    if Rtop is not None and Rhip is not None:
+        Rhip = Rhip - .006
+        a_ = np.arctan2(Pj[:, 0], -(Pj[:, 1] - cy)); r_ = np.hypot(Pj[:, 0], Pj[:, 1] - cy) + 1e-9
+        rt_ = np.interp(a_, th0, Rtop, period=2 * math.pi); rh_ = np.interp(a_, th0, Rhip, period=2 * math.pi)
+        t_ = np.clip((z1 - Pj[:, 2]) / (z1 - z2), 0, 1)
+        line = rt_ + (rh_ - rt_) * t_
+        w_ = sm(z1, z1 - .05, Pj[:, 2]) * (Pj[:, 2] > hem - .01) * torso
+        Nj = vnormals(jacket); radial = np.stack([np.sin(a_), -np.cos(a_), np.zeros(len(a_))], 1)
+        outer = np.sum(Nj * radial, 1) > 0
+        delta = np.where(outer, np.clip(line - r_, 0, None) * w_, 0.0)
+        oi = np.where(outer)[0]
+        if len(oi):
+            kd = KDTree(len(oi))
+            for k_, i_ in enumerate(oi): kd.insert(Vector(Pj[i_]), k_)
+            kd.balance()
+            for i_ in np.where(~outer & (w_ > 0))[0]: delta[i_] = delta[oi[kd.find(Vector(Pj[i_]))[1]]]
+        rn = r_ + delta
+        Pj[:, 0] *= rn / r_; Pj[:, 1] = cy + (Pj[:, 1] - cy) * rn / r_
+        set_verts(jacket, Pj); Pj = verts(jacket)
+    z_top = hem + .1
+    zs = list(np.linspace(z_top, hem - .005, 16)) + list(np.linspace(hem - .015, zb, 26))
+    R0, th = _ring_radius(Pj, cy, hem + .012, keep=torso)
     rows = []; prev = None
     for i_, zz in enumerate(zs):
-        Rj, _ = _ring_radius(Pj, cy, zz) if zz > hem + .004 else (None, th)
+        Rj, _ = _ring_radius(Pj, cy, zz, keep=torso) if zz > hem + .004 else (None, th)
         Rt, _ = _ring_radius(Pt, cy, zz, tol=.008)
-        if Rj is not None: R = Rj + {0: -.0025, 1: -.0009, 2: -.0003}.get(i_, .0005)
+        if Rj is not None: R = Rj + (-.004 + .0066 * min(i_ / 10, 1) ** 1.3)
         else:
-            base = R0 + .0005
-            R = np.maximum(base, Rt - .006) if Rt is not None else base.copy()
+            base = R0 + .0026
+            tgt = np.maximum(base, Rt - .006) if Rt is not None else base.copy()
+            R = base + (tgt - base) * sm(hem, hem - .09, zz)
         if prev is not None and i_ > 1: R = np.maximum(R, prev - .001)
         rows.append(R); prev = R
     rows = np.array(rows)
@@ -1377,6 +1407,10 @@ def jacket_skirt(rt, jacket, tail, hem, col, cutaway=0.0, zb=None, name='jacket_
         P2.set_vcol(sk, np.tile(np.array(col, float), (len(Q), 1)))
     skin_from([sk], [jacket, tail])
     bpy.data.objects.remove(tail)
+    # the jacket's own bottom edge goes in under the skirt, so nothing stacks on it
+    w = sm(hem + .022, hem + .008, Pj[:, 2]) * torso
+    a_ = np.arctan2(Pj[:, 0], -(Pj[:, 1] - cy)); d = np.stack([np.sin(a_), -np.cos(a_), np.zeros(len(a_))], 1)
+    set_verts(jacket, Pj - d * (.004 * w)[:, None])
     return sk
 
 def lapels(rt, jacket, col, z_bot=1.12, notch=1.355, w_max=.068, name='lapel'):
@@ -1436,3 +1470,53 @@ def place_buttons(rt, surfs, zs, col=0x1e1a16, r=.0085, x=0.0, name='jbutton'):
 
 def remove_objects(prefix):
     for o in [o for o in bpy.data.objects if o.name.startswith(prefix)]: bpy.data.objects.remove(o)
+
+def stitch_vcol(ob, col):
+    """jacket colour with a darker top-stitch line 3 mm in from the patch's outline"""
+    P = verts(ob); lo, hi = P.min(0), P.max(0)
+    dx = np.minimum(P[:, 0] - lo[0], hi[0] - P[:, 0]); dz = np.minimum(P[:, 2] - lo[2], hi[2] - P[:, 2])
+    d = np.minimum(dx, dz)
+    st = np.exp(-((d - .003) / .0009) ** 2)
+    P2.set_vcol(ob, np.tile(np.array(col, float) * .97, (len(P), 1)) * (1 - .35 * st)[:, None])
+
+def front_edge(rt, surfs, col, z_top=1.125, z_bot=.89, x0=.004, w=.0022, name='front_edge'):
+    """the closing edge of a jacket / coat: a fine darker edge with a top-stitch running from the bottom of the lapel
+    down the centre front to the hem (one front lies over the other, so it sits just off the centre)"""
+    bvs = [bvh_of(o) for o in surfs]
+    zs = np.linspace(z_top, z_bot, 60); bm = bmesh.new(); rows = []
+    for zz in zs:
+        row = []
+        for xx in (x0 - w, x0, x0 + w * 2.2):
+            best = None
+            for bv in bvs:
+                h = bv.ray_cast(Vector((xx, -.6, zz)), Vector((0, 1, 0)))
+                if h[0] is not None and (best is None or h[3] < best[3]): best = h
+            if best is None: row = None; break
+            row.append(bm.verts.new(Vector(np.array(best[0]) + np.array(best[1]) * .0007)))
+        rows.append(row)
+    for i in range(len(rows) - 1):
+        if rows[i] is None or rows[i + 1] is None: continue
+        for j in range(2): bm.faces.new((rows[i][j], rows[i][j + 1], rows[i + 1][j + 1], rows[i + 1][j]))
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+    if not bm.verts: bm.free(); return None
+    m = P2.use_vcol(mat('HQ_FrontEdge', 0xffffff, 0, .7))
+    ob = from_bm(name, bm, m, rt); shade(ob, True, 30)
+    P = verts(ob); c = np.where(P[:, 0] < x0 + w * .5, .45, .82)
+    P2.set_vcol(ob, np.array(col, float)[None, :] * c[:, None])
+    return ob
+
+def trim_neck_flaps(shirt, z_max=1.5, r_max=.11):
+    """drop the strips of a crew-neck / shirt shell that the collar fitting pulled up the sides of the neck
+    (they showed as shirt-coloured scraps under the ears)"""
+    P = verts(shirt)
+    up = P[(P[:, 2] > 1.38) & (np.abs(P[:, 0]) < .03)]
+    cy = float(np.median(up[:, 1])) if len(up) else 0.0
+    bm = bmesh.new(); bm.from_mesh(shirt.data)
+    kill = []
+    for f in bm.faces:
+        c = f.calc_center_median()
+        if c.z > z_max and math.hypot(c.x, c.y - cy) < r_max: kill.append(f)
+    bmesh.ops.delete(bm, geom=kill, context='FACES')
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+    bm.to_mesh(shirt.data); bm.free(); shirt.data.update()
+    return len(kill)
