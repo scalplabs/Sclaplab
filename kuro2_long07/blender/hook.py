@@ -2,12 +2,26 @@
 # python hook.py <wide|chip> <가로px> <샘플> <출력.png> [저장.blend]
 import bpy, sys, math, random, os
 from mathutils import Vector, Matrix, Euler
+if '--' in sys.argv: sys.argv=['x']+sys.argv[sys.argv.index('--')+1:]   # 블렌더 앱으로 돌릴 때
 shot,W,SP,OUT=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),os.path.abspath(sys.argv[4])
 BLEND=os.path.abspath(sys.argv[5]) if len(sys.argv)>5 else None
 H=os.path.dirname(os.path.abspath(__file__)); TEX=os.path.join(H,'../../kuro2_long05/build/pipeline/ph5/tex/')
+if os.path.isdir(os.path.join(H,'tex')): TEX=os.path.join(H,'tex','')
 FONT=os.path.join(H,'../../kuro2_long05/thumb/fonts/jilju/'); random.seed(7)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene; col=sc.collection
+def gpu():   # 그래픽카드가 있으면 쓴다 (맥은 METAL)
+    try:
+        p=bpy.context.preferences.addons['cycles'].preferences
+        for t in ('METAL','OPTIX','CUDA','HIP'):
+            try: p.compute_device_type=t
+            except TypeError: continue
+            p.refresh_devices(); g=[d for d in p.devices if d.type==t]
+            if g:
+                for d in p.devices: d.use=d.type==t
+                print('GPU:',t); return 'GPU'
+    except Exception as e: print('GPU 확인 실패:',e)
+    print('GPU 없음, CPU로 렌더'); return 'CPU'
 def link(o): col.objects.link(o); return o
 def mat(name,c,rough=.5,**k):
     m=bpy.data.materials.new(name); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']
@@ -98,11 +112,11 @@ def slice_(loc,axis,spin):
     for s in (1,-1):
         pts=[]
         for _ in range(9000):
-            a=random.uniform(0,6.283); d=(R-.33)*math.sqrt(random.random()); x,y=d*math.cos(a),d*math.sin(a)
+            a=random.uniform(0,6.283); d=(R-.17)*math.sqrt(random.random()); x,y=d*math.cos(a),d*math.sin(a)
             if any((x-bx)**2+(y-by)**2<br*br for bx,by,br in busy) or any((x-px)**2+(y-py)**2<.17**2 for px,py in pts): continue
             pts.append((x,y))
         for x,y in pts:
-            g=ob(GR,(x,y,s*(T/2-.10+random.uniform(-.05,.06))),(random.uniform(-.45,.45),random.uniform(-.45,.45),random.uniform(0,6.283)),e); k=random.uniform(.85,1.1); g.scale=(k*random.uniform(.8,1),k,k)
+            g=ob(GR,(x,y,s*(T/2-.10+random.uniform(-.05,.06))),(random.uniform(-.45,.45),random.uniform(-.45,.45),math.atan2(y,x)+math.pi/2+random.uniform(-.15,.15) if x*x+y*y>(R-.36)**2 else random.uniform(0,6.283)),e); k=random.uniform(.85,1.1); g.scale=(k*random.uniform(.8,1),k,k)
     return e
 # --- 접시 (긴 네모 접시)
 PZ=.75
@@ -139,7 +153,7 @@ uv=None; bev(ob(tb,(0,6,-2)),.4)
 # --- 가격표: 나무 받침 + 아크릴 속 종이
 OAK=bump(mat('oak',(.32,.17,.075),.45),1.2,.15,.03,.25); PAPER=mat('paper',(.88,.85,.77),.8); INK=mat('ink',(.03,.025,.02),.6); RED=mat('red',(.62,.03,.02),.6)
 ACR=mat('acryl',(1,1,1),.02,Transmission_Weight=1,IOR=1.2)
-tag=link(bpy.data.objects.new('tag',None)); tag.location=(-14.2,12.2,0); tag.rotation_euler=(0,0,.10)
+tag=link(bpy.data.objects.new('tag',None)); tag.location=(-19.6,10.4,0); tag.rotation_euler=(0,0,.10)
 bev(ob(boxd('base',9.6,2.6,1.1,OAK),(0,0,.55),parent=tag),.18)
 card=link(bpy.data.objects.new('card',None)); card.parent=tag; card.location=(0,0,1.0); card.rotation_euler=(-.10,0,0)
 ob(boxd('paper',8.6,.04,6.2,PAPER),(0,0,3.1),parent=card)
@@ -200,7 +214,7 @@ if shot=='wide': co.location=(4.5,-43,17.5); tgt=Vector((-.5,1.0,3.0)); cam.lens
 else: co.location=(9.9,-16.2,4.9); tgt=Vector((7.0,-8.0,.75)); cam.lens=44; foc=Vector((7.6,-8.9,.22)); cam.dof.aperture_fstop=.2
 q=(tgt-co.location).to_track_quat('-Z','Y'); co.rotation_euler=q.to_euler(); cam.dof.focus_distance=(foc-co.location).dot(q@Vector((0,0,-1)))
 # --- 렌더
-sc.render.engine='CYCLES'; cy=sc.cycles; cy.device='CPU'; cy.samples=SP; cy.use_adaptive_sampling=True; cy.adaptive_threshold=.02; cy.use_denoising=True; cy.max_bounces=8; cy.sample_clamp_indirect=6; cy.caustics_reflective=False; cy.caustics_refractive=False
+sc.render.engine='CYCLES'; cy=sc.cycles; cy.device=gpu(); cy.samples=SP; cy.use_adaptive_sampling=True; cy.adaptive_threshold=.02; cy.use_denoising=True; cy.max_bounces=8; cy.sample_clamp_indirect=6; cy.caustics_reflective=False; cy.caustics_refractive=False
 sc.render.resolution_x=W; sc.render.resolution_y=W*9//16; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - High Contrast'; sc.view_settings.exposure=.15
 sc.render.image_settings.file_format='PNG'; sc.render.filepath=OUT
 if BLEND: bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=BLEND,compress=True)
