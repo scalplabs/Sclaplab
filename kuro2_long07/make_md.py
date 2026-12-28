@@ -5,7 +5,7 @@ for l in open('lines_v1.txt',encoding='utf8'):
     a,b=l.rstrip('\n').split('|',1)
     if a[0]=='#': out+=['',f'## {a[1:]}','',f'*화면: {b}*','']; continue
     out.append(f'- {a} ({int(t//60)}:{int(t%60):02d}) {b}'); n+=1; t+=len(re.sub(r'[\s,.?!]','',b))/R
-head=f'''# KURO2 long06 대본 v1 「온 세상에 다 파는데, 중국인만 안 산다」
+head=f'''# KURO2 long07 대본 v1 「나라는 신기록인데, 내 통장은 왜 이럴까?」
 
 {n}줄, 예상 {int(t//60)}분 {int(t%60):02d}초 (long05 완성본 말 속도 기준). 시간은 예상값.
 
