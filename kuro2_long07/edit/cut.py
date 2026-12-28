@@ -1,7 +1,7 @@
 """처음부터 끝까지 이어 붙이기.  python cut.py <클립폴더> <출력.mp4> <글꼴폴더> [가로] [줄 범위 h01-a05]
 대본 ../lines_v1.txt | 컷 컷.txt | 화면 글씨 글씨.txt | 자막 자막모양.txt  <- 각각 따로 고친다.
 클립이 아직 없으면 still/ 의 정지 화면을 천천히 다가가며 대신 보여 준다."""
-import re,sys,os,subprocess as sp
+import re,sys,os,itertools,subprocess as sp
 from concurrent.futures import ThreadPoolExecutor
 S,OUT,FD=sys.argv[1:4]; W=int(sys.argv[4]) if len(sys.argv)>4 else 1280; H=W*9//16; RNG=sys.argv[5].split('-') if len(sys.argv)>5 else None
 os.chdir(os.path.dirname(os.path.abspath(__file__))); FPS=24; RATE=3851/559.77; GAP=.28; T=S+'/seg'; os.makedirs(T,exist_ok=True)
@@ -42,17 +42,19 @@ print('\n'.join(notes))
 # 자막과 화면 글씨 (ASS). 좌표는 1920x1080 기준
 def tc(f): s=f/FPS; return f'{int(s//3600)}:{int(s%3600//60):02d}:{s%60:05.2f}'
 A=['[Script Info]','ScriptType: v4.00+','PlayResX: 1920','PlayResY: 1080','WrapStyle: 2','ScaledBorderAndShadow: yes','','[V4+ Styles]','Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding']+[l.rstrip('\n') for l in open('자막모양.txt',encoding='utf8') if l.startswith('Style:')]+['','[Events]','Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text']
-def chunks(s):   # 한 줄 3~6단어, 쉼표와 마침표에서 우선 끊는다
-    out=[]
+def chunks(s):   # 한 화면 17자 안팎. 쉼표와 마침표에서 우선 끊고, 긴 구절은 고르게 나눈다. 숫자와 단위는 안 떨어뜨린다
+    out=[]; size=lambda c:sum(map(len,c))
     for ph in re.findall(r'(?:[^,.?!]|(?<=\d)[,.](?=\d))+[,.?!]*',s):
-        cur=[]
-        for w in ph.split():
-            if cur and sum(map(len,cur))+len(w)>17: out.append(cur); cur=[]
-            cur.append(w)
-        if cur: out.append(cur)
+        w=ph.split()
+        if not w: continue
+        k=max(1,-(-size(w)//17)); best=None
+        for cut in itertools.combinations(range(1,len(w)),min(k-1,len(w)-1)):
+            c=[w[x:y] for x,y in zip((0,)+cut,cut+(len(w),))]; cost=sum(size(x)**2 for x in c)+sum(400 for x in c[:-1] if re.search(r'^\d[\d,.]*[조억만천]*$|^(한|두|세|열|안|못|그|이|몇)$',x[-1]))
+            if best is None or cost<best[0]: best=(cost,c)
+        out+=best[1]
     m=[]
     for c in out:   # 짧은 토막은 앞과 합친다
-        if m and (sum(map(len,m[-1]))+sum(map(len,c))<=15) and not re.search(r'[.?!]$',m[-1][-1]): m[-1]=m[-1]+c
+        if m and (size(m[-1])+size(c)<=18) and not re.search(r'[.?!]$',m[-1][-1]): m[-1]=m[-1]+c
         else: m.append(c)
     return m
 for a,s in L:
@@ -66,6 +68,8 @@ for a,s in L:
         val,sub,pt,off,wh=(r+['']*5)[:5]; x,y=map(float,pt.split(',')); dx,dy=map(float,off.split(',')); w0,_,w1=(wh or '0.35').partition('-'); b=t0+float(w0)*n; e=t0+float(w1 or 1)*n; X,Y=x+dx,y+dy; al=4 if dx>=0 else 6; sg=1 if dx>=0 else -1
         A.append(f'Dialogue: 2,{tc(b)},{tc(e)},Line,,0,0,0,,'+'{\\an7\\pos(0,0)\\p1\\alpha&HFF&\\t(0,160,\\alpha&H10&)}'+f'm {x-1.5:.0f} {y:.0f} l {X-1.5:.0f} {Y:.0f} l {X+sg*46:.0f} {Y:.0f} l {X+sg*46:.0f} {Y+3:.0f} l {X+1.5:.0f} {Y+3:.0f} l {x+1.5:.0f} {y:.0f}')
         A.append(f'Dialogue: 2,{tc(b)},{tc(e)},Line,,0,0,0,,'+'{\\an7\\pos(0,0)\\p1\\alpha&HFF&\\t(0,160,\\alpha&H10&)}'+f'm {x-7:.0f} {y:.0f} b {x-7:.0f} {y-9:.0f} {x+7:.0f} {y-9:.0f} {x+7:.0f} {y:.0f} b {x+7:.0f} {y+9:.0f} {x-7:.0f} {y+9:.0f} {x-7:.0f} {y:.0f}')
+        for txt,yy,st,fs in ((val,Y-8,'Val',16),(sub,Y+58,'Src',12)):   # 글씨 뒤의 부드러운 그늘
+            if txt: A.append(f'Dialogue: 2,{tc(b)},{tc(e)},{st},,0,0,0,,'+f'{{\\an{al}\\pos({X+sg*62:.0f},{yy:.0f})\\1a&HFF&\\shad0\\bord{fs}\\blur{fs}\\3a&HFF&\\t(120,400,\\3a&H58&)}}{txt}')
         ms=120; A.append(f'Dialogue: 3,{tc(b)},{tc(e)},Val,,0,0,0,,'+f'{{\\an{al}\\move({X+sg*40:.0f},{Y-8:.0f},{X+sg*62:.0f},{Y-8:.0f},{ms},{ms+260})\\alpha&HFF&\\blur6\\t({ms},{ms+260},\\alpha&H00&\\blur1.2)}}{val}')
         if sub: A.append(f'Dialogue: 3,{tc(b)},{tc(e)},Src,,0,0,0,,'+f'{{\\an{al}\\pos({X+sg*64:.0f},{Y+58:.0f})\\alpha&HFF&\\t(300,560,\\alpha&H00&)}}{sub}')
 open(T+'/글자.ass','w',encoding='utf8').write('\n'.join(A)+'\n'); open(T+'/list.txt','w').write(''.join(f"file '{i:03d}.mp4'\n" for i in range(len(seg))))
