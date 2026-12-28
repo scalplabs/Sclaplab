@@ -28,6 +28,13 @@ for f in range(-1,N+2):
 sc.render.engine='CYCLES'; cy=sc.cycles; cy.device=gpu(); cy.samples=SP; cy.use_adaptive_sampling=True; cy.adaptive_threshold=.04; cy.use_denoising=True; cy.max_bounces=5; cy.sample_clamp_indirect=4; cy.caustics_reflective=False; cy.caustics_refractive=False
 sc.render.use_persistent_data=True; sc.render.use_motion_blur=True; sc.render.motion_blur_shutter=.5; sc.render.fps=FPS
 sc.render.resolution_x=W; sc.render.resolution_y=W*9//16; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - High Contrast'; sc.view_settings.exposure=.15
+MODE=os.environ.get('MODE','')   # eevee = 아주 빠름, light = 가벼운 Cycles, 비우면 고화질
+if MODE=='light': cy.max_bounces=4; cy.diffuse_bounces=2; cy.glossy_bounces=2; cy.adaptive_threshold=.08
+if MODE=='eevee':
+    sc.render.engine='BLENDER_EEVEE'; ev=sc.eevee
+    for k,v in dict(taa_render_samples=SP,use_raytracing=True,use_shadows=True,shadow_ray_count=2,shadow_step_count=6,use_fast_gi=True).items():
+        try: setattr(ev,k,v)
+        except Exception as e: print('EEVEE 설정 건너뜀',k,e)
 sc.render.image_settings.file_format='PNG'; os.makedirs(DIR,exist_ok=True); sc.render.filepath=os.path.join(DIR,MOVE+'_')
 if ONE is None: sc.frame_start,sc.frame_end=0,N-1
 else: sc.frame_start=sc.frame_end=ONE
