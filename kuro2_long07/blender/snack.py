@@ -40,7 +40,7 @@ N3=lambda f,s:V((noise.noise(V((f*.045,s,0))),noise.noise(V((f*.045,s,9))),noise
 if SHOT=='c13':
     area((-22,-6,62),(0,4,0),22,62000,(1,.74,.46)); area((60,-40,40),(0,0,4),40,16000,(.55,.70,1)); area((0,20,95),(0,44,70),70,30000,(1,.72,.45),16)
     bev(ob(boxd('board',62,30,2.4,WD),(4,1,1.2)),.5,4); BZ=2.4
-    for i in range(3): roll(-31.5+i*4.5 if i<2 else -29.2,-8+random.uniform(-.4,.4),(R+.05) if i<2 else R+.05+3.75,i*1.9)
+    for i in range(3): roll(-38.6+i*4.5 if i<2 else -36.35,-8+random.uniform(-.4,.4),(R+.05) if i<2 else R+.05+3.75,i*1.9)
     # 봉투: 떨어져서 도마 위에 차곡차곡 쌓인다
     ENV=bump(mat('env',(.80,.76,.66),.8),2,.12,.02,.05); WIN=mat('win',(.62,.66,.70),.15,Coat_Weight=.6); LINE=mat('line',(.55,.02,.015),.7); INK=mat('ink',(.05,.045,.04),.7)
     def env(big):
@@ -71,7 +71,7 @@ else:
     print('김밥',n,'줄'); assert n==93
     for s in (-1,1): bev(ob(boxd('stop',2.2,18,7,WD),(s*(7*S+1.25),0,3.5)),.3)   # 굴러가지 않게 받치는 나무
     def fn(t):   # 한 줄에 확 붙었다가, 빠지면 93줄
-        a=min(1,t/.20); a=1-(1-a)**3; b=ease(min(1,max(0,(t-.32)/.68)),.25,.45); c0=V((S*.5,-9.6,.12+R+3*hh)); p=V((mix(9,3.4,a),mix(-46,-27,a),mix(24,18.5,a))).lerp(V((-27,-92,38)),b); T_=c0.lerp(V((2,-8,17.5)),b); return p,T_,mix(mix(34,60,a),38,b),c0,mix(.16,.5,b)
+        a=.93+.07*sm(min(1,t/.36)); b=ease(min(1,max(0,(t-.32)/.68)),.25,.45); c0=V((S*.5,-9.6,.12+R+3*hh)); p=V((mix(9,3.4,a),mix(-46,-27,a),mix(24,18.5,a))).lerp(V((-27,-92,38)),b); T_=c0.lerp(V((2,-8,17.5)),b); return p,T_,mix(mix(34,60,a),38,b),c0,mix(.16,.5,b)
     camera(fn,4.5)
 sc.view_settings.exposure=0
 render(SHOT,W_,SP,DIR,ONE,.1,'AgX - High Contrast')
