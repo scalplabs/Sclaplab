@@ -3,8 +3,15 @@
 import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 from mathutils import noise
-shot,W,SP,DIR,ONE=args(); sc=reset(11)
-LEVEL=float(os.environ.get('LEVEL','1'))   # 저수지 물 높이 0~1
+shot,W_,SP,DIR,ONE=args(); sc=reset(11)
+FLOW=shot=='f07'   # 수문이 열리는 장면
+def key(o,path,pairs,idx=-1):   # (프레임, 값) 사이를 부드럽게 잇는다
+    for (f0,a),(f1,b) in zip(pairs,pairs[1:]):
+        for f in range(f0,f1+1):
+            k=sm((f-f0)/(f1-f0)); v=mix(a,b,k) if idx>=0 else tuple(mix(p,q_,k) for p,q_ in zip(a,b))
+            if idx>=0: getattr(o,path)[idx]=v
+            else: setattr(o,path,v)
+            o.keyframe_insert(path,frame=f,index=idx)
 def photo(name,img,scale,val=1,sat=1,rough=.85,bump=.5,dist=.3):   # 사진 질감을 위치 기준으로 입힌다 (늘어남 없음)
     m=mat(name,(.5,.5,.5),rough); t=m.node_tree; b=t.nodes['Principled BSDF']; g=t.nodes.new('ShaderNodeTexCoord'); mp=t.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(scale,)*3; t.links.new(g.outputs['Object'],mp.inputs[0])
     im=t.nodes.new('ShaderNodeTexImage'); im.image=bpy.data.images.load(TEX+img); im.projection='BOX'; im.projection_blend=.35; t.links.new(mp.outputs[0],im.inputs[0]); h=t.nodes.new('ShaderNodeHueSaturation'); h.inputs['Value'].default_value=val; h.inputs['Saturation'].default_value=sat; t.links.new(im.outputs[0],h.inputs['Color']); t.links.new(h.outputs[0],b.inputs['Base Color'])
@@ -15,10 +22,18 @@ FAB=wear(mat('fab',(.42,.44,.47),.5),.2,.1); FAB2=mat('fab2',(.10,.13,.18),.4); 
 WARM=glow('warm',(1,.70,.38),5); COOL=glow('cool',(.72,.87,1),7); SHOP=glow('shop',(1,.62,.30),2.6); RED=glow('red',(.80,.018,.010),1.5); LET=glow('let',(1,.93,.82),5); HEAD=glow('lamp',(1,.80,.55),45); RB=glow('rb',(1,.04,.02),40); WHITE=mat('white',(.75,.75,.72),.6)
 # 돈 = 스스로 은은하게 빛나는 푸른 물
 def water(name,em):
-    m=mat(name,(.01,.10,.26),.06); t=m.node_tree; b=t.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value=(.01,.20,.75,1); b.inputs['Emission Strength'].default_value=em
+    m=mat(name,(.01,.10,.26),.06); t=m.node_tree; b=t.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value=(.006,.17,.80,1); b.inputs['Emission Strength'].default_value=em
     g=t.nodes.new('ShaderNodeNewGeometry'); n=t.nodes.new('ShaderNodeTexNoise'); n.noise_dimensions='4D'; n.inputs['Scale'].default_value=.55; n.inputs['Detail'].default_value=4; t.links.new(g.outputs['Position'],n.inputs['Vector']); w=n.inputs['W']; w.default_value=0; w.keyframe_insert('default_value',frame=0); w.default_value=16; w.keyframe_insert('default_value',frame=960); linear(t)
-    u=t.nodes.new('ShaderNodeBump'); u.inputs['Strength'].default_value=.35; u.inputs['Distance'].default_value=.5; t.links.new(n.outputs[0],u.inputs['Height']); t.links.new(u.outputs[0],b.inputs['Normal']); return m
-MONEY=water('money',2.6)
+    u=t.nodes.new('ShaderNodeBump'); u.inputs['Strength'].default_value=.6; u.inputs['Distance'].default_value=.7; t.links.new(n.outputs[0],u.inputs['Height']); t.links.new(u.outputs[0],b.inputs['Normal']); q=t.nodes.new('ShaderNodeMapRange'); q.inputs[1].default_value=.35; q.inputs[2].default_value=.68; q.inputs[3].default_value=em*.35; q.inputs[4].default_value=em*1.9; t.links.new(n.outputs[0],q.inputs[0]); t.links.new(q.outputs[0],b.inputs['Emission Strength']); return m
+MONEY=water('money',1.0); R2=random.Random(3)
+def stream(name,speed,em,sx=2.2,sl=.16,white=.55,ax=1):   # 흐르는 물: 결이 흐르는 방향으로 길고, 실제 속도(m/s)로 움직인다
+    m=mat(name,(.01,.10,.28),.12); t=m.node_tree; b=t.nodes['Principled BSDF']; g=t.nodes.new('ShaderNodeTexCoord'); mp=t.nodes.new('ShaderNodeMapping'); sc_=[sx,sx,sx]; sc_[ax]=sl; mp.inputs['Scale'].default_value=sc_
+    L=mp.inputs['Location']; L.default_value=(0,0,0); L.keyframe_insert('default_value',frame=0); v=[0,0,0]; v[ax]=speed*40*sl; L.default_value=v; L.keyframe_insert('default_value',frame=960); linear(t)
+    n=t.nodes.new('ShaderNodeTexNoise'); n.inputs['Detail'].default_value=6; n.inputs['Distortion'].default_value=.35; t.links.new(g.outputs['Object'],mp.inputs[0]); t.links.new(mp.outputs[0],n.inputs['Vector'])
+    c=t.nodes.new('ShaderNodeValToRGB'); e=c.color_ramp.elements; e[0].position=.36; e[0].color=(.004,.055,.30,1); e[1].position=.70; e[1].color=(white,.85*white+.15,1,1); k=e.new(.54); k.color=(.012,.20,.80,1)
+    t.links.new(n.outputs[0],c.inputs[0]); t.links.new(c.outputs[0],b.inputs['Emission Color']); t.links.new(c.outputs[0],b.inputs['Base Color']); b.inputs['Emission Strength'].default_value=em
+    u=t.nodes.new('ShaderNodeBump'); u.inputs['Strength'].default_value=.6; u.inputs['Distance'].default_value=.25; t.links.new(n.outputs[0],u.inputs['Height']); t.links.new(u.outputs[0],b.inputs['Normal']); return m
+RUN=stream('run',5,.8,1.3,.22,.35); FALL=stream('fall',11,1.0); GUSH=stream('gush',7,1.0,ax=2)
 SEA=mat('sea',(.010,.028,.042),.10); t=SEA.node_tree; n=t.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=.10; n.inputs['Detail'].default_value=6; g=t.nodes.new('ShaderNodeNewGeometry'); u=t.nodes.new('ShaderNodeBump'); u.inputs['Strength'].default_value=.55; u.inputs['Distance'].default_value=.9; t.links.new(g.outputs['Position'],n.inputs['Vector']); t.links.new(n.outputs[0],u.inputs['Height']); t.links.new(u.outputs[0],t.nodes['Principled BSDF'].inputs['Normal'])
 # 바위 단: 둘레를 따라 울퉁불퉁한 벽, 윗면은 평평
 def slab(cx,cy,hx,hy,z0,z1,top,seed,amp=5,taper=0,p=5,rings=26,nn=300):
@@ -37,7 +52,7 @@ slab(0,30,86,82,-34,A,ASP,1.3,6,.42); slab(0,49,78,57,A-3,B,CON,5.1,5,.0,6); sla
 # ---- 맨 위: 저수지와 둑 ----
 q=Bag(); RX,RY0,RY1,TOP=44,27,58,C+9
 q.box(0,RY0,(B+TOP)/2,2*RX+5,5,TOP-B+1,CON)   # 큰 둑: 가운데 단 바닥에서 솟는다
-for s in (-1,1): q.box(s*RX,(RY0+RY1)/2+2,(B+TOP)/2,5,RY1-RY0-1,TOP-B+1,CON)
+for s in (-1,1): q.box(s*RX,(RY0+RY1)/2,(B+TOP)/2-.03,5,RY1-RY0-4.9,TOP-B+1,CON)
 q.box(0,RY1,(B+TOP)/2,2*RX+5,5,TOP-B+1,CON)
 for i in range(-4,5):
     if abs(i)>0: q.box(i*10.4,RY0-3.6,B+11,2.0,3.2,22,CON)   # 버팀벽
@@ -45,14 +60,29 @@ for i in range(-4,5):
 for s in (-1,1): q.box(0,RY0+s*2.3,TOP+1.55,2*RX+5,.12,.10,STL)
 for i in range(-23,24):
     for s in (-1,1): q.box(i*2,RY0+s*2.3,TOP+1.02,.10,.10,1.0,STL)
-q.box(0,RY0-2.9,B+7,8.4,.9,13,DRK); [q.box(s*4.5,RY0-3.3,B+8,1.2,1.8,15,CON) for s in (-1,1)]; q.box(0,RY0-3.3,B+15.2,10.4,1.8,1.2,CON)   # 닫힌 수문
-for i in range(5): q.box(0,RY0-3.5,B+2.2+i*2.6,8.2,.35,.5,STL)
+[q.box(s*4.5,RY0-3.3,B+8,1.2,1.8,15,CON) for s in (-1,1)]; q.box(0,RY0-3.3,B+15.2,10.4,1.8,1.2,CON)   # 닫힌 수문
 bev(ob(q.mesh('dam')),.15,2)
-q=Bag(); q.box(0,(RY0+RY1)/2,0,2*RX-5.2,RY1-RY0-5.2,1,MONEY); wo=ob(q.mesh('money'),(0,0,mix(C-14,TOP-1.6,LEVEL)))
-q=Bag()   # 수문 틈으로 새는 얇은 물줄기와 거의 마른 물길
-q.box(0,14.6,B+.35,7,16.4,.7,CON); q.box(0,14.6,B+.74,.55,16.2,.08,MONEY); q.box(0,RY0-3.75,B+.8,.35,.10,1.2,MONEY)
-for s in (-1,1): q.box(s*3.9,14.6,B+.75,.8,16.4,1.5,CON)
-ob(q.mesh('chan'))
+q=Bag(); q.box(0,RY0-3.55,B+7,7.6,.3,13,DRK); [q.box(0,RY0-3.85,B+2.2+i*2.6,7.6,.35,.5,STL) for i in range(5)]; gate=ob(q.mesh('gate')); bev(gate,.06,2)
+if FLOW: key(gate,'location',[(0,0),(14,0),(52,9.5),(143,9.5)],2)
+q=Bag(); q.box(0,(RY0+RY1)/2,0,2*RX-5.2,RY1-RY0-5.2,1,MONEY); wo=ob(q.mesh('money'),(0,0,TOP-1.6))
+if shot=='b04': key(wo,'location',[(0,C-.5),(14,C-.5),(96,TOP-1.6),(143,TOP-1.6)],2)
+if FLOW: key(wo,'location',[(0,TOP-1.6),(24,TOP-1.6),(143,TOP-4.2)],2)
+# 물길: 수문 -> 가운데 단 수로 -> 비탈 -> 김밥집 옆 연못. 평소엔 말라 있고 실처럼만 흐른다
+YE=-13; YP=-16.2; q=Bag(); q.box(0,(23+YE)/2,B+.30,7,23-YE,.7,CON); [q.box(s*3.9,(23+YE)/2,B+.55,.8,23-YE,1.9,CON) for s in (-1,1)]
+for s in (-1,1): q.box(s*3.2,-12.2,(A+B)/2,1.1,1.1,B-A,CON)
+P0,P1=V((0,YE,B+.3)),V((0,YP,A+1.2)); LEN=(P1-P0).length; ang=math.atan2(P0.z-P1.z,P0.y-P1.y)
+for x in (-4.6,4.6): q.box(x,-20.7,A+.5,.7,10.2,1.0,CON)
+q.box(0,-25.5,A+.5,9.9,.7,1.0,CON); q.box(0,-15.9,A+.5,9.9,.7,1.0,CON); q.box(0,-20.7,A+.08,8.6,9.2,.16,CON); bev(ob(q.mesh('chan')),.05,2)
+def plate(w,l,h,m,name): d=Bag(); d.box(0,-l/2,0,w,l,h,m); return d.mesh(name)   # 위쪽 끝이 기준점: 늘리면 앞으로 흐른다
+sl=Bag(); sl.box(0,-LEN/2,-.25,7,LEN,.5,CON); [sl.box(s*3.9,-LEN/2,.2,.8,LEN,1.5,CON) for s in (-1,1)]; ob(sl.mesh('chute'),P0,(ang,0,0))
+W=6.9 if FLOW else .5; SPR=stream('spray',3,1.1,1.6,1.2,.75)
+w1=ob(plate(W,23.4-YE,.5 if FLOW else .08,RUN,'w1'),(0,23.4,B+(.72 if FLOW else .70))); w2=ob(plate(W,LEN+.3,.35 if FLOW else .06,FALL,'w2'),P0+V((0,0,.2 if FLOW else .05)),(ang,0,0))
+if FLOW:
+    pond=Bag(); pond.box(0,-20.7,0,8.55,8.8,.5,MONEY); w3=ob(pond.mesh('w3'),(0,0,A-.2)); key(w1,'scale',[(0,.001),(18,.001),(50,1),(143,1)],1); key(w2,'scale',[(0,.001),(47,.001),(62,1),(143,1)],1); key(w3,'location',[(0,A-.25),(60,A-.25),(100,A+.60),(143,A+.60)],2)
+    for o,f in ((w1,19),(w2,48)):   # 물이 오기 전에는 안 보인다
+        o.hide_render=True; o.keyframe_insert('hide_render',frame=0); o.hide_render=False; o.keyframe_insert('hide_render',frame=f)
+    d=Bag(); d.box(0,0,0,7.2,1.5,.12,SPR); sp=ob(d.mesh('spray')); key(sp,'location',[(0,(0,-17.2,A-1)),(60,(0,-17.2,A-1)),(100,(0,-17.2,A+.88)),(143,(0,-17.2,A+.88))])
+    q=Bag(); q.box(0,RY0-3.3,B+3.4,7.4,.35,6.2,GUSH); fall=ob(q.mesh('fall')); key(fall,'location',[(0,-7),(14,-7),(40,0),(143,0)],2)
 # ---- 맨 위: 반도체 공장 ----
 q=Bag()
 for cx,w,d,h in ((-31,50,27,24),(29,54,29,30)):
@@ -108,8 +138,8 @@ RED2=mat('stool',(.45,.03,.02),.45); PRICE=mat('price',(.5,.01,.01),.6)
 def shops(y,names,lit,h2=(3.6,7.0,7.0,10.2),x0=0):
     global KX; n=len(names); w=8.6
     for i,s in enumerate(names):
-        x=x0+(i-(n-1)/2)*(w+.25)
-        h=random.choice(h2) if s!='김밥' else 7.0; m=random.choice(WALL); on=s in lit; 
+        x=x0+(i-(n-1)/2)*(w+.25)+((3.4 if i>=n/2 else -3.4) if x0==0 else 0)
+        h=random.choice(h2) if s!='김밥' else 7.0; m=random.choice(WALL); m=WALL[3] if s=='김밥' else m; on=s in lit; 
         if s=='김밥': kimbap(q,x,y,w,h,m); KX=x
         else: q.box(x,y,A+h/2,w,9,h,m)
         q.box(x,y,A+h+.25,w+.1,9.2,.5,DRK); fy=y-4.5
@@ -118,6 +148,10 @@ def shops(y,names,lit,h2=(3.6,7.0,7.0,10.2),x0=0):
         q.box(x,fy-.35,A+3.15,w-.5,.6,.95,RED if s=='김밥' else (WHITE if on else DRK)); text(s,(x,fy-.72,A+3.13),1.05,LET if s=='김밥' else (DRK if on else SHUT))
         for f in range(1,int(h/3.4)):
             for k in range(3): q.box(x-2.7+k*2.7,fy-.02,A+1.9+f*3.4,1.7,.12,1.5,WARM if random.random()<(.4 if on else .12) else GLS)
+        if FLOW and not on and R2.random()<.85:   # 물이 닿으면 셔터가 올라가고 불이 켜진다
+            d=Bag(); d.box(0,0,-1.25,w-1.1,.05,2.5,SHOP); [d.box(-w/2+.55+(k+.5)*(w-1.1)/4,-.05,-1.25,.12,.08,2.5,DRK) for k in range(4)]; op=ob(d.mesh('open'),(x,fy-.27,A+2.72)); t0=int(72+abs(x)*.75+R2.uniform(-3,3)); key(op,'scale',[(0,.001),(t0,.001),(t0+12,1),(150,1)],2)
+            l=area((x,fy-1.6,A+2.9),(x,fy-3.2,A),w-2,.6,0,(1,.70,.38)).data
+            for f,e_ in ((0,0),(t0,0),(t0+12,150)): l.energy=e_; l.keyframe_insert('energy',frame=f)
         if on: a=area((x,fy-1.6,A+2.9),(x,fy-3.2,A),w-2,.6,150,(1,.70,.38))
 shops(SY,names,{'김밥','국수','빵집'}); shops(-37.5,['약국','오락실','쌀집','이발소'],{'쌀집'},x0=-36); shops(-37.5,['신발','전파사','만화방','시계방'],set(),x0=46)
 ob(q.mesh('alley'))
@@ -131,16 +165,16 @@ def tree(seed):
     vv=[];ff=[];q=Bag(); q.cyl(0,0,1.2,.16,2.6,BARK,8,r2=.10); o=[]
     import bmesh; bm=bmesh.new()
     for k in range(9):
-        c=V((random.uniform(-1.1,1.1),random.uniform(-1.1,1.1),random.uniform(2.4,4.6))); rr=random.uniform(.75,1.25); n0=len(bm.verts); bmesh.ops.create_icosphere(bm,subdivisions=3,radius=rr); bm.verts.ensure_lookup_table()
+        c=V((random.uniform(-1.1,1.1),random.uniform(-1.1,1.1),random.uniform(2.4,4.6))); rr=random.uniform(.75,1.25); n0=len(bm.verts); bmesh.ops.create_icosphere(bm,subdivisions=4,radius=rr); bm.verts.ensure_lookup_table()
         for v in bm.verts[n0:]: v.co=c+v.co*(1+.55*noise.noise(v.co*2.6+c*3)+.3*noise.noise(v.co*7+c))
-    d=bpy.data.meshes.new('leaf'); bm.to_mesh(d); bm.free(); d.materials.append(LEAF); return q.mesh('trunk'),d
+    d=bpy.data.meshes.new('leaf'); bm.to_mesh(d); bm.free(); d.materials.append(LEAF); d.polygons.foreach_set('use_smooth',[True]*len(d.polygons)); return q.mesh('trunk'),d
 TREES=[tree(i) for i in range(4)]
 def plant(x,y,z,s):
     a,b=random.choice(TREES); r_=random.uniform(0,6.28)
     for d in (a,b): ob(d,(x,y,z-.05),(0,0,r_)).scale=(s,)*3
 for i in range(17): plant(-68+i*8.4+random.uniform(-1,1),-2.2+random.uniform(-.6,.6) if abs(-68+i*8.4)>7 else -200,B,random.uniform(.8,1.15)) if abs(-68+i*8.4)>7 else None
-for i in range(13): plant(-60+i*10+random.uniform(-2,2),-11.2,A,random.uniform(.9,1.3))
-for x,y in ((-66,-8),(-71,2),(-70,-18),(69,-9),(72,3),(-9,-46),(16,-47),(-62,-44)): plant(x,y,A,random.uniform(1,1.5))
+for i in range(13): plant(-60+i*10+random.uniform(-1.5,1.5),-11.2,A,random.uniform(.9,1.3)) if i!=6 else None
+for x,y in ((-66,-8),(-71,2),(-70,-18),(69,-9),(72,3),(24,-48),(-62,-44)): plant(x,y,A,random.uniform(1,1.5))
 # 차 몇 대
 CAR=[mat('car%d'%i,c,.25,Coat_Weight=.6) for i,c in enumerate([(.5,.5,.5),(.03,.03,.035),(.25,.03,.03),(.55,.55,.52)])]
 for x,y,k in ((-38,-29,0),(-21,-33.3,1),(15,-29,3),(39,-33.3,2),(51,-29,1)):
@@ -162,7 +196,13 @@ q=Bag(); q.box(0,0,SEAZ-1,12000,12000,1,SEA); ob(q.mesh('sea'))
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; t=w.node_tree; bg=t.nodes['Background']; en=t.nodes.new('ShaderNodeTexEnvironment'); en.image=bpy.data.images.load(TEX+'kloppenheim_06_puresky.hdr'); g=t.nodes.new('ShaderNodeTexCoord'); mp=t.nodes.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(0,0,math.radians(52)); t.links.new(g.outputs['Generated'],mp.inputs[0]); t.links.new(mp.outputs[0],en.inputs[0]); tn=t.nodes.new('ShaderNodeMix'); tn.data_type='RGBA'; tn.blend_type='MULTIPLY'; tn.inputs[0].default_value=1; tn.inputs[7].default_value=(.66,.74,1,1); t.links.new(en.outputs[0],tn.inputs[6]); t.links.new(tn.outputs[2],bg.inputs[0]); bg.inputs[1].default_value=.42
 area((-60,-120,-62),(0,10,-55),60,30,60000,(.75,.88,1)); area((-190,-170,150),(0,20,20),120,120,420000,(.75,.85,1)); area((0,45,C+42),(0,42,C),60,20,9000,(.7,.85,1))
 for x in (-34,-12,12,34): l=bpy.data.lights.new('up','SPOT'); l.energy=26000; l.color=(.55,.78,1); l.spot_size=1.5; l.spot_blend=.9; l.shadow_soft_size=1; o=ob(l,(x,8,B+1.5)); o.rotation_euler=(V((x,RY0,C))-V((x,8,B+1.5))).to_track_quat('-Z','Y').to_euler()
-# h08: 김밥집 앞에서 시작해 위로 빠지며, 막힌 둑과 섬 전체가 드러난다
-def fn(t):
+# ---- 카메라 ----
+def h08(t):   # 김밥집 앞에서 시작해 위로 빠지며, 막힌 둑과 섬 전체가 드러난다
     e=ease(t,.25,.45); k=e**1.25; a=mix(-.10,-.44,e); R=mix(17,330,k); T=V((mix(KX,0,min(1,e*1.6)),mix(SY-4,34,e),mix(A+2.3,15,k))); p=T+V((R*math.sin(a),-R*math.cos(a),mix(.4,122,k))); return p,T,mix(30,44,e),T,16
-camera(fn,5.5); render(shot,W,SP,DIR,ONE,0)
+def b04(t):   # 둑 위로 떠오르며 물이 차오르는 걸 내려다본다
+    e=ease(t,.2,.4); T=V((mix(-6,0,e),mix(44,47,e),mix(C+2,C+6,e))); p=V((mix(-52,-34,e),mix(-26,-62,e),mix(C+44,C+56,e))); return p,T,mix(36,34,e),T,16
+def e02(t):   # 섬 밑으로 돌아 들어가 칩 기둥을 본다
+    e=ease(t,.2,.4); a=mix(-.95,-.30,e); R=mix(190,165,e); T=V((0,18,mix(-20,-42,e))); p=T+V((R*math.sin(a),-R*math.cos(a),mix(14,-8,e))); return p,T,mix(34,32,e),T,16
+def f07(t):   # 열리는 수문에서 물을 따라 골목까지 내려온다
+    e=ease(t,.25,.35); T=V((mix(0,2,e),mix(20,-20,e),mix(B+7,A+3,e))); p=V((mix(-20,-13,e),mix(-34,-66,e),mix(B+17,A+15,e))); return p,T,mix(34,27,e),T,16
+camera(globals()[shot],{'h08':5.5,'b04':5,'e02':5,'f07':6}[shot]); render(shot,W_,SP,DIR,ONE,0)
