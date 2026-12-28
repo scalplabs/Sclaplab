@@ -179,4 +179,20 @@ elif SHOT=='c15':   # 김밥이 하나씩 봉투로 들어간다
         n+=1
     def fn(t): e=ease(t,.2,.35); return V((mix(-44,-26,e),mix(-50,-58,e),mix(26,38,e))),V((mix(-8,2,e),-1,mix(4,5,e))),mix(33,36,e),V((mix(-6,2,e),-6,5)),.4
     D=5
+elif SHOT=='c18':   # 떼어 내는 달력 31장. 한 장에 한 달
+    base_light(.95); BZ=26; q=Bag(); q.box(0,43.4,BZ+17,30,1.4,40,WD); bev(ob(q.mesh('bk')),.3,2); PPR=[mat('pc%d'%i,c,.85) for i,c in enumerate([(.84,.81,.73),(.80,.77,.69)])]; q=Bag(); q.box(0,42.2,BZ+34.2,25,1.8,2.2,REDC); bev(ob(q.mesh('cl')),.25,2); text('분식점 수, 1년 전보다',1.7,(0,42.4,BZ-.6),CRM,ext=.03)
+    def leaf(i,m,s):
+        nx,ny=8,14; vv=[(-12+24*u/nx,0,-30*v_/ny) for v_ in range(ny+1) for u in range(nx+1)]; d=mesh('lf',vv,[(j*(nx+1)+k,j*(nx+1)+k+1,(j+1)*(nx+1)+k+1,(j+1)*(nx+1)+k) for j in range(ny) for k in range(nx)],m); o=ob(d,(0,42.30-.0-(31-i)*.045,BZ+33.4)); text(s,12.5,(-1.6,-.03,-13.5),INK,o,ext=.004); text('개월째 감소',2.5,(0,-.03,-25),RDI,o,ext=.004); return o
+    LF=[leaf(i,PPR[i%2],str(i+1)) for i in range(31)]
+    for i,o in enumerate(LF[:-1]):
+        f0=int(12+i*2.75); y0=o.location.y; sx=R0.uniform(-1,1); o.rotation_mode='XYZ'
+        for f in range(f0,f0+19): u=(f-f0)/18; k=u*u; o.location=(sx*34*k,y0-46*u**1.3,BZ+33.4+9*math.sin(min(1,u*2)*math.pi/2)*(1-u)-62*k*u); o.rotation_euler=(1.5*u+.9*k,sx*1.1*u,sx*.8*k); o.keyframe_insert('location',frame=f); o.keyframe_insert('rotation_euler',frame=f)
+        for x_ in [o]+list(o.children): x_.hide_render=False; x_.keyframe_insert('hide_render',frame=f0); x_.hide_render=True; x_.keyframe_insert('hide_render',frame=f0+19)
+    for j in range(1,31):   # 뒤에 가려진 글씨가 비치지 않게 바로 아래 장만 둔다
+        for x_ in LF[j].children: x_.hide_render=True; x_.keyframe_insert('hide_render',frame=0); x_.hide_render=False; x_.keyframe_insert('hide_render',frame=max(0,int(12+(j-1)*2.75)-1))
+    for o in list(bpy.data.objects):
+        if o.data and o.data.name.split('.')[0] in ('m','shelf') or (o.type=='EMPTY' and False): bpy.data.objects.remove(o)
+    for o in list(bpy.data.objects):
+        if (o.type=='FONT' and o.location.y>43.5) or (o.data and o.data.name.startswith('pot') and o.location.z>40): bpy.data.objects.remove(o)
+    def fn(t): e=ease(t,.2,.4); return V((mix(-24,-6,e),mix(-46,-34,e),mix(50,46,e))),V((mix(-2,0,e),42,mix(41,42,e))),mix(36,37,e),V((0,40,42)),.45
 camera(fn,D); sc.view_settings.exposure=0; render(SHOT,W_,SP,DIR,ONE,.1,'AgX - High Contrast')

@@ -86,6 +86,51 @@ if shot=='c17' or END:
             for f in range(0,133): c1=lambda x:sm(min(1,max(0,x))); v=mix(1,.10,c1((f-10)/38)) if f<62 else mix(.10,1.25,c1((f-66)/26)); lv.energy=230*v; lv.keyframe_insert('energy',frame=f); dr.location.x=mix(.70,-.62,c1((f-54)/26)); dr.keyframe_insert('location',frame=f)
         else: lv.energy=310; dr.location.x=-.62
     camera(globals()[shot],{'c17':4.5,'z06':5.5,'z07':7}[shot])
+elif shot=='c16':   # 밤 상가 80칸(8층 x 10칸). 칸마다 사람이 서 있고, 그중 10칸(12.5%)이 빨갛게 바뀐다
+    BW,NR,NC=5.4,8,10; W10=BW*NC; q=Bag(); q.box(0,-20,-.62,300,120,1,ASP); WLT=mat('wlt',(.55,.50,.42),.85)
+    for r in range(NR+1): q.box(0,2.2,r*3.7-.16,W10+.8,5.2,.3,CON)
+    for c in range(NC+1): q.box(-W10/2+c*BW,2.3,NR*3.7/2-.1,.34,5.0,NR*3.7+.2,CON)
+    q.box(0,4.9,NR*3.7/2,W10+.8,.3,NR*3.7+.4,WLT); q.box(0,2.2,NR*3.7+.5,W10+1.2,5.6,1.0,FRM); ob(q.mesh('grid')); cells=[(r,c) for r in range(NR) for c in range(NC)]; red=set(R.sample(cells,10)); assert len(cells)==80 and len(red)==10; print('칸',len(cells),'빨강',len(red),'=',len(red)/len(cells)*100,'%')
+    with bpy.data.libraries.load(TEX+'people.blend') as (a,b): b.objects=[n for n in a.objects if n[:4] in ('carl','eric','denn')]
+    PP=[o.data for o in b.objects]; SO=list(red); random.Random(6).shuffle(SO)
+    for r,c in cells:
+        x=-W10/2+(c+.5)*BW; z=r*3.7; o=ob(PP[R.randrange(len(PP))],(x+R.uniform(-1.1,1.1),1.5,z),(0,0,math.pi+R.uniform(-.8,.8))); o.rotation_mode='XYZ'; rz=o.rotation_euler[2]; s_=R.uniform(0,6)
+        for f in range(-2,150,20): o.rotation_euler=(0,math.radians(.8*math.sin(f*.05+s_)),rz+math.radians(2.5*math.sin(f*.03+s_))); o.keyframe_insert('rotation_euler',frame=f)
+        q=Bag(); q.box(x,3.6,z+.55,3.6,.6,1.1,WOOD); [q.box(x-1.5+k*.75,4.68,z+1.9,.5,.05,.5,PAP) for k in range(5)]; [q.box(x+k*(BW/2-.25),.02,z+1.75,.12,.12,3.4,FRM) for k in (-1,1)]; ob(q.mesh('c')); l=bpy.data.lights.new('u','AREA'); l.shape='RECTANGLE'; l.size=3.8; l.size_y=2.8; l.energy=95; l.color=(1,.74,.46); lo=ob(l,(x,2.6,z+3.3)); lo.visible_camera=False
+        if (r,c) in red:
+            f0=40+SO.index((r,c))*5
+            for f in range(f0-1,f0+12): k=sm(min(1,max(0,(f-f0)/10))); l.color=(1,mix(.74,.03,k),mix(.46,.015,k)); l.energy=mix(95,120,k); l.keyframe_insert('color',frame=f); l.keyframe_insert('energy',frame=f)
+    def c16(t): e=ease(t,.2,.42); return V((mix(-7,-10,e),mix(-10,-64,e),mix(11,13,e))),V((mix(-4,-1,e),0,mix(12.6,14.6,e))),mix(29,35,e),V((0,1.5,13)),8
+    camera(c16,6)
+elif shot=='c23':   # 식당 불이 잠깐 켜졌다 꺼지고, 카메라가 옆으로 돌면 자동차 매장이 환해진다
+    q=Bag(); q.box(20,-20,-.12,160,120,.24,ASP); q.box(8,-1.9,.02,80,3.4,.16,CON); rt=ob(None,(0,0,.12))
+    for i in range(-3,3): e=unit(rt,i*(UW+.12),0,0,0 if i==1 else R.randrange(6),None if i==1 else -30); q.box(i*(UW+.12),UD/2,3.75+3.2,UW+.1,UD+.6,6.4,R.choice(WL)); q.box(i*(UW+.12)+UW/2+.06,.30,1.8,.20,.5,3.6,FRM); [q.box(i*(UW+.12)-1.7+c*1.7,-.32,5.35+f*3.2,1.15,.06,1.45,WW[0] if R.random()<.18 else GLS) for f in range(2) for c in range(3)]; last=e if i==1 else (last if i>1 else None)
+    LR=[o.data for o in last.children if o.type=='LIGHT'][0]
+    for o in last.children:
+        if o.type=='FONT': o.data=text('고깃집',.62,LET)
+    for i in range(9): h=R.uniform(9,24); x=-22+i*10.5; q.box(x,19+R.uniform(0,5),h/2,9.6,9,h,R.choice(WL)); [q.box(x-3+c*2,14.2,2.6+f*3.2,1.2,.3,1.5,WW[0] if R.random()<.25 else GLS) for f in range(int(h/3.2)) for c in range(4)]
+    for f in range(0,132): k=lambda a,b_:sm(min(1,max(0,(f-a)/b_))); LR.energy=330*(.12+k(10,8)*.88-k(36,14)*.97); LR.keyframe_insert('energy',frame=f)
+    X=27.5; CW=17.0; WF=mat('wf',(.62,.63,.64),.10); WHW=mat('whw',(.72,.73,.74),.6); PL=glow('pl',(.90,.95,1),0); q.box(X,5.5,.10,CW,11,.08,WF); q.box(X,11,3.2,CW,.3,6.2,WHW); [q.box(X+s*CW/2,5.5,3.2,.3,11,6.2,WHW) for s in (-1,1)]; q.box(X,5.4,6.4,CW+.8,11.8,.5,FRM); q.box(X,-.35,5.75,CW+.4,.5,1.1,FRM); [q.box(X-CW/2+i*CW/5,0,2.65,.09,.14,5.1,FRM) for i in range(6)]; [q.box(X-5.6+i*5.6,y,6.1,.28,3.6,.06,PL) for i in range(3) for y in (3,8)]; ob(q.mesh('st')); tt_=ob(text('자동차',.78,glow('lt',(.9,.95,1),3)),(X,-.62,5.75),(math.pi/2,0,0))
+    em=PL.node_tree.nodes['Emission'].inputs[1]; al=[area((X-4+i*8,4.5,6.0),(X-4+i*8,4.5,0),7,7,0,(.92,.96,1)) for i in range(2)]; al+= [area((X,-1.5,5.0),(X,4,1),14,1.2,0,(.92,.96,1))]
+    for l_ in al: l_.visible_camera=False
+    for f in range(0,132): k=sm(min(1,max(0,(f-62)/22))); em.default_value=.15+16*k; em.keyframe_insert('default_value',frame=f); [(setattr(l_.data,'energy',14+m*k),l_.data.keyframe_insert('energy',frame=f)) for l_,m in zip(al,(900,900,380))]
+    import bmesh
+    def car(x,y,rz,col_):   # 옆모습을 여러 단면으로 이어 만든 승용차
+        pr=[(-2.30,.42,.62,.80),(-2.26,.30,.86,.84),(-1.95,.24,.98,.88),(-1.2,.22,1.02,.90),(-.45,.22,.98,.91),(.6,.22,.96,.91),(1.45,.22,.90,.90),(2.0,.24,.80,.86),(2.28,.30,.68,.78),(2.34,.38,.56,.68)]; N=20; bm=bmesh.new(); rows=[]
+        for px,z0,z1,w_ in pr: rows.append([bm.verts.new((px,w_*(abs(math.cos(a))**.38)*(1 if math.cos(a)>0 else -1),(z0+z1)/2+(z1-z0)/2*(abs(math.sin(a))**.55)*(1 if math.sin(a)>0 else -1))) for a in [2*math.pi*k/N for k in range(N)]])
+        for a,b_ in zip(rows,rows[1:]): [bm.faces.new((a[k],a[(k+1)%N],b_[(k+1)%N],b_[k])) for k in range(N)]
+        bm.faces.new(rows[0][::-1]); bm.faces.new(rows[-1]); d=bpy.data.meshes.new('body'); bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(d); bm.free(); d.materials.append(col_); d.polygons.foreach_set('use_smooth',[True]*len(d.polygons)); e=ob(None,(x,y,.16),(0,0,rz)); o=ob(d,parent=e); s=o.modifiers.new('s','SUBSURF'); s.levels=1; s.render_levels=2
+        bm=bmesh.new(); rows=[]
+        for px,z,w_ in ((-1.95,.94,.74),(-1.15,1.40,.62),(-.15,1.47,.62),(.45,1.42,.60),(1.30,.93,.74)): rows.append([bm.verts.new((px,w_*c_,zz)) for c_,zz in ((-1.12,.88),(-1.0,mix(.9,z,.55)),(-.86,z-.03),(-.4,z+.02),(.4,z+.02),(.86,z-.03),(1.0,mix(.9,z,.55)),(1.12,.88))])
+        for a,b_ in zip(rows,rows[1:]): [bm.faces.new((a[k],a[k+1],b_[k+1],b_[k])) for k in range(7)]
+        bmesh.ops.recalc_face_normals(bm,faces=bm.faces); d=bpy.data.meshes.new('cab'); bm.to_mesh(d); bm.free(); d.materials.append(CGL); d.polygons.foreach_set('use_smooth',[True]*len(d.polygons)); o=ob(d,parent=e); s=o.modifiers.new('s','SUBSURF'); s.levels=1; s.render_levels=2
+        q=Bag(); q.box(-.15,0,1.462,1.30,1.02,.035,col_); [(q.cyl(a,b_*.80,.33,.335,.23,TIR,36,'y'),q.cyl(a,b_*.90,.33,.215,.06,RIM_,20,'y'),[q.box(a+.11*math.cos(j*1.257),b_*.935,.33+.11*math.sin(j*1.257),.05,.02,.05,TIR) for j in range(5)]) for a in (-1.42,1.42) for b_ in (-1,1)]; [q.box(2.16,b_*.58,.68,.16,.34,.09,HLP) for b_ in (-1,1)]; [q.box(-2.20,b_*.60,.80,.12,.36,.08,TLP) for b_ in (-1,1)]; q.box(2.27,0,.42,.10,1.0,.16,TIR); bev(ob(q.mesh('pt'),parent=e),.012,2)
+    CGL=mat('cgl',(.012,.016,.02),.05); TIR=mat('tir',(.02,.02,.02),.7); RIM_=mat('rim',(.55,.56,.58),.25,Metallic=1); HLP=glow('hlp',(.95,.97,1),3); TLP=glow('tlp',(1,.03,.02),2); car(X-4.0,3.9,-.62,mat('c1',(.42,.012,.010),.18,Coat_Weight=1,Metallic=.3)); car(X+3.4,4.4,-.52,mat('c2',(.55,.56,.58),.2,Coat_Weight=1,Metallic=.6))
+    q=Bag(); HD=glow('hd',(1,.80,.55),30)
+    for x in (-9,14,40): q.cyl(x,-3.2,2.8,.06,5.5,FRM,12); q.box(x,-2.9,5.5,.2,.8,.1,HD); l=bpy.data.lights.new('s','SPOT'); l.energy=620; l.color=(1,.70,.40); l.spot_size=2.2; l.spot_blend=.8; l.shadow_soft_size=.15; ob(l,(x,-2.8,5.4))
+    ob(q.mesh('lm'))
+    def c23(t): e=ease(min(1,max(0,(t-.22)/.78)),.25,.42); return V((mix(7.5,21.5,e),mix(-13,-14.5,e),mix(1.8,1.9,e))),V((mix(6.2,27.0,e),2,mix(1.9,2.35,e))),mix(28,27,e),V((mix(6,27,e),2,1.5)),6
+    camera(c23,5.5)
 else:
     BW,N_=6.5,10; root=ob(None); q=Bag(); W10=BW*N_; q.box(0,-20,-.62,300,120,1,ASP)
     for r in range(N_+1): q.box(0,2.6,r*4.0-.16,W10+.8,6.0,.3,CON)
@@ -97,5 +142,5 @@ else:
     assert len(cells)==100 and len(off)==14; print('칸',len(cells),'빈 칸',len(off))
     for r,c in cells: k=off.index((r,c)) if (r,c) in off else None; unit(root,-W10/2+(c+.5)*BW,0,r*4.0,R.randrange(6),None if k is None else 22+k*4,10,True)
     def c19(t): e=ease(t,.2,.42); return V((mix(-9,-14,e),mix(-15,-80,e),mix(15.5,17,e))),V((mix(-5,-1,e),0,mix(17.5,20.0,e))),mix(28,35,e),V((0,-.4,18)),11
-    camera(c19,5)
+    camera(c19,5) if shot=='c19' else None
 render(shot,W_,SP,DIR,ONE,0)

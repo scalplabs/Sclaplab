@@ -165,7 +165,7 @@ def shops(y,names,lit,h2=(3.6,7.0,7.0,10.2),x0=0):
         if on:
             a=area((x,fy-1.6,A+2.9),(x,fy-3.2,A),w-2,.6,150,(1,.70,.38))
             if OFF and s!='김밥': dim(150,fo,a.data,'energy')
-shops(SY,names,{'김밥','국수','빵집'}); shops(-37.5,['약국','오락실','쌀집','이발소'],{'쌀집'},x0=-36); shops(-37.5,['신발','전파사','만화방','시계방'],set(),x0=46)
+shops(SY,names,{'김밥'} if shot=='c01' else {'김밥','국수','빵집'}); shops(-37.5,['약국','오락실','쌀집','이발소'],set() if shot=='c01' else {'쌀집'},x0=-36); shops(-37.5,['신발','전파사','만화방','시계방'],set(),x0=46)
 ob(q.mesh('alley'))
 q=Bag()
 for x in range(-50,61,22):
@@ -217,6 +217,21 @@ if shot=='d06':   # 맨 위층 물은 옥상에 고이고, 맨 아래층 물은 
     q=Bag(); xa,xb=X0-9,4.35; q.box((xa+xb)/2,1.4,B+.06,xa-xb,2.6,.16,CON); [q.box((xa+xb)/2,1.4+a*1.25,B+.30,xa-xb,.35,.8,CON) for a in (-1,1)]; q.box(xa+.1,2.9,B+1.0,.3,.25,.3,WARM); ob(q.mesh('gut'))
     u1=ob(plate(2.1,xa-xb+1.1,.12,RUN,'u1'),(xa,1.4,B+.26),(0,0,-math.pi/2)); u2=ob(plate(3.6,1.4-YE,.14,RUN,'u2'),(0,1.4,B+.76)); u3=ob(plate(3.6,LEN+.3,.12,FALL,'u3'),P0+V((0,0,.12)),(ang,0,0)); pond=Bag(); pond.box(0,-20.7,0,8.55,8.8,.5,MONEY); key(ob(pond.mesh('w3')),'location',[(0,A-.25),(84,A-.25),(125,A+.45),(143,A+.45)],2)
     for o,f,g_ in ((u1,24,50),(u2,49,72),(u3,71,86)): key(o,'scale',[(0,(1,.001,1)),(f,(1,.001,1)),(g_,(1,1,1)),(143,(1,1,1))]); o.hide_render=True; o.keyframe_insert('hide_render',frame=0); o.hide_render=False; o.keyframe_insert('hide_render',frame=f+1)
+if shot=='a01':   # 바다 저편에서 저수지로 이어지는 물길. 물을 거슬러 바다 쪽으로 나간다
+    q=Bag(); XA,XB=-RX-1.5,-900; YA=43; ZA=TOP+1.2; LA=XA-XB; q.box((XA+XB)/2,YA,ZA-.6,LA,8.4,1.0,CON); [q.box((XA+XB)/2,YA+b*4.2,ZA+.5,LA,.8,2.4,CON) for b in (-1,1)]
+    for i in range(24): x=XA-30-i*36; q.box(x,YA,(ZA+SEAZ)/2-1,3.0,6.0,ZA-SEAZ,CON); q.box(x,YA,ZA-2.0,5,9.4,2.0,CON)
+    bev(ob(q.mesh('aqd')),.15,2); wa_=ob(plate(7.6,LA+1.6,.4,RUN,'wa'),(XB,YA,ZA+.55),(0,0,math.pi/2)); q=Bag(); q.box(XA+2.0,YA,TOP+.2,.5,7.4,3.6,GUSH); ob(q.mesh('fl'))
+    HU=mat('hull',(.03,.05,.09),.4); q=Bag()
+    for k,(x,y) in enumerate(((-700,-90),(-860,190),(-560,240),(-1150,-160))): q.box(x,y,SEAZ+5,110,17,12,HU); q.box(x+44,y,SEAZ+20,9,15,18,WHITE); [q.box(x-44+i*9,y,SEAZ+14+j*2.6,8.2,14,2.4,(HU,RED2,WALL[2],GLS)[(i*3+j*5+k)%4]) for i in range(9) for j in range(3)]; q.box(x+44,y-7.6,SEAZ+24,7,.3,1.4,WARM)
+    ob(q.mesh('ships'))
+if shot=='c01':   # 새벽 골목, 불 꺼진 가게들 사이로 김밥집만 켜진다
+    bg.inputs[1].default_value=.32
+    for o in bpy.data.objects:
+        if o.type=='LIGHT' and o.data.type=='AREA' and abs(o.location.x-KX)<4.5 and -29<o.location.y<-18 and o.location.z<A+4:
+            for f in range(0,120): k=0 if f<26 else .6 if f<28 else .1 if f<31 else sm(min(1,(f-31)/12)); o.data.energy=260*k; o.data.keyframe_insert('energy',frame=f)
+    for m_,v_ in ((LAMP,14),(RED,1.5),(LET,5)):
+        em=m_.node_tree.nodes['Emission'].inputs[1]
+        for f in range(0,120): k=0 if f<26 else .6 if f<28 else .1 if f<31 else sm(min(1,(f-31)/12)); em.default_value=.02+v_*k; em.keyframe_insert('default_value',frame=f)
 if shot=='a10':   # 저수지 안벽의 눈금자
     q=Bag(); y=RY1-2.62; q.box(0,y,TOP-3.5,5.4,.16,11.2,WHITE); [q.box(-1.5 if i%2 else -1.1,y-.10,TOP-8.9+i*.8,1.2 if i%2 else 2.0,.06,.12,DRK) for i in range(14)]; q.box(0,y-.10,TOP-2.35,5.4,.08,.22,RED); ob(q.mesh('rule')); text('4만',(1.15,y-.12,TOP-.75),2.2,RED,ex=.04); text('3만',(1.1,y-.12,TOP-5.2),1.1,DRK,ex=.03)
 if shot=='f05':   # 저수지 옆 세금 수조
@@ -347,5 +362,8 @@ f09=cam(((52,53),(34,35),(24,25)),(.23,.19),(222,214),(70,68),(33,33))
 def f10(t): e=ease(t,.2,.4); p=V((mix(-4,-2,e),mix(-46,-41,e),A+2.0)); T=V((mix(1,2,e),mix(20,34,e),mix(24,50,e))); return p,T,mix(25,24,e),V((0,0,24)),11
 def f11(t): e=ease(t,.2,.45); a=mix(-.16,-.50,e); R=mix(150,390,e); T=V((0,24,mix(22,6,e))); return T+V((R*math.sin(a),-R*math.cos(a),mix(70,150,e))),T,mix(33,40,e),T,16
 z05=cam(((0,0),(8,6),(18,16)),(-.30,-.16),(165,158),(52,46),(33,33),.2,.3)
+def a01(t): e=ease(t,.2,.35); x=mix(-30,-330,e); return V((x+mix(34,46,e),43+mix(-24,-15,e),TOP+mix(17,15,e))),V((x-60,43+mix(4,6,e),TOP-4)),mix(30,28,e),V((x-30,43,TOP)),16
+def c01(t): e=ease(t,.2,.42); return V((mix(KX-11,KX-6.5,e),mix(-31.4,-32.6,e),A+1.5)),V((mix(KX+3,KX+.4,e),mix(-24.5,-23,e),A+mix(2.4,2.1,e))),mix(27,29,e),V((KX,-23.5,A+2)),5.6
+def c21(t): e=ease(t,.2,.35); return V((mix(-23,-15,e),mix(-57,-55,e),A+mix(6.5,7.5,e))),V((mix(10,13,e),mix(20,20,e),A+mix(24,25,e))),mix(23,23,e),V((0,-22,A+4)),8
 DUR={'h08':5.5,'f07':6,'b06':6,'d06':6,'d07':6,'f08':6,'c25':5,'h07':4,'e14':5,'f11':6}
 camera(globals()[shot],DUR.get(shot,5)); render(shot,W_,SP,DIR,ONE,0)
