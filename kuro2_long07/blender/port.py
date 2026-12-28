@@ -9,11 +9,19 @@ pal=[(.30,.045,.03),(.34,.33,.30),(.10,.16,.12),(.36,.17,.05),(.17,.17,.18),(.22
 e[0].color=(*pal[0],1); e[1].position=1/6; e[1].color=(*pal[1],1)
 for i in range(2,6): q=e.new(i/6); q.color=(*pal[i],1)
 th=t.nodes.new('ShaderNodeValue'); th.name='TH'; lt=t.nodes.new('ShaderNodeMapRange'); sb=t.nodes.new('ShaderNodeMath'); sb.operation='SUBTRACT'; mx=t.nodes.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.inputs[7].default_value=(.012,.13,.50,1)
-L=t.links; L.new(oi.outputs['Random'],r.inputs[0]); L.new(th.outputs[0],sb.inputs[0]); L.new(oi.outputs['Object Index'],sb.inputs[1]); L.new(sb.outputs[0],lt.inputs[0]); lt.inputs[1].default_value=0; lt.inputs[2].default_value=1; L.new(lt.outputs[0],mx.inputs[0]); L.new(r.outputs[0],mx.inputs[6]); L.new(mx.outputs[2],b.inputs['Base Color'])
-wv=t.nodes.new('ShaderNodeTexWave'); wv.inputs['Scale'].default_value=1.1; tc=t.nodes.new('ShaderNodeTexCoord'); bu=t.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.6; bu.inputs['Distance'].default_value=.04; L.new(tc.outputs['Object'],wv.inputs['Vector']); L.new(wv.outputs[1],bu.inputs['Height']); L.new(bu.outputs[0],b.inputs['Normal'])
-q=Bag(); q.box(0,0,0,CX,CY,CZ-.02,M); BX=q.mesh('container')
-ASP=wear(mat('asphalt',(.075,.078,.085),.8),.03,.25); SEA=mat('sea',(.012,.035,.05),.08); t=SEA.node_tree; n=t.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=.12; n.inputs['Detail'].default_value=5; g=t.nodes.new('ShaderNodeNewGeometry'); u=t.nodes.new('ShaderNodeBump'); u.inputs['Strength'].default_value=.5; u.inputs['Distance'].default_value=.8; t.links.new(g.outputs['Position'],n.inputs['Vector']); t.links.new(n.outputs[0],u.inputs['Height']); t.links.new(u.outputs[0],t.nodes['Principled BSDF'].inputs['Normal'])
-CR=mat('crane',(.55,.10,.02),.45); WHT=mat('white',(.6,.6,.58),.5); HUL=mat('hull',(.02,.035,.07),.4); RD=mat('red',(.30,.03,.02),.5); LN=mat('line',(.55,.45,.08),.7); LMP=glow('lamp',(1,.86,.65),30)
+L=t.links; L.new(oi.outputs['Random'],r.inputs[0]); L.new(th.outputs[0],sb.inputs[0]); L.new(oi.outputs['Object Index'],sb.inputs[1]); L.new(sb.outputs[0],lt.inputs[0]); lt.inputs[1].default_value=0; lt.inputs[2].default_value=1; L.new(lt.outputs[0],mx.inputs[0]); L.new(r.outputs[0],mx.inputs[6]); hv=t.nodes.new('ShaderNodeHueSaturation'); wn=t.nodes.new('ShaderNodeTexWhiteNoise'); wn.noise_dimensions='1D'; L.new(oi.outputs['Object Index'],wn.inputs['W']); mr=t.nodes.new('ShaderNodeMapRange'); mr.inputs[3].default_value=.45; mr.inputs[4].default_value=1.35; L.new(wn.outputs[0],mr.inputs[0]); L.new(mr.outputs[0],hv.inputs['Value']); L.new(mx.outputs[2],hv.inputs['Color'])
+nz=t.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=.9; nz.inputs['Detail'].default_value=8; gp=t.nodes.new('ShaderNodeNewGeometry'); L.new(gp.outputs['Position'],nz.inputs['Vector']); dm=t.nodes.new('ShaderNodeMapRange'); dm.inputs[1].default_value=.5; dm.inputs[2].default_value=.75; dm.inputs[4].default_value=.55; L.new(nz.outputs[0],dm.inputs[0]); dx=t.nodes.new('ShaderNodeMix'); dx.data_type='RGBA'; dx.inputs[7].default_value=(.06,.045,.035,1); L.new(dm.outputs[0],dx.inputs[0]); L.new(hv.outputs[0],dx.inputs[6]); L.new(dx.outputs[2],b.inputs['Base Color'])
+wv=t.nodes.new('ShaderNodeTexWave'); wv.inputs['Scale'].default_value=1.1; tc=t.nodes.new('ShaderNodeTexCoord'); bu=t.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.6; bu.inputs['Distance'].default_value=.09; L.new(tc.outputs['Object'],wv.inputs['Vector']); L.new(wv.outputs[1],bu.inputs['Height']); L.new(bu.outputs[0],b.inputs['Normal'])
+BAR=mat('bar',(.05,.05,.052),.5,Metallic=.5); q=Bag(); q.box(0,0,0,CX,CY,CZ-.02,M)
+for x in (-1,1):
+    for y in (-.75,-.35,.35,.75): q.box(x*(CX/2+.03),y,0,.06,.05,CZ-.3,BAR)
+    for y in (-1,1): q.box(x*(CX/2-.08),y*(CY/2),0,.18,.05,CZ-.02,BAR)
+BX=q.mesh('container')
+ASP=mat('asphalt',(.05,.05,.055),.6); t=ASP.node_tree; b=t.nodes['Principled BSDF']; g=t.nodes.new('ShaderNodeNewGeometry'); mp=t.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.14,)*3; t.links.new(g.outputs['Position'],mp.inputs[0])
+im=t.nodes.new('ShaderNodeTexImage'); im.image=bpy.data.images.load(TEX+'asphalt_02_diff.jpg'); t.links.new(mp.outputs[0],im.inputs[0]); hs=t.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Value'].default_value=.42; hs.inputs['Saturation'].default_value=.5; t.links.new(im.outputs[0],hs.inputs['Color']); t.links.new(hs.outputs[0],b.inputs['Base Color'])
+nz=t.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=.06; nz.inputs['Detail'].default_value=6; t.links.new(g.outputs['Position'],nz.inputs['Vector']); mr=t.nodes.new('ShaderNodeMapRange'); mr.inputs[1].default_value=.42; mr.inputs[2].default_value=.60; mr.inputs[3].default_value=.52; mr.inputs[4].default_value=.05; t.links.new(nz.outputs[0],mr.inputs[0]); t.links.new(mr.outputs[0],b.inputs['Roughness'])
+SEA=mat('sea',(.012,.035,.05),.08); t=SEA.node_tree; n=t.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=.12; n.inputs['Detail'].default_value=5; g=t.nodes.new('ShaderNodeNewGeometry'); u=t.nodes.new('ShaderNodeBump'); u.inputs['Strength'].default_value=.5; u.inputs['Distance'].default_value=.8; t.links.new(g.outputs['Position'],n.inputs['Vector']); t.links.new(n.outputs[0],u.inputs['Height']); t.links.new(u.outputs[0],t.nodes['Principled BSDF'].inputs['Normal'])
+CR=mat('crane',(.55,.10,.02),.45); WHT=mat('white',(.6,.6,.58),.5); HUL=mat('hull',(.02,.035,.07),.4); RD=mat('red',(.30,.03,.02),.5); LN=mat('line',(.55,.45,.08),.7); LMP=glow('lamp',(1,.72,.40),60); HEAD=glow('head',(1,.95,.85),60); TAIL=glow('tail',(1,.03,.02),25); WIN=glow('win',(1,.80,.5),6)
 xs=[]
 def con(x,y,z): xs.append(ob(BX,(x,y,z)))
 # 야드: 가로 14칸 x 세로 8블록 x 6줄, 높이 2~5단
@@ -48,16 +56,26 @@ for x in (-98,-52,48,96): crane(x)
 q=Bag(); q.box(0,-300,-1.5,900,650,3,ASP); ob(q.mesh('quay')); q=Bag(); q.box(0,1500,-4,6000,3000,1,SEA); ob(q.mesh('sea'))
 for i in range(8): q=Bag(); q.box(0,-3.4-i*26,.03,260,.25,.02,LN); ob(q.mesh('line'))
 for x in range(-120,140,60):
-    for y in (-30,-108,-186): q=Bag(); q.cyl(x+6.2,y+2.2,15,.25,30,WHT,8); q.box(x+6.2,y+2.2,30.2,5,.8,.5,LMP); ob(q.mesh('pole'))
+    for y in (-30,-108,-186): q=Bag(); q.cyl(x+6.2,y+2.2,15,.25,30,WHT,8); q.box(x+6.2,y+2.2,30.2,5,.8,.5,LMP); ob(q.mesh('pole')); l=bpy.data.lights.new('sp','SPOT'); l.energy=115000; l.color=(1,.70,.40); l.spot_size=2.3; l.spot_blend=.8; l.shadow_soft_size=1.2; ob(l,(x+6.2,y+2.2,29.6))
+tq=Bag(); tq.box(0,0,1.0,CX+.6,2.4,.3,HUL); tq.box(CX/2+2.1,0,1.9,2.4,2.4,2.9,WHT); [tq.cyl(xx,yy,.5,.5,.4,HUL,14,'y') for xx in (-5,-3.8,4.6,CX/2+2.3) for yy in (-1,1)]; [tq.box(CX/2+3.33,yy,1.1,.06,.35,.22,HEAD) for yy in (-.85,.85)]; [tq.box(-CX/2-.33,yy,1.0,.06,.3,.18,TAIL) for yy in (-.9,.9)]; TR=tq.mesh('truck')
+for i in range(8):   # 줄 사이 길을 천천히 달리는 트럭 (시속 약 25km)
+    for j in range(random.choice([1,2,2])):
+        dr=1 if i%2 else -1; x=random.uniform(-110,110); o=ob(TR,(0,0,0),(0,0,0 if dr>0 else math.pi)); c=ob(BX,(0,0,1.18+CZ/2),parent=o); c.pass_index=99999 if random.random()<.5 else 0; y=-4.6-i*26
+        for f,xx in ((0,x),(120,x+dr*35)): o.location=(xx,y,0); o.keyframe_insert('location',frame=f)
+        linear(o)
+for x in (-98,-52,48,96):
+    for z in (15,46): q=Bag(); [q.box(x+d,4.2,z-1.2,1.2,.3,.4,HEAD) for d in (-6,0,6)]; ob(q.mesh('cl'))
+    l=bpy.data.lights.new('sp','SPOT'); l.energy=130000; l.color=(.85,.92,1); l.spot_size=1.9; l.spot_blend=.7; l.shadow_soft_size=1; ob(l,(x,8,45))
 HILL=wear(mat('hill',(.035,.06,.045),.95),.01,.3)
 for i in range(16): q=Bag(); q.cyl(-1900+i*260+random.uniform(-60,60),2300+random.uniform(-150,250),60,random.uniform(260,420),random.uniform(130,320),HILL,40,'z',random.uniform(30,90)); o=ob(q.mesh('hill')); [setattr(p,'use_smooth',True) for p in o.data.polygons if len(p.vertices)==4]
 # 해질녘 빛
-w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; t=w.node_tree; bg=t.nodes['Background']; g=t.nodes.new('ShaderNodeTexCoord'); s=t.nodes.new('ShaderNodeSeparateXYZ'); r=t.nodes.new('ShaderNodeValToRGB'); e=r.color_ramp.elements; e[0].position=0; e[0].color=(.95,.50,.25,1); e[1].position=.45; e[1].color=(.10,.20,.42,1); m=e.new(.12); m.color=(.62,.48,.45,1)
-t.links.new(g.outputs['Generated'],s.inputs[0]); t.links.new(s.outputs[2],r.inputs[0]); t.links.new(r.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=.75
-l=bpy.data.lights.new('sun','SUN'); l.energy=3.4; l.color=(1,.76,.52); l.angle=.02; ob(l,rot=(math.radians(62),0,math.radians(38)))
+w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; t=w.node_tree; bg=t.nodes['Background']; en=t.nodes.new('ShaderNodeTexEnvironment'); en.image=bpy.data.images.load(TEX+'kloppenheim_06_puresky.hdr'); g=t.nodes.new('ShaderNodeTexCoord'); mp=t.nodes.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(0,0,math.radians(52)); t.links.new(g.outputs['Generated'],mp.inputs[0]); t.links.new(mp.outputs[0],en.inputs[0])
+tn=t.nodes.new('ShaderNodeMix'); tn.data_type='RGBA'; tn.blend_type='MULTIPLY'; tn.inputs[0].default_value=1; tn.inputs[7].default_value=(.62,.70,1,1); t.links.new(en.outputs[0],tn.inputs[6]); t.links.new(tn.outputs[2],bg.inputs[0]); bg.inputs[1].default_value=.34
+if os.environ.get('FOG'):
+    m=bpy.data.materials.new('fog'); m.use_nodes=True; t=m.node_tree; t.nodes.clear(); v=t.nodes.new('ShaderNodeVolumePrincipled'); v.inputs['Density'].default_value=.0011; v.inputs['Anisotropy'].default_value=.45; o=t.nodes.new('ShaderNodeOutputMaterial'); t.links.new(v.outputs[0],o.inputs['Volume']); q=Bag(); q.box(0,-60,60,900,640,122,m); ob(q.mesh('fog'))
 # 색이 번지는 움직임: 1.0초에 시작해 3.2초에 51.8%에서 멈춤
 v=th.outputs[0]
 for f in range(0,121): k=sm(min(1,max(0,(f/24-1)/2.2))); v.default_value=mix(-2,cut,k); v.keyframe_insert('default_value',frame=f)
 # 크레인 샷: 낮게 시작해 떠오르며 야드 전체가 보인다
-fn=lambda t:(lambda e:(V((mix(30,8,e),mix(-232,-300,e),mix(20,128,e))),V((mix(8,0,e),mix(-100,-62,e),mix(12,0,e))),mix(28,30,e),V((0,-100,8)),16))(ease(t,.2,.45))
+fn=lambda t:(lambda e:(V((mix(30,8,e),mix(-232,-285,e),mix(17,66,e))),V((mix(8,0,e),mix(-100,-20,e),mix(12,4,e))),mix(28,24,e),V((0,-100,8)),16))(ease(t,.2,.45))
 camera(fn,5); render('port',W,SP,DIR,ONE,0)
