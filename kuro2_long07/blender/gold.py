@@ -13,7 +13,8 @@ def ingot(k):   # 사다리꼴 금괴 25 x 8 x 4 cm를 2배로 키운 것
     me=bpy.data.meshes.new('ing'); me.from_pydata(v,[],[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]); me.materials.append(GOLD[k]); o=ob(me); bev(o,.008,2); bpy.context.view_layer.update(); m2=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o); return m2
 if shot in ('b19','b20'):
     IG=[ingot(k) for k in range(3)]
-    TOT=1000; TOP=837; REST=[27,24,21,19,17,15,14,13,13]; assert sum(REST)==TOT-TOP; print('한 사람',TOP,'개, 나머지 아홉',sum(REST),'개')
+    TOT=1000; TOP=837; REST=[62,50,33,4,3,3,3,3,2]   # 뒤의 여섯은 금괴 두세 개뿐(가진 주식 1천만 원 미만)
+    assert sum(REST)==TOT-TOP; print('한 사람',TOP,'개, 나머지 아홉',sum(REST),'개')
     HX,HY=17,30; q=Bag(); q.box(0,8,-.05,2*HX,2*HY,.1,CON); q.box(0,HY+6,7,2*HX,.4,14,STO)   # 창고 같은 큰 방
     for s in (-1,1):
         q.box(s*HX,8,7,.4,2*HY,14,STO)

@@ -60,7 +60,7 @@ ob(q.mesh('lamps'))
 for x in (-3.0,3.0): area((x,-4.6,.34),(x*.25,-1.2,4.6),.4,.3,250,(1,.84,.62))
 area((-7,-9,9),(0,0,4),4,4,900,(.62,.76,1)); world((.020,.034,.075),1)
 names=[n for n in PP if n[:4] in ('eric','carl','clau')]; print(names)
-p=PP[sorted(n for n in PP if n.startswith('eric'))[0]].data; o=ob(p,(.35,-3.1,0),(0,0,math.pi-.14))
+p=PP[sorted(n for n in PP if n.startswith('eric'))[0]].data; o=ob(p,(-1.9,-4.3,0),(0,0,math.pi-.14))
 for f in range(-2,200,20): o.rotation_euler=(math.radians(-.3*math.sin(f*.05)),math.radians(.5*math.sin(f*.037)),math.pi-.14+math.radians(1.0*math.sin(f*.03))); o.keyframe_insert('rotation_euler',frame=f)
 def b13(t):   # 끝단면 가까이에서 시작해, 물러나며 위로 훑어 올린다
     a=ease(min(1,max(0,(t-.06)/.90)),.30,.40); d=math.exp(mix(math.log(.70),math.log(10.2),a)); k=(d-.70)/9.5   # 거리가 같은 비율로 멀어져서 속도가 고르게 보인다
