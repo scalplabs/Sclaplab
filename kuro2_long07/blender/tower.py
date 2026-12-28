@@ -63,5 +63,6 @@ names=[n for n in PP if n[:4] in ('eric','carl','clau')]; print(names)
 p=PP[sorted(n for n in PP if n.startswith('eric'))[0]].data; o=ob(p,(.35,-3.1,0),(0,0,math.pi-.14))
 for f in range(-2,200,20): o.rotation_euler=(math.radians(-.3*math.sin(f*.05)),math.radians(.5*math.sin(f*.037)),math.pi-.14+math.radians(1.0*math.sin(f*.03))); o.keyframe_insert('rotation_euler',frame=f)
 def b13(t):   # 끝단면 가까이에서 시작해, 물러나며 위로 훑어 올린다
-    a=ease(min(1,t/.9),.22,.42); return V((mix(.55,4.6,a),mix(-1.95,-9.0,a),mix(.30,1.25,a))),V((mix(.42,-.05,a),mix(-WY/2,0,a),mix(.30,4.0,a))),mix(40,24,a),V((.3,-WY/2,mix(.3,2.5,a))),mix(4,9,a)
+    a=ease(min(1,max(0,(t-.06)/.90)),.30,.40); d=math.exp(mix(math.log(.70),math.log(10.2),a)); k=(d-.70)/9.5   # 거리가 같은 비율로 멀어져서 속도가 고르게 보인다
+    T=V((mix(.42,-.05,k),mix(-WY/2,0,k),mix(.30,4.0,k**.9))); n0=V((.06,-1,.03)); n1=V((.455,-.88,-.27)); return T+n0.lerp(n1,k**.6).normalized()*d,T,mix(40,24,k**.7),T+V((0,-WY/2*k,0)),mix(4,9,a)
 camera(b13,6); render(shot,W_,SP,DIR,ONE,.1)
