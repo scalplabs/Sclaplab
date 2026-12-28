@@ -67,7 +67,26 @@ for x in (-98,-52,48,96):
     for z in (15,46): q=Bag(); [q.box(x+d,4.2,z-1.2,1.2,.3,.4,HEAD) for d in (-6,0,6)]; ob(q.mesh('cl'))
     l=bpy.data.lights.new('sp','SPOT'); l.energy=130000; l.color=(.85,.92,1); l.spot_size=1.9; l.spot_blend=.7; l.shadow_soft_size=1; ob(l,(x,8,45))
 HILL=wear(mat('hill',(.035,.06,.045),.95),.01,.3)
-for i in range(16): q=Bag(); q.cyl(-1900+i*260+random.uniform(-60,60),2300+random.uniform(-150,250),60,random.uniform(260,420),random.uniform(130,320),HILL,40,'z',random.uniform(30,90)); o=ob(q.mesh('hill')); [setattr(p,'use_smooth',True) for p in o.data.polygons if len(p.vertices)==4]
+from mathutils import noise
+def ridge(y0,h,seed,nx=260,ny=30,dep=900):   # 겹겹이 선 능선
+    vv=[];ff=[]
+    for j in range(ny):
+        for i in range(nx):
+            x=-3600+7200*i/(nx-1); y=y0+dep*j/(ny-1); p=V((x/620+seed,y/620,seed)); k=math.sin(math.pi*j/(ny-1))
+            z=h*k*(.45+.75*noise.noise(p)+.30*noise.noise(p*2.7)+.13*noise.noise(p*7)+.05*noise.noise(p*19)); vv.append((x,y,z-6))
+    for j in range(ny-1):
+        for i in range(nx-1): a=j*nx+i; ff.append((a,a+1,a+1+nx,a+nx))
+    d=bpy.data.meshes.new('ridge'); d.from_pydata(vv,[],ff); d.materials.append(HILL); d.polygons.foreach_set('use_smooth',[True]*len(ff)); ob(d)
+ridge(2150,230,3.1); ridge(2900,400,8.4)
+# 바다 건너 시내: 건물 덩어리 + 불 켜진 창
+BL=mat('bld',(.05,.055,.07),.8); W1=glow('w1',(1,.74,.42),5); W2=glow('w2',(.75,.88,1),5); RB=glow('rb',(1,.05,.03),40); q=Bag()
+for i in range(230):
+    x=random.uniform(-1900,1900); y=random.uniform(1850,2180); hh=random.choice([18,24,30,42,60,60,75])*random.uniform(.8,1.2)*(1.7 if abs(x+500)<220 or abs(x-760)<160 else 1); w_=random.uniform(16,34); q.box(x,y,hh/2,w_,16,hh,BL)
+    for fl in range(int(hh/6)):
+        for c in range(int(w_/6)):
+            if random.random()<.42: q.box(x-w_/2+3+c*6,y-8.3,4+fl*6,3.2,.5,2.6,W1 if random.random()<.7 else W2)
+    if hh>90: q.box(x,y,hh+2,2.5,2.5,2.5,RB)
+ob(q.mesh('city')); q=Bag(); q.box(0,2100,-1.5,4600,600,4,BL); ob(q.mesh('shore'))
 # 해질녘 빛
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; t=w.node_tree; bg=t.nodes['Background']; en=t.nodes.new('ShaderNodeTexEnvironment'); en.image=bpy.data.images.load(TEX+'kloppenheim_06_puresky.hdr'); g=t.nodes.new('ShaderNodeTexCoord'); mp=t.nodes.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(0,0,math.radians(52)); t.links.new(g.outputs['Generated'],mp.inputs[0]); t.links.new(mp.outputs[0],en.inputs[0])
 tn=t.nodes.new('ShaderNodeMix'); tn.data_type='RGBA'; tn.blend_type='MULTIPLY'; tn.inputs[0].default_value=1; tn.inputs[7].default_value=(.62,.70,1,1); t.links.new(en.outputs[0],tn.inputs[6]); t.links.new(tn.outputs[2],bg.inputs[0]); bg.inputs[1].default_value=.34
