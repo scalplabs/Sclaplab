@@ -34,7 +34,7 @@ def make(k):
         sp.run(b+['-i',c,'-vf',f'setpts={r:.4f}*PTS,fps={FPS},scale={W}:{H}:flags=lanczos,tpad=stop_mode=clone:stop=-1,setsar=1']+enc,check=True)
     elif os.path.exists(g):
         z=f"zoompan=z='1+0.05*on/{n}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d={n}:s={W}x{H}:fps={FPS}"; note=f'{a} {s} 정지 화면'
-        sp.run(b+['-i',g,'-vf',f'scale={W*3}:-1:flags=lanczos,{z},setsar=1']+enc,check=True)
+        sp.run(b+['-i',g,'-vf',f'scale={W*2}:-1:flags=lanczos,{z},setsar=1']+enc,check=True)
     else: note=f'{a} {s} 없음'; sp.run(b+['-f','lavfi','-i',f'color=0x202020:s={W}x{H}:r={FPS}']+enc,check=True)
     return note
 with ThreadPoolExecutor(4) as p: notes=[x for x in p.map(make,enumerate(seg)) if x]
@@ -60,13 +60,13 @@ for a,s in L:
     for ch in C: st.append((c,ch)); c+=sum(n_(w) for w in ch)
     for i,(c0,ch) in enumerate(st):
         b=t0+c0*k; e=t0+st[i+1][0]*k if i+1<len(st) else t0+n; x=[]; q=c0
-        for w in ch: ms=int((q-c0)*k/FPS*1000); x.append('{\\alpha&HFF&\\blur5\\t(%d,%d,\\alpha&H00&\\blur0.6)}%s'%(ms,ms+130,re.sub(r'(?<!\d)[,.]$|[,.]$','',w))); q+=n_(w)
+        for w in ch: ms=int((q-c0)*k/FPS*1000); x.append('{\\alpha&HFF&\\blur5\\t(%d,%d,\\alpha&H00&\\blur1.2)}%s'%(ms,ms+130,re.sub(r'(?<!\d)[,.]$|[,.]$','',w))); q+=n_(w)
         A.append(f'Dialogue: 1,{tc(b)},{tc(e)},Sub,,0,0,0,,'+'{\\an5\\pos(960,930)}'+'\\h\\h'.join(x))
     for r in LAB.get(a,[]):   # 값|작은 글씨|x,y(가리키는 점)|방향(위·오른쪽 위 = 글씨가 놓이는 쪽)|나오는 때(0~1)[-끝]
         val,sub,pt,off,wh=(r+['']*5)[:5]; x,y=map(float,pt.split(',')); dx,dy=map(float,off.split(',')); w0,_,w1=(wh or '0.35').partition('-'); b=t0+float(w0)*n; e=t0+float(w1 or 1)*n; X,Y=x+dx,y+dy; al=4 if dx>=0 else 6; sg=1 if dx>=0 else -1
         A.append(f'Dialogue: 2,{tc(b)},{tc(e)},Line,,0,0,0,,'+'{\\an7\\pos(0,0)\\p1\\alpha&HFF&\\t(0,160,\\alpha&H10&)}'+f'm {x-1.5:.0f} {y:.0f} l {X-1.5:.0f} {Y:.0f} l {X+sg*46:.0f} {Y:.0f} l {X+sg*46:.0f} {Y+3:.0f} l {X+1.5:.0f} {Y+3:.0f} l {x+1.5:.0f} {y:.0f}')
         A.append(f'Dialogue: 2,{tc(b)},{tc(e)},Line,,0,0,0,,'+'{\\an7\\pos(0,0)\\p1\\alpha&HFF&\\t(0,160,\\alpha&H10&)}'+f'm {x-7:.0f} {y:.0f} b {x-7:.0f} {y-9:.0f} {x+7:.0f} {y-9:.0f} {x+7:.0f} {y:.0f} b {x+7:.0f} {y+9:.0f} {x-7:.0f} {y+9:.0f} {x-7:.0f} {y:.0f}')
-        ms=120; A.append(f'Dialogue: 3,{tc(b)},{tc(e)},Val,,0,0,0,,'+f'{{\\an{al}\\move({X+sg*40:.0f},{Y-8:.0f},{X+sg*62:.0f},{Y-8:.0f},{ms},{ms+260})\\alpha&HFF&\\blur6\\t({ms},{ms+260},\\alpha&H00&\\blur0.8)}}{val}')
-        if sub: A.append(f'Dialogue: 3,{tc(b)},{tc(e)},Src,,0,0,0,,'+f'{{\\an{al}\\pos({X+sg*64:.0f},{Y+54:.0f})\\alpha&HFF&\\t(300,560,\\alpha&H00&)}}{sub}')
+        ms=120; A.append(f'Dialogue: 3,{tc(b)},{tc(e)},Val,,0,0,0,,'+f'{{\\an{al}\\move({X+sg*40:.0f},{Y-8:.0f},{X+sg*62:.0f},{Y-8:.0f},{ms},{ms+260})\\alpha&HFF&\\blur6\\t({ms},{ms+260},\\alpha&H00&\\blur1.2)}}{val}')
+        if sub: A.append(f'Dialogue: 3,{tc(b)},{tc(e)},Src,,0,0,0,,'+f'{{\\an{al}\\pos({X+sg*64:.0f},{Y+58:.0f})\\alpha&HFF&\\t(300,560,\\alpha&H00&)}}{sub}')
 open(T+'/글자.ass','w',encoding='utf8').write('\n'.join(A)+'\n'); open(T+'/list.txt','w').write(''.join(f"file '{i:03d}.mp4'\n" for i in range(len(seg))))
 sp.run(['ffmpeg','-nostdin','-loglevel','error','-y','-f','concat','-safe','0','-i',T+'/list.txt','-vf',f"ass={T}/글자.ass:fontsdir={FD}",'-c:v','libx264','-preset','fast','-crf','23','-pix_fmt','yuv420p','-movflags','+faststart',OUT],check=True); print(OUT,os.path.getsize(OUT)//2**20,'MB')
