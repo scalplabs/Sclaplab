@@ -1,4 +1,4 @@
-# 분식집 주방: c13(이자 봉투가 도마를 덮는다), c14(김밥 정확히 93줄).  1 단위 = 1cm
+# 분식집 주방: z03(새벽, 창밖 공장), c13(이자 봉투가 도마를 덮는다), c14(김밥 정확히 93줄).  1 단위 = 1cm
 import os,sys,math; H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 import kit
 from kit import args,camera,render,Bag,ease,sm,mix,linear,V
@@ -37,7 +37,31 @@ def area(loc,tgt,size,e,c,sy=None):
     l=bpy.data.lights.new('a','AREA'); l.energy=e; l.color=c; l.size=size; l.shape='RECTANGLE'; l.size_y=sy or size; o=ob(l,loc); o.rotation_euler=(V(tgt)-V(loc)).to_track_quat('-Z','Y').to_euler(); o.visible_camera=False; return o
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.012,.02,.045,1)
 N3=lambda f,s:V((noise.noise(V((f*.045,s,0))),noise.noise(V((f*.045,s,9))),noise.noise(V((f*.045,s,19)))))
-if SHOT=='c13':
+if SHOT=='z03':   # 새벽 주방. 김밥 마는 뒷모습 너머, 창밖 멀리 공장 불빛 (초점이 김밥에서 공장으로 넘어간다)
+    for o in list(bpy.data.objects):
+        if o.type!='EMPTY' and o.name.split('.')[0] not in ('rice','lid') and (o.matrix_basis.translation.z>49 or o.name.startswith('wall') or (o.data and o.data.name.split('.')[0] in ('wall','shelf','m'))): bpy.data.objects.remove(o)
+    X0,X1,Z0,Z1=-46,60,16,82; q=Bag()
+    q.box((X0-150)/2,46,60,X0+150,3,150,TIL); q.box((X1+150)/2,46,60,150-X1,3,150,TIL); q.box((X0+X1)/2,46,(Z0-15)/2,X1-X0,3,Z0+15,TIL); q.box((X0+X1)/2,46,(Z1+135)/2,X1-X0,3,135-Z1,TIL); ob(q.mesh('wall4')); q=Bag(); FR=mat('fr',(.50,.47,.40),.5)
+    for z in (Z0,Z1): q.box((X0+X1)/2,45.4,z,X1-X0+6,5.4,3,FR)
+    for x in (X0,(X0+X1)/2,X1): q.box(x,45.4,(Z0+Z1)/2,3,5.0,Z1-Z0-3,FR)
+    bev(ob(q.mesh('frame')),.3,2)
+    FAB=mat('fab',(.10,.12,.15),.6); ROOF=mat('rf',(.012,.014,.02),.8); CW=kit.glow('cw',(.70,.87,1),9); WW=kit.glow('ww',(1,.62,.30),5); RB=kit.glow('rb',(1,.03,.02),60); q=Bag(); RR=random.Random(4)
+    for cx,wd,h in ((-900,1900,560),(1150,1900,720)):   # 멀리 있는 공장
+        q.box(cx,4600,h/2-60,wd,800,h,FAB); [q.box(cx,4198,60+k*150,wd-120,4,46,CW) for k in range(int(h/160))]
+    for x in (-1700,-1600,60,190,2050): q.box(x,4600,560,46,46,1240,FAB); q.box(x,4575,1190,26,10,26,RB)
+    for i in range(16): x=-2600+i*350; h=RR.uniform(60,260); y_=2600+RR.uniform(0,900); q.box(x,y_,h/2-600,330,300,h+1000,ROOF); [q.box(x-100+j*66,y_-152,h-190-85*k,26,4,34,WW) for j in range(4) for k in range(3) if RR.random()<.32]
+    q.box(0,3600,-420,9000,3000,40,ROOF); ob(q.mesh('far')); w.node_tree.nodes['Background'].inputs[0].default_value=(.030,.060,.13,1); w.node_tree.nodes['Background'].inputs[1].default_value=1.6
+    bev(ob(boxd('board',56,30,2.4,WD),(26,-4,1.2)),.5,4); n=0
+    for r,c in ((0,5),(1,4),(2,3)):
+        for i in range(c): roll(16+(i-(c-1)/2)*3.9,-15+random.uniform(-.4,.4),2.4+R+.05+r*3.42,random.uniform(0,6),0); n+=1
+    roll(40,-14,2.4+R+.05,1.1,.12)
+    with bpy.data.libraries.load(os.path.join(H,'tex','people.blend')) as (a,b): b.objects=[n_ for n_ in a.objects if n_.startswith('carla')][:1]
+    p=ob(b.objects[0].data,(-26,-46,-92),(0,0,math.pi)); p.scale=(100,)*3
+    for f in range(-2,130,3): k=math.sin(f*.21); p.rotation_mode='XYZ'; p.rotation_euler=(math.radians(-1.6-1.1*k),math.radians(.5*math.sin(f*.105)),math.pi+math.radians(1.5*math.sin(f*.105))); p.keyframe_insert('rotation_euler',frame=f)
+    area((14,-4,100),(14,-6,0),46,60000,(1,.72,.42),16); area((52,-88,58),(18,-14,6),26,17000,(1,.76,.50)); area((-60,-120,90),(-20,-46,40),40,14000,(.6,.74,1))
+    def fn(t): e=ease(t,.15,.4); k=sm(min(1,max(0,(t-.40)/.24))); a=V((14,-24,8)); far=V((60,4200,300)); d=mix(1/118,1/4200,k); p_=V((mix(12,17,e),mix(-142,-128,e),mix(40,42,e))); T_=V((mix(9,11,e),0,mix(25,25,e))); D_=(T_-p_).normalized(); return p_,T_,mix(37,39,e),p_+D_*(1/d),.055
+    camera(fn,4.5)
+elif SHOT=='c13':
     area((-22,-6,62),(0,4,0),22,62000,(1,.74,.46)); area((60,-40,40),(0,0,4),40,16000,(.55,.70,1)); area((0,20,95),(0,44,70),70,30000,(1,.72,.45),16)
     bev(ob(boxd('board',62,30,2.4,WD),(4,1,1.2)),.5,4); BZ=2.4
     for i in range(3): roll(-38.6+i*4.5 if i<2 else -36.35,-8+random.uniform(-.4,.4),(R+.05) if i<2 else R+.05+3.75,i*1.9)
