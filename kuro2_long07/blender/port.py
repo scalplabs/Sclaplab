@@ -1,14 +1,15 @@
 # a08~a09: 부산항. 쌓인 컨테이너의 51.8%가 한 가지 색(반도체)으로 바뀐다.  단위 = 1m
 import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kit import *
-shot,W,SP,DIR,ONE=args(); sc=reset(5)
+shot,W,SP,DIR,ONE=args(); sc=reset(5); F2=shot=='f02'   # port=a08, a09, f02(반도체 뺀 스무 줄), z01(밤)
+GREY=[(.20,.205,.21),(.16,.165,.17),(.24,.245,.25),(.18,.185,.19),(.14,.145,.15),(.22,.22,.225)]
 CX,CY,CZ=12.2,2.44,2.6
 # 컨테이너: 색은 물체마다 다르고, 경계선(TH) 왼쪽은 파랑으로 바뀐다
 M=mat('container',(.5,.5,.5),.5); t=M.node_tree; b=t.nodes['Principled BSDF']; oi=t.nodes.new('ShaderNodeObjectInfo'); r=t.nodes.new('ShaderNodeValToRGB'); r.color_ramp.interpolation='CONSTANT'; e=r.color_ramp.elements
 pal=[(.30,.045,.03),(.34,.33,.30),(.10,.16,.12),(.36,.17,.05),(.17,.17,.18),(.22,.10,.07)]
-e[0].color=(*pal[0],1); e[1].position=1/6; e[1].color=(*pal[1],1)
+pal=GREY if F2 else pal; e[0].color=(*pal[0],1); e[1].position=1/6; e[1].color=(*pal[1],1)
 for i in range(2,6): q=e.new(i/6); q.color=(*pal[i],1)
-th=t.nodes.new('ShaderNodeValue'); th.name='TH'; lt=t.nodes.new('ShaderNodeMapRange'); sb=t.nodes.new('ShaderNodeMath'); sb.operation='SUBTRACT'; mx=t.nodes.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.inputs[7].default_value=(.012,.13,.50,1)
+th=t.nodes.new('ShaderNodeValue'); th.name='TH'; lt=t.nodes.new('ShaderNodeMapRange'); sb=t.nodes.new('ShaderNodeMath'); sb.operation='SUBTRACT'; mx=t.nodes.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.inputs[7].default_value=(.60,.27,.02,1) if F2 else (.012,.13,.50,1)
 L=t.links; L.new(oi.outputs['Random'],r.inputs[0]); L.new(th.outputs[0],sb.inputs[0]); L.new(oi.outputs['Object Index'],sb.inputs[1]); L.new(sb.outputs[0],lt.inputs[0]); lt.inputs[1].default_value=0; lt.inputs[2].default_value=1; L.new(lt.outputs[0],mx.inputs[0]); L.new(r.outputs[0],mx.inputs[6]); hv=t.nodes.new('ShaderNodeHueSaturation'); wn=t.nodes.new('ShaderNodeTexWhiteNoise'); wn.noise_dimensions='1D'; L.new(oi.outputs['Object Index'],wn.inputs['W']); mr=t.nodes.new('ShaderNodeMapRange'); mr.inputs[3].default_value=.45; mr.inputs[4].default_value=1.35; L.new(wn.outputs[0],mr.inputs[0]); L.new(mr.outputs[0],hv.inputs['Value']); L.new(mx.outputs[2],hv.inputs['Color'])
 nz=t.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=.9; nz.inputs['Detail'].default_value=8; gp=t.nodes.new('ShaderNodeNewGeometry'); L.new(gp.outputs['Position'],nz.inputs['Vector']); dm=t.nodes.new('ShaderNodeMapRange'); dm.inputs[1].default_value=.5; dm.inputs[2].default_value=.75; dm.inputs[4].default_value=.55; L.new(nz.outputs[0],dm.inputs[0]); dx=t.nodes.new('ShaderNodeMix'); dx.data_type='RGBA'; dx.inputs[7].default_value=(.06,.045,.035,1); L.new(dm.outputs[0],dx.inputs[0]); L.new(hv.outputs[0],dx.inputs[6]); L.new(dx.outputs[2],b.inputs['Base Color'])
 wv=t.nodes.new('ShaderNodeTexWave'); wv.inputs['Scale'].default_value=1.1; tc=t.nodes.new('ShaderNodeTexCoord'); bu=t.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.6; bu.inputs['Distance'].default_value=.09; L.new(tc.outputs['Object'],wv.inputs['Vector']); L.new(wv.outputs[1],bu.inputs['Height']); L.new(bu.outputs[0],b.inputs['Normal'])
@@ -25,10 +26,16 @@ CR=mat('crane',(.55,.10,.02),.45); WHT=mat('white',(.6,.6,.58),.5); HUL=mat('hul
 xs=[]
 def con(x,y,z): xs.append(ob(BX,(x,y,z)))
 # 야드: 가로 14칸 x 세로 8블록 x 6줄, 높이 2~5단
-for bx in range(14):
+for bx in range(0 if F2 else 14):
     for by in range(8):
         for r_ in range(6):
             for k in range(random.choice([3,4,4,5,5])): con(-105+bx*(CX+3.2)+(bx//7)*12,-10-by*26-r_*(CY+.25),CZ/2+k*CZ)
+if F2:   # 스무 줄 = 주요 품목 스무 개. 줄마다 번호를 매겨 열일곱 줄만 색이 든다
+    order=list(range(20)); random.Random(3).shuffle(order); GREYL=order[17:]
+    for ln in range(20):
+        idx=[l for l in order[:17]].index(ln) if ln not in GREYL else 900
+        for bx in range(14):
+            for k in range(3+(bx*7+ln*3)%3): o=ob(BX,(-105+bx*(CX+1.2)+(bx//7)*9,-14-ln*8.4,CZ/2+k*CZ)); o.pass_index=idx
 # 배 두 척 (부두 옆, 바다 위)
 def ship(x0,x1,y):
     q=Bag(); Lx=x1-x0; q.box((x0+x1)/2,y,3,Lx,32,14,HUL); q.box((x0+x1)/2,y,-3.4,Lx-.6,31.6,1.6,RD); s=ob(q.mesh('hull')); bev(s,3,3)
@@ -38,7 +45,7 @@ def ship(x0,x1,y):
             for k in range(random.choice([5,6,6])): con(x0+40+i*(CX+.6),y-13+j*(CY+.16),10+CZ/2+k*CZ+.05)
 ship(-128,-4,42); ship(16,140,42)
 xs.sort(key=lambda o:(o.location.x,o.location.y,o.location.z))   # 왼쪽부터 번호를 매기고, 딱 51.8% 번째에서 멈춘다
-for i,o in enumerate(xs): o.pass_index=i
+for i,o in enumerate(xs): o.pass_index=999 if F2 else i
 cut=round(len(xs)*.518); print('컨테이너',len(xs),'파랑 비율',round(cut/len(xs)*100,1))
 # 안벽 크레인
 def crane(x):
@@ -58,7 +65,7 @@ for i in range(8): q=Bag(); q.box(0,-3.4-i*26,.03,260,.25,.02,LN); ob(q.mesh('li
 for x in range(-120,140,60):
     for y in (-30,-108,-186): q=Bag(); q.cyl(x+6.2,y+2.2,15,.25,30,WHT,8); q.box(x+6.2,y+2.2,30.2,5,.8,.5,LMP); ob(q.mesh('pole')); l=bpy.data.lights.new('sp','SPOT'); l.energy=115000; l.color=(1,.70,.40); l.spot_size=2.3; l.spot_blend=.8; l.shadow_soft_size=1.2; ob(l,(x+6.2,y+2.2,29.6))
 tq=Bag(); tq.box(0,0,1.0,CX+.6,2.4,.3,HUL); tq.box(CX/2+2.1,0,1.9,2.4,2.4,2.9,WHT); [tq.cyl(xx,yy,.5,.5,.4,HUL,14,'y') for xx in (-5,-3.8,4.6,CX/2+2.3) for yy in (-1,1)]; [tq.box(CX/2+3.33,yy,1.1,.06,.35,.22,HEAD) for yy in (-.85,.85)]; [tq.box(-CX/2-.33,yy,1.0,.06,.3,.18,TAIL) for yy in (-.9,.9)]; TR=tq.mesh('truck')
-for i in range(8):   # 줄 사이 길을 천천히 달리는 트럭 (시속 약 25km)
+for i in range(0 if F2 else 8):   # 줄 사이 길을 천천히 달리는 트럭 (시속 약 25km)
     for j in range(random.choice([1,2,2])):
         dr=1 if i%2 else -1; x=random.uniform(-110,110); o=ob(TR,(0,0,0),(0,0,0 if dr>0 else math.pi)); c=ob(BX,(0,0,1.18+CZ/2),parent=o); c.pass_index=99999 if random.random()<.5 else 0; y=-4.6-i*26
         for f,xx in ((0,x),(120,x+dr*35)): o.location=(xx,y,0); o.keyframe_insert('location',frame=f)
@@ -94,7 +101,16 @@ if os.environ.get('FOG'):
     m=bpy.data.materials.new('fog'); m.use_nodes=True; t=m.node_tree; t.nodes.clear(); v=t.nodes.new('ShaderNodeVolumePrincipled'); v.inputs['Density'].default_value=.0011; v.inputs['Anisotropy'].default_value=.45; o=t.nodes.new('ShaderNodeOutputMaterial'); t.links.new(v.outputs[0],o.inputs['Volume']); q=Bag(); q.box(0,-60,60,900,640,122,m); ob(q.mesh('fog'))
 # 색이 번지는 움직임: 1.0초에 시작해 3.2초에 51.8%에서 멈춤
 v=th.outputs[0]
-for f in range(0,121): k=sm(min(1,max(0,(f/24-1)/2.2))); v.default_value=mix(-2,cut,k); v.keyframe_insert('default_value',frame=f)
+if shot=='port':
+    for f in range(0,121): k=sm(min(1,max(0,(f/24-1)/2.2))); v.default_value=mix(-2,cut,k); v.keyframe_insert('default_value',frame=f)
+elif F2:
+    for f in range(0,144): k=min(1,max(0,(f-24)/72)); v.default_value=mix(-1.2,17.6,k); v.keyframe_insert('default_value',frame=f)
+else: v.default_value=cut
+if shot=='z01':   # 밤: 하늘을 더 누르고 불빛을 남긴다
+    tn.inputs[7].default_value=(.30,.42,.85,1); bg.inputs[1].default_value=.16
 # 크레인 샷: 낮게 시작해 떠오르며 야드 전체가 보인다
 fn=lambda t:(lambda e:(V((mix(30,8,e),mix(-232,-285,e),mix(17,66,e))),V((mix(8,0,e),mix(-100,-20,e),mix(12,4,e))),mix(28,24,e),V((0,-100,8)),16))(ease(t,.2,.45))
-camera(fn,5); render('port',W,SP,DIR,ONE,0)
+FN={'port':fn,'a09':lambda t:(lambda e:(V((mix(-96,-30,e),mix(-150,-146,e),mix(168,150,e))),V((mix(-84,-16,e),mix(-96,-92,e),4)),mix(30,30,e),V((-50,-95,8)),16))(ease(t,.2,.35)),
+'f02':lambda t:(lambda e:(V((mix(-64,14,e),mix(-226,-262,e),mix(26,118,e))),V((mix(-20,0,e),mix(-120,-86,e),mix(6,2,e))),mix(30,29,e),V((0,-100,8)),16))(ease(t,.2,.45)),
+'z01':lambda t:(lambda e:(V((mix(-60,-150,e),mix(-120,-300,e),mix(34,92,e))),V((mix(-30,0,e),mix(20,0,e),mix(22,10,e))),mix(32,27,e),V((0,0,10)),16))(ease(t,.2,.42))}
+camera(FN[shot],5); render(shot,W,SP,DIR,ONE,.3 if shot=='z01' else 0)
