@@ -77,7 +77,7 @@ for i in range(70):   # 떠다니는 얼음판
 ob(q.mesh('floe'))
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; tt=w.node_tree; bg=tt.nodes['Background']; en=tt.nodes.new('ShaderNodeTexEnvironment'); en.image=bpy.data.images.load(TEX+'kloppenheim_06_puresky.hdr'); tn=tt.nodes.new('ShaderNodeMix'); tn.data_type='RGBA'; tn.blend_type='MULTIPLY'; tn.inputs[0].default_value=1; tn.inputs[7].default_value=(.50,.68,1,1); tt.links.new(en.outputs[0],tn.inputs[6]); tt.links.new(tn.outputs[2],bg.inputs[0]); bg.inputs[1].default_value=.5
 def sun(d,e,c,an): l=bpy.data.lights.new('sun','SUN'); l.energy=e; l.color=c; l.angle=an; o=ob(l); o.rotation_euler=V(d).to_track_quat('-Z','Y').to_euler()
-sun((.55,.62,-.42),1.7,(.74,.85,1),.12); area((-60,-90,6),(0,0,22),40,14,42000,(.80,.90,1))
+sun((.55,.62,-.42),1.7,(.74,.85,1),.12); fl=area((-70,-120,46),(0,0,26),50,20,60000,(.80,.90,1)); fl.visible_glossy=False
 def e11(t): e=ease(t,.12,.45); x=mix(-330,-58,e); return V((x,mix(-430,-168,e),mix(26,112,e))),V((mix(-60,0,e),0,mix(50,44,e))),mix(30,27,e),V((0,-40,40)),16
 def e12(t): e=ease(t,.15,.35); a=mix(-.42,.62,e); r=mix(74,66,e); return V((r*math.sin(a),-r*math.cos(a),mix(12,15,e))),V((0,0,mix(22,24,e))),mix(24,25,e),V((0,-9,20)),11
 def e13(t): e=ease(t,.12,.4); a=mix(.34,.12,e); r=mix(78,205,e); return V((r*math.sin(a),-r*math.cos(a),mix(15,104,e))),V((0,0,mix(25,38,e))),mix(25,31,e),V((0,-9,24)),16
