@@ -64,3 +64,8 @@
 - **a04 (몇 곳 없다):** 널리 알려진 사실로 썼고 출처를 아직 안 붙였다.
 - **a08, e14:** 51.8%는 11월 한 달 수치다. 1년 전체로 말하면 틀린다.
 - **d09:** 소득 감소에는 소비쿠폰 기저효과가 섞여 있다. 빼면 안 되는 줄이다.
+
+## 3D 사람 모델 (설명란에 출처 표기)
+
+- renderpeople, Sketchfab, CC BY: Eric Rigged 001, Carla Rigged 001, Claudia Rigged 002, Dennis Posed 004, Mei Posed 001, Nathan Animated 003, Sophia Animated 003. 멀리 있는 군중과 뒷모습에만 쓴다. 외국인 얼굴이라 가까이 잡지 않는다.
+- 바위와 콘크리트 질감: Poly Haven, CC0.
