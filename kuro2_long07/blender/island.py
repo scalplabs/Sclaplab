@@ -36,7 +36,7 @@ def stream(name,speed,em,sx=2.2,sl=.16,white=.55,ax=1):   # 흐르는 물: 결�
 RUN=stream('run',5,.8,1.3,.22,.35); FALL=stream('fall',11,1.0); GUSH=stream('gush',7,1.0,ax=2)
 SEA=mat('sea',(.010,.028,.042),.10); t=SEA.node_tree; n=t.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=.10; n.inputs['Detail'].default_value=6; g=t.nodes.new('ShaderNodeNewGeometry'); u=t.nodes.new('ShaderNodeBump'); u.inputs['Strength'].default_value=.55; u.inputs['Distance'].default_value=.9; t.links.new(g.outputs['Position'],n.inputs['Vector']); t.links.new(n.outputs[0],u.inputs['Height']); t.links.new(u.outputs[0],t.nodes['Principled BSDF'].inputs['Normal'])
 # 바위 단: 둘레를 따라 울퉁불퉁한 벽, 윗면은 평평
-def slab(cx,cy,hx,hy,z0,z1,top,seed,amp=5,taper=0,p=5,rings=26,nn=300):
+def slab(cx,cy,hx,hy,z0,z1,top,seed,amp=5,taper=0,p=5,rings=64,nn=760):
     vv=[];ff=[];mi=[]
     for r in range(rings+1):
         z=mix(z0,z1,r/rings); k=1-taper*(1-r/rings)**1.7
@@ -65,7 +65,7 @@ bev(ob(q.mesh('dam')),.15,2)
 q=Bag(); q.box(0,RY0-3.55,B+7,7.6,.3,13,DRK); [q.box(0,RY0-3.85,B+2.2+i*2.6,7.6,.35,.5,STL) for i in range(5)]; gate=ob(q.mesh('gate')); bev(gate,.06,2)
 if FLOW: key(gate,'location',[(0,0),(14,0),(52,9.5),(143,9.5)],2)
 q=Bag(); q.box(0,(RY0+RY1)/2,0,2*RX-5.2,RY1-RY0-5.2,1,MONEY); wo=ob(q.mesh('money'),(0,0,TOP-1.6))
-if shot=='b04': key(wo,'location',[(0,C-.5),(14,C-.5),(96,TOP-1.6),(143,TOP-1.6)],2)
+if shot=='b04': key(wo,'location',[(0,C+.1),(14,C+.1),(96,TOP-1.6),(143,TOP-1.6)],2)
 if FLOW: key(wo,'location',[(0,TOP-1.6),(24,TOP-1.6),(143,TOP-4.2)],2)
 # 물길: 수문 -> 가운데 단 수로 -> 비탈 -> 김밥집 옆 연못. 평소엔 말라 있고 실처럼만 흐른다
 YE=-13; YP=-16.2; q=Bag(); q.box(0,(23+YE)/2,B+.30,7,23-YE,.7,CON); [q.box(s*3.9,(23+YE)/2,B+.55,.8,23-YE,1.9,CON) for s in (-1,1)]

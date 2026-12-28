@@ -100,4 +100,5 @@ def render(name,W,SP,DIR,ONE=None,exposure=0,look='AgX - Medium High Contrast'):
     sc.view_settings.view_transform='AgX'; sc.view_settings.look=look; sc.view_settings.exposure=exposure; os.makedirs(DIR,exist_ok=True); r.filepath=os.path.join(DIR,name+'_')
     if os.environ.get('SAVE'): bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(os.environ['SAVE']),compress=True); return
     if ONE is not None: sc.frame_start=sc.frame_end=ONE
+    if os.environ.get('FRAMES'): sc.frame_start,sc.frame_end=map(int,os.environ['FRAMES'].split('-'))   # 일부만 다시 뽑기
     bpy.ops.render.render(animation=True)

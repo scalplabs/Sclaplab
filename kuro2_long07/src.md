@@ -67,5 +67,5 @@
 
 ## 3D 사람 모델 (설명란에 출처 표기)
 
-- renderpeople, Sketchfab, CC BY: Eric Rigged 001, Carla Rigged 001, Claudia Rigged 002, Dennis Posed 004, Mei Posed 001, Nathan Animated 003, Sophia Animated 003. 멀리 있는 군중과 뒷모습에만 쓴다. 외국인 얼굴이라 가까이 잡지 않는다.
+- renderpeople, Sketchfab, CC BY: Eric Rigged 001, Carla Rigged 001, Claudia Rigged 002, Dennis Posed 004, Mei Posed 001, Nathan Animated 003, Sophia Animated 003. 멀리 있는 군중과 뒷모습에만 쓴다. `blender/people.py`로 자세를 굳혀 `blender/tex/people.blend`에 모았다. 외국인 얼굴이라 가까이 잡지 않는다.
 - 바위와 콘크리트 질감: Poly Haven, CC0.
