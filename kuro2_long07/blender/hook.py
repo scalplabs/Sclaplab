@@ -98,7 +98,7 @@ def slice_(loc,axis,spin):
     for s in (1,-1):
         pts=[]
         for _ in range(9000):
-            a=random.uniform(0,6.283); d=(R-.14)*math.sqrt(random.random()); x,y=d*math.cos(a),d*math.sin(a)
+            a=random.uniform(0,6.283); d=(R-.33)*math.sqrt(random.random()); x,y=d*math.cos(a),d*math.sin(a)
             if any((x-bx)**2+(y-by)**2<br*br for bx,by,br in busy) or any((x-px)**2+(y-py)**2<.17**2 for px,py in pts): continue
             pts.append((x,y))
         for x,y in pts:
