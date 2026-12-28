@@ -28,14 +28,13 @@ ob(q.mesh('city'))
 BX,BZ,BWd,BHt=0,22.5,46,21; q=Bag(); q.box(BX,1.2,BZ,BWd+1.6,1.0,BHt+1.6,FRM); q.box(BX,.66,BZ,BWd,.12,BHt,BLK); ob(q.mesh('screen'))
 # 화면 속: 숫자와 함께 줄어드는 막대. 한국식으로 내려가면 파란색
 WHT=glow('wh',(1,.97,.92),1.5); BLU=glow('bl',(.012,.11,1),1.7); GRY=glow('gr',(.10,.12,.16),.9); RED=glow('rd',(1,.022,.012),1.5); Y=.56
-text('KOSPI',4.4,(-20.6,Y,BZ+7.4),WHT,'LEFT'); d1=text('2026년 6월',2.6,(20.4,Y,BZ+7.4),WHT,'RIGHT'); num=text('9,000',12.2,(-4.2,Y,BZ-1.6),RED); q=Bag(); q.box(0,Y,0,3.4,.05,1,BLU); q2=Bag(); q2.box(17.6,Y+.03,BZ-3.1,3.9,.03,13.4,GRY); ob(q2.mesh('back')); bar=ob(q.mesh('bar')); pass
+text('KOSPI',4.4,(-20.6,Y,BZ+7.4),WHT,'LEFT'); d1=text('2026년 6월',2.6,(20.4,Y,BZ+7.4),WHT,'RIGHT'); num=text('9,000',12.2,(14.0,Y,BZ-1.6),RED,'RIGHT'); q=Bag(); q.box(0,Y,0,3.4,.05,1,BLU); q2=Bag(); q2.box(17.6,Y+.03,BZ-3.1,3.9,.03,13.4,GRY); ob(q2.mesh('back')); bar=ob(q.mesh('bar')); pass
 def drop(f): return sm(min(1,max(0,(f-26)/72)))   # 떨어지는 구간
 def tick(s,dg=None):
-    f=s.frame_current; k=drop(f); v=mix(9000,5246,k); 
-    if 0<k<1: v=round(v+37*math.sin(f*1.7)*min(1,4*k*(1-k)))
-    num.data.body=f'{int(round(v)):,}'; m=RED if k<=0 else BLU
+    f=s.frame_current; k=drop(f); kq=drop(f-f%3) if k<1 else 1; v=mix(9000,5246,kq); 
+    num.data.body=f'{int(round(v)):,}'; m=RED if kq<=0 else BLU
     if num.data.materials[0]!=m: num.data.materials[0]=m
-    d1.data.body='2026년 6월' if k<=0 else '12월 24일' if k>=1 else ''   # 중간 값은 실제 기록이 아니므로 날짜를 붙이지 않는다
+    d1.data.body='2026년 6월' if kq<=0 else '12월 24일' if k>=1 else ''   # 중간 값은 실제 기록이 아니므로 날짜를 붙이지 않는다
     h=13.4*v/9000; bar.scale=(1,1,h); bar.location=(17.6,0,BZ-3.1-6.7+h/2)
 bpy.app.handlers.frame_change_pre.append(tick); sc.frame_set(0)
 LT=[]
