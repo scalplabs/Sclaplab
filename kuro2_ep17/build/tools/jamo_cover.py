@@ -35,6 +35,7 @@ def thick(p, q):
 J = {}
 J['ㄱ'] = lambda x, y, w, h: (R(x, y, w, T), R(x + w - T, y, T, h))
 J['ㅋ'] = lambda x, y, w, h: (R(x, y, w, T), R(x + w - T, y, T, h), R(x, y + int(h * .46), w - T, T))
+J['ㅀ'] = lambda x, y, w, h: (J['ㄹ'](x, y, (w - G) // 2, h), J['ㅎ'](x + (w + G) // 2, y, (w - G) // 2, h))
 J['ㄲ'] = lambda x, y, w, h: (J['ㄱ'](x, y, (w - G) // 2, h), J['ㄱ'](x + (w + G) // 2, y, (w - G) // 2, h))
 J['ㄴ'] = lambda x, y, w, h: (R(x, y, T, h), R(x, y + h - T, w, T))
 J['ㅁ'] = lambda x, y, w, h: (R(x, y, w, h), d.rectangle([x + T, y + T, x + w - T - 1, y + h - T - 1], fill=bg))
