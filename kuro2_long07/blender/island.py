@@ -253,8 +253,8 @@ if GT2:   # 오른쪽 수문과 새 저수지, 새 공장 터
     on2=shot=='f08' or HALF; v1=ob(plate(6.7,X1-GX+.2,.4,RUN,'v1'),(GX-.2,42,C+.62),(0,0,math.pi/2)); v2=ob(plate(6.7,L2+.8,.3,FALL,'v2'),Q0+V((0,0,.18)),(a2,0,math.pi/2)); q=Bag(); q.box(0,0,0,33.6,24.2,.5,MONEY); v3=ob(q.mesh('v3'),(BX,BY,PZ+.1)); q=Bag(); q.box(X2+2.1,42,PZ+3,.5,6.6,5.6,GUSH); v4=ob(q.mesh('v4'))
     if shot=='f06': [setattr(o,'hide_render',True) for o in (v1,v2,v3,v4)]
     elif shot=='f08':
-        key(v1,'scale',[(0,(1,.001,1)),(20,(1,.001,1)),(44,(1,1,1)),(143,(1,1,1))]); key(v2,'scale',[(0,(1,.001,1)),(42,(1,.001,1)),(66,(1,1,1)),(143,(1,1,1))]); key(v4,'location',[(0,(0,0,6)),(64,(0,0,6)),(74,(0,0,0)),(143,(0,0,0))]); key(v3,'location',[(0,PZ-.6),(70,PZ-.6),(143,PZ+3.6)],2)
-        for o,f in ((v1,21),(v2,43),(v4,65)): o.hide_render=True; o.keyframe_insert('hide_render',frame=0); o.hide_render=False; o.keyframe_insert('hide_render',frame=f)
+        key(v1,'scale',[(0,(1,.001,1)),(20,(1,.001,1)),(44,(1,1,1)),(143,(1,1,1))]); key(v2,'scale',[(0,(1,.001,1)),(42,(1,.001,1)),(66,(1,1,1)),(143,(1,1,1))]); key(v4,'location',[(0,(0,0,6)),(64,(0,0,6)),(74,(0,0,0)),(143,(0,0,0))]); key(v3,'location',[(0,PZ+.12),(98,PZ+.12),(143,PZ+3.0)],2); key(v3,'scale',[(0,.01),(70,.01),(112,1),(143,1)],0); key(v3,'location',[(0,BX-16.8*.99),(70,BX-16.8*.99),(112,BX),(143,BX)],0)   # 물이 들어오는 쪽부터 바닥을 덮고 차오른다
+        for o,f in ((v1,21),(v2,43),(v4,65),(v3,72)): o.hide_render=True; o.keyframe_insert('hide_render',frame=0); o.hide_render=False; o.keyframe_insert('hide_render',frame=f)
     else: v3.location.z=PZ+1.8
     DOT=glow('dot',(1,.93,.80),7); q=Bag()   # 아직 없는 공장 = 점선 윤곽
     def dash(a,b,st=2.2,w=.32):
@@ -308,7 +308,7 @@ if shot=='d07':   # 연못 물이 먼저 빠진다
 if shot=='f10':   # 비: 가는 물줄기가 실제 속도로 떨어진다
     RN=mat('rain',(.6,.75,1),.1); RN.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(.35,.58,1,1); RN.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.55; Rr=random.Random(8)
     for L_ in range(3):
-        q=Bag(); [q.box(Rr.uniform(-75,75),Rr.uniform(-95,70),Rr.uniform(0,150),.035,.035,Rr.uniform(1.4,2.6),RN) for _ in range(5200)]; me=q.mesh('rn'); v_=30+L_*3
+        q=Bag(); xy=[p for p in ((Rr.uniform(-75,75),Rr.uniform(-95,70)) for _ in range(5200)) if math.hypot(p[0]+3,p[1]+43.5)>12]; [q.box(x,y,Rr.uniform(0,150),.035,.035,Rr.uniform(1.4,2.6),RN) for x,y in xy]; me=q.mesh('rn'); v_=30+L_*3
         for k in (0,1):
             o=ob(me); 
             for f in range(0,145): z=(k*150-v_*f/24)%300-150; o.location=(0,0,z); o.keyframe_insert('location',frame=f)
