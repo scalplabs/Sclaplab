@@ -339,7 +339,7 @@ def orb(T,a,r_,z,l,e,F=None,fs=16):   # 목표점 둘레를 도는 카메라: �
     T=V([mix(p,q_,e) for p,q_ in T]); A_=mix(*a,e); r_=mix(*r_,e); return T+V((r_*math.sin(A_),-r_*math.cos(A_),mix(*z,e))),T,mix(*l,e),F or T,fs
 def cam(T,a,r_,z,l,i=.2,o=.42,F=None): return lambda t: orb(T,a,r_,z,l,ease(t,i,o),F)
 h04=cam(((16,-4),(44,43),(C+2,C+6)),(.62,.12),(74,108),(30,48),(36,33))
-def h06(t): e=ease(t,.2,.42); return V((mix(-46,-25,e),mix(-28.6,-28.4,e),mix(A+12,A+4.2,e))),V((mix(-8,12,e),mix(-24,-24.5,e),mix(A+1,A+3,e))),mix(30,30,e),V((-4,-24,A+3)),16
+def h06(t): e=ease(t,.2,.42); return V((mix(-46,-20,e),mix(-30.1,-30.3,e),mix(A+12,A+4.2,e))),V((mix(-8,12,e),mix(-24,-24.5,e),mix(A+1,A+3,e))),mix(30,30,e),V((-4,-24,A+3)),16
 def h07(t): e=ease(t,.25,.45); p=V((-10,-92,A+13)); d0,d1=(V((-6,-23,A+3))-p).normalized(),(V((0,60,C+20))-p).normalized(); return p,p+d0.lerp(d1,e).normalized()*90,mix(30,27,e),p+d0.lerp(d1,e).normalized()*90,16
 a10=cam(((0,0),(55,55),(TOP-5,TOP-3)),(-.42,-.10),(62,34),(20,10),(34,38))
 b01=cam(((-34,-44),(16,12),(B+12,B+10)),(-.20,-.38),(96,60),(20,12),(34,36))
