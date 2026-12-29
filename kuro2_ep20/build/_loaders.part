@@ -1,0 +1,8 @@
+/* ---------- shared loaders ---------- */
+const ENVT=pm.fromEquirectangular(await new RGBELoader().loadAsync('t10/a/studio_small_09_2k.hdr')).texture;
+async function M(S,path,h,p=[0,0,0],ry=0){const g=await gl.loadAsync(path);const o=g.animations.length?SU.clone(g.scene):g.scene;const b=new THREE.Box3().setFromObject(o);const sz=b.getSize(V());const s=h/sz.y;
+  const wrap=new THREE.Group();o.position.set(-(b.min.x+b.max.x)/2*s,-b.min.y*s,-(b.min.z+b.max.z)/2*s);o.scale.setScalar(s);wrap.add(o);wrap.position.set(...p);wrap.rotation.y=ry*D;
+  o.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true;if(!Array.isArray(m.material))m.material=m.material.clone()}});S.add(wrap);
+  wrap.userData.mix=g.animations.length?new THREE.AnimationMixer(o):null;wrap.userData.clips=g.animations;return wrap}
+const mats=(o,fn)=>o.traverse(m=>{if(m.isMesh&&!Array.isArray(m.material))fn(m.material,m)});
+

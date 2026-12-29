@@ -1,0 +1,51 @@
+const S=new THREE.Scene();S.background=new THREE.Color(0x020306);
+const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromEquirectangular(await new RGBELoader().loadAsync('t10/a/studio_small_09_2k.hdr')).texture;S.environmentIntensity=.015;
+const gl=new GLTFLoader();const TL_=new THREE.TextureLoader();
+const G={};async function A(n,p,ry=0,s=1){const g=await gl.loadAsync(`ksong/a/${n}.glb`);const o=g.scene;o.position.set(...p);o.rotation.y=ry;o.scale.setScalar(s);
+  o.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true}});S.add(o);G[n]={o,g};return G[n]}
+function TEX(name,rx,ry){const b=`k2e1/a/ph/textures/${name}/${name}_`;const ld=(s,srgb)=>{const t=TL_.load(b+s+'_1k.jpg');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=16;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t};
+  return new THREE.MeshStandardMaterial({map:ld('diff',1),normalMap:ld('nor_gl'),roughnessMap:ld('rough')})}
+const plane=(w,h,mat,p,rot=[0,0,0])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(...p);m.rotation.set(...rot);m.receiveShadow=true;S.add(m);return m};
+
+/* ---- the room: real-scale, one window wall looking out to a night city ---- */
+const WALL=TEX('beige_wall_001',2,1.4);WALL.color=new THREE.Color(0x3a3733);
+const FLOOR=TEX('brown_planks_05',2.5,2.5);
+plane(4.4,4.6,FLOOR,[0,0,.1],[-Math.PI/2,0,0]);
+plane(4.4,4.6,new THREE.MeshStandardMaterial({color:0x2a2826,roughness:.9}),[0,2.72,.1],[Math.PI/2,0,0]);
+plane(.6,2.72,WALL,[-1.9,1.36,-2.0]);plane(1.0,2.72,WALL,[1.7,1.36,-2.0]);plane(2.8,.12,WALL,[-.3,2.66,-2.0]);
+plane(4.6,2.72,WALL,[-2.2,1.36,.1],[0,Math.PI/2,0]);plane(4.6,2.72,WALL,[2.2,1.36,.1],[0,-Math.PI/2,0]);plane(4.4,2.72,WALL,[0,1.36,2.4],[0,Math.PI,0]);
+await A('ka_window_curtains',[-.3,0,-2.0]);
+G.ka_window_curtains.o.traverse(m=>{if(m.isMesh&&m.material.name==='DaySky')m.visible=false;if(m.isMesh&&m.material.name==='WinGlass'){m.material.transparent=true;m.material.opacity=.12;m.material.roughness=.05}});
+// outside: night skyline + sky dome
+const cityT=await TL_.loadAsync('ksong/a/city.jpg');cityT.colorSpace=THREE.SRGBColorSpace;
+const cityM=new THREE.MeshBasicMaterial({map:cityT,color:0xa0a0a0});const cityP=new THREE.Mesh(new THREE.PlaneGeometry(16,12.8),cityM);cityP.position.set(-.3,3.0,-16);S.add(cityP);const skyMix=null;
+// furniture
+await A('ka_desk',[-.3,0,-1.45]);
+await A('ka_record_player',[-.22,.75,-1.42],.05);
+await A('ka_desk_lamp',[.22,.75,-1.62],-2.35);
+await A('ka_smartphone_hero',[-.68,.755,-1.28],.4);G.ka_smartphone_hero.o.rotation.x=-Math.PI/2;
+G.ka_smartphone_hero.o.traverse(m=>{if(m.isMesh&&m.material.name==='Screen'){m.material=m.material.clone();m.material.emissiveIntensity=.05}});
+await A('ka_headphones',[.42,.75,-1.25],-.5);G.ka_headphones.o.rotation.x=0;
+await A('ka_mug',[-.85,.75,-1.6],.3);
+await A('ka_books_stack',[.5,.75,-1.68],.2);
+await A('ka_rug',[-.1,0,.1]);
+await A('ka_bed',[1.35,0,.55],-Math.PI/2);
+await A('ka_nightstand',[1.85,0,-.6],-Math.PI/2);
+await A('ka_armchair',[-1.45,0,.45],.7);
+await A('ka_plant_monstera',[-1.75,0,-1.55],.4,.8);
+await A('ka_bookshelf',[2.0,0,1.6],-Math.PI/2);
+// record player: play clip once (tonearm in), then the platter keeps turning
+const RP=G.ka_record_player;const rpMix=new THREE.AnimationMixer(RP.o);const rpAct=rpMix.clipAction(RP.g.animations[0]);rpAct.setLoop(THREE.LoopOnce);rpAct.clampWhenFinished=true;rpAct.play();
+const platter=RP.o.getObjectByName('platter');
+RP.o.traverse(m=>{if(m.isMesh&&/Vinyl|Groove/.test(m.material.name)){m.material=m.material.clone();m.material.color=new THREE.Color(0x0a0a0b);m.material.metalness=0;m.material.roughness=.32;m.material.envMapIntensity=.3}});
+G.ka_window_curtains.o.traverse(m=>{if(m.isMesh&&/Curtain/.test(m.material.name)){m.material=m.material.clone();m.material.color.multiplyScalar(.45)}if(m.isMesh&&/FrameWhite/.test(m.material.name)){m.material=m.material.clone();m.material.color.setHex(0x8a8884)}});
+// desk lamp: warm pool of light on the turntable (the only light in the room)
+const head=G.ka_desk_lamp.o.getObjectByName('lamp_head')||G.ka_desk_lamp.o;
+const lampP=new THREE.Vector3();head.getWorldPosition(lampP);
+const spot=new THREE.SpotLight(0xffb070,7,4,.62,.75,2);spot.position.copy(lampP).add(new THREE.Vector3(0,.02,0));spot.target.position.set(-.25,.75,-1.38);spot.castShadow=true;spot.shadow.mapSize.set(2048,2048);spot.shadow.bias=-.0004;spot.shadow.radius=6;S.add(spot,spot.target);
+const glow=new THREE.PointLight(0xffa060,.9,3.2,2);glow.position.copy(lampP).add(new THREE.Vector3(0,-.05,.05));S.add(glow);
+G.ka_desk_lamp.o.traverse(m=>{if(m.isMesh&&/Bulb/.test(m.material.name)){m.material=m.material.clone();m.material.emissive=new THREE.Color(0xffc27a);m.material.emissiveIntensity=4}});
+// city light through the window (cool), very low
+const city=new THREE.DirectionalLight(0x6f86c8,.12);city.position.set(-.3,3,-8);city.target.position.set(0,0,0);city.castShadow=true;city.shadow.mapSize.set(1024,1024);S.add(city,city.target);
+const phoneL=new THREE.PointLight(0x9fb4ff,0,1.2,2);phoneL.position.set(-.68,.85,-1.28);S.add(phoneL);
+
