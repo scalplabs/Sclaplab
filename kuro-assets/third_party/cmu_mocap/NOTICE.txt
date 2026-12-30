@@ -1,0 +1,5 @@
+Human motion: CMU Graphics Lab Motion Capture Database, http://mocap.cs.cmu.edu/
+Their FAQ (http://mocap.cs.cmu.edu/faqs.php): "The motion capture data may be copied, modified, or redistributed without permission."
+Read from the version cleaned and fitted by DeepMind for dm_control (Apache License 2.0),
+file cmu_2020_dfe3e9e0.h5, sha256 dfe3e9e0b08d32960bdafbf89e541339ca8908a9a5e7f4a2c986362890d72863.
+The data was changed: retargeted to the KURO skeleton, feet pinned, arms re-centred, loops closed, fingers and blinks added.

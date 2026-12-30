@@ -1,0 +1,116 @@
+{
+ "name": "ka_human_hq_suit_move",
+ "group": "HQ rigged people (woman, suit, senior, students, chef, rider, doctor, nurse, police, grandma, office woman, worker, shirt man, ajeossi, tracksuit, hoodie)",
+ "module": "a_human_hq4",
+ "size_m": [
+  0.61,
+  0.38,
+  1.78
+ ],
+ "clips": [
+  "idle",
+  "walk",
+  "sit_down",
+  "stand_up",
+  "sit_idle",
+  "talk",
+  "turn_head",
+  "wave",
+  "nod",
+  "think",
+  "smile",
+  "laugh",
+  "angry",
+  "shout",
+  "sad",
+  "surprised",
+  "phone",
+  "drink",
+  "slap",
+  "point",
+  "arms_crossed",
+  "cry",
+  "shock",
+  "clap",
+  "kneel",
+  "bow",
+  "punch",
+  "lie_back",
+  "type",
+  "sprint",
+  "run_stop",
+  "button_mash",
+  "panic_look",
+  "shrug",
+  "blink",
+  "eyes_closed",
+  "walk_real",
+  "jog_real",
+  "run_real",
+  "sprint_real",
+  "walk_turn",
+  "run_turn",
+  "run_stop_real",
+  "jump_real",
+  "pick_up"
+ ],
+ "swappable": [],
+ "category": "people",
+ "category_ko": "사람·캐릭터",
+ "category_en": "People & characters",
+ "glb": "glb/ka_human_hq_suit_move.glb",
+ "preview": "preview/ka_human_hq_suit.jpg",
+ "has_preview": true,
+ "size_mb": 12.88,
+ "motion": {
+  "walk_real": {
+   "loop": true,
+   "in_place": true,
+   "speed_mps": 1.371,
+   "source": "CMU_035_01"
+  },
+  "jog_real": {
+   "loop": true,
+   "in_place": true,
+   "speed_mps": 3.647,
+   "source": "CMU_035_20"
+  },
+  "run_real": {
+   "loop": true,
+   "in_place": true,
+   "speed_mps": 4.27,
+   "source": "CMU_016_45"
+  },
+  "sprint_real": {
+   "loop": true,
+   "in_place": true,
+   "speed_mps": 4.302,
+   "source": "CMU_127_06"
+  },
+  "walk_turn": {
+   "loop": false,
+   "in_place": false,
+   "source": "CMU_143_32"
+  },
+  "run_turn": {
+   "loop": false,
+   "in_place": false,
+   "source": "CMU_143_42"
+  },
+  "run_stop_real": {
+   "loop": false,
+   "in_place": false,
+   "source": "CMU_143_02"
+  },
+  "jump_real": {
+   "loop": false,
+   "in_place": false,
+   "source": "CMU_016_09"
+  },
+  "pick_up": {
+   "loop": false,
+   "in_place": false,
+   "source": "CMU_107_11"
+  }
+ }
+}
