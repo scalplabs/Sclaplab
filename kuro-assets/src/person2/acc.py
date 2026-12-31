@@ -21,7 +21,7 @@ class HeadFit:
 def glasses(fit, eL, eR, color=(.02, .02, .022), w=.0265, h=.0195, front=None):
     out = []; z = front if front else max(eL[2], eR[2]) + .021; an = np.linspace(0, 2 * np.pi, 40, endpoint=False); sq = lambda t: np.sign(t) * np.abs(t) ** .62; rims = []
     for e, sg in ((eL, 1), (eR, -1)):
-        cx = sg * max(abs(e[0]), .031); C = np.stack([cx + sq(np.cos(an)) * w, e[1] - .004 + sq(np.sin(an)) * h, z - .12 * (np.abs(cx + sq(np.cos(an)) * w) - .02).clip(0) - .02 * (sq(np.sin(an)) * -1) * h], 1); rims.append(tube(C, .0015, 8, True, up=(0, 0, 1))); lens = np.concatenate([C.mean(0)[None], C]); out.append(('lens', lens, np.array([[0, 1 + i, 1 + (i + 1) % 40, -1] for i in range(40)]), dict(color=(.9, .95, 1.), rough=.03, alpha=.10)))
+        cx = sg * max(abs(e[0]), .031); C = np.stack([cx + sq(np.cos(an)) * w, e[1] - .004 + sq(np.sin(an)) * h, z - .12 * (np.abs(cx + sq(np.cos(an)) * w) - .02).clip(0) - .02 * (sq(np.sin(an)) * -1) * h], 1); rims.append(tube(C, .0015, 8, True, up=(0, 0, 1))); lens = np.concatenate([C.mean(0)[None], C]); out.append(('lens', lens, np.array([[0, 1 + i, 1 + (i + 1) % 40, -1] for i in range(40)]), dict(color=(.9, .95, 1.), rough=.03, alpha=.05)))
     inn = .031 - w; b = np.linspace(-1, 1, 9); y = eL[1] + .002; rims.append(tube(np.stack([b * (max(abs(eL[0]), .031) - w), y + .004 * (1 - b ** 2), z + .002 * (1 - b ** 2) + 0 * b], 1), .0013, 8, up=(0, 0, 1)))
     for sg in (1, -1):
         x0 = max(abs(eL[0]), .031) + w; ear = np.percentile(np.abs(fit.hd.sp[:, 0]), 97) + .001; zs = np.linspace(z - .12 * (x0 - .02), fit.c[2] - .012, 14); t = np.linspace(0, 1, 14); X = x0 + (ear - x0) * np.minimum(t * 2.2, 1) + .001; Y = y + .003 - .016 * np.clip((t - .82) / .18, 0, 1) ** 2; rims.append(tube(np.stack([sg * X, Y, zs], 1), .0014, 8))
@@ -42,7 +42,7 @@ def cap(fit, eye_y, color=(.018, .024, .045), badge=(.75, .56, .2)):
 def helmet(fit, eye_y, color=(.85, .85, .84), stripe=(.75, .05, .04)):
     """open-face scooter helmet: shell, rubber edge, clear visor, chin strap"""
     az = np.linspace(-np.pi, np.pi, 97); el = np.linspace(1.5, -1.0, 40); A, E = np.meshgrid(az, el); D = np.stack([np.sin(A) * np.cos(E), np.sin(E), np.cos(A) * np.cos(E)], -1); r = fit.rad(D.reshape(-1, 3), 400).reshape(A.shape)
-    r = np.minimum(r, .135); 
+    top_ = np.max([fit.r[j] for j in [fit.kd.query(nz(D.reshape(-1, 3)), k=120)[1]]], axis=2)[0].reshape(A.shape) if False else fit.r[fit.kd.query(nz(D.reshape(-1, 3)), k=160)[1]].max(1).reshape(A.shape); ear_ = np.abs(D[..., 0]) > .93; top_ = np.where(ear_, np.minimum(top_, .115), top_); r = np.where(E > -.75, np.maximum(r, top_ - .006), r); r = np.minimum(r, .165)
     for _ in range(6): r = (r + np.roll(r[:, :-1], 1, 1)[:, list(range(96)) + [0]] + np.roll(r[:, :-1], -1, 1)[:, list(range(96)) + [0]]) / 3; r[1:-1] = (r[:-2] + r[1:-1] + r[2:]) / 3
     r = np.maximum(r, .35 * r + .65 * np.median(r)); S = fit.c + D * (r + .030)[..., None] * [1.04, 1.0, 1.05]
     aa = np.abs(az); lowy = np.interp(np.degrees(aa), [0, 34, 48, 64, 95, 130, 180], [eye_y + .045, eye_y + .044, eye_y + .020, eye_y - .055, eye_y - .062, eye_y - .055, eye_y - .050]); lowy = np.convolve(np.pad(lowy[:-1], 5, 'wrap'), np.hanning(11) / np.hanning(11).sum(), 'valid'); lowy = np.r_[lowy, lowy[0]]

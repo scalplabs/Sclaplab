@@ -20,12 +20,17 @@ def cloth_tex(src, out, cfg, g, ch, size=2048):
     """dyes: list of (pieces, colour 0-255, how much of the photo's light and dark stays)"""
     import tailor as TL
     im = np.asarray(Image.open(src).convert('RGB').resize((size, size), Image.LANCZOS)).astype(float); r = np.random.default_rng(4); n1 = r.normal(0, 1, (size, size)); n2 = np.asarray(Image.fromarray((r.random((size // 2, size // 2)) * 255).astype('u1')).resize((size, size), Image.BICUBIC)) / 127.5 - 1
-    if g['name'] == 'male_elegantsuit01':                                # the photo's black rim around shirt and cuffs would show as a line at the collar
-        from PIL import ImageFilter
-        k = uvmask(g, ch, [3, 6, 17, 18, 19, 20], size); er = np.asarray(Image.fromarray((k * 255).astype('u1')).filter(ImageFilter.MinFilter(25)).filter(ImageFilter.GaussianBlur(2))) / 255; k = k * (1 - er) * (1 - uvmask(g, ch, [2, 4], size)); f = np.clip((150 - im.mean(2)) / 40, 0, 1) * np.clip((22 - (im.max(2) - im.min(2))) / 6, 0, 1); f = (f * k)[:, :, None]; im = im * (1 - f) + 206. * f
+    from PIL import ImageDraw; from scipy.ndimage import distance_transform_edt
+    lm = Image.new('I', (size, size), 0); d = ImageDraw.Draw(lm); st = np.r_[0, np.cumsum(g['sizes'])]
+    pv_ = set(g.get('patch_v', []))
+    for a, b_ in zip(st[:-1], st[1:]):
+        if g['fv'][a] not in pv_: d.polygon([(u * size, (1 - v) * size) for u, v in g['uv'][g['fuv'][a:b_]]], fill=int(ch[g['fv'][a:b_][0]]) + 1)
+    lm = np.asarray(lm); dist, (iy, ix) = distance_transform_edt(lm == 0, return_indices=True); own = np.where(dist < 14, lm[iy, ix], 0) - 1; deep = distance_transform_edt(own == lm - 1)      # every pixel belongs to its nearest cut piece, with a margin
+    if g['name'] == 'male_elegantsuit01':                                # black rim of the photo around shirt and cuffs
+        ed = distance_transform_edt(lm > 0); f = np.isin(own, [3, 6, 17, 18, 19, 20]) * np.clip((16 - ed) / 5, 0, 1) * np.clip((150 - im.mean(2)) / 40, 0, 1) * np.clip((22 - (im.max(2) - im.min(2))) / 6, 0, 1); f = f[:, :, None]; im = im * (1 - f) + np.array(cfg['dyes'][0][1]) * .8 * f
     for pc, col, keep in cfg['dyes']:
-        k = uvmask(g, ch, pc, size)[:, :, None]; l = im.mean(2); m = max((l * k[:, :, 0]).sum() / k.sum(), 4.); mel = 1 + (n1 * .05 + n2 * .05) * cfg.get('melange', 1.)
-        new = np.array(col, float) * ((1 - keep) + keep * np.clip(l / m, .2, 2.2) + 0)[:, :, None] * mel[:, :, None]; im = im * (1 - k) + new * k
+        k = np.isin(own, pc)[:, :, None].astype(float); l = im.mean(2); m = max((l * k[:, :, 0]).sum() / k.sum(), 4.); mel = 1 + (n1 * .05 + n2 * .05) * cfg.get('melange', 1.)
+        new = np.array(col, float) * ((1 - keep) + keep * np.clip(l / m, .2, 2.2))[:, :, None] * mel[:, :, None]; im = im * (1 - k) + new * k
     for i, c in enumerate(g.get('sw', [])): u, v = TL.swatch(i); x, y = int(u * size), int((1 - v) * size); im[max(y - 9, 0):y + 9, max(x - 9, 0):x + 9] = c
     Image.fromarray(np.clip(im, 0, 255).astype('u1')).save(out, quality=93)
 def glb(who, only=None):
@@ -54,8 +59,17 @@ def glb(who, only=None):
     hd = HR.Head(b, W, rig.names, eye); hs = {**HR.MEN, **cfg['hair']} if cfg['hair'] is not None else None; sk = f'{WK}{who}_skin.jpg'
     if hs: HR.paint_scalp(TX + cfg['skin'] + '.jpg', sk, hd, b, hs['line'], tint=cfg.get('stint', (1, .96, .92)), soft=.018, color=hs.get('scalp', (24, 19, 17)))
     else: Image.open(TX + cfg['skin'] + '.jpg').convert('RGB').resize((2048, 2048)).save(sk, quality=93)
+    im = np.asarray(Image.open(sk)).astype(float); B = b['P']; q_ = (np.abs(B[:, 0]) < .036) & (np.abs(B[:, 1] - eye[1] + .075) < .026) & (B[:, 2] > rig.P['jaw'][2] + .04); fq = b['fv'].reshape(-1, 4); from PIL import ImageDraw, ImageFilter; mk = Image.new('L', (2048, 2048), 0); dm = ImageDraw.Draw(mk)      # the photo's black line between the lips
+    for f_ in np.where(q_[fq].all(1))[0]: dm.polygon([(u * 2048, (1 - v) * 2048) for u, v in b['uv'][b['fuv'].reshape(-1, 4)[f_]]], fill=255)
+    mk = np.asarray(mk.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(2))).astype(float)[:, :, None] / 255; l_ = im.mean(2, keepdims=True); f_ = np.clip((108 - l_) / 45, 0, 1) * mk; im = im * (1 - f_) + np.array([146., 84, 76]) * (.78 + .22 * l_ / 108) * f_; Image.fromarray(im.clip(0, 255).astype('u1')).save(sk, quality=94)
     dele = np.zeros(len(b['P']), bool)
     for p in (g, sh): dele[p['delete']] = True
+    if q_sk := PARTS[g['name']].get('skirt'): dele |= (W[:, [rig.names.index(n) for n in ('thigh.L', 'thigh.R', 'hips', 'shin.L', 'shin.R')]].sum(1) > .5) & (b['P'][:, 1] > s['P'][:, 1].min() + .21) & (b['P'][:, 1] < rig.P['hips'][1] + .2)      # legs hidden by the skirt
+    if cfg.get('inner'):                                               # plain slip where the clothes leave a gap
+        lo_, hi_, col_ = cfg['inner']; Fi, Ui = C.quads(b['sizes'], b['fv'], b['fuv']); yb = b['P'][:, 1] - rig.P['hips'][1]; ar = W[:, [i for i, n in enumerate(rig.names) if n.split('.')[0] in ('forearm', 'hand', 'upper_arm') or n.startswith('f_')]].sum(1); iv = b['keep'] & (yb > lo_) & (yb < hi_) & (ar < .3); Fi = Fi[iv[Fi].all(1)]; nb__ = C.normals(b['P'], Fi)
+        add('slip', o.mesh('slip', b['P'] - nb__ * .003, Fi, np.zeros((len(b['P']), 2)), W, J, o.mat('slip', None, col_, .85), nb__, vuv=True))
+    if cfg.get('cull_shoulder'): uw = W[:, [i for i, n in enumerate(rig.names) if n.split('.')[0] in ('chest', 'shoulder', 'upper_arm', 'spine')]].sum(1); dele |= (uw > .6) & (np.abs(b['P'][:, 0]) > cfg['cull_shoulder']) & (b['P'][:, 1] < rig.P['neck'][1] + .02)
+    if cfg.get('open_neck'): Bk = b['P']; nk = rig.P['neck']; dele &= ~((np.abs(Bk[:, 0]) < .055) & (Bk[:, 1] > nk[1] - .24) & (Bk[:, 2] > nk[2] + .02))      # skin in the open collar
     F, U = C.quads(b['sizes'], b['fv'], b['fuv']); ok = b['keep'][F].all(1) & ~dele[F].any(1); F, U = F[ok], U[ok]; S, F1, UV1 = C.subdivide(F, len(b['P']), b['uv'][U]); us = np.unique(F1); rm = np.full(S.shape[0], -1); rm[us] = np.arange(len(us)); S = S[us]; F1 = rm[F1]
     P1 = S @ b['P']; W1 = S @ W; n1 = C.normals(P1, F1); mo = []
     for k in en: d = S @ (ex[k] / 10); mo.append((d, C.normals(P1 + d, F1) - n1))
@@ -83,7 +97,9 @@ def glb(who, only=None):
         if 'alpha' in m_: pm['baseColorFactor'][3] = m_['alpha']
         add(nm, o.mesh(nm, v_, f_, np.zeros((len(v_), 2)), Wh, J, mi, C.normals(v_, f_), vuv=True))
     # shoes
-    Fs, Us = C.quads(sh['sizes'], sh['fv'], sh['fuv']); S, Fs1, UVs = C.subdivide(Fs, len(sh['P']), sh['uv'][np.maximum(Us, 0)]); Ps = S @ sh['P']; add('shoes', o.mesh('shoes', Ps, Fs1, UVs, S @ sh['W'], J, o.mat('shoes', TX + sh['mat']['diffuse'], cfg.get('shoe_tint', (1, 1, 1)), cfg.get('shoe_rough', .38)), C.normals(Ps, Fs1)))
+    Fs, Us = C.quads(sh['sizes'], sh['fv'], sh['fuv'])
+    if (s['lab'][:, 2] > .5).any(): ok_ = sh['P'][:, 1][np.maximum(Fs, 0)].min(1) < s['P'][s['lab'][:, 2] > .5, 1].min() + .035; Fs, Us = Fs[ok_], Us[ok_]                # sock hidden in the trouser leg
+    S, Fs1, UVs = C.subdivide(Fs, len(sh['P']), sh['uv'][np.maximum(Us, 0)]); Ps = S @ sh['P']; add('shoes', o.mesh('shoes', Ps, Fs1, UVs, S @ sh['W'], J, o.mat('shoes', TX + sh['mat']['diffuse'], cfg.get('shoe_tint', (1, 1, 1)), cfg.get('shoe_rough', .38)), C.normals(Ps, Fs1)))
     # cloth: folds of every clip as a few shared shapes
     rs = {a['name']: np.load(f"{WK}{who}_{a['name']}.npz") for a in G.g['animations'] if (not only or a['name'] in only) and os.path.exists(f"{WK}{who}_{a['name']}.npz")}; act = np.where(s['leash'] > 0)[0]
     A = np.concatenate([d['r'][::2 if len(d['r']) < 70 else 4][:, act] for d in rs.values()]).astype('f4'); fw = np.concatenate([np.full(len(d['r'][::2 if len(d['r']) < 70 else 4]), 4. if n in FLOOR else 1.) for n, d in rs.items()]); mean = np.average(A, axis=0, weights=fw); A -= mean

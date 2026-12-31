@@ -29,12 +29,13 @@ class Head:
         d = P - s.c; az = np.degrees(np.arctan2(np.abs(d[:, 0]), d[:, 2])); l = np.array(line); return P[:, 1] - s.eye[1] - np.interp(az, l[:, 0], l[:, 1]), az
 def grow(head, st, seed=3):
     r = np.random.default_rng(seed); I, w = head.pick(r, 160000); P = (head.V[head.T[I]] * w[:, :, None]).sum(1); N = nz((head.N[head.T[I]] * w[:, :, None]).sum(1)); m, az = head.margin(P, st['line']); jit = r.normal(-.001, .003, len(P)); ear = (np.abs(P[:, 0]) > np.percentile(np.abs(P[:, 0]), 99.) )
-    ok = (P[:, 1] < head.eye[1] + st.get('maxy', 9.)) & (m + jit > 0) & (N[:, 1] > -.55) & ~ear; P, N, m, az = P[ok], N[ok], m[ok], az[ok]
+    tm = smooth01(36, 50, az) * (1 - smooth01(100, 112, az)); jit = jit - tm * r.exponential(.007, len(P))
+    ok = (P[:, 1] < head.eye[1] + st.get('maxy', 9.)) & (m + jit > .0015) & (N[:, 1] > -.55) & ~ear; P, N, m, az = P[ok], N[ok], m[ok], az[ok]
     top = smooth01(.072, .094, P[:, 1] - head.eye[1]) * np.ones(len(P)); is_top = r.random(len(P)) < top; a = np.where(is_top)[0][:st['n_top']]; c = np.where(~is_top)[0][:st['n_side']]; k = np.r_[a, c]; P, N, m, az, tp = P[k], N[k], m[k], az[k], top[k]
     n = len(P); seg = st.get('seg', 6); front = smooth01(.0, .07, P[:, 2] - head.c[2]); sgn = np.where(P[:, 0] + r.normal(0, .010, n) > st['part'], 1., -1.) * smooth01(.0, .02, np.abs(P[:, 0] - st['part'])).clip(.35)      # parting on the person's left
-    L = (st['side'] * (1 - tp) + st['top'] * tp) * r.uniform(.75, 1.15, n); L = np.where(P[:, 1] < head.eye[1] + .01, np.minimum(L, st['nape'] + .5 * np.maximum(m, 0)), L); L = np.minimum(L, .008 + 1.6 * np.maximum(m, 0) + tp * .1); fr_ = (az < 62); L = np.where(fr_, np.maximum(L, .020 + .9 * np.maximum(m, 0)), L)
+    L = (st['side'] * (1 - tp) + st['top'] * tp) * r.uniform(.75, 1.15, n); L = np.where(P[:, 1] < head.eye[1] + .01, np.minimum(L, st['nape'] + .5 * np.maximum(m, 0)), L); L = np.minimum(L, .008 + 1.6 * np.maximum(m, 0) + tp * .1); fr_ = (az < 40); L = np.where(fr_, np.maximum(L, .020 + .9 * np.maximum(m, 0)), L)
     X = np.array([1., 0, 0]); Z = np.array([0, 0, 1.]); Y = np.array([0, 1., 0])
-    side = nz(-Y * 1. - Z * .55 * np.where(az < 62, -1.6, 1.) [:, None] * (az < 120)[:, None] + r.normal(0, .10, (n, 3))); tops = nz(X * sgn[:, None] * 1. + Z * (st['fringe'] - .5 * (1 - front))[:, None] + r.normal(0, .13, (n, 3)))
+    side = nz(-Y * 1. - Z * .55 * np.where(az < 34, -1.6, 1.5 - .5 * smooth01(60, 90, az))[:, None] * (az < 120)[:, None] + r.normal(0, .10, (n, 3))); tops = nz(X * sgn[:, None] * 1. + Z * (st['fringe'] - .5 * (1 - front))[:, None] + r.normal(0, .13, (n, 3)))
     comb = nz(side * (1 - tp[:, None]) + tops * tp[:, None]); p = P - N * .001; pts = [p]; lay = r.uniform(.15, 1., n) ** .8; hgt = (.0015 + .004 * (1 - tp) + st['lift'] * .030 * tp * (.55 + .75 * front)) * lay; hgt = np.minimum(hgt, .002 + .35 * np.maximum(m, 0) + .5 * L * tp)
     clump = r.normal(0, .16, (n, 3))
     for i in range(1, seg + 1):
