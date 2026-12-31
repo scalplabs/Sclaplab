@@ -41,7 +41,7 @@ def grow(head, st, seed=3):
     clump = r.normal(0, .16, (n, 3))
     for i in range(1, seg + 1):
         t = i / seg; d, j = head.kd.query(p); nn = head.sn[j]; want = hgt * np.sin(np.pi * min(t * .72 + .10, 1)) ; tan = nz(comb + clump * t - nn * ((comb + clump * t) * nn).sum(1, keepdims=True)); h = ((p - head.sp[j]) * nn).sum(1); q = p + tan * (L / seg)[:, None]
-        d, j = head.kd.query(q); nn = head.sn[j]; h = ((q - head.sp[j]) * nn).sum(1); q = q + nn * (np.maximum(want, .0008) - h)[:, None] * .8; q = p + nz(q - p) * (L / seg)[:, None]; pts.append(q); p = q
+        d, j = head.kd.query(q); nn = head.sn[j]; h = ((q - head.sp[j]) * nn).sum(1); q = q + nn * (np.maximum(want, .0008 + .0012 * (1 - smooth01(.012, .03, m)) * min(t * 3, 1)) - h)[:, None] * .8; q = p + nz(q - p) * (L / seg)[:, None]; pts.append(q); p = q
     G = np.stack(pts, 1)
     if st.get('curl'):                                                  # perm: every clump winds around its own path
         a = np.linspace(0, 1, seg + 1); ph = r.uniform(0, 6.3, n)[:, None] + a * st.get('turns', 9.); T_ = nz(np.gradient(G, axis=1)); _, j = head.kd.query(G.reshape(-1, 3)); n_ = head.sn[j].reshape(n, seg + 1, 3); b_ = nz(np.cross(T_, n_)); am = (st['curl'] * r.uniform(.6, 1.2, n))[:, None] * np.minimum(a * 3, 1); G = G + b_ * (am * np.cos(ph))[..., None] + n_ * (am * (1 + np.sin(ph)))[..., None]

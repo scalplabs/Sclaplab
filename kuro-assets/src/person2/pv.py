@@ -14,4 +14,7 @@ if len(sys.argv)>7: exec(sys.argv[7])
 cam=B.portrait(w,h,int(smp))
 for l in bpy.data.objects:
     if l.type=='LIGHT': l.location+=Vector((c.x,c.y,0))
-for i,q in enumerate(shots.split(';')): a=[float(x) for x in q.split(',')]; B.shot(cam,(a[0]+c.x,a[1]+c.y,a[2]),(a[3]+c.x,a[4]+c.y,a[5]),a[6],f'{pre}_{i}.jpg')
+ey=[(rig.matrix_world@rig.pose.bones[n].head) for n in ('eye.L','eye.R')]; E=(ey[0]+ey[1])/2
+for i,q in enumerate(shots.split(';')):
+    if q[0]=='F': a=[float(x) for x in q[1:].split(',')]; B.shot(cam,(E.x+a[0],E.y+a[1],E.z+a[2]),(E.x+a[3],E.y+a[4],E.z+a[5]),a[6],f'{pre}_{i}.jpg'); continue
+    a=[float(x) for x in q.split(',')]; B.shot(cam,(a[0]+c.x,a[1]+c.y,a[2]),(a[3]+c.x,a[4]+c.y,a[5]),a[6],f'{pre}_{i}.jpg')

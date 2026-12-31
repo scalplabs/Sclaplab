@@ -11,8 +11,14 @@ def close_lips(V, W, rig, fl, k_=1.):
     B = (V - [0, fl, 0]) / 10; e = rig.P['eye.L']; k = W[:, rig.names.index('jaw')]; z = (np.abs(B[:, 0]) < .034) & (B[:, 2] > rig.P['jaw'][2] + .045) & (np.abs(B[:, 1] - (e[1] - .075)) < .03); up = np.where(z & (k < .3))[0]; lo = np.where(z & (k > .5))[0]
     if not len(up) or not len(lo): return V
     y = np.median([B[up[np.abs(B[up, 0]) < .012], 1].min(), B[lo[np.abs(B[lo, 0]) < .012], 1].max()]); w = lambda i: np.exp(-((B[i, 1] - y) / .006) ** 2) * np.clip((B[i, 2] - B[lo, 2].max() + .03) / .01, 0, 1); V = V.copy(); V[lo, 1] += w(lo) * .011 * k_; V[up, 1] -= w(up) * .005 * k_; return V
+def lopsided(mix, seed, k):
+    """no face is the same on both sides: small random differences, fixed per person"""
+    r = np.random.default_rng(seed * 7 + 5); N = M.pack('targets.pack')[0]['targets']
+    for a, b, w in (('eyes/{s}-eye-height2-decr', 'eyes/{s}-eye-height2-incr', .22), ('eyes/{s}-eye-corner2-down', 'eyes/{s}-eye-corner2-up', .25), ('eyes/{s}-eye-eyefold-angle-down', 'eyes/{s}-eye-eyefold-angle-up', .3), ('cheek/{s}-cheek-volume-decr', 'cheek/{s}-cheek-volume-incr', .22), ('cheek/{s}-cheek-bones-decr', 'cheek/{s}-cheek-bones-incr', .25), ('ears/{s}-ear-scale-decr', 'ears/{s}-ear-scale-incr', .2), ('ears/{s}-ear-wing-decr', 'ears/{s}-ear-wing-incr', .25), ('mouth/mouth-trans-in', 'mouth/mouth-trans-out', .12), ('nose/nose-trans-in', 'nose/nose-trans-out', .10)):
+        s = 'lr'[r.integers(2)]; v = r.uniform(.45, 1) * w * k * r.choice([-1, 1]); n = (a if v < 0 else b).format(s=s)
+        if n in N: mix[n] = mix.get(n, 0) + abs(v)
 def body(cfg):
-    mix = M.macro(**cfg['macro']); mix.update(face_mix(cfg.get('face', {}))); V = rescale(M.morph(mix), cfg.get('scale')); shp = M.proxy(find('shoes', cfg['shoes'])['file'], V); fl = shp['P'][:, 1].min(); rig = Rig2(V, fl); G = Glb(CLIPS); relax_hands(rig, Clip(rig, G, 'walk_real'), 0.); W = rig.weights(); rig.gait = cfg.get('gait')
+    mix = M.macro(**cfg['macro']); mix.update(face_mix(cfg.get('face', {}))); lopsided(mix, cfg.get('skin_detail', {}).get('seed', 1), cfg.get('lopsided', 1.)); V = rescale(M.morph(mix), cfg.get('scale')); shp = M.proxy(find('shoes', cfg['shoes'])['file'], V); fl = shp['P'][:, 1].min(); rig = Rig2(V, fl); G = Glb(CLIPS); relax_hands(rig, Clip(rig, G, 'walk_real'), 0.); W = rig.weights(); rig.gait = cfg.get('gait')
     V = close_lips(V, W, rig, fl, cfg.get('lips', 1.))
     b = M.base_mesh((V - [0, fl, 0]) / 10); b['keep'] = b['regions'] != 255; return V, fl, rig, G, W, b
 def setup(who):
@@ -39,6 +45,32 @@ def tailoring(cfg, g, rig, W):
         for a_, b_, sg in ((at(605, 520), at(680, 525), -1), (at(945, 520), at(877, 530), 1)): dn = np.array([0, -.050, 0]); it.append((*TL.flap(J_, (a_, b_, b_ + dn, a_ + dn), 0), me_))
         w_ = np.array([.066, nk[1] - .215, 0]); w_[2] = f(w_[0] + .05, w_[1], 0.)[2]; it.append((*TL.flap(J_, (w_ + [.098, .012, 0], w_, w_ - [0, .024, 0], w_ + [.098, -.012, 0]), 0, off=.0055, m=4), me_))
     if it: TL.sew(g, it, ref)
+def ride(X, X0, i, nb):
+    """pockets and flaps turn with the piece of cloth they are sewn to"""
+    a = X0[nb]; b = X[nb]; ca, cb = a.mean(1), b.mean(1); H = np.einsum('nki,nkj->nij', a - ca[:, None], b - cb[:, None]); na = np.cross(a[:, 1] - a[:, 0], a[:, 2] - a[:, 0])
+    U, S, Vt = np.linalg.svd(H); dt = np.sign(np.linalg.det(np.einsum('nij,njk->nik', Vt.transpose(0, 2, 1), U.transpose(0, 2, 1)))); Vt = Vt.copy(); Vt[:, 2] *= dt[:, None]; R = np.einsum('nji,nkj->nik', Vt, U)
+    X = X.copy(); X[i] = cb + np.einsum('nij,nj->ni', R, X0[i] - ca); return X
+def tuck(s, cl, r, P, gap=.014):
+    """trousers that poke out through the long coat go back under it (every frame, before the folds are packed)"""
+    from scipy.spatial import cKDTree
+    J, c = cl.over[0], np.asarray(cl.over[1]); T = np.where(s['lab'][:, 2] > .5)[0]; Sm = s['Sm']; mx = 0
+    Jl = J[s['low'][J, 0] > .3]; lw = s['low'][Jl, 0]
+    for f in range(len(r)):
+        X = lbs(s['P'] + r[f], s['W'], P[f]); D = np.zeros_like(X)
+        for it in range(4):                                              # first the coat hem comes out from inside the thigh
+            Y = X + D; N = C.normals(Y, s['F']); d, i = cKDTree(Y[T]).query(Y[Jl], k=4); n = N[T][i].mean(1); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9; h = ((Y[Jl] - Y[T][i].mean(1)) * n).sum(1)
+            on = (h < .010) & (h > -.05) & (d[:, 0] < .055) & ((n * N[Jl]).sum(1) > .15); D[Jl] += (np.clip(.010 - h, 0, .02) * on * lw)[:, None] * n
+            for _ in range(3): D[Jl] = (.5 * D + .5 * (Sm @ D))[Jl]
+        for it in range(3):
+            Y = X + D; N = C.normals(Y, s['F']); d, i = cKDTree(Y[J]).query(Y[T], k=3); e = Y[T][:, None] - Y[J][i]; n = N[J][i]
+            h = (e * n).sum(2); lat = np.sqrt(np.maximum(d ** 2 - h ** 2, 0)); w = 1 / (d ** 2 + 1e-6); w /= w.sum(1, keepdims=True)
+            near = np.clip((.040 - lat.min(1)) / .018, 0, 1) * (np.abs(h[:, 0]) < .08); over = np.maximum((h * w).sum(1) + gap, 0) * near; mx = max(mx, over.max() if not it else 0)
+            step = np.zeros_like(X); step[T] = -over[:, None] * (n * w[..., None]).sum(1); D += step
+        for _ in range(2): D[T] = (.5 * D + .5 * (Sm @ D))[T]
+        X = X + D
+        if cl.ride is not None: X = ride(X, lbs(s['P'], s['W'], P[f]), *cl.ride); D = 0
+        r[f] = inv_lbs(X + D, s['W'], P[f]) - s['P']
+    return mx
 def loops(c): a, b = c.pose(0), c.pose(c.T); return np.abs(a - b).max() < .02
 LIGHT = ('smile', 'angry', 'sad', 'surprised', 'blink', 'eyes_closed', 'nod', 'turn_head', 'shout')      # only the face or head moves: standing folds are kept
 def sim(who, names=None):
@@ -53,6 +85,12 @@ def sim(who, names=None):
         pre = [P[0] * a_ + idle * (1 - a_) for a_ in np.linspace(0, 1, 15)] + ([P[0]] * 8 if not lp else P[:-1] * (2 if c.T < 1.5 else 1)); q = cl.run(frames(s, pre + P), 1 / FPS, sub=cfg.get('sub', 6))[len(pre):]
         r = np.stack([inv_lbs(x, s['W'], Mx) - s['P'] for x, Mx in zip(q, P)]).astype('f4')
         for k_ in range(10 if s['low'].any() else 0): r = r + (.5 * s['low'] * np.stack([s['Sm'] @ z_ - z_ for z_ in r])).astype('f4')      # no saw teeth along the coat front
+        if s['low'].any() and cl.over is not None:                       # smoothing may have pushed the coat into the trousers again: lift it back out
+            for f_ in range(len(r)):
+                X_ = lbs(s['P'] + r[f_], s['W'], P[f_])
+                for _ in range(3): X0_ = X_.copy(); C.layer(X_, cl.over[0], cl.over[1], C.normals(X_, s['F']), .010); d_ = X_ - X0_; X_ = X0_ + d_ + .5 * s['low'] * (s['Sm'] @ d_ - d_).clip(-.01, .01)
+                r[f_] = inv_lbs(X_, s['W'], P[f_]) - s['P']
+            print('tuck', round(tuck(s, cl, r, P), 4))
         if lp: k = min(6, m // 3); e = r[0] - r[-1]; r[-k - 1:] += np.linspace(0, 1, k + 1)[:, None, None] ** 1 * e            # close the loop
         res[n] = 1; np.savez(f'{WK}{who}_{n}.npz', t=ts, r=r); print(n, m + 1, lp, round(float(np.linalg.norm(r, axis=2).max()), 3), round(time.time() - t0), flush=True)
     return res

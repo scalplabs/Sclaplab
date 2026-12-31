@@ -79,7 +79,7 @@ def seg(X, Y, pts, w):
     return _seg(X, Y, np.array(pts, float), float(w))
 def skin(photo, rect, S, out, head, cfg=None):
     """photo: the full-layout skin image (already carries scalp and lips). Writes out_c.jpg, out_n.jpg, out_r.png"""
-    q = {**dict(age=.2, beard=.5, pores=1., blush=1., freckles=.12, moles=3, seed=1, lip=(1., 1., 1.), tone=(1., 1., 1.), oil=1.), **(cfg or {})}; P, N, ok, mm = maps(rect, S); mm = float(mm); H, W = ok.shape; sd = q['seed'] * 101; Pm = P * 1000.; x, y, z = Pm[..., 0], Pm[..., 1], Pm[..., 2]; ax = np.abs(x)
+    q = {**dict(age=.2, beard=.5, pores=1., blush=1., freckles=.12, moles=3, seed=1, lip=(1., 1., 1.), tone=(1., 1., 1.), oil=1., even=.25), **(cfg or {})}; P, N, ok, mm = maps(rect, S); mm = float(mm); H, W = ok.shape; sd = q['seed'] * 101; Pm = P * 1000.; x, y, z = Pm[..., 0], Pm[..., 1], Pm[..., 2]; ax = np.abs(x)
     im = Image.open(photo).convert('RGB'); s = im.size[0]; im = im.crop((int(rect[0] * s), int(rect[1] * s), int((rect[0] + rect[2]) * s), int((rect[1] + rect[3]) * s))).resize((W, H), Image.BICUBIC); C = np.asarray(im).astype(np.float32); hi = C - np.dstack([G_(C[..., i], 6 * S / 4096) for i in range(3)]); C = C + hi * .5; lum0 = C.mean(2)
     n12, n4, n1 = noise(Pm, ok, 14., sd + 1), noise(Pm, ok, 5., sd + 2), noise(Pm, ok, 1.6, sd + 3); f1, f2, rr = worley(Pm, ok, 1.05, sd + 5); g1, g2, _ = worley(Pm + (n1 * .25)[..., None], ok, .72 if head else .95, sd + 9)
     h = -.016 * np.exp(-((g2 - g1) / .16) ** 2) + n1 * .006                    # the net of tiny lines every skin has; millimetres
@@ -99,8 +99,9 @@ def skin(photo, rect, S, out, head, cfg=None):
         for y0 in (-132, -146): wr += np.exp(-((Y - y0 - .0016 * x * x * .4) / 1.2) ** 2) * nk * fr * (.2 + ag)
         h -= wr * .17 * (1 - lipm)
         ear = smooth01(66, 72, ax) * smooth01(-30, -40, z) * smooth01(-60, -45, y); jaw = (smooth01(-38, -72, y + .35 * np.maximum(ax - 30, 0) + 5 * n12) * smooth01(-118, -100, y) * smooth01(-55, -25, z) + np.exp(-(ax / 24) ** 2 - ((y + 54) / 6) ** 2) * fr).clip(0, 1) * (1 - lipm) * smooth01(-42, -56, y)
+        ck_ = (cheek > .75) & (z > 0) & ok; tg_ = np.median(C[ck_], 0); mz = np.exp(-((ax / 27) ** 2 + ((y + 72) / 27) ** 2) ** 1.5) * fr * (1 - G_(lipm, 3)) * q['even']; lo_ = np.dstack([G_(np.where(lipm > .3, tg_[i], C[..., i]), 45 * S / 4096) for i in range(3)]); C = C + (tg_ - lo_) * mz[..., None]
         em = smooth01(60, 68, ax) * smooth01(-36, -46, z); C = C * (1 - .5 * em[..., None]) + np.array([206., 160, 136], np.float32) * (.5 * em * np.clip(lum0 / 150, .55, 1.15))[..., None]
-        red = (cheek * .8 + nose * .42 + chin * .4 + ear * .45) * q['blush'] + lid * .18; b1, b2, br = worley(Pm * [1, .8, 1], ok, .92, sd + 21); stub = np.exp(-(b1 / (.16 + .07 * br)) ** 2) * jaw * q['beard'] * (br > .1)
+        red = (cheek * .8 + nose * .42 + chin * .4 + ear * .45) * q['blush'] + lid * .18 + mz * .42; b1, b2, br = worley(Pm * [1, .8, 1], ok, .92, sd + 21); stub = np.exp(-(b1 / (.16 + .07 * br)) ** 2) * jaw * q['beard'] * (br > .1)
         C *= (1 - np.array([.05, .16, .15], np.float32) * red[..., None] * (.8 + .4 * n4[..., None])); C *= (1 - np.array([.115, .085, .05], np.float32) * (jaw * q['beard'] * (.8 + .3 * n4))[..., None]); C = C * (1 - .62 * stub[..., None]) + np.array([38., 34, 34], np.float32) * (.62 * stub)[..., None]
         ue = np.exp(-((ax - 27) / 13) ** 2 - ((y + 13) / 6.5) ** 2) * fr; C *= 1 - np.array([.07, .11, .07], np.float32) * (ue * (.5 + q['age']))[..., None]; C = C * (1 - lipm[..., None]) + C * np.array(q['lip'], np.float32) * (1 + .10 * n1 - .10 * smooth01(.7, 1, cre))[..., None] * lipm[..., None]; C *= (1 - .10 * pore - .07 * np.clip(wr, 0, 1.4))[..., None]
         rough = .50 - .10 * q['oil'] * np.clip(nose + brow * .8 + chin * .4, 0, 1) - .17 * lipm + .10 * pore + .04 * n4 + .05 * jaw * q['beard']; hair_ = smooth01(70, 45, lum0) * smooth01(20, 45, y); rough = rough * (1 - hair_) + .75 * hair_; q['lipm'] = lipm

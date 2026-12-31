@@ -28,7 +28,7 @@ def bake(g, own, lm, cfg, S, mmuv, joints, out, colour):
     for pcs, val in f.get('crease_by', []): cw[np.isin(own, pcs)] = val
     h += cw * (zone + .10) * G_(cr.astype(np.float32), 1.6) * 1.5
     # seams and stitching
-    lab = own; edge = np.zeros((S, S), bool); edge[:, 1:] |= lab[:, 1:] != lab[:, :-1]; edge[1:] |= lab[1:] != lab[:-1]; edge |= lm == 0; d = edt(~edge).astype(np.float32); ds = G_(d, 2.); gy, gx = np.gradient(ds); gl = np.hypot(gx, gy) + 1e-6; gx, gy = gx / gl, gy / gl; d *= mm
+    big = own.copy(); n_ = np.bincount(own[own >= 0].ravel()); tiny = np.isin(own, np.where(n_ < .0022 * S * S)[0]) | (own < 0); ix = edt(tiny, return_distances=False, return_indices=True); lab = np.where(tiny & (edt(tiny) < 60 * S / 4096), own[ix[0], ix[1]], own); edge = np.zeros((S, S), bool); edge[:, 1:] |= lab[:, 1:] != lab[:, :-1]; edge[1:] |= lab[1:] != lab[:-1]; edge |= (lm == 0) & (edt(lm == 0) > 10 * S / 4096); d = edt(~edge).astype(np.float32); ds = G_(d, 2.); gy, gx = np.gradient(ds); gl = np.hypot(gx, gy) + 1e-6; gx, gy = gx / gl, gy / gl; d *= mm
     h -= f['seam'] * .55 * np.exp(-(d / 1.0) ** 2) - f['seam'] * .22 * np.exp(-((d - 2.6) / 1.4) ** 2); colour *= (1 - .22 * f['seam'] * np.exp(-(d / 1.1) ** 2))[..., None]
     for pcs, offs, col, w in f['stitch']:
         m = np.isin(own, pcs)

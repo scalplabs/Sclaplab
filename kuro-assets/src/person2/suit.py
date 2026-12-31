@@ -36,7 +36,7 @@ def suit(rig, g, b, W, sh, level=1, opt=None):
     for d in ('LR' if trs.any() else ''):                                # legs fall straight: the hem keeps the width of the leg above it, a little wider still
         sg = 1 if d == 'L' else -1; k_, f = rig.P['shin.' + d], rig.P['foot.' + d]; m = np.where(trs & (P[:, 0] * sg > 0) & (P[:, 1] < kn + .03))[0]; yy = P[m, 1]; lo_ = yy.min(); cx = np.interp(yy, [f[1], k_[1]], [f[0], k_[0]]); cz = np.interp(yy, [f[1], k_[1]], [f[2], k_[2]]); ymid = (yy > lo_ + .055) & (yy < lo_ + .13); r = np.hypot(P[m, 0] - cx, P[m, 2] - cz); R0 = np.percentile(r[ymid], 60); bins = np.linspace(lo_, lo_ + .10, 9); prof = np.array([np.percentile(r[np.abs(yy - q) < .012], 60) if (np.abs(yy - q) < .012).sum() > 4 else R0 for q in bins]); t_ = np.clip((kn + .02 - yy) / (kn + .02 - lo_), 0, 1); fac = np.where(yy < lo_ + .10, np.maximum(R0 / np.interp(yy, bins, prof), 1.), 1.) * (1 + opt.get('flare', .12) * t_); P[m, 0] = cx + (P[m, 0] - cx) * fac; P[m, 2] = cz + (P[m, 2] - cz) * fac
     F, U = C.quads(g['sizes'], g['fv'], g['fuv']); UV = g['uv'][np.maximum(U, 0)]; n = len(P); X = [P, Wg, L[:, None], grow[:, None], ch[:, None].astype(float)]; seam = np.array([len(o) > 1 for o in on], float)
-    if (~trs).any() and trs.any(): ok = ~((trs[F] | (F < 0)).all(1) & (y[F].min(1) > min(hip + .03, y[tor].min() + .075))); F, UV = F[ok], UV[ok]                # trouser top hidden by the jacket
+    if (~trs).any() and trs.any(): ok = ~((trs[F] | (F < 0)).all(1) & (y[F].min(1) > min(hip + .03, y[tor].min() + (.24 if opt.get('long') else .075)))); F, UV = F[ok], UV[ok]                # trouser top hidden by the jacket
     if q_.get('patch') and fixed.any():                                # open jacket over a shirt: drop the shirt where the jacket always hides it, sink the rest a little
         lo_ = [c for c in q_['fixed'] if (ch == c).any() and y[ch == c].min() < neck - .25]; sf = np.isin(ch, lo_); NN = C.normals(P, F); jt = np.where(tor & ~patch)[0]; d_, j_ = C.cKDTree(P[jt]).query(P); up = ((P[jt[j_]] - P) * NN).sum(1); cov = sf & (((np.abs(P[:, 0]) > .085) | (y > neck - .10) & (np.abs(P[:, 0]) > .080)) & (d_ < .06)); ok = ~((cov[F] | (F < 0)).all(1)); F, UV = F[ok], UV[ok]
         P = P - NN * (.006 * sf * smooth01(.045, .075, np.abs(P[:, 0])))[:, None]; X[0] = P
@@ -56,8 +56,8 @@ def suit(rig, g, b, W, sh, level=1, opt=None):
         hem_ = P[tor, 1].min(); fr_ = np.where(tor & (np.abs(P[:, 0]) < .045) & (P[:, 2] > rig.P['hips'][2]) & (P[:, 1] < hip + .02) & (P[:, 1] > hem_ + .17))[0]; a_, b_ = fr_[P[fr_, 0] > .0], fr_[P[fr_, 0] <= .0]
         if len(a_) and len(b_): e_, q_j = C.cKDTree(P[b_]).query(P[a_]); k_ = e_ < .03; pr = np.stack([a_[k_], b_[q_j[k_]]], 1); o_, st_ = C.color(pr, len(P)); pr = pr[o_]; cl.sets.append((pr.astype(np.int64), st_.astype(np.int64), np.linalg.norm(P[pr[:, 0]] - P[pr[:, 1]], axis=1), np.full(len(pr), .95), np.full(len(pr), .8)))
     ti = np.where(trs)[0]; ji = np.where(tor & (L > 0) & (P[:, 1] < (P[trs, 1].max() if trs.any() else -9) + .03))[0]
-    if len(ti) and len(ji): cl.over = (ji, ti[C.cKDTree(P[ti]).query(P[ji], k=40)[1]], .005)
-    if patch.any(): cl.w[patch] = 0; bi = np.where(tor & ~patch)[0]; cl.ride = (np.where(patch)[0], bi[C.cKDTree(P[bi]).query(P[patch], k=8)[1]])
+    if len(ti) and len(ji): cl.over = (ji, ti[C.cKDTree(P[ti]).query(P[ji], k=200 if opt.get('long') else 40)[1]], .011 if opt.get('long') else .005)
+    if patch.any(): cl.w[patch] = 0; bi = np.where(tor & ~patch)[0]; cl.ride = (np.where(patch)[0], bi[C.cKDTree(P[bi]).query(P[patch], k=16)[1]])
     def zone(X):                                                       # shoulders + armpits, hips + crotch
         z = np.zeros(len(X))
         for n, r in (('upper_arm.L', .17), ('upper_arm.R', .17), ('thigh.L', .16), ('thigh.R', .16)): z = np.maximum(z, 1 - smooth01(r * .6, r, np.linalg.norm(X - rig.P[n], axis=1)))

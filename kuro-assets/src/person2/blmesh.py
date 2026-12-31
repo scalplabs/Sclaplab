@@ -57,7 +57,12 @@ def studio(w, h, samples=32, bg=(.52, .54, .57)):
 def shot(cam, loc, tgt, lens, out):
     cam.location = loc; cam.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); cam.data.lens = lens; bpy.context.scene.render.filepath = out; bpy.ops.render.render(write_still=True)
 def skin_light():
-    """glTF has no light-through-skin setting: turned on here for the Cycles renders"""
+    """glTF has no light-through-skin setting: turned on here for the Cycles renders. The three skin pieces become one object, or light stops at their borders"""
+    obs = [o for o in bpy.data.objects if o.type == 'MESH' and o.name.split('.')[0] in ('mh_body', 'mh_skin', 'mh_hands')]
+    for rig in {o.parent for o in obs}:
+        g = [o for o in obs if o.parent == rig]; a = [o for o in g if o.name.startswith('mh_body')]
+        if a and len(g) > 1:
+            bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in g]; bpy.context.view_layer.objects.active = a[0]; bpy.ops.object.join()
     for m in bpy.data.materials:
         if m.name.startswith('skin') and m.use_nodes:
             b = [n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]; b.inputs['Subsurface Weight'].default_value = .75; b.inputs['Subsurface Radius'].default_value = (1., .36, .18); b.inputs['Subsurface Scale'].default_value = .0030

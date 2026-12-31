@@ -16,7 +16,7 @@ def charts(p):
     from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components as cc
     st = np.r_[0, np.cumsum(p['sizes'])]; a = []; b = []
     for s, e in zip(st[:-1], st[1:]): f = p['fuv'][s:e]; a += list(f); b += list(np.roll(f, 1))
-    n, l = cc(coo_matrix((np.ones(len(a)), (a, b)), (len(p['uv']),) * 2), directed=False); v = np.full(len(p['P']), -1); v[p['fv']] = l[p['fuv']]
+    n, l = cc(coo_matrix((np.ones(len(a)), (a, b)), (len(p['uv']),) * 2), directed=False); p['uvlab'] = l; v = np.full(len(p['P']), -1); v[p['fv']] = l[p['fuv']]
     on = [set() for _ in range(len(p['P']))]
     for x, u in zip(p['fv'], p['fuv']): on[x].add(l[u])
     return v, on                                                       # chart per vertex, charts touching each vertex (2+ = a seam)
