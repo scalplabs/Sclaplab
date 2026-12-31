@@ -3,7 +3,7 @@ from person import *
 import cloth as C
 def smooth01(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 PARTS = {                                                              # which cut pieces (uv islands) of each garment are what
- 'male_elegantsuit01': dict(back=[5], front=[2, 4], slv=[7, 8, 9, 10], trs=[0, 1], fixed=[3, 6, 17, 18, 19, 20], crease=1),
+ 'male_elegantsuit01': dict(back=[5], front=[2, 4], slv=[7, 8, 9, 10], trs=[0, 1], fixed=[3, 6, 17, 18, 19, 20], ride=[21, 22], crease=1),
  'male_casualsuit03': dict(back=[2], front=[3, 4], slv=[5, 6, 7, 8], trs=[9, 10], fixed=[0, 1], crease=1),
  'male_casualsuit05': dict(back=[2], front=[0, 1, 3, 9], slv=[6, 12], trs=[19, 20], fixed=[15, 16, 17, 18], patch=[4, 5, 7, 8, 10, 11, 13, 14]),
  'male_casualsuit02': dict(back=[2], front=[3], slv=[4, 5], trs=[0, 1], fixed=[], loose=1),
@@ -12,8 +12,12 @@ def suit(rig, g, b, W, sh, level=1, opt=None):
     """g: garment dict in bind pose. -> adds F, UVc, S-subdivided P, W, leash, gap, grow, cand"""
     ch, on = charts(g); nm = rig.names; ia = nm.index; Wg = g['W'].copy(); P = g['P']; y = P[:, 1]; ax = np.abs(P[:, 0]); hip = rig.P['hips'][1]; sho = rig.P['upper_arm.L']; kn = rig.P['shin.L'][1]
     opt = opt or {}; q_ = {**dict(patch=[], skirt=[], trs=[]), **PARTS[g['name']]}; is_ = lambda k: np.isin(ch, q_[k])
-    patch = is_('patch') | np.isin(np.arange(len(P)), g.get('patch_v', [])); back = is_('back') & ~patch; fr = is_('front') | patch; tor = back | fr; slv, trs, skt, fixed = (is_(k) & ~patch for k in ('slv', 'trs', 'skirt', 'fixed'))
+    patch = is_('patch') | np.isin(ch, q_.get('ride', [])) | np.isin(np.arange(len(P)), g.get('patch_v', [])); back = is_('back') & ~patch; fr = is_('front') | patch; tor = back | fr; slv, trs, skt, fixed = (is_(k) & ~patch for k in ('slv', 'trs', 'skirt', 'fixed'))
     for d in 'LR': w = Wg[tor, ia('upper_arm.' + d)] * .25; Wg[tor, ia('upper_arm.' + d)] -= w; Wg[tor, ia('shoulder.' + d)] += w; w = Wg[tor, ia('thigh.' + d)] * (0. if opt.get('long') else .5); Wg[tor, ia('thigh.' + d)] -= w; Wg[tor, ia('hips')] += w
+    if opt.get('long'):                                                 # the skirt of a long coat hangs from the hips, a little wider at the hem, and only leans after the legs
+        P = P.copy(); m = (tor | patch) & (y < hip + .10); lo_ = y[tor].min(); k = smooth01(hip + .06, hip - .14, y[m]); s_ = 1 / (1 + np.exp(-P[m, 0] / .05)); tgt = np.zeros((m.sum(), len(nm))); tgt[:, ia('hips')] = .62; tgt[:, ia('thigh.L')] = .38 * s_; tgt[:, ia('thigh.R')] = .38 * (1 - s_)
+        Wg[m] = Wg[m] * (1 - k[:, None]) + tgt * k[:, None]; c_ = rig.P['hips'] + [0, 0, .005]; f_ = 1 + opt.get('flare', .13) * np.clip((hip + .08 - y[m]) / (hip + .08 - lo_), 0, 1) ** 1.1
+        P[m, 0] *= f_; P[m, 2] = c_[2] + (P[m, 2] - c_[2]) * f_; y = P[:, 1]; ax = np.abs(P[:, 0])
     L = np.full(len(P), .03)
     neck = rig.P['neck'][1]
     L[tor] = .004 + .026 * (1 - smooth01(hip + .12, hip + .40, y[tor])) + .050 * (1 - smooth01(hip - .06, hip + .14, y[tor])) + .012 * (1 - smooth01(neck - .22, neck - .02, y[tor])) * back[tor]
@@ -23,7 +27,7 @@ def suit(rig, g, b, W, sh, level=1, opt=None):
     L[trs] = np.where(y[trs] > hip + .06, 0, .004 + .030 * (1 - smooth01(hip - .12, hip + .06, y[trs])))
     hem = np.abs(P[:, 0]) * slv; L[slv] = np.minimum(L[slv], .005 + .16 * np.maximum(rig.P['hand.L'][0] + .012 - np.abs(P[slv, 0]), 0)); lo = P[trs, 1].min() if trs.any() else 0; L[trs] = np.minimum(L[trs], .006 + .075 * np.maximum(y[trs] - lo - .03, 0))
     if skt.any(): top = y[skt].max(); L[skt] = .10 * smooth01(top - .10, top - .45, y[skt]); L[skt & (y > top - .10)] = 0
-    if opt.get('long'): L[tor] = np.maximum(L[tor], .12 * (1 - smooth01(hip - .22, hip + .02, y[tor])))
+    if opt.get('long'): L[tor] = np.maximum(L[tor], .20 * (1 - smooth01(hip - .22, hip + .02, y[tor])))
     L[fixed] = 0
     grow = np.zeros(len(P)); grow[slv] = .026; grow[trs] = .003 * smooth01(kn - .16, kn - .02, y[trs]) * (1 - smooth01(hip - .15, hip - .05, y[trs])); grow[back & (y < neck - .1)] = .008
     if opt.get('slack'): grow[slv] = opt['slack'] * 1.4; grow[tor] = opt['slack'] * (1 - .8 * smooth01(neck - .16, neck - .06, y[tor])); grow[trs] = np.maximum(grow[trs], opt['slack'] * .45)
@@ -57,6 +61,13 @@ def suit(rig, g, b, W, sh, level=1, opt=None):
         if len(a_) and len(b_): e_, q_j = C.cKDTree(P[b_]).query(P[a_]); k_ = e_ < .03; pr = np.stack([a_[k_], b_[q_j[k_]]], 1); o_, st_ = C.color(pr, len(P)); pr = pr[o_]; cl.sets.append((pr.astype(np.int64), st_.astype(np.int64), np.linalg.norm(P[pr[:, 0]] - P[pr[:, 1]], axis=1), np.full(len(pr), .95), np.full(len(pr), .8)))
     ti = np.where(trs)[0]; ji = np.where(tor & (L > 0) & (P[:, 1] < (P[trs, 1].max() if trs.any() else -9) + .03))[0]
     if len(ti) and len(ji): cl.over = (ji, ti[C.cKDTree(P[ti]).query(P[ji], k=200 if opt.get('long') else 40)[1]], .011 if opt.get('long') else .005)
+    if opt.get('long') and len(ti):                                     # legs as round slices, measured on the trousers
+        J_ = np.where(tor & (L > 0) & (P[:, 1] < hip + .02))[0]; z0 = rig.P['hips'][2]; rg = []; R_ = []
+        for d, sg in (('L', 1), ('R', -1)):
+            ys = np.linspace(hip - .06, kn - .16, 11); leg = np.where((b['P'][:, 0] * sg > .0) & np.array([n_.split('.')[0] in ('thigh', 'shin') for n_ in dom]))[0]; tl = ti[P[ti, 0] * sg > 0]; r1 = []; r2 = []
+            for y_ in ys: a_ = leg[np.abs(b['P'][leg, 1] - y_) < .022]; c_ = b['P'][a_].mean(0); w_ = tl[np.abs(P[tl, 1] - y_) < .02]; r1.append(a_); r2.append(np.percentile(np.hypot(P[w_, 0] - c_[0], P[w_, 2] - c_[2]), 92))
+            rg.append(r1); R_.append(r2)
+        R_ = np.array(R_); R_[:, 0] = np.minimum(R_[:, 0], .086); R_[:, 1] = np.minimum(R_[:, 1], .096); cl.caps = dict(rings=rg, R=R_, J=J_, side=np.clip((P[J_, 2] - z0) / .05, -1, 1)); print('leg radii', np.round(R_[0], 3))
     if patch.any(): cl.w[patch] = 0; bi = np.where(tor & ~patch)[0]; cl.ride = (np.where(patch)[0], bi[C.cKDTree(P[bi]).query(P[patch], k=16)[1]])
     def zone(X):                                                       # shoulders + armpits, hips + crotch
         z = np.zeros(len(X))

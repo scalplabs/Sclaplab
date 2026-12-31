@@ -57,7 +57,10 @@ def tuck(s, cl, r, P, gap=.014):
     Jl = J[s['low'][J, 0] > .3]; lw = s['low'][Jl, 0]
     for f in range(len(r)):
         X = lbs(s['P'] + r[f], s['W'], P[f]); D = np.zeros_like(X)
-        for it in range(4):                                              # first the coat hem comes out from inside the thigh
+        for it in range(5 if cl.caps else 0):                            # smoothing let the coat sink into the legs again
+            Y = X + D; Z = Y.copy(); c_, f_ = C.ring(cl.caps, lbs(s['BP'], s['BW'], P[f])); C.legs(Z, cl.caps['J'], cl.caps['side'], c_, cl.caps['R'], f_, .013); D += Z - Y
+            for _ in range(2): D[Jl] = (.5 * D + .5 * (Sm @ D))[Jl]
+        for it in range(0 if cl.caps else 4):                            # first the coat hem comes out from inside the thigh
             Y = X + D; N = C.normals(Y, s['F']); d, i = cKDTree(Y[T]).query(Y[Jl], k=4); n = N[T][i].mean(1); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9; h = ((Y[Jl] - Y[T][i].mean(1)) * n).sum(1)
             on = (h < .010) & (h > -.05) & (d[:, 0] < .055) & ((n * N[Jl]).sum(1) > .15); D[Jl] += (np.clip(.010 - h, 0, .02) * on * lw)[:, None] * n
             for _ in range(3): D[Jl] = (.5 * D + .5 * (Sm @ D))[Jl]
@@ -85,12 +88,12 @@ def sim(who, names=None):
         pre = [P[0] * a_ + idle * (1 - a_) for a_ in np.linspace(0, 1, 15)] + ([P[0]] * 8 if not lp else P[:-1] * (2 if c.T < 1.5 else 1)); q = cl.run(frames(s, pre + P), 1 / FPS, sub=cfg.get('sub', 6))[len(pre):]
         r = np.stack([inv_lbs(x, s['W'], Mx) - s['P'] for x, Mx in zip(q, P)]).astype('f4')
         for k_ in range(10 if s['low'].any() else 0): r = r + (.5 * s['low'] * np.stack([s['Sm'] @ z_ - z_ for z_ in r])).astype('f4')      # no saw teeth along the coat front
-        if s['low'].any() and cl.over is not None:                       # smoothing may have pushed the coat into the trousers again: lift it back out
+        if s['low'].any() and cl.over is not None and cl.caps is None:                       # smoothing may have pushed the coat into the trousers again: lift it back out
             for f_ in range(len(r)):
                 X_ = lbs(s['P'] + r[f_], s['W'], P[f_])
                 for _ in range(3): X0_ = X_.copy(); C.layer(X_, cl.over[0], cl.over[1], C.normals(X_, s['F']), .010); d_ = X_ - X0_; X_ = X0_ + d_ + .5 * s['low'] * (s['Sm'] @ d_ - d_).clip(-.01, .01)
                 r[f_] = inv_lbs(X_, s['W'], P[f_]) - s['P']
-            print('tuck', round(tuck(s, cl, r, P), 4))
+        if s['low'].any() and cl.over is not None: print('tuck', round(tuck(s, cl, r, P), 4))
         if lp: k = min(6, m // 3); e = r[0] - r[-1]; r[-k - 1:] += np.linspace(0, 1, k + 1)[:, None, None] ** 1 * e            # close the loop
         res[n] = 1; np.savez(f'{WK}{who}_{n}.npz', t=ts, r=r); print(n, m + 1, lp, round(float(np.linalg.norm(r, axis=2).max()), 3), round(time.time() - t0), flush=True)
     return res

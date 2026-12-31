@@ -61,6 +61,24 @@ def layer(p, J, cand, N, gap):
         h = (p[i, 0] - p[j, 0]) * N[j, 0] + (p[i, 1] - p[j, 1]) * N[j, 1] + (p[i, 2] - p[j, 2]) * N[j, 2]
         if h < gap and h > -.08 and best < .0064:
             for a in range(3): p[i, a] += (gap - h) * N[j, a]
+@nb.njit(parallel=True, fastmath=True, cache=True)
+def legs(p, J, side, c, R, fw, gap):
+    """a hanging coat stays outside both legs: each leg is a chain of round slices (centres c[leg, k], radii R[leg, k]); front and back panels slide off to their own side"""
+    K = c.shape[1]
+    for q in nb.prange(len(J)):
+        i = J[q]
+        for rep in range(2):
+            for l in range(2):
+                bd = 1e-9; bx = 0.; by = 0.; bz = 0.
+                for k in range(K - 1):
+                    ax, ay, az = c[l, k, 0], c[l, k, 1], c[l, k, 2]; ux, uy, uz = c[l, k + 1, 0] - ax, c[l, k + 1, 1] - ay, c[l, k + 1, 2] - az
+                    t = ((p[i, 0] - ax) * ux + (p[i, 1] - ay) * uy + (p[i, 2] - az) * uz) / (ux * ux + uy * uy + uz * uz + 1e-12); t = min(max(t, 0.), 1.)
+                    dx, dy, dz = p[i, 0] - ax - t * ux, p[i, 1] - ay - t * uy, p[i, 2] - az - t * uz; d = (dx * dx + dy * dy + dz * dz) ** .5 + 1e-9; h = R[l, k] * (1 - t) + R[l, k + 1] * t + gap - d
+                    if h > bd:
+                        s = side[q] * .55; nx, ny, nz = dx / d + s * fw[0], dy / d + s * fw[1], dz / d + s * fw[2]; m = (nx * nx + ny * ny + nz * nz) ** .5 + 1e-9; bd = h; bx, by, bz = nx / m * h, ny / m * h, nz / m * h
+                p[i, 0] += bx; p[i, 1] += by; p[i, 2] += bz
+def ring(cp, b):
+    c = np.stack([[b[i].mean(0) for i in leg] for leg in cp['rings']]); f = np.cross(c[0, 0] - c[1, 0], [0., 1., 0.]); return c, f / (np.linalg.norm(f) + 1e-9)
 @nb.njit(fastmath=True, cache=True)
 def normals(P, F):
     N = np.zeros_like(P)
@@ -82,7 +100,7 @@ class Cloth:
             o, st = color(C, n); C = C[o]; L = np.linalg.norm(rest[C[:, 0]] - rest[C[:, 1]], axis=1)
             if grow is not None: L = L * (1 + (grow[C[:, 0]] + grow[C[:, 1]]) / 2)
             s.sets.append((C.astype(np.int64), st.astype(np.int64), L, np.full(len(C), float(kt)), np.full(len(C), float(kc))))
-        s.x = None; s.over = None; s.ride = None
+        s.x = None; s.over = None; s.ride = None; s.caps = None
     def run(s, frames, dt, sub=8, it=4, keep=None, g=9.81):
         """frames: iterable of (target positions, body points, body normals); returns the state after each frame"""
         out = []; pt = pb = None
@@ -96,7 +114,8 @@ class Cloth:
                 for _ in range(it):
                     for c in s.sets: solve(p, *c, s.w)
                     contact(p, x0, b, N, s.cand, s.gap, t, s.leash, s.fr / it, vb)
-                if s.over is not None: layer(p, s.over[0], s.over[1], normals(p, s.F), s.over[2])
+                if s.caps is not None: c_, f_ = ring(s.caps, b); legs(p, s.caps['J'], s.caps['side'], c_, s.caps['R'], f_, .014)
+                elif s.over is not None: layer(p, s.over[0], s.over[1], normals(p, s.F), s.over[2])
                 s.v = np.clip((p - x0) / h, -8, 8); s.x = p
             if s.ride is not None: i, nb_ = s.ride; s.x[i] = T[i] + (s.x[nb_] - T[nb_]).mean(1)       # sewn-on pockets follow the cloth below
             pt, pb = T, B; out.append(s.x.copy())
