@@ -16,6 +16,11 @@ class Out:
         if norm: d['normalized'] = True
         if mm: q = a.reshape(len(a), -1); d['min'] = [float(x) for x in q.min(0)]; d['max'] = [float(x) for x in q.max(0)]
         s.g['accessors'].append(d); return len(s.g['accessors']) - 1
+    def sparse(s, a):
+        """mostly-zero vec3 array: only the changed rows are stored"""
+        a = a.astype('f4'); i = np.where(np.abs(a).max(1) > 2e-6)[0]
+        if len(i) > .7 * len(a) or len(i) == 0: return s.acc(a, 'VEC3', None, True)
+        s.g['accessors'].append({'componentType': 5126, 'count': len(a), 'type': 'VEC3', 'min': [float(x) for x in a.min(0)], 'max': [float(x) for x in a.max(0)], 'sparse': {'count': len(i), 'indices': {'bufferView': s.view(i.astype('u4').tobytes()), 'componentType': 5125}, 'values': {'bufferView': s.view(a[i].tobytes())}}}); return len(s.g['accessors']) - 1
     def tex(s, path, q=90, size=None):
         k = (path, size)
         if k in s.im: return s.im[k]
@@ -50,7 +55,7 @@ class Out:
         at = {'POSITION': s.acc(P[vi].astype('f4'), 'VEC3', 34962, True), 'NORMAL': s.acc(N[vi].astype('f4'), 'VEC3', 34962), 'TEXCOORD_0': s.acc(uvv.astype('f4'), 'VEC2', 34962), 'JOINTS_0': s.acc(jj.astype('u1'), 'VEC4', 34962), 'WEIGHTS_0': s.acc(w.astype('f4'), 'VEC4', 34962)}
         pr = {'attributes': at, 'indices': s.acc(T.ravel().astype('u4'), 'SCALAR', 34963), 'material': mat}; m = {'name': name, 'primitives': [pr]}
         if morphs:
-            pr['targets'] = [{'POSITION': s.acc(dp[vi].astype('f4'), 'VEC3', 34962, True), 'NORMAL': s.acc(dn[vi].astype('f4'), 'VEC3', 34962)} for dp, dn in morphs]; m['extras'] = {'targetNames': mnames}; m['weights'] = [float(x) for x in (weights if weights is not None else np.zeros(len(morphs)))]
+            pr['targets'] = [{'POSITION': s.sparse(dp[vi]), 'NORMAL': s.sparse(dn[vi])} for dp, dn in morphs]; m['extras'] = {'targetNames': mnames}; m['weights'] = [float(x) for x in (weights if weights is not None else np.zeros(len(morphs)))]
         s.g['meshes'].append(m); return len(s.g['meshes']) - 1
     def clip(s, name, chans, extras=None):
         """chans: list of (node index, path, t, values)"""

@@ -1,6 +1,7 @@
 """textures, hair, face expressions, cloth morph targets -> GLB"""
 from build import *
 from PIL import Image
+FLOOR = ('idle', 'walk_real', 'jog_real', 'run_real', 'sprint_real', 'walk_turn', 'run_turn', 'run_stop_real', 'jump_real', 'pick_up', 'talk', 'wave', 'phone', 'think')      # clips whose soles are kept on, not in, the floor
 EXPR = {'smile': [('mouth-corner-puller', .75), ('eye-left-slit', .3), ('eye-right-slit', .3)], 'angry': [('eyebrows-left-down', .9), ('eyebrows-right-down', .9), ('mouth-compression', .5)],
         'sad': [('eyebrows-left-inner-up', .9), ('eyebrows-right-inner-up', .9), ('mouth-depression', .6)], 'surprised': [('eyebrows-left-up', .9), ('eyebrows-right-up', .9), ('mouth-open', .35), ('eye-left-opened-up', .6), ('eye-right-opened-up', .6)]}
 def weave(path, kind='twill', n=256):
@@ -16,9 +17,17 @@ def uvmask(g, ch, keep, size):
         if ch[g['fv'][a:b][0]] in keep: d.polygon([(u * size, (1 - v) * size) for u, v in g['uv'][g['fuv'][a:b]]], fill=255)
     return np.asarray(im.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(1.5))).astype(float) / 255
 def cloth_tex(src, out, cfg, g, ch, size=2048):
+    """dyes: list of (pieces, colour 0-255, how much of the photo's light and dark stays)"""
+    import tailor as TL
     im = np.asarray(Image.open(src).convert('RGB').resize((size, size), Image.LANCZOS)).astype(float); r = np.random.default_rng(4); n1 = r.normal(0, 1, (size, size)); n2 = np.asarray(Image.fromarray((r.random((size // 2, size // 2)) * 255).astype('u1')).resize((size, size), Image.BICUBIC)) / 127.5 - 1
-    k = uvmask(g, ch, cfg.get('dye', [0, 1, 2, 4, 5, 7, 8, 9, 10]), size)[:, :, None] if cfg.get('dye', 1) else 1.; f = np.array(cfg.get('tint', (1, 1, 1))) * cfg.get('gain', 1.); mel = 1 + (n1 * .055 + n2 * .05)[:, :, None]
-    Image.fromarray(np.clip(im * (1 - k) + im * f * mel * k, 0, 255).astype('u1')).save(out, quality=92)
+    if g['name'] == 'male_elegantsuit01':                                # the photo's black rim around shirt and cuffs would show as a line at the collar
+        from PIL import ImageFilter
+        k = uvmask(g, ch, [3, 6, 17, 18, 19, 20], size); er = np.asarray(Image.fromarray((k * 255).astype('u1')).filter(ImageFilter.MinFilter(25)).filter(ImageFilter.GaussianBlur(2))) / 255; k = k * (1 - er) * (1 - uvmask(g, ch, [2, 4], size)); f = np.clip((150 - im.mean(2)) / 40, 0, 1) * np.clip((22 - (im.max(2) - im.min(2))) / 6, 0, 1); f = (f * k)[:, :, None]; im = im * (1 - f) + 206. * f
+    for pc, col, keep in cfg['dyes']:
+        k = uvmask(g, ch, pc, size)[:, :, None]; l = im.mean(2); m = max((l * k[:, :, 0]).sum() / k.sum(), 4.); mel = 1 + (n1 * .05 + n2 * .05) * cfg.get('melange', 1.)
+        new = np.array(col, float) * ((1 - keep) + keep * np.clip(l / m, .2, 2.2) + 0)[:, :, None] * mel[:, :, None]; im = im * (1 - k) + new * k
+    for i, c in enumerate(g.get('sw', [])): u, v = TL.swatch(i); x, y = int(u * size), int((1 - v) * size); im[max(y - 9, 0):y + 9, max(x - 9, 0):x + 9] = c
+    Image.fromarray(np.clip(im, 0, 255).astype('u1')).save(out, quality=93)
 def glb(who, only=None):
     cfg, V, fl, rig, G, W, b, g, sh, s = setup(who); o = Out(); N0 = G.N; eye = rig.P['eye.L']
     # nodes: same tree and names, new proportions
@@ -57,32 +66,60 @@ def glb(who, only=None):
     from scipy.spatial import cKDTree
     for kind, i_, nm, col in (('eyebrows', cfg['brow'], 'brow_hairs', cfg.get('browc', (.10, .075, .065))), ('eyelashes', cfg['lash'], 'lashes', (.02, .015, .015))):
         c = find(kind, i_); p = M.proxy(c['file'], V); Fp, Up = C.quads(p['sizes'], p['fv'], p['fuv']); Pp = p['P']
-        if kind == 'eyelashes': _, j = cKDTree(V).query(Pp); Pp = Pp + (V[j] - Pp) * cfg.get('lash_short', .45)
+        if kind == 'eyelashes': _, j = cKDTree(V).query(Pp); Pp = Pp + (V[j] - Pp) * cfg.get('lash_short', .62)
         Wp = (W[p['refs']] * p['rw'][:, :, None]).sum(1).clip(0); Wp /= Wp.sum(1, keepdims=True); np_ = C.normals(Pp, Fp); mo = [((ex[k][p['refs']] * p['rw'][:, :, None]).sum(1) / 10, np_ * 0) for k in en]
         r_ = add(nm, o.mesh(nm, X(Pp), Fp, p['uv'][Up], Wp, J, o.mat(nm, TX + c['material']['diffuse'], col, .6, 'blend', two=True, spec=.2), np_, mo, en))
         if kind == 'eyebrows': brn = r_
         else: lan = r_
     if hs:
         st = f'{WK}strand.png'; HR.strand_texture(st); hv, hn, hu, hq, _ = HR.grow(hd, hs); Wh = np.zeros((len(hv), len(J))); Wh[:, rig.names.index('head')] = 1; add('hair', o.mesh('hair', hv, hq, hu, Wh, J, o.mat('hair', st, hs.get('color', (.035, .026, .022)), .58, 'mask', two=True, spec=.35), hn, vuv=True))
+    import acc
+    fit = acc.HeadFit(hd); parts = []; eR = rig.P['eye.R']
+    if 'glasses' in cfg: parts += acc.glasses(fit, eye, eR, **cfg['glasses'])
+    if 'cap' in cfg: parts += acc.cap(fit, eye[1], **cfg['cap'])
+    if 'helmet' in cfg: parts += acc.helmet(fit, eye[1], **cfg['helmet'])
+    for nm, v_, f_, m_ in parts:
+        Wh = np.zeros((len(v_), len(J))); Wh[:, rig.names.index('head')] = 1; mi = o.mat(nm, None, m_['color'], m_['rough'], 'blend' if 'alpha' in m_ else None, two='alpha' in m_ or m_.get('two', False)); pm = o.g['materials'][mi]['pbrMetallicRoughness']; pm['metallicFactor'] = m_.get('metal', 0.)
+        if 'alpha' in m_: pm['baseColorFactor'][3] = m_['alpha']
+        add(nm, o.mesh(nm, v_, f_, np.zeros((len(v_), 2)), Wh, J, mi, C.normals(v_, f_), vuv=True))
     # shoes
     Fs, Us = C.quads(sh['sizes'], sh['fv'], sh['fuv']); S, Fs1, UVs = C.subdivide(Fs, len(sh['P']), sh['uv'][np.maximum(Us, 0)]); Ps = S @ sh['P']; add('shoes', o.mesh('shoes', Ps, Fs1, UVs, S @ sh['W'], J, o.mat('shoes', TX + sh['mat']['diffuse'], cfg.get('shoe_tint', (1, 1, 1)), cfg.get('shoe_rough', .38)), C.normals(Ps, Fs1)))
     # cloth: folds of every clip as a few shared shapes
     rs = {a['name']: np.load(f"{WK}{who}_{a['name']}.npz") for a in G.g['animations'] if (not only or a['name'] in only) and os.path.exists(f"{WK}{who}_{a['name']}.npz")}; act = np.where(s['leash'] > 0)[0]
-    A = np.concatenate([d['r'][::2 if len(d['r']) < 70 else 4][:, act] for d in rs.values()]).reshape(-1, len(act) * 3).astype('f4'); mean = A.mean(0); A -= mean; K = min(cfg.get('shapes', 28), len(A)); ev, U_ = np.linalg.eigh(A @ A.T); U_ = U_[:, ::-1][:, :K]; B = (U_.T @ A); B /= np.linalg.norm(B, axis=1, keepdims=True); print('cloth shapes', K, 'energy', round(float(ev[::-1][:K].sum() / ev.sum()), 4), 'frames', len(A))
-    P = s['P'].copy(); P[act] += mean.reshape(-1, 3); wt = {n: (d['r'][:, act].reshape(len(d['r']), -1) - mean) @ B.T for n, d in rs.items()}; sc = np.maximum(np.max([np.abs(w).max(0) for w in wt.values()], 0), 1e-6)
-    err = [np.linalg.norm(((d['r'][len(d['r']) // 2][act].ravel() - mean) - wt[n][len(d['r']) // 2] @ B).reshape(-1, 3), axis=1) for n, d in rs.items()]; print('rebuild error mm: mean', round(float(np.mean([x.mean() for x in err])) * 1000, 2), '99%', round(float(np.max([np.percentile(x, 99) for x in err])) * 1000, 2))
-    n0 = C.normals(P, s['F']); mo = []
-    for k in range(K): d = np.zeros_like(P); d[act] = (B[k] * sc[k]).reshape(-1, 3); mo.append((d, (C.normals(P + d * .5, s['F']) - n0) * 2))
-    ct = f'{WK}{who}_cloth.jpg'; cloth_tex(TX + g['mat']['diffuse'], ct, cfg, g, charts(g)[0]); wv = f"{WK}weave_{cfg.get('weave', 'twill')}.png"; weave(wv, cfg.get('weave', 'twill')); w0 = wt['idle'][0] / sc if 'idle' in wt else None
-    gn = add('outfit', o.mesh('outfit', P, s['F'], s['UV'], s['W'], J, o.mat('outfit', ct, rough=cfg.get('cloth_rough', .82), normal=wv, nscale=cfg.get('nscale', 70.), nstr=cfg.get('nstr', .55), spec=cfg.get('cloth_spec', .35), two=True), n0, mo, [f'fold{k:02d}' for k in range(K)], w0))
+    A = np.concatenate([d['r'][::2 if len(d['r']) < 70 else 4][:, act] for d in rs.values()]).astype('f4'); fw = np.concatenate([np.full(len(d['r'][::2 if len(d['r']) < 70 else 4]), 4. if n in FLOOR else 1.) for n, d in rs.items()]); mean = np.average(A, axis=0, weights=fw); A -= mean
+    Pa = s['P'][act]; lb = s['lab'][act]; hip = rig.P['hips'][1]; slv, trs = lb[:, 1].clip(0, 1), np.maximum(lb[:, 2], lb[:, 6]).clip(0, 1); sx = 1 / (1 + np.exp(-Pa[:, 0] / .012)); low = 1 / (1 + np.exp((Pa[:, 1] - hip - .16) / .035)); body_ = 1 - np.maximum(slv, trs)
+    reg = [r_ for r_ in (slv * sx, slv * (1 - sx), body_ * low, body_ * (1 - low), trs * sx, trs * (1 - sx)) if r_.max() > .5]; sm_ = sum(reg); reg = [r_ / np.maximum(sm_, 1e-6) for r_ in reg]; KR_ = cfg.get('shapes', 22); BS = []
+    for r_ in reg:                                                     # every part of the garment gets its own small set of folds; the parts overlap softly
+        i = np.where(r_ > 1e-3)[0]; X = (A[:, i] * r_[i, None] * fw[:, None, None] ** .5).reshape(len(A), -1); k = min(KR_, len(A)); _, U_ = np.linalg.eigh(X @ X.T); U_ = U_[:, ::-1][:, :k]; Bk = U_.T @ X; Bk /= np.maximum(np.linalg.norm(Bk, axis=1, keepdims=True), 1e-9); BS.append((i, r_[i, None], Bk))
+    def project(r): x = r - mean; return np.concatenate([(x[:, i] * w).reshape(len(x), -1) @ B.T for i, w, B in BS], 1)
+    def rebuild(w):
+        x = np.zeros((len(w),) + mean.shape, 'f4'); o_ = 0
+        for i, _, B in BS: x[:, i] += (w[:, o_:o_ + len(B)] @ B).reshape(len(w), -1, 3); o_ += len(B)
+        return x
+    P = s['P'].copy(); P[act] += mean; wt = {n: project(d['r'][:, act]) for n, d in rs.items()}; K = sum(len(B) for _, _, B in BS); sc = np.maximum(np.max([np.abs(w).max(0) for w in wt.values()], 0), 1e-6)
+    for n, d in rs.items():
+        m_ = len(d['r']) // 2; e_ = np.linalg.norm(d['r'][m_][act] - mean - rebuild(wt[n][m_:m_ + 1])[0], axis=1) * 1000
+        if n in ('idle', 'walk_real', 'run_real', 'walk_turn', 'pick_up', 'sit_idle', 'kneel'): print(n, 'fold error mm mean %.1f 95%% %.1f max %.1f' % (e_.mean(), np.percentile(e_, 95), e_.max()))
+    tr_, to_ = s['lab'][:, 2] > .5, s['lab'][:, 0] > .5                      # trousers under the jacket sit a little closer to the body
+    if tr_.any(): hm = np.percentile(s['P'][to_, 1], 1); n0 = C.normals(P, s['F']); P -= n0 * (cfg.get('tuck', .013) * tr_ * HR.smooth01(hm - .015, hm + .03, s['P'][:, 1]))[:, None]
+    n0 = C.normals(P, s['F']); mo = []; k = 0
+    for i, _, B in BS:
+        for v_ in B: d = np.zeros_like(P); d[act[i]] = (v_ * sc[k]).reshape(-1, 3); mo.append((d, (C.normals(P + d * .5, s['F']) - n0) * 2)); k += 1
+    print('fold shapes', K)
+    ct = f'{WK}{who}_cloth.jpg'; cloth_tex(TX + g['mat']['diffuse'], ct, cfg, g, charts(g)[0]); wv = f"{WK}weave_{cfg.get('weave', 'twill')}.png"; weave(wv, cfg.get('weave', 'twill')); gnm = M.A + 'textures/' + g['mat'].get('normal', 'x') if isinstance(g['mat'].get('normal'), str) else ''; gnm = gnm if cfg.get('own_normal') and os.path.exists(gnm) else None
+    if gnm:                                                              # normal photo: flat outside the pieces and under the sewn-on swatches
+        nm_ = np.asarray(Image.open(gnm).convert('RGB').resize((2048, 2048), Image.LANCZOS)).copy(); nm_[nm_[:, :, 2] < 90] = (128, 128, 255); nm_[2048 - 40:, :1000] = (128, 128, 255); gnm = f'{WK}{who}_clothn.jpg'; Image.fromarray(nm_).save(gnm, quality=94)
+    if 1: w0 = wt['idle'][0] / sc if 'idle' in wt else None
+    gn = add('outfit', o.mesh('outfit', P, s['F'], s['UV'], s['W'], J, o.mat('outfit', ct, rough=cfg.get('cloth_rough', .82), normal=gnm or wv, nscale=None if gnm else cfg.get('nscale', 70.), nstr=cfg.get('nstr', .55), spec=cfg.get('cloth_spec', .35), two=True), n0, mo, [f'fold{k:02d}' for k in range(K)], w0))
     # clips
     old_w = G.idx['mh_body']
     for a in G.g['animations']:
         n = a['name']
         if n not in rs: continue
         c = Clip(rig, G, n); L = [(nid[b_], 'rotation', v[0], v[1]) for b_, v in c.rot.items()]
-        if c.tr: q = c.place(c.tr[1]); q[:, 2] -= rig.P['hips'][2] - c.z0; L.append((nid['hips'], 'translation', c.tr[0], q))
+        lowest = lambda x: min(lbs(sh['P'], sh['W'], c.pose(x))[:, 1].min(), 0.)
+        if c.tr: q = c.place(c.tr[1]); lf = np.array([-lowest(x) if n in FLOOR else 0. for x in c.tr[0]]); lf = np.where(lf < .06, lf, .06); q[:, 1] += np.convolve(np.pad(lf, 3, 'wrap' if n in ('walk_real', 'jog_real', 'run_real', 'sprint_real') else 'edge'), np.ones(7) / 7, 'valid'); q[:, 2] -= rig.P['hips'][2] - c.z0; L.append((nid['hips'], 'translation', c.tr[0], q))
         w = c.c.get(('mh_body', 'weights'))
         if w is not None and np.abs(w[1]).max() > 1e-4: L += [(x, 'weights', w[0], w[1].reshape(len(w[0]), -1)) for x in (bn, brn, lan)]
-        L.append((gn, 'weights', rs[n]['t'], wt[n] / sc)); o.clip(n, L, a.get('extras'))
+        L.append((gn, 'weights', rs[n]['t'], wt[n] / sc)); ex_ = dict(a.get('extras') or {}); ex_.update({k: ex_[k] * c.k for k in ('speed_mps',) if k in ex_}); o.clip(n, L, ex_ or None)
     o.save(f'{WK}{who}.glb'); print('saved', os.path.getsize(f'{WK}{who}.glb') // 1024, 'KB', 'verts', len(P1), len(P))

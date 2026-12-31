@@ -1,0 +1,3 @@
+Body shape, skin photos, garment patterns, shoes, eyes, brows and lashes of the people in glb/ka_person2_*.glb come from
+MakeHuman community assets (CC0), read from the npm package ara3d-data. Fitting, tailoring, dyeing, cloth simulation, hair,
+glasses, cap and helmet: KURO's own code in kuro-assets/src/person2.

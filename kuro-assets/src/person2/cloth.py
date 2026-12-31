@@ -82,7 +82,7 @@ class Cloth:
             o, st = color(C, n); C = C[o]; L = np.linalg.norm(rest[C[:, 0]] - rest[C[:, 1]], axis=1)
             if grow is not None: L = L * (1 + (grow[C[:, 0]] + grow[C[:, 1]]) / 2)
             s.sets.append((C.astype(np.int64), st.astype(np.int64), L, np.full(len(C), float(kt)), np.full(len(C), float(kc))))
-        s.x = None; s.over = None
+        s.x = None; s.over = None; s.ride = None
     def run(s, frames, dt, sub=8, it=4, keep=None, g=9.81):
         """frames: iterable of (target positions, body points, body normals); returns the state after each frame"""
         out = []; pt = pb = None
@@ -98,6 +98,7 @@ class Cloth:
                     contact(p, x0, b, N, s.cand, s.gap, t, s.leash, s.fr / it, vb)
                 if s.over is not None: layer(p, s.over[0], s.over[1], normals(p, s.F), s.over[2])
                 s.v = np.clip((p - x0) / h, -8, 8); s.x = p
+            if s.ride is not None: i, nb_ = s.ride; s.x[i] = T[i] + (s.x[nb_] - T[nb_]).mean(1)       # sewn-on pockets follow the cloth below
             pt, pb = T, B; out.append(s.x.copy())
         return out
     def candidates(s, P, B, groups, k=14):
