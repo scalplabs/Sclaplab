@@ -24,12 +24,13 @@ def suit(rig, g, b, W, sh, level=1, opt=None):
     if q_.get('loose') or opt.get('loose'): L[tor] = .004 + .034 * (1 - smooth01(neck - .20, neck - .04, y[tor]))                  # no lapel to hold it
     else: L[fr] = np.minimum(L[fr], .004 + .10 * np.maximum(ax[fr] - .05, 0) + .070 * (1 - smooth01(hip - .04, hip + .14, y[fr])))      # lapels and button line stay put
     s = np.abs(P[slv, 0]); sx = sho[0]; wr = rig.P['hand.L'][0]; L[slv] = .008 + .032 * smooth01(sx + .00, sx + .10, s) * (1 - .55 * smooth01(wr - .07, wr, s))
+    e_ = np.exp(-((s - rig.P['forearm.L'][0] + .03) / .10) ** 2); L[slv] *= 1 - .30 * e_                                              # no bag behind the elbow
     L[trs] = np.where(y[trs] > hip + .06, 0, .004 + .030 * (1 - smooth01(hip - .12, hip + .06, y[trs])))
     hem = np.abs(P[:, 0]) * slv; L[slv] = np.minimum(L[slv], .005 + .16 * np.maximum(rig.P['hand.L'][0] + .012 - np.abs(P[slv, 0]), 0)); lo = P[trs, 1].min() if trs.any() else 0; L[trs] = np.minimum(L[trs], .006 + .075 * np.maximum(y[trs] - lo - .03, 0))
     if skt.any(): top = y[skt].max(); L[skt] = .10 * smooth01(top - .10, top - .45, y[skt]); L[skt & (y > top - .10)] = 0
     if opt.get('long'): L[tor] = np.maximum(L[tor], .20 * (1 - smooth01(hip - .22, hip + .02, y[tor])))
     L[fixed] = 0
-    grow = np.zeros(len(P)); grow[slv] = .026; grow[trs] = .003 * smooth01(kn - .16, kn - .02, y[trs]) * (1 - smooth01(hip - .15, hip - .05, y[trs])); grow[back & (y < neck - .1)] = .008
+    grow = np.zeros(len(P)); grow[slv] = .012; grow[trs] = .003 * smooth01(kn - .16, kn - .02, y[trs]) * (1 - smooth01(hip - .15, hip - .05, y[trs])); grow[back & (y < neck - .1)] = .008
     if opt.get('slack'): grow[slv] = opt['slack'] * 1.4; grow[tor] = opt['slack'] * (1 - .8 * smooth01(neck - .16, neck - .06, y[tor])); grow[trs] = np.maximum(grow[trs], opt['slack'] * .45)
     P = P.copy()                                                       # pressed crease down the front and back of each trouser leg
     for d in ('LR' if q_.get('crease') and opt.get('crease', 1) else ''):

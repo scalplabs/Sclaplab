@@ -7,6 +7,9 @@
 - `walk_real`, `jog_real`, `run_real`, `sprint_real`은 제자리 동작. 앞으로 갈 때는 애니메이션 `extras.speed_mps` 속도로 옮기면 발이 미끄러지지 않음.
 - 옷 주름은 동작마다 천을 계산해서 `outfit` 메시의 `fold00…` 모양 가중치로 넣어 둠. 동작을 섞을 때(crossfade) 가중치도 같이 섞임.
 - 표정: `mh_body`, `brow_hairs`, `lashes`의 `smile`, `angry`, `sad`, `surprised`.
+- 2차 파일은 이름 끝에 `_r2`가 붙음. 피부가 `mh_body`(머리), `mh_hands`, `mh_skin`으로, 눈이 `eyes`(흰자), `iris`, `cornea`, `tear_line`으로 나뉨. 사람마다 걸음 속도가 달라 `extras.speed_mps`를 꼭 읽어야 함.
+- `_range` 클립은 동작이 아님. Blender가 `fold` 가중치의 음수 쪽을 잘라 내지 않게 하는 표시이므로 재생 목록에서 빼면 됨.
+- 피부를 더 부드럽게 보이게 하려면 피부 재질에 약한 Subsurface를 켬 (`src/person2/blmesh.py`의 `skin_light`).
 - Blender로 불러오면 동작이 NLA 트랙으로 들어옴. 물체와 셰이프 키 양쪽에서 같은 이름의 트랙만 켜야 함.
 
 만드는 법: `src/person2/cast.py`에 사람을 적고 `build.py <이름> sim`, `build.py <이름> glb`.

@@ -45,8 +45,8 @@ def cloth_joints(rig, g, ch):
     for a, b in zip(st[:-1], st[1:]):
         f = g['fv'][a:b]
         for i in range(len(f)): k = (min(f[i], f[(i + 1) % len(f)]), max(f[i], f[(i + 1) % len(f)])); ed[k] = ed.get(k, 0) + 1
-    rim = np.unique([v for k, c in ed.items() if c == 1 for v in k]); rim = rim[m[rim] & (np.abs(P[rim, 0]) < .12)] if len(rim) else rim
-    return dict(zones=z, sho=J['upper_arm.L'][0] + .03, torso=tor, sleeve=q['slv'], neck=J['neck'], hips=J['hips'], hand=J['hand.L'], collar=P[rim] if len(rim) else P[:1], holes=[(c, 1.) for c in cent])
+    rim = np.array([k for k, c in ed.items() if c == 1]).reshape(-1, 2); rim = rim[(m[rim] & (np.abs(P[rim, 0]) < .12)).all(1)] if len(rim) else rim; u_ = np.linspace(0, 1, 16)[None, :, None]; rim = (P[rim[:, :1]] * (1 - u_) + P[rim[:, 1:]] * u_).reshape(-1, 3)
+    return dict(zones=z, sho=J['upper_arm.L'][0] + .03, torso=tor, sleeve=q['slv'], neck=J['neck'], hips=J['hips'], hand=J['hand.L'], collar=rim if len(rim) else P[:1], holes=[(c, 1.) for c in cent])
 def glb(who, only=None):
     cfg, V, fl, rig, G, W, b, g, sh, s = setup(who); o = Out(); N0 = G.N; eye = rig.P['eye.L']
     # nodes: same tree and names, new proportions

@@ -45,6 +45,14 @@ def tailoring(cfg, g, rig, W):
         for a_, b_, sg in ((at(605, 520), at(680, 525), -1), (at(945, 520), at(877, 530), 1)): dn = np.array([0, -.050, 0]); it.append((*TL.flap(J_, (a_, b_, b_ + dn, a_ + dn), 0), me_))
         w_ = np.array([.066, nk[1] - .215, 0]); w_[2] = f(w_[0] + .05, w_[1], 0.)[2]; it.append((*TL.flap(J_, (w_ + [.098, .012, 0], w_, w_ - [0, .024, 0], w_ + [.098, -.012, 0]), 0, off=.0055, m=4), me_))
     if it: TL.sew(g, it, ref)
+def elbows(s, rig, r, P, n=14):
+    """the sleeve runs in one soft curve over the elbow instead of a knob"""
+    w = ((s['lab'][:, 1] > .5) * np.exp(-((np.abs(s['P'][:, 0]) - rig.P['forearm.L'][0]) / .065) ** 2))[:, None]; i = np.where(w[:, 0] > .02)[0]; A = s['Sm'][i]; wi = .6 * w[i]
+    for f in range(len(r)):
+        X = lbs(s['P'] + r[f], s['W'], P[f]); X0 = X.copy()
+        for _ in range(n): X[i] += wi * (A @ X - X[i])
+        r[f] = inv_lbs(X, s['W'], P[f]) - s['P']
+    return r
 def ride(X, X0, i, nb):
     """pockets and flaps turn with the piece of cloth they are sewn to"""
     a = X0[nb]; b = X[nb]; ca, cb = a.mean(1), b.mean(1); H = np.einsum('nki,nkj->nij', a - ca[:, None], b - cb[:, None]); na = np.cross(a[:, 1] - a[:, 0], a[:, 2] - a[:, 0])
@@ -83,7 +91,7 @@ LIGHT = ('smile', 'angry', 'sad', 'surprised', 'blink', 'eyes_closed', 'nod', 't
 def sim(who, names=None):
     cfg, V, fl, rig, G, W, b, g, sh, s = setup(who); cl = s['cl']; res = {}; t0 = time.time(); idle = Clip(rig, G, 'idle').pose(0.)
     cl.run(frames(s, [blend(rig, idle, t) for t in np.linspace(0, 1, 40)] + [idle] * 25), 1 / 30); x0 = cl.x.copy()
-    if names == ['quick']: r = np.stack([inv_lbs(x0, s['W'], idle) - s['P']] * 2).astype('f4'); np.savez(f'{WK}{who}_idle.npz', t=np.array([0., Clip(rig, G, 'idle').T]), r=r); return res
+    if names == ['quick']: r = np.stack([inv_lbs(x0, s['W'], idle) - s['P']] * 2).astype('f4'); r = elbows(s, rig, r, [idle, idle]); np.savez(f'{WK}{who}_idle.npz', t=np.array([0., Clip(rig, G, 'idle').T]), r=r); return res
     for a in G.g['animations']:
         n = a['name']
         if names and n not in names: continue
@@ -92,6 +100,7 @@ def sim(who, names=None):
         pre = [P[0] * a_ + idle * (1 - a_) for a_ in np.linspace(0, 1, 15)] + ([P[0]] * 8 if not lp else P[:-1] * (2 if c.T < 1.5 else 1)); q = cl.run(frames(s, pre + P), 1 / FPS, sub=cfg.get('sub', 6))[len(pre):]
         r = np.stack([inv_lbs(x, s['W'], Mx) - s['P'] for x, Mx in zip(q, P)]).astype('f4')
         for k_ in range(10 if s['low'].any() else 0): r = r + (.5 * s['low'] * np.stack([s['Sm'] @ z_ - z_ for z_ in r])).astype('f4')      # no saw teeth along the coat front
+        r = elbows(s, rig, r, P)
         if s['low'].any() and cl.over is not None and cl.caps is None:                       # smoothing may have pushed the coat into the trousers again: lift it back out
             for f_ in range(len(r)):
                 X_ = lbs(s['P'] + r[f_], s['W'], P[f_])
