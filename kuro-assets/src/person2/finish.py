@@ -126,7 +126,7 @@ def glb(who, only=None):
     S, Fs1, UVs = C.subdivide(Fs, len(sh['P']), sh['uv'][np.maximum(Us, 0)]); Ps = S @ sh['P']; add('shoes', o.mesh('shoes', Ps, Fs1, UVs, S @ sh['W'], J, o.mat('shoes', TX + sh['mat']['diffuse'], cfg.get('shoe_tint', (1, 1, 1)), cfg.get('shoe_rough', .38)), C.normals(Ps, Fs1)))
     # cloth: folds of every clip as a few shared shapes
     rs = {a['name']: np.load(f"{WK}{who}_{a['name']}.npz") for a in G.g['animations'] if (not only or a['name'] in only) and os.path.exists(f"{WK}{who}_{a['name']}.npz")}; act = np.where(s['leash'] > 0)[0]
-    A = np.concatenate([d['r'][::2 if len(d['r']) < 70 else 4][:, act] for d in rs.values()]).astype('f4'); fw = np.concatenate([np.full(len(d['r'][::2 if len(d['r']) < 70 else 4]), 4. if n in FLOOR else 1.) for n, d in rs.items()]); mean = np.average(A, axis=0, weights=fw); A -= mean
+    A = np.concatenate([d['r'][::1 if len(d['r']) < 40 else 2 if len(d['r']) < 70 else 4][:, act] for d in rs.values()]).astype('f4'); fw = np.concatenate([np.full(len(d['r'][::1 if len(d['r']) < 40 else 2 if len(d['r']) < 70 else 4]), 4. if n in FLOOR else 1.) for n, d in rs.items()]); mean = np.average(A, axis=0, weights=fw); A -= mean
     Pa = s['P'][act]; lb = s['lab'][act]; hip = rig.P['hips'][1]; slv, trs = lb[:, 1].clip(0, 1), np.maximum(lb[:, 2], lb[:, 6]).clip(0, 1); sx = 1 / (1 + np.exp(-Pa[:, 0] / .012)); low = 1 / (1 + np.exp((Pa[:, 1] - hip - .16) / .035)); body_ = 1 - np.maximum(slv, trs)
     reg = [r_ for r_ in (slv * sx, slv * (1 - sx), body_ * low, body_ * (1 - low), trs * sx, trs * (1 - sx)) if r_.max() > .5]; sm_ = sum(reg); reg = [r_ / np.maximum(sm_, 1e-6) for r_ in reg]; KR_ = cfg.get('shapes', 22); BS = []
     for r_ in reg:                                                     # every part of the garment gets its own small set of folds; the parts overlap softly
@@ -138,7 +138,7 @@ def glb(who, only=None):
         return x
     P = s['P'].copy(); P[act] += mean; wt = {n: project(d['r'][:, act]) for n, d in rs.items()}; K = sum(len(B) for _, _, B in BS); sc = np.maximum(np.max([np.abs(w).max(0) for w in wt.values()], 0), 1e-6)
     for n, d in rs.items():
-        m_ = len(d['r']) // 2; e_ = np.linalg.norm(d['r'][m_][act] - mean - rebuild(wt[n][m_:m_ + 1])[0], axis=1) * 1000
+        e_ = np.linalg.norm(d['r'][::3][:, act] - mean - rebuild(wt[n][::3]), axis=2).ravel() * 1000 if n in ('idle', 'walk_real', 'run_real', 'walk_turn', 'pick_up', 'sit_idle', 'kneel') else None
         if n in ('idle', 'walk_real', 'run_real', 'walk_turn', 'pick_up', 'sit_idle', 'kneel'): print(n, 'fold error mm mean %.1f 95%% %.1f max %.1f' % (e_.mean(), np.percentile(e_, 95), e_.max()))
     tr_, to_ = s['lab'][:, 2] > .5, s['lab'][:, 0] > .5                      # trousers under the jacket sit a little closer to the body
     if tr_.any(): hm = np.percentile(s['P'][to_, 1], 1); n0 = C.normals(P, s['F']); P -= n0 * (cfg.get('tuck', .013) * tr_ * HR.smooth01(hm - .015, hm + .03, s['P'][:, 1]))[:, None]
@@ -163,4 +163,5 @@ def glb(who, only=None):
         w = c.c.get(('mh_body', 'weights'))
         if w is not None and np.abs(w[1]).max() > 1e-4: L += [(x, 'weights', w[0], w[1].reshape(len(w[0]), -1)) for x in (bn, brn, lan)]
         L.append((gn, 'weights', rs[n]['t'], wt[n] / sc)); ex_ = dict(a.get('extras') or {}); ex_.update({k: ex_[k] * c.k * c.k_speed for k in ('speed_mps',) if k in ex_}); o.clip(n, L, ex_ or None)
+    o.clip('_range', [(gn, 'weights', np.array([0., .1], 'f4'), np.concatenate([-np.ones((1, K), 'f4'), np.zeros((1, K), 'f4')]))])      # Blender takes the allowed range of every fold from the first key of each clip; without this it cuts off negative folds
     o.save(f'{WK}{who}.glb'); print('saved', os.path.getsize(f'{WK}{who}.glb') // 1024, 'KB', 'verts', len(P1), len(P))

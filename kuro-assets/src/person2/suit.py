@@ -47,7 +47,7 @@ def suit(rig, g, b, W, sh, level=1, opt=None):
     lab = np.stack([tor, slv, trs, fixed, seam > 0, patch, skt], 1).astype(float)
     for _ in range(level): S, F, UV = C.subdivide(F, n, UV); n = S.shape[0]; X = [S @ x for x in X]; lab = S @ lab
     us = np.unique(F[F >= 0]); rm = np.full(n, -1); rm[us] = np.arange(len(us)); F = np.where(F >= 0, rm[F], -1); X = [x[us] for x in X]; lab = lab[us]
-    P, Wg, L, grow, _ = X; Wg = np.maximum(Wg, 0); Wg /= Wg.sum(1, keepdims=True); grow = grow[:, 0]; L = L[:, 0]; L[lab[:, 3] > .3] = 0; L[L < 1e-4] = 0
+    P, Wg, L, grow, _ = X; Wg = np.maximum(Wg, 0); Wg = np.where(Wg >= np.sort(Wg, 1)[:, -4:-3], Wg, 0); Wg /= Wg.sum(1, keepdims=True); grow = grow[:, 0]; L = L[:, 0]; L[lab[:, 3] > .3] = 0; L[L < 1e-4] = 0
     tor, slv, trs = (lab[:, i] > .5 for i in range(3)); patch, skt = lab[:, 5] > .5, lab[:, 6] > .5
     Fb, _ = C.quads(b['sizes'], b['fv']); use = np.zeros(len(b['P']), bool); use[Fb[b['keep'][Fb].all(1)]] = True; Fb = Fb[b['keep'][Fb].all(1)]
     Fs, _ = C.quads(sh['sizes'], sh['fv']); BP = np.concatenate([b['P'], sh['P']]); BW = np.concatenate([W, sh['W']]); BF = np.concatenate([Fb, np.where(Fs >= 0, Fs + len(b['P']), -1)]); nb_ = len(b['P'])

@@ -19,4 +19,4 @@ def make(src,dst,T,speed=0,loop=True,t0=0):
 sp={a['name']:a.get('extras',{}).get('speed_mps',0) for a in g.g['animations']}; have=set(sp)
 for d,s,T,t0,lp in (('A','walk_real',4.5,0,1),('B','run_real',3,0,1),('D','walk_turn',6.4,0,0),('E','run_turn',4.35,.35,0),('F','jump_real',2.6,1.1,0),('G','pick_up',3.1,0,0)):
     if s in have: make(s,d,T,sp[s] if lp else 0,bool(lp),t0)
-g.g['animations']=[a for a in g.g['animations'] if len(a['name'])==1]; g.save(sys.argv[2])
+g.g['animations']=[a for a in g.g['animations'] if len(a['name'])==1 or a['name']=='_range']; g.save(sys.argv[2])

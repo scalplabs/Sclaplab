@@ -58,12 +58,16 @@ def tuck(s, cl, r, P, gap=.014):
     for f in range(len(r)):
         X = lbs(s['P'] + r[f], s['W'], P[f]); D = np.zeros_like(X)
         for it in range(5 if cl.caps else 0):                            # smoothing let the coat sink into the legs again
-            Y = X + D; Z = Y.copy(); c_, f_ = C.ring(cl.caps, lbs(s['BP'], s['BW'], P[f])); C.legs(Z, cl.caps['J'], cl.caps['side'], c_, cl.caps['R'], f_, .013); D += Z - Y
+            Y = X + D; Z = Y.copy(); c_, f_ = C.ring(cl.caps, lbs(s['BP'], s['BW'], P[f])); C.legs(Z, cl.caps['J'], cl.caps['side'], c_, cl.caps['R'], f_, .017); D += Z - Y
             for _ in range(2): D[Jl] = (.5 * D + .5 * (Sm @ D))[Jl]
         for it in range(0 if cl.caps else 4):                            # first the coat hem comes out from inside the thigh
             Y = X + D; N = C.normals(Y, s['F']); d, i = cKDTree(Y[T]).query(Y[Jl], k=4); n = N[T][i].mean(1); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9; h = ((Y[Jl] - Y[T][i].mean(1)) * n).sum(1)
             on = (h < .010) & (h > -.05) & (d[:, 0] < .055) & ((n * N[Jl]).sum(1) > .15); D[Jl] += (np.clip(.010 - h, 0, .02) * on * lw)[:, None] * n
             for _ in range(3): D[Jl] = (.5 * D + .5 * (Sm @ D))[Jl]
+        if cl.caps:                                                      # trousers swinging wider than the leg slices are drawn in where the coat covers them
+            c_, _ = C.ring(cl.caps, lbs(s['BP'], s['BW'], P[f])); R = cl.caps['R']; Y = X + D; dc = cKDTree(Y[J]).query(Y[T])[0]; cov = np.clip((.10 - dc) / .05, 0, 1)
+            for l, sg in ((0, 1), (1, -1)):
+                m = np.where(s['P'][T, 0] * sg > 0)[0]; A = c_[l, :-1]; B_ = c_[l, 1:] - A; q = Y[T[m]][:, None] - A[None]; tt = (q * B_).sum(2) / (B_ ** 2).sum(1); tc = np.clip(tt, 0, 1); e = q - tc[..., None] * B_; dd = np.linalg.norm(e, axis=2); ex = dd - R[l, :-1] * (1 - tc) - R[l, 1:] * tc; k = ex.argmin(1); a_ = np.arange(len(m)); ok = (tt[a_, k] > 0) & (tt[a_, k] < 1) | ((k > 0) & (k < len(A) - 1)); w = np.maximum(ex[a_, k] - .002, 0) * ok * cov[m]; mx = max(mx, w.max()); D[T[m]] -= (w / dd[a_, k])[:, None] * e[a_, k]
         for it in range(3):
             Y = X + D; N = C.normals(Y, s['F']); d, i = cKDTree(Y[J]).query(Y[T], k=3); e = Y[T][:, None] - Y[J][i]; n = N[J][i]
             h = (e * n).sum(2); lat = np.sqrt(np.maximum(d ** 2 - h ** 2, 0)); w = 1 / (d ** 2 + 1e-6); w /= w.sum(1, keepdims=True)

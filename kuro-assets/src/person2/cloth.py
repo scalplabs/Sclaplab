@@ -114,7 +114,7 @@ class Cloth:
                 for _ in range(it):
                     for c in s.sets: solve(p, *c, s.w)
                     contact(p, x0, b, N, s.cand, s.gap, t, s.leash, s.fr / it, vb)
-                if s.caps is not None: c_, f_ = ring(s.caps, b); legs(p, s.caps['J'], s.caps['side'], c_, s.caps['R'], f_, .014)
+                if s.caps is not None: c_, f_ = ring(s.caps, b); legs(p, s.caps['J'], s.caps['side'], c_, s.caps['R'], f_, .018)
                 elif s.over is not None: layer(p, s.over[0], s.over[1], normals(p, s.F), s.over[2])
                 s.v = np.clip((p - x0) / h, -8, 8); s.x = p
             if s.ride is not None: i, nb_ = s.ride; s.x[i] = T[i] + (s.x[nb_] - T[nb_]).mean(1)       # sewn-on pockets follow the cloth below
