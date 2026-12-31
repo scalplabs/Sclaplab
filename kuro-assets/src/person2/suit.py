@@ -18,6 +18,9 @@ def suit(rig, g, b, W, sh, level=1, opt=None):
         P = P.copy(); m = (tor | patch) & (y < hip + .10); lo_ = y[tor].min(); k = smooth01(hip + .06, hip - .14, y[m]); s_ = 1 / (1 + np.exp(-P[m, 0] / .05)); tgt = np.zeros((m.sum(), len(nm))); tgt[:, ia('hips')] = .62; tgt[:, ia('thigh.L')] = .38 * s_; tgt[:, ia('thigh.R')] = .38 * (1 - s_)
         Wg[m] = Wg[m] * (1 - k[:, None]) + tgt * k[:, None]; c_ = rig.P['hips'] + [0, 0, .005]; f_ = 1 + opt.get('flare', .13) * np.clip((hip + .08 - y[m]) / (hip + .08 - lo_), 0, 1) ** 1.1
         P[m, 0] *= f_; P[m, 2] = c_[2] + (P[m, 2] - c_[2]) * f_; y = P[:, 1]; ax = np.abs(P[:, 0])
+    if skt.any():                                                       # one skirt for two legs: soft split between left and right, and below the knee it bends down with the shins
+        m = skt & (y < hip - .04); k = smooth01(hip - .04, hip - .22, y[m]); lr = 1 / (1 + np.exp(-P[m, 0] / .055)); f_ = .62 * smooth01(kn + .07, kn - .11, y[m]); tgt = np.zeros((m.sum(), len(nm)))
+        tgt[:, ia('hips')] = .10; tgt[:, ia('thigh.L')] = .90 * lr * (1 - f_); tgt[:, ia('thigh.R')] = .90 * (1 - lr) * (1 - f_); tgt[:, ia('shin.L')] = .90 * lr * f_; tgt[:, ia('shin.R')] = .90 * (1 - lr) * f_; Wg[m] = Wg[m] * (1 - k[:, None]) + tgt * k[:, None]
     L = np.full(len(P), .03)
     neck = rig.P['neck'][1]
     L[tor] = .004 + .026 * (1 - smooth01(hip + .12, hip + .40, y[tor])) + .050 * (1 - smooth01(hip - .06, hip + .14, y[tor])) + .012 * (1 - smooth01(neck - .22, neck - .02, y[tor])) * back[tor]
@@ -27,7 +30,7 @@ def suit(rig, g, b, W, sh, level=1, opt=None):
     e_ = np.exp(-((s - rig.P['forearm.L'][0] + .03) / .10) ** 2); L[slv] *= 1 - .30 * e_                                              # no bag behind the elbow
     L[trs] = np.where(y[trs] > hip + .06, 0, .004 + .030 * (1 - smooth01(hip - .12, hip + .06, y[trs])))
     hem = np.abs(P[:, 0]) * slv; L[slv] = np.minimum(L[slv], .005 + .16 * np.maximum(rig.P['hand.L'][0] + .012 - np.abs(P[slv, 0]), 0)); lo = P[trs, 1].min() if trs.any() else 0; L[trs] = np.minimum(L[trs], .006 + .075 * np.maximum(y[trs] - lo - .03, 0))
-    if skt.any(): top = y[skt].max(); L[skt] = .10 * smooth01(top - .10, top - .45, y[skt]); L[skt & (y > top - .10)] = 0
+    if skt.any(): top = y[skt].max(); L[skt] = .10 * smooth01(top - .10, top - .45, y[skt]) + .07 * smooth01(kn + .05, kn - .12, y[skt]); L[skt & (y > top - .10)] = 0
     if opt.get('long'): L[tor] = np.maximum(L[tor], .20 * (1 - smooth01(hip - .22, hip + .02, y[tor])))
     L[fixed] = 0
     grow = np.zeros(len(P)); grow[slv] = .012; grow[trs] = .003 * smooth01(kn - .16, kn - .02, y[trs]) * (1 - smooth01(hip - .15, hip - .05, y[trs])); grow[back & (y < neck - .1)] = .008

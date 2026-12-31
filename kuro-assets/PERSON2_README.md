@@ -1,6 +1,6 @@
 # KURO 사람 2세대 (`ka_person2_*.glb`)
 
-정장 남자 `suit`, 아저씨 `ajeossi`, 할머니 `grandma`, 경비원 `security_guard`, 배달원 `rider`, 꼬마 `kid_boy`, 과학 선생님 `science_teacher`.
+파일: `glb/ka_person2_<이름>_r2.glb`. 정장 남자 `suit`, 아저씨 `ajeossi`, 할머니 `grandma`, 경비원 `security_guard`, 배달원 `rider`, 꼬마 `kid_boy`, 과학 선생님 `science_teacher`.
 
 - 크기는 미터, y가 위, 앞은 +z. 뼈 이름은 `ka_human_hq`와 같아서 예전 코드를 그대로 쓸 수 있음.
 - 동작 45개가 모두 들어 있음 (`idle`, `talk`, `sit_idle` 등 예전 것 + 실제 사람 동작 `walk_real`, `jog_real`, `run_real`, `sprint_real`, `walk_turn`, `run_turn`, `run_stop_real`, `jump_real`, `pick_up`).
