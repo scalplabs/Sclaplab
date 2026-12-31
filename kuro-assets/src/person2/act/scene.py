@@ -35,6 +35,7 @@ for i in range(0, N, step):
         fr = min(int(round((T0 + i / FPS) * 30)), len(J['off']) - 1); fn = f'/tmp/scr_{os.getpid()}_{i:04d}.png'; props.page(J, fr).save(fn); im = bpy.data.images.load(fn); old = node.image; node.image = im
         if old: bpy.data.images.remove(old)
     for c in C:
+        if os.path.exists(f"{out}/{c['n']}/{i:04d}.jpg"): continue
         p = c['p'][i] + Z(c['of']); d = Z(c['d'] / np.linalg.norm(c['d'])); loc = p + d * c['di']; cam.location = loc; cam.rotation_euler = (Vector(p) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); cam.data.lens = c['le']; cam.data.sensor_fit = 'VERTICAL'; cam.data.sensor_height = 24; cam.data.clip_start = .01; sc.render.resolution_x, sc.render.resolution_y = c['wh']; tq = time.time(); sc.render.filepath = f"{out}/{c['n']}/{i:04d}.jpg"; bpy.ops.render.render(write_still=True); print('T', i, c['n'], round(time.time() - tq, 1), flush=True)
     if J: os.remove(fn)
 print('done', clip, k, 'frames', round((time.time() - t0) / max(k, 1), 2), 's each')

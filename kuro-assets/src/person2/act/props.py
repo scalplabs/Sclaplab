@@ -22,7 +22,7 @@ def feed(off, like):
         d.ellipse((24, y + 14, 72, y + 62), fill=[(255, 176, 120), (120, 190, 255), (150, 215, 160), (220, 160, 240)][i % 4]); d.text((86, y + 22), WHO_[i % 4], font=ft(27), fill=(25, 25, 30)); im.paste(pic(i, SW, 440), (0, y + 78)); heart(d, 46, y + 550, 17, (240, 60, 90) if like > 0 and i == k_like else (190, 190, 196)); d.text((78, y + 532), NM[i % 4], font=ft(27), fill=(40, 40, 46))
         if i == k_like and 0 < like < 1: s = 80 * np.sin(np.pi * min(like * 1.15, 1)) ** .6; heart(d, SW // 2, y + 290, s, (255, 255, 255))
     d.rectangle((0, 0, SW, 112), fill=(255, 255, 255)); d.text((28, 58), '오늘', font=ft(38), fill=(20, 20, 24)); d.line((0, 112, SW, 112), fill=(228, 228, 232), width=2); return bar(im, False)
-k_like = 3
+k_like = 2
 def viewer(i, zoom, sl):
     """one picture on black; zoom about the point between the fingers; sl: 0..1 slides on to the next picture"""
     im = Image.new('RGB', (SW, SH), (8, 8, 10)); cx, cy = SW * .47, SH * .36
