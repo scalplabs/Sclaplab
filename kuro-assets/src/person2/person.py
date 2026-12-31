@@ -24,7 +24,7 @@ class Clip:
     """a KURO clip read once; pose(t) gives the skin matrices for a new person"""
     def __init__(s, rig, glb, name):
         s.rig, s.c = rig, glb.clip(name); s.T = max(v[0][-1] for v in s.c.values()); s.name = name; s.k = rig.P['hips'][1] / rig.P0['hips'][1]
-        s.z0 = glb.T[glb.idx['hips']][2]; s.t0 = glb.T[glb.idx['hips']]; s.rot = {n: v for (n, p), v in s.c.items() if p == 'rotation' and n in rig.names}; s.tr = s.c.get(('hips', 'translation')); s.dq = {n: glb.Q[glb.idx[n]] for n in rig.names}
+        s.z0 = glb.T[glb.idx['hips']][2]; s.t0 = glb.T[glb.idx['hips']]; s.rot = {n: v for (n, p), v in s.c.items() if p == 'rotation' and n in rig.names}; s.tr = s.c.get(('hips', 'translation')); s.dq = {n: glb.Q[glb.idx[n]] for n in rig.names}; style(s, getattr(rig, 'gait', None))
     def quat(s, n, t):
         if n not in s.rot: return s.dq[n]
         tt, v, _ = s.rot[n]; i = min(max(np.searchsorted(tt, t) - 1, 0), max(len(tt) - 2, 0)); j = min(i + 1, len(tt) - 1); a = 0 if j == i else np.clip((t - tt[i]) / max(tt[j] - tt[i], 1e-9), 0, 1); q = v[j] if v[i] @ v[j] >= 0 else -v[j]; q = v[i] * (1 - a) + q * a; return q / np.linalg.norm(q)
@@ -32,6 +32,34 @@ class Clip:
         r = np.array([np.interp(t, s.tr[0], s.tr[1][:, k]) for k in range(3)]) if s.tr else s.t0; return s.place(r)
     def place(s, r): r = np.asarray(r); return np.stack([r[..., 0] * s.k, r[..., 1] * s.k, s.rig.P['hips'][2] + (r[..., 2] - s.z0) * s.k], -1)
     def pose(s, t): return s.rig.matrices({n: s.quat(n, t) for n in s.rig.names}, s.hips(t))
+LOCO = ('walk_real', 'jog_real', 'run_real', 'sprint_real', 'walk'); LOW = ('lie_back', 'sit_down', 'sit_idle', 'stand_up', 'kneel', 'type', 'pick_up', 'bow')
+def style(c, st):
+    """gives a clip the bearing of one person: stride, arm swing, turning of the trunk, posture, turned-out feet, tempo. In-place walks keep the sole on the floor and get their new speed"""
+    st = st or {}; rig = c.rig; c.k_speed = 1.
+    if not st or c.name in LOW: return c
+    base = lambda n: n.split('.')[0]; loco = c.name in LOCO; run = 'run' in c.name or 'jog' in c.name or 'sprint' in c.name; mv = loco or c.name in ('walk_turn', 'run_turn', 'run_stop_real')
+    feet = [np.array([rig.P[f'foot.{d}'][0], 0., rig.P[f'foot.{d}'][2] - .055]) for d in 'LR'] + [np.array([rig.P[f'toe.{d}'][0], 0., rig.P[f'toe.{d}'][2] + .055]) for d in 'LR']; fw = [rig.names.index(f'{b}.{d}') for b, d in (('foot', 'L'), ('foot', 'R'), ('toe', 'L'), ('toe', 'R'))]
+    def soles(ts): return np.array([[(m := c.pose(t)[i])[:3, :3] @ p + m[:3, 3] for i, p in zip(fw, feet)] for t in ts])
+    tt = c.tr[0] if c.tr else None; ref = soles(tt) if loco and c.tr else None
+    amp = {'thigh': st.get('legs', 1.), 'shin': st.get('legs', 1.) ** .7, 'foot': st.get('legs', 1.), 'upper_arm': st.get('arms', 1.), 'forearm': st.get('arms', 1.) ** .5, 'spine': st.get('trunk', 1.), 'chest': st.get('trunk', 1.), 'shoulder': st.get('trunk', 1.)}
+    ln = np.array(st.get('lean', (0, 0, 0)), float) + (np.array([st.get('run_lean', 0), 0, -st.get('run_lean', 0) * .5]) if run else 0); wr = {n: rig.W[rig.par[n]] if rig.par[n] else R.identity() for n in rig.names}
+    ex = {'spine': R.from_euler('x', ln[0], degrees=True), 'chest': R.from_euler('x', ln[1], degrees=True), 'neck': R.from_euler('x', ln[2] * .6, degrees=True), 'head': R.from_euler('x', ln[2] * .4, degrees=True)}
+    for d, s in (('L', 1), ('R', -1)):
+        ex['upper_arm.' + d] = R.from_euler('z', s * st.get('elbows', 0), degrees=True); ex['thigh.' + d] = R.from_euler('y', s * st.get('toe_out', 0), degrees=True)
+        if st.get('knees'): ex['thigh.' + d] = R.from_euler('x', -st['knees'], degrees=True) * ex['thigh.' + d]; ex['shin.' + d] = R.from_euler('x', 2 * st['knees'], degrees=True); ex['foot.' + d] = R.from_euler('x', -st['knees'], degrees=True)
+    for n in rig.names:
+        ts, v, i_ = c.rot.get(n, (np.array([0.]), np.array([c.dq[n]]), 'LINEAR')); q = R.from_quat(v)
+        if mv and base(n) in amp and len(ts) > 2 and (loco or base(n) not in ('thigh', 'shin', 'foot')): m = q.mean(); q = m * R.from_rotvec((m.inv() * q).as_rotvec() * amp[base(n)])
+        if n in ex: q = (wr[n].inv() * ex[n] * wr[n]) * q
+        if n in c.rot or n in ex: c.rot[n] = (ts if n in c.rot else np.array([0., c.T]), q.as_quat() if n in c.rot else np.repeat(q.as_quat(), 2, 0), i_)
+    if ref is not None:
+        r = c.tr[1].copy(); y0 = r[:, 1].mean(); r[:, 1] = y0 + (r[:, 1] - y0) * (st.get('bounce', 1.) if run or st.get('bounce', 1) > 1 else st.get('legs', 1.)); c.tr = (tt, r) + tuple(c.tr[2:]); new = soles(tt); dy = ref[:, :, 1].min(1) - new[:, :, 1].min(1); dy = np.convolve(np.pad(dy, 2, 'wrap'), [.1, .2, .4, .2, .1], 'valid'); r[:, 1] += dy / c.k; new[:, :, 1] += dy[:, None]
+        def sp(X):                                                     # how fast the planted foot travels backwards
+            v = -np.diff(X[..., 2], axis=0) / np.diff(tt)[:, None]; y = (X[1:, :, 1] + X[:-1, :, 1]) / 2; k = (y < y.min(0) + .014) & (v > 0); return np.median(v[k])
+        c.k_speed = sp(new) / sp(ref)
+    rt = st.get('rate', 1.) if mv else 1.
+    if rt != 1: c.c = {k: ((v[0] / rt,) + tuple(v[1:])) for k, v in c.c.items()}; c.rot = {k: ((v[0] / rt,) + tuple(v[1:])) for k, v in c.rot.items()}; c.tr = (c.tr[0] / rt,) + tuple(c.tr[1:]) if c.tr else None; c.T /= rt; c.k_speed *= rt
+    return c
 def relax_hands(rig, clip, t=0.):
     """rebinds the finger frames so that the clip's resting hand becomes a natural hanging hand: soft curl, fingers together, thumb beside the palm"""
     for d, sg in (('L', 1), ('R', -1)):
@@ -55,3 +83,12 @@ def face_mix(d):
         for s in 'lr':
             assert f'{g}/{s}-{n}' in N, k; o[f'{g}/{s}-{n}'] = w
     return o
+
+def rescale(V, spec):
+    """childlike or stocky proportions that the face and body sliders cannot reach: {'head': 1.12, 'hands': 1.05} scaled about the joint, softly blended"""
+    B, W, _ = M.weights(); J = M.joints(V); V = V.copy()
+    for k, f in (spec or {}).items():
+        names = {'head': lambda b: b in ('head',) or not (b.startswith(('upper', 'lower', 'foot', 'toe', 'wrist', 'finger', 'meta', 'spine', 'clav', 'shoulder', 'root', 'pelvis', 'breast', 'neck'))), 'hands': lambda b: b.startswith(('wrist', 'finger', 'meta'))}[k]
+        for d in (('L', 'R') if k == 'hands' else ('',)):
+            i = [n for n, b in enumerate(B) if names(b) and (not d or b.endswith('.' + d))]; w = W[:, i].sum(1).clip(0, 1)[:, None]; c = J['head____head'] if k == 'head' else J[f'wrist.{d}____head']; V = V + (V - c) * (np.asarray(f) - 1) * w
+    return V

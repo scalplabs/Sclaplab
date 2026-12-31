@@ -26,12 +26,15 @@ def suit(rig, g, b, W, sh, level=1, opt=None):
     if opt.get('long'): L[tor] = np.maximum(L[tor], .12 * (1 - smooth01(hip - .22, hip + .02, y[tor])))
     L[fixed] = 0
     grow = np.zeros(len(P)); grow[slv] = .026; grow[trs] = .003 * smooth01(kn - .16, kn - .02, y[trs]) * (1 - smooth01(hip - .15, hip - .05, y[trs])); grow[back & (y < neck - .1)] = .008
+    if opt.get('slack'): grow[slv] = opt['slack'] * 1.4; grow[tor] = opt['slack'] * (1 - .8 * smooth01(neck - .16, neck - .06, y[tor])); grow[trs] = np.maximum(grow[trs], opt['slack'] * .45)
     P = P.copy()                                                       # pressed crease down the front and back of each trouser leg
     for d in ('LR' if q_.get('crease') and opt.get('crease', 1) else ''):
         sg = 1 if d == 'L' else -1; a, k_, f = rig.P['thigh.' + d], rig.P['shin.' + d], rig.P['foot.' + d]; m = np.where(trs & (P[:, 0] * sg > .02) & (P[:, 1] < hip - .06))[0]; yy = P[m, 1]
         cx = np.where(yy > k_[1], np.interp(yy, [k_[1], a[1]], [k_[0], a[0]]), np.interp(yy, [f[1], k_[1]], [f[0], k_[0]])); cz = np.where(yy > k_[1], np.interp(yy, [k_[1], a[1]], [k_[2], a[2]]), np.interp(yy, [f[1], k_[1]], [f[2], k_[2]])) + .005
         dx, dz = P[m, 0] - cx, P[m, 2] - cz; r = np.hypot(dx, dz) + 1e-6; e = np.exp(-(dx / .016) ** 2) * smooth01(hip - .06, hip - .16, yy); P[m, 2] += np.sign(dz) * .009 * e; P[m, 0] -= dx * .10 * np.clip(np.abs(dz) / r, 0, 1)
     if trs.any(): lo = P[trs, 1].min(); up_ = .016 * smooth01(kn, lo, P[:, 1]) * trs if False else .016 * np.clip((kn - P[:, 1]) / (kn - lo), 0, 1) * trs; P[:, 1] += up_          # hem just touches the shoe
+    for d in ('LR' if trs.any() else ''):                                # legs fall straight: the hem keeps the width of the leg above it, a little wider still
+        sg = 1 if d == 'L' else -1; k_, f = rig.P['shin.' + d], rig.P['foot.' + d]; m = np.where(trs & (P[:, 0] * sg > 0) & (P[:, 1] < kn + .03))[0]; yy = P[m, 1]; lo_ = yy.min(); cx = np.interp(yy, [f[1], k_[1]], [f[0], k_[0]]); cz = np.interp(yy, [f[1], k_[1]], [f[2], k_[2]]); ymid = (yy > lo_ + .055) & (yy < lo_ + .13); r = np.hypot(P[m, 0] - cx, P[m, 2] - cz); R0 = np.percentile(r[ymid], 60); bins = np.linspace(lo_, lo_ + .10, 9); prof = np.array([np.percentile(r[np.abs(yy - q) < .012], 60) if (np.abs(yy - q) < .012).sum() > 4 else R0 for q in bins]); t_ = np.clip((kn + .02 - yy) / (kn + .02 - lo_), 0, 1); fac = np.where(yy < lo_ + .10, np.maximum(R0 / np.interp(yy, bins, prof), 1.), 1.) * (1 + opt.get('flare', .12) * t_); P[m, 0] = cx + (P[m, 0] - cx) * fac; P[m, 2] = cz + (P[m, 2] - cz) * fac
     F, U = C.quads(g['sizes'], g['fv'], g['fuv']); UV = g['uv'][np.maximum(U, 0)]; n = len(P); X = [P, Wg, L[:, None], grow[:, None], ch[:, None].astype(float)]; seam = np.array([len(o) > 1 for o in on], float)
     if (~trs).any() and trs.any(): ok = ~((trs[F] | (F < 0)).all(1) & (y[F].min(1) > min(hip + .03, y[tor].min() + .075))); F, UV = F[ok], UV[ok]                # trouser top hidden by the jacket
     if q_.get('patch') and fixed.any():                                # open jacket over a shirt: drop the shirt where the jacket always hides it, sink the rest a little
@@ -49,6 +52,9 @@ def suit(rig, g, b, W, sh, level=1, opt=None):
     cl = C.Cloth(P, F, L, np.zeros(len(P)), grow=grow, tension=.95, compress=.45, shear=.30, bend=.14, fr=.3, damp=.02)
     cl.candidates(P, BP, [(np.ones(len(P), bool), own), (slv & (np.minimum(*(np.linalg.norm(P - rig.P['upper_arm.' + d], axis=1) for d in 'LR')) > .15), trunk & (np.minimum(*(np.linalg.norm(BP - rig.P['upper_arm.' + d], axis=1) for d in 'LR')) > .15)), (trs & (P[:, 1] < P[trs, 1].min() + .035 if trs.any() else trs), shoe)])
     j = cl.cand[:, 0, 0]; h = ((P - BP[j]) * BN[j]).sum(1); cl.gap = np.where(L > 0, np.clip(h * .6, .002, .014), -1.); lowj = tor & (P[:, 1] < hip + .12) & (L > 0); cl.gap[lowj] = np.maximum(cl.gap[lowj], .002 + .016 * (1 - smooth01(hip + .02, hip + .12, P[lowj, 1])))
+    if opt.get('long'):                                                # buttoned almost to the hem: both front edges are held together, the last hand's width stays open
+        hem_ = P[tor, 1].min(); fr_ = np.where(tor & (np.abs(P[:, 0]) < .045) & (P[:, 2] > rig.P['hips'][2]) & (P[:, 1] < hip + .02) & (P[:, 1] > hem_ + .17))[0]; a_, b_ = fr_[P[fr_, 0] > .0], fr_[P[fr_, 0] <= .0]
+        if len(a_) and len(b_): e_, q_j = C.cKDTree(P[b_]).query(P[a_]); k_ = e_ < .03; pr = np.stack([a_[k_], b_[q_j[k_]]], 1); o_, st_ = C.color(pr, len(P)); pr = pr[o_]; cl.sets.append((pr.astype(np.int64), st_.astype(np.int64), np.linalg.norm(P[pr[:, 0]] - P[pr[:, 1]], axis=1), np.full(len(pr), .95), np.full(len(pr), .8)))
     ti = np.where(trs)[0]; ji = np.where(tor & (L > 0) & (P[:, 1] < (P[trs, 1].max() if trs.any() else -9) + .03))[0]
     if len(ti) and len(ji): cl.over = (ji, ti[C.cKDTree(P[ti]).query(P[ji], k=40)[1]], .005)
     if patch.any(): cl.w[patch] = 0; bi = np.where(tor & ~patch)[0]; cl.ride = (np.where(patch)[0], bi[C.cKDTree(P[bi]).query(P[patch], k=8)[1]])
@@ -57,7 +63,8 @@ def suit(rig, g, b, W, sh, level=1, opt=None):
         for n, r in (('upper_arm.L', .17), ('upper_arm.R', .17), ('thigh.L', .16), ('thigh.R', .16)): z = np.maximum(z, 1 - smooth01(r * .6, r, np.linalg.norm(X - rig.P[n], axis=1)))
         return z
     mT, mB = Mush(P, F, Wg, 36, zone(P) * (lab[:, 3] < .3)), Mush(BP, BF, BW, 14, zone(BP) * own)
-    return dict(mT=mT, mB=mB, P=P, W=Wg, F=F, UV=UV, leash=L, cl=cl, BP=BP, BW=BW, BF=BF, mat=g['mat'], lab=lab)
+    from scipy.sparse import coo_matrix, diags; q = F[:, 3] >= 0; e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[q][:, [2, 3]], F[q][:, [3, 0]]]); e = np.concatenate([e, e[:, ::-1]]); A_ = coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (len(P),) * 2).tocsr(); A_.data[:] = 1; dg = np.maximum(np.asarray(A_.sum(1)).ravel(), 1); Sm = diags(1 / dg) @ A_; low_ = (tor * (1 - smooth01(hip - .10, hip + .06, P[:, 1])) if opt.get('long') else 0 * P[:, 0]) + (skt * .6 if skt.any() else 0)
+    return dict(Sm=Sm, low=low_[:, None], mT=mT, mB=mB, P=P, W=Wg, F=F, UV=UV, leash=L, cl=cl, BP=BP, BW=BW, BF=BF, mat=g['mat'], lab=lab)
 def frames(s, Mxs):
     for M_ in Mxs:
         B = s['mB'](lbs(s['BP'], s['BW'], M_), M_); yield s['mT'](lbs(s['P'], s['W'], M_), M_), B, C.normals(B, s['BF'])

@@ -16,7 +16,7 @@ def uvmask(g, ch, keep, size):
     for a, b in zip(st[:-1], st[1:]):
         if ch[g['fv'][a:b][0]] in keep: d.polygon([(u * size, (1 - v) * size) for u, v in g['uv'][g['fuv'][a:b]]], fill=255)
     return np.asarray(im.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(1.5))).astype(float) / 255
-def cloth_tex(src, out, cfg, g, ch, size=2048):
+def cloth_tex(src, out, cfg, g, ch, size=2048, joints=None):
     """dyes: list of (pieces, colour 0-255, how much of the photo's light and dark stays)"""
     import tailor as TL
     im = np.asarray(Image.open(src).convert('RGB').resize((size, size), Image.LANCZOS)).astype(float); r = np.random.default_rng(4); n1 = r.normal(0, 1, (size, size)); n2 = np.asarray(Image.fromarray((r.random((size // 2, size // 2)) * 255).astype('u1')).resize((size, size), Image.BICUBIC)) / 127.5 - 1
@@ -32,7 +32,21 @@ def cloth_tex(src, out, cfg, g, ch, size=2048):
         k = np.isin(own, pc)[:, :, None].astype(float); l = im.mean(2); m = max((l * k[:, :, 0]).sum() / k.sum(), 4.); mel = 1 + (n1 * .05 + n2 * .05) * cfg.get('melange', 1.)
         new = np.array(col, float) * ((1 - keep) + keep * np.clip(l / m, .2, 2.2))[:, :, None] * mel[:, :, None]; im = im * (1 - k) + new * k
     for i, c in enumerate(g.get('sw', [])): u, v = TL.swatch(i); x, y = int(u * size), int((1 - v) * size); im[max(y - 9, 0):y + 9, max(x - 9, 0):x + 9] = c
+    if joints is not None:
+        import fabric as FB
+        im = FB.bake(g, own, lm, cfg.get('fabric', {}), size, MMUV[g['name']], joints, out[:-4], im.astype(np.float32))
+        for i, c in enumerate(g.get('sw', [])): u, v = TL.swatch(i); x, y = int(u * size), int((1 - v) * size); im[max(y - 9, 0):y + 9, max(x - 9, 0):x + 9] = c
     Image.fromarray(np.clip(im, 0, 255).astype('u1')).save(out, quality=93)
+MMUV = {'male_elegantsuit01': 1.92, 'male_casualsuit05': 2.21, 'male_casualsuit02': 1.65, 'female_elegantsuit01': 1.29}      # metres of cloth per texture width
+def cloth_joints(rig, g, ch):
+    q = PARTS[g['name']]; J = rig.P; P = g['P']; ed = {}; st = np.r_[0, np.cumsum(g['sizes'])]
+    z = [(J['forearm.' + d], .11, 1.) for d in 'LR'] + [(J['shin.' + d], .13, .8) for d in 'LR'] + [(J['thigh.' + d] + [0, -.03, .06], .10, .8) for d in 'LR'] + [(J['upper_arm.' + d] + [0, -.10, 0], .09, .7) for d in 'LR'] + [(J['foot.' + d] + [0, .07, .02], .07, .6) for d in 'LR']
+    tor = q['back'] + q['front']; cent = [P[ch == k].mean(0) for k in np.unique(ch) if (ch == k).sum() < 60 and k not in q['fixed'] and k not in q.get('patch', []) and np.abs(P[ch == k][:, 0]).max() < .06]; m = np.isin(ch, tor) & (P[:, 1] > J['neck'][1] - .12)
+    for a, b in zip(st[:-1], st[1:]):
+        f = g['fv'][a:b]
+        for i in range(len(f)): k = (min(f[i], f[(i + 1) % len(f)]), max(f[i], f[(i + 1) % len(f)])); ed[k] = ed.get(k, 0) + 1
+    rim = np.unique([v for k, c in ed.items() if c == 1 for v in k]); rim = rim[m[rim] & (np.abs(P[rim, 0]) < .12)] if len(rim) else rim
+    return dict(zones=z, sho=J['upper_arm.L'][0] + .03, torso=tor, sleeve=q['slv'], neck=J['neck'], hips=J['hips'], hand=J['hand.L'], collar=P[rim] if len(rim) else P[:1], holes=[(c, 1.) for c in cent])
 def glb(who, only=None):
     cfg, V, fl, rig, G, W, b, g, sh, s = setup(who); o = Out(); N0 = G.N; eye = rig.P['eye.L']
     # nodes: same tree and names, new proportions
@@ -54,7 +68,7 @@ def glb(who, only=None):
     root = o.g['scenes'][0]['nodes']
     def add(name, mesh): o.g['nodes'].append({'name': name, 'mesh': mesh, 'skin': 0}); root.append(len(o.g['nodes']) - 1); return len(o.g['nodes']) - 1
     X = lambda v: (v - [0, fl, 0]) / 10
-    ex = {k: M.morph({f'expression/units/asian/{t}': w for t, w in l}) - M.morph({}) for k, l in EXPR.items()}; en = list(ex)
+    ex = {k: (M.morph({f'expression/units/asian/{t}': w for t, w in l}) - M.morph({})) * float(np.mean(cfg.get('scale', {}).get('head', 1.))) for k, l in EXPR.items()}; en = list(ex)
     # skin
     hd = HR.Head(b, W, rig.names, eye); hs = {**HR.MEN, **cfg['hair']} if cfg['hair'] is not None else None; sk = f'{WK}{who}_skin.jpg'
     if hs: HR.paint_scalp(TX + cfg['skin'] + '.jpg', sk, hd, b, hs['line'], tint=cfg.get('stint', (1, .96, .92)), soft=.018, color=hs.get('scalp', (24, 19, 17)))
@@ -66,17 +80,27 @@ def glb(who, only=None):
     for p in (g, sh): dele[p['delete']] = True
     if q_sk := PARTS[g['name']].get('skirt'): dele |= (W[:, [rig.names.index(n) for n in ('thigh.L', 'thigh.R', 'hips', 'shin.L', 'shin.R')]].sum(1) > .5) & (b['P'][:, 1] > s['P'][:, 1].min() + .21) & (b['P'][:, 1] < rig.P['hips'][1] + .2)      # legs hidden by the skirt
     if cfg.get('inner'):                                               # plain slip where the clothes leave a gap
-        lo_, hi_, col_ = cfg['inner']; Fi, Ui = C.quads(b['sizes'], b['fv'], b['fuv']); yb = b['P'][:, 1] - rig.P['hips'][1]; ar = W[:, [i for i, n in enumerate(rig.names) if n.split('.')[0] in ('forearm', 'hand', 'upper_arm') or n.startswith('f_')]].sum(1); iv = b['keep'] & (yb > lo_) & (yb < hi_) & (ar < .3); Fi = Fi[iv[Fi].all(1)]; nb__ = C.normals(b['P'], Fi)
-        add('slip', o.mesh('slip', b['P'] - nb__ * .003, Fi, np.zeros((len(b['P']), 2)), W, J, o.mat('slip', None, col_, .85), nb__, vuv=True))
+        lo_, hi_, col_ = cfg['inner']; out_ = cfg.get('inner_out', -.003); Fi, Ui = C.quads(b['sizes'], b['fv'], b['fuv']); yb = b['P'][:, 1] - rig.P['hips'][1]; ar = W[:, [i for i, n in enumerate(rig.names) if n.split('.')[0] in ('forearm', 'hand', 'upper_arm') or n.startswith('f_')]].sum(1); iv = b['keep'] & (yb > lo_) & (yb < hi_) & (ar < .3); Fi = Fi[(iv[Fi].all(1)) if out_ < 0 else (iv[Fi].any(1) & (b['keep'] & (ar < .3) & (yb > lo_))[Fi].all(1))]; nb__ = C.normals(b['P'], Fi); Pi = b['P'].copy(); Pi[:, 1] = np.minimum(Pi[:, 1], rig.P['hips'][1] + hi_) if out_ > 0 else Pi[:, 1]
+        dele |= (iv & (yb > .15) & (yb < hi_ - .030)) if out_ > 0 else False; add('slip', o.mesh('slip', Pi + nb__ * (out_ if out_ < 0 else (out_ + .0022 * HR.smooth01(hi_ - .07, hi_ - .01, yb))[:, None]), Fi, np.zeros((len(b['P']), 2)), W, J, o.mat('slip', None, col_, .85), nb__, vuv=True))
     if cfg.get('cull_shoulder'): uw = W[:, [i for i, n in enumerate(rig.names) if n.split('.')[0] in ('chest', 'shoulder', 'upper_arm', 'spine')]].sum(1); dele |= (uw > .6) & (np.abs(b['P'][:, 0]) > cfg['cull_shoulder']) & (b['P'][:, 1] < rig.P['neck'][1] + .02)
     if cfg.get('open_neck'): Bk = b['P']; nk = rig.P['neck']; dele &= ~((np.abs(Bk[:, 0]) < .055) & (Bk[:, 1] > nk[1] - .24) & (Bk[:, 2] > nk[2] + .02))      # skin in the open collar
     F, U = C.quads(b['sizes'], b['fv'], b['fuv']); ok = b['keep'][F].all(1) & ~dele[F].any(1); F, U = F[ok], U[ok]; S, F1, UV1 = C.subdivide(F, len(b['P']), b['uv'][U]); us = np.unique(F1); rm = np.full(S.shape[0], -1); rm[us] = np.arange(len(us)); S = S[us]; F1 = rm[F1]
     P1 = S @ b['P']; W1 = S @ W; n1 = C.normals(P1, F1); mo = []
     for k in en: d = S @ (ex[k] / 10); mo.append((d, C.normals(P1 + d, F1) - n1))
-    mb = o.mat('skin', sk, rough=cfg.get('skin_rough', .52), spec=.55); bn = add('mh_body', o.mesh('mh_body', P1, F1, UV1, W1, J, mb, n1, mo, en))
-    # eyes, brows, lashes
-    e = M.proxy(CAT['eyeMesh'], V); Fe, Ue = C.quads(e['sizes'], e['fv'], e['fuv']); Pe = X(e['P']); We = np.zeros((len(Pe), len(J))); We[Pe[:, 0] > 0, rig.names.index('eye.L')] = 1; We[Pe[:, 0] <= 0, rig.names.index('eye.R')] = 1
-    add('eyes', o.mesh('eyes', Pe, Fe, e['uv'][Ue], We, J, o.mat('eye', TX + f"eyes_{cfg.get('eye', 'darkbrown')}.png", rough=.06, alpha='blend'), C.normals(Pe, Fe)))
+    import detail as D
+    uc = UV1.mean(1); hr, hn_ = D.HEAD, (.352, .79, .418, .21); isH = (uc[:, 0] > hr[0]) & (1 - uc[:, 1] < hr[1] + hr[3]) & (1 - uc[:, 1] > hr[1]); isN = ~isH & (uc[:, 1] < 1 - hn_[1]) & (uc[:, 0] > hn_[0]) & (uc[:, 0] < hn_[0] + hn_[2]); dc = {**dict(age=.2, seed=sum(map(ord, who)) % 97), **cfg.get('skin_detail', {})}; bn = None
+    for nm, sel, rect, S_, hd_ in (('mh_body', isH, hr, 4096, True), ('mh_hands', isN, hn_, 2048, False), ('mh_skin', ~isH & ~isN, (0., 0., 1., 1.), 1536, False)):
+        if not sel.any(): continue
+        px = f'{WK}{who}_{nm}'; D.cached_skin(sk, rect, S_ // (2 if os.environ.get('P2_FAST') else 1), px, hd_, dc); f_ = F1[sel]; u_ = (UV1[sel] - [rect[0], 1 - rect[1] - rect[3]]) / [rect[2], rect[3]]; us = np.unique(f_); rm = np.full(len(P1), -1); rm[us] = np.arange(len(us)); mb = o.mat('skin' if nm == 'mh_body' else 'skin_' + nm[3:], px + '_c.jpg', rough=1., spec=.6, normal=px + '_n.jpg', nstr=cfg.get('skin_nstr', 1.), mr=px + '_r.jpg')
+        q_ = add(nm, o.mesh(nm, P1[us], rm[f_], u_, W1[us], J, mb, n1[us], [(a_[us], b_[us]) for a_, b_ in mo] if hd_ else None, en if hd_ else None)); bn = q_ if hd_ else bn
+    # eyes from parts: white, iris, cornea, wet rim of the lower lid; then brows and lashes
+    e = M.proxy(CAT['eyeMesh'], V); Pe = X(e['P']); D.iris_tex(f'{WK}{who}_iris.jpg', cfg.get('iris', (46, 26, 16)), dc['seed']); D.sclera_tex(f'{WK}{who}_white.jpg', dc['seed'], age=dc['age']); mm_ = {'eye_white': o.mat('eye_white', f'{WK}{who}_white.jpg', rough=.16, spec=.8), 'iris': o.mat('iris', f'{WK}{who}_iris.jpg', rough=1., spec=0.), 'cornea': o.mat('cornea', None, (.01, .01, .012), .02, 'blend', spec=1.)}; o.g['materials'][mm_['cornea']]['pbrMetallicRoughness']['baseColorFactor'][3] = .14; acc_ = {k: [[], [], [], [], 0] for k in mm_}; tl = []; hb = np.unique(F1[isH])
+    for d_, sg in (('L', 1), ('R', -1)):
+        c_, Rb, parts_ = D.eyeball(Pe[Pe[:, 0] * sg > 0], sg); jn = rig.names.index('eye.' + d_)
+        for k, v_, f_, u_ in parts_: w_ = np.zeros((len(v_), len(J))); w_[:, jn] = 1; a_ = acc_[k]; a_[0].append(v_); a_[1].append(f_ + a_[4]); a_[2].append(u_); a_[3].append(w_); a_[4] += len(v_)
+        t_ = D.tearline(P1[hb], None, c_, Rb); tl += [t_] if t_ else []
+    for k, a_ in acc_.items(): v_, f_ = np.concatenate(a_[0]), np.concatenate(a_[1]); add({'eye_white': 'eyes'}.get(k, k), o.mesh(k, v_, f_, np.concatenate(a_[2]), np.concatenate(a_[3]), J, mm_[k], C.normals(v_, f_), vuv=True))
+    if tl: v_ = np.concatenate([a_ for a_, _ in tl]); f_ = np.concatenate([f_ + k * len(tl[0][0]) for k, (_, f_) in enumerate(tl)]); w_ = np.zeros((len(v_), len(J))); w_[:, rig.names.index('head')] = 1; m_ = o.mat('tear', None, (.75, .62, .58), .04, 'blend', spec=1., two=True); o.g['materials'][m_]['pbrMetallicRoughness']['baseColorFactor'][3] = .45; add('tear_line', o.mesh('tear_line', v_, f_, np.zeros((len(v_), 2)), w_, J, m_, C.normals(v_, f_), vuv=True))
     from scipy.spatial import cKDTree
     for kind, i_, nm, col in (('eyebrows', cfg['brow'], 'brow_hairs', cfg.get('browc', (.10, .075, .065))), ('eyelashes', cfg['lash'], 'lashes', (.02, .015, .015))):
         c = find(kind, i_); p = M.proxy(c['file'], V); Fp, Up = C.quads(p['sizes'], p['fv'], p['fuv']); Pp = p['P']
@@ -86,7 +110,7 @@ def glb(who, only=None):
         if kind == 'eyebrows': brn = r_
         else: lan = r_
     if hs:
-        st = f'{WK}strand.png'; HR.strand_texture(st); hv, hn, hu, hq, _ = HR.grow(hd, hs); Wh = np.zeros((len(hv), len(J))); Wh[:, rig.names.index('head')] = 1; add('hair', o.mesh('hair', hv, hq, hu, Wh, J, o.mat('hair', st, hs.get('color', (.035, .026, .022)), .58, 'mask', two=True, spec=.35), hn, vuv=True))
+        st = f'{WK}strand.png'; os.path.exists(st) and os.path.getmtime(st) > os.path.getmtime(HR.__file__) or HR.strand_texture(st); hv, hn, hu, hq, _ = HR.grow(hd, hs); Wh = np.zeros((len(hv), len(J))); Wh[:, rig.names.index('head')] = 1; add('hair', o.mesh('hair', hv, hq, hu, Wh, J, o.mat('hair', st, hs.get('color', (.035, .026, .022)), .58, 'mask', two=True, spec=.35), hn, vuv=True))
     import acc
     fit = acc.HeadFit(hd); parts = []; eR = rig.P['eye.R']
     if 'glasses' in cfg: parts += acc.glasses(fit, eye, eR, **cfg['glasses'])
@@ -122,11 +146,12 @@ def glb(who, only=None):
     for i, _, B in BS:
         for v_ in B: d = np.zeros_like(P); d[act[i]] = (v_ * sc[k]).reshape(-1, 3); mo.append((d, (C.normals(P + d * .5, s['F']) - n0) * 2)); k += 1
     print('fold shapes', K)
-    ct = f'{WK}{who}_cloth.jpg'; cloth_tex(TX + g['mat']['diffuse'], ct, cfg, g, charts(g)[0]); wv = f"{WK}weave_{cfg.get('weave', 'twill')}.png"; weave(wv, cfg.get('weave', 'twill')); gnm = M.A + 'textures/' + g['mat'].get('normal', 'x') if isinstance(g['mat'].get('normal'), str) else ''; gnm = gnm if cfg.get('own_normal') and os.path.exists(gnm) else None
-    if gnm:                                                              # normal photo: flat outside the pieces and under the sewn-on swatches
-        nm_ = np.asarray(Image.open(gnm).convert('RGB').resize((2048, 2048), Image.LANCZOS)).copy(); nm_[nm_[:, :, 2] < 90] = (128, 128, 255); nm_[2048 - 40:, :1000] = (128, 128, 255); gnm = f'{WK}{who}_clothn.jpg'; Image.fromarray(nm_).save(gnm, quality=94)
+    ct = f'{WK}{who}_cloth.jpg'; chg = charts(g)[0]; jn_ = cloth_joints(rig, g, chg); fc = dict(cfg.get('fabric', {}))
+    if cfg.get('own_normal'): fc['photo'] = M.A + 'textures/' + g['mat']['normal']
+    slv_ = np.isin(chg, PARTS[g['name']]['slv']); hemy = g['P'][np.isin(chg, jn_['torso']), 1].min(); cufx = np.abs(g['P'][slv_, 0]).max() if slv_.any() else 0; fc['ribs'] = [(k_, {'hem': hemy, 'cuff': cufx, 'collar': 0}[k_], w_) for k_, w_ in fc.get('ribs', [])]
+    cloth_tex(TX + g['mat']['diffuse'], ct, {**cfg, 'fabric': fc}, g, chg, 2048 if os.environ.get('P2_FAST') else 4096, jn_)
     if 1: w0 = wt['idle'][0] / sc if 'idle' in wt else None
-    gn = add('outfit', o.mesh('outfit', P, s['F'], s['UV'], s['W'], J, o.mat('outfit', ct, rough=cfg.get('cloth_rough', .82), normal=gnm or wv, nscale=None if gnm else cfg.get('nscale', 70.), nstr=cfg.get('nstr', .55), spec=cfg.get('cloth_spec', .35), two=True), n0, mo, [f'fold{k:02d}' for k in range(K)], w0))
+    gn = add('outfit', o.mesh('outfit', P, s['F'], s['UV'], s['W'], J, o.mat('outfit', ct, rough=1., normal=ct[:-4] + '_n.jpg', nstr=1., mr=ct[:-4] + '_r.jpg', spec=cfg.get('cloth_spec', .35), sheen=cfg.get('sheen'), two=True), n0, mo, [f'fold{k:02d}' for k in range(K)], w0))
     # clips
     old_w = G.idx['mh_body']
     for a in G.g['animations']:
@@ -137,5 +162,5 @@ def glb(who, only=None):
         if c.tr: q = c.place(c.tr[1]); lf = np.array([-lowest(x) if n in FLOOR else 0. for x in c.tr[0]]); lf = np.where(lf < .06, lf, .06); q[:, 1] += np.convolve(np.pad(lf, 3, 'wrap' if n in ('walk_real', 'jog_real', 'run_real', 'sprint_real') else 'edge'), np.ones(7) / 7, 'valid'); q[:, 2] -= rig.P['hips'][2] - c.z0; L.append((nid['hips'], 'translation', c.tr[0], q))
         w = c.c.get(('mh_body', 'weights'))
         if w is not None and np.abs(w[1]).max() > 1e-4: L += [(x, 'weights', w[0], w[1].reshape(len(w[0]), -1)) for x in (bn, brn, lan)]
-        L.append((gn, 'weights', rs[n]['t'], wt[n] / sc)); ex_ = dict(a.get('extras') or {}); ex_.update({k: ex_[k] * c.k for k in ('speed_mps',) if k in ex_}); o.clip(n, L, ex_ or None)
+        L.append((gn, 'weights', rs[n]['t'], wt[n] / sc)); ex_ = dict(a.get('extras') or {}); ex_.update({k: ex_[k] * c.k * c.k_speed for k in ('speed_mps',) if k in ex_}); o.clip(n, L, ex_ or None)
     o.save(f'{WK}{who}.glb'); print('saved', os.path.getsize(f'{WK}{who}.glb') // 1024, 'KB', 'verts', len(P1), len(P))

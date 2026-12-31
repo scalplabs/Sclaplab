@@ -12,7 +12,7 @@ def close_lips(V, W, rig, fl, k_=1.):
     if not len(up) or not len(lo): return V
     y = np.median([B[up[np.abs(B[up, 0]) < .012], 1].min(), B[lo[np.abs(B[lo, 0]) < .012], 1].max()]); w = lambda i: np.exp(-((B[i, 1] - y) / .006) ** 2) * np.clip((B[i, 2] - B[lo, 2].max() + .03) / .01, 0, 1); V = V.copy(); V[lo, 1] += w(lo) * .011 * k_; V[up, 1] -= w(up) * .005 * k_; return V
 def body(cfg):
-    mix = M.macro(**cfg['macro']); mix.update(face_mix(cfg.get('face', {}))); V = M.morph(mix); shp = M.proxy(find('shoes', cfg['shoes'])['file'], V); fl = shp['P'][:, 1].min(); rig = Rig2(V, fl); G = Glb(CLIPS); relax_hands(rig, Clip(rig, G, 'walk_real'), 0.); W = rig.weights()
+    mix = M.macro(**cfg['macro']); mix.update(face_mix(cfg.get('face', {}))); V = rescale(M.morph(mix), cfg.get('scale')); shp = M.proxy(find('shoes', cfg['shoes'])['file'], V); fl = shp['P'][:, 1].min(); rig = Rig2(V, fl); G = Glb(CLIPS); relax_hands(rig, Clip(rig, G, 'walk_real'), 0.); W = rig.weights(); rig.gait = cfg.get('gait')
     V = close_lips(V, W, rig, fl, cfg.get('lips', 1.))
     b = M.base_mesh((V - [0, fl, 0]) / 10); b['keep'] = b['regions'] != 255; return V, fl, rig, G, W, b
 def setup(who):
@@ -26,6 +26,8 @@ def tailoring(cfg, g, rig, W):
     if lo and not q.get('skirt'):                                        # a long coat hangs on the thighs, not only on the hips
         from scipy.spatial import cKDTree
         top = hip + .14; i = np.where(np.isin(ch, q['back'] + q['front']) & (g['P'][:, 1] < top))[0]; bi = np.where((rig.B[:, 1] > .25) & (rig.B[:, 1] < top + .05) & (np.abs(rig.B[:, 0]) < .26) & (W[:, [rig.names.index(n) for n in ('hips', 'spine', 'thigh.L', 'thigh.R')]].sum(1) > .8))[0]; d_, j_ = cKDTree(rig.B[bi]).query(g['P'][i], k=60); wt_ = np.exp(-(d_ / .07) ** 2) + 1e-6; Wn = (W[bi[j_]] * wt_[:, :, None]).sum(1) / wt_.sum(1)[:, None]; t_ = np.clip((top - g['P'][i, 1]) / .16, 0, 1)[:, None]; g['W'][i] = g['W'][i] * (1 - t_) + Wn * t_
+    if cfg.get('boxy'):                                                # waist filled out: each side runs straight from bust to hem
+        P = g['P'] = g['P'].copy(); i = np.where(np.isin(ch, q['back'] + q['front']) | ((np.abs(P[:, 0]) < .06) & (P[:, 2] > 0) & (P[:, 1] < neck - .1) & (P[:, 1] > hip - .02) & ~np.isin(ch, q.get('skirt', [])) & ~np.isin(ch, q['slv'])))[0]; c_ = rig.P['hips'] * [0, 0, 1] + [0, 0, .01]; an = np.arctan2(P[i, 0], P[i, 2] - c_[2]); r_ = np.hypot(P[i, 0], P[i, 2] - c_[2]); cand_ = np.arange(hip + .20, neck - .10, .01); yb = cand_[np.argmax([np.percentile(np.abs(P[i, 0][np.abs(P[i, 1] - q_) < .012]), 97) for q_ in cand_])]; yh = P[i, 1].min() + .02; A_ = np.linspace(-np.pi, np.pi, 33); rad = lambda yq, wd: np.array([np.percentile(r_[(np.abs(P[i, 1] - yq) < wd) & (np.abs(np.angle(np.exp(1j * (an - a)))) < .35)], 85) for a in A_]); rb_, rh_ = np.interp(an, A_, rad(yb, .03)), np.interp(an, A_, rad(yh, .03)); u_ = np.clip((yb - P[i, 1]) / (yb - yh), 0, 1); want = (rb_ * (1 - u_) + rh_ * u_) * cfg['boxy']; k_ = np.where((P[i, 1] < yb), np.clip(want / r_, .95, 9), 1.); P[i, 0] *= k_; P[i, 2] = c_[2] + (P[i, 2] - c_[2]) * k_
     ref = np.where(np.isin(ch, q['back'] + q['front']))[0]; f = lambda x, y, o: TL.front(g, ref, x, y, off=o)
     it = [(*TL.tie(f, neck + p[0], hip + p[1]), c) if k == 'tie' else (*TL.slab(f, p[0], neck + p[1], p[2], p[3], *p[4:]), c) for k, c, p in cfg.get('sew', [])]
     if g['name'] == 'male_elegantsuit01':                                # real collar, pocket flaps, chest pocket
@@ -42,6 +44,7 @@ LIGHT = ('smile', 'angry', 'sad', 'surprised', 'blink', 'eyes_closed', 'nod', 't
 def sim(who, names=None):
     cfg, V, fl, rig, G, W, b, g, sh, s = setup(who); cl = s['cl']; res = {}; t0 = time.time(); idle = Clip(rig, G, 'idle').pose(0.)
     cl.run(frames(s, [blend(rig, idle, t) for t in np.linspace(0, 1, 40)] + [idle] * 25), 1 / 30); x0 = cl.x.copy()
+    if names == ['quick']: r = np.stack([inv_lbs(x0, s['W'], idle) - s['P']] * 2).astype('f4'); np.savez(f'{WK}{who}_idle.npz', t=np.array([0., Clip(rig, G, 'idle').T]), r=r); return res
     for a in G.g['animations']:
         n = a['name']
         if names and n not in names: continue
@@ -49,6 +52,7 @@ def sim(who, names=None):
         c = Clip(rig, G, n); m = max(int(round(c.T * FPS)), 1); ts = np.linspace(0, c.T, m + 1); lp = loops(c) and c.T < 3.5; P = [c.pose(t) for t in ts]; cl.x = x0.copy(); cl.v = np.zeros_like(x0)
         pre = [P[0] * a_ + idle * (1 - a_) for a_ in np.linspace(0, 1, 15)] + ([P[0]] * 8 if not lp else P[:-1] * (2 if c.T < 1.5 else 1)); q = cl.run(frames(s, pre + P), 1 / FPS, sub=cfg.get('sub', 6))[len(pre):]
         r = np.stack([inv_lbs(x, s['W'], Mx) - s['P'] for x, Mx in zip(q, P)]).astype('f4')
+        for k_ in range(10 if s['low'].any() else 0): r = r + (.5 * s['low'] * np.stack([s['Sm'] @ z_ - z_ for z_ in r])).astype('f4')      # no saw teeth along the coat front
         if lp: k = min(6, m // 3); e = r[0] - r[-1]; r[-k - 1:] += np.linspace(0, 1, k + 1)[:, None, None] ** 1 * e            # close the loop
         res[n] = 1; np.savez(f'{WK}{who}_{n}.npz', t=ts, r=r); print(n, m + 1, lp, round(float(np.linalg.norm(r, axis=2).max()), 3), round(time.time() - t0), flush=True)
     return res

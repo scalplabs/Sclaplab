@@ -56,3 +56,16 @@ def studio(w, h, samples=32, bg=(.52, .54, .57)):
     sc.render.resolution_x = w; sc.render.resolution_y = h; sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 93; return cam
 def shot(cam, loc, tgt, lens, out):
     cam.location = loc; cam.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); cam.data.lens = lens; bpy.context.scene.render.filepath = out; bpy.ops.render.render(write_still=True)
+def skin_light():
+    """glTF has no light-through-skin setting: turned on here for the Cycles renders"""
+    for m in bpy.data.materials:
+        if m.name.startswith('skin') and m.use_nodes:
+            b = [n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]; b.inputs['Subsurface Weight'].default_value = .75; b.inputs['Subsurface Radius'].default_value = (1., .36, .18); b.inputs['Subsurface Scale'].default_value = .0030
+def portrait(w, h, samples=32):
+    """soft window from the front left, dim fill, two rims, dark grey room: shows skin and cloth relief"""
+    cam = studio(w, h, samples); sc = bpy.context.scene
+    for o in [o for o in bpy.data.objects if o.type == 'LIGHT']: bpy.data.objects.remove(o)
+    n = sc.world.node_tree.nodes['Background']; n.inputs[0].default_value = (.40, .43, .47, 1); n.inputs[1].default_value = .42
+    for loc, size, e, col in (((-2.5, -2.6, 2.7), 1.5, 215, (1, .955, .90)), ((3.4, -2.2, 1.7), 2.4, 34, (.88, .94, 1)), ((2.3, 2.6, 2.6), .9, 150, (.95, .98, 1)), ((-2.2, 2.8, 2.3), .9, 70, (1, .97, .93))):
+        l = bpy.data.objects.new('a', bpy.data.lights.new('a', 'AREA')); sc.collection.objects.link(l); l.data.size = size; l.data.energy = e; l.data.color = col; l.location = loc; l.rotation_euler = (Vector((0, 0, 1.15)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+    sc.view_settings.exposure = .35; return cam

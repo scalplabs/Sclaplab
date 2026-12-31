@@ -6,9 +6,9 @@ def smooth01(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 -
 nz = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
 MEN = dict(line=[(0, .066), (25, .064), (45, .052), (60, .040), (74, .030), (86, .004), (95, -.018), (105, -.016), (110, .024), (120, .032), (132, .008), (145, -.030), (180, -.052)],
            top=.070, side=.027, nape=.010, part=.034, part_w=.004, lift=.85, fringe=.55, n_top=3000, n_side=4200, width=.0046)
-def strand_texture(path, seed=1, n=4, W=512, H=512):
+def strand_texture(path, seed=1, n=6, W=800, H=512):
     from PIL import Image
-    r = np.random.default_rng(seed); A = np.zeros((H, W)); Lm = np.full((H, W), .75); y = np.arange(H) / H; cw = W // n
+    r = np.random.default_rng(seed); A = np.zeros((H, W)); Lm = np.full((H, W), .75); y = np.arange(H) / H; cw = (W - 32) // n
     for c in range(n):
         for k in range(26):
             x0 = r.uniform(.08, .92); am = r.uniform(.0, .06); x = c * cw + cw * np.clip(x0 + am * np.sin(y * r.uniform(1, 4) + r.uniform(0, 6)) + (.5 - x0) * .45 * y ** 2, .02, .98); end = r.uniform(.62, 1.); w = r.uniform(1.2, 3.2); l = r.uniform(.45, 1.)
@@ -16,6 +16,7 @@ def strand_texture(path, seed=1, n=4, W=512, H=512):
                 t = y[j] / end
                 if t > 1: break
                 ww = w * (1 - t ** 3) + .35; i0 = int(x[j]); xs = np.arange(max(i0 - 5, c * cw), min(i0 + 6, (c + 1) * cw)); a = np.clip(ww / 2 + .5 - np.abs(xs - x[j]), 0, 1); m = a > A[j, xs]; A[j, xs[m]] = a[m]; Lm[j, xs[m]] = l
+    A[:, W - 28:W - 4] = 1; Lm[:, W - 28:W - 4] = .8                     # solid strip for single hairs
     v = (Lm * 255).astype('u1'); Image.fromarray(np.dstack([v, v, v, (np.clip(A * 1.15, 0, 1) * 255).astype('u1')])).save(path)
 class Head:
     def __init__(s, b, W, names, eye):
@@ -45,11 +46,14 @@ def grow(head, st, seed=3):
     if st.get('curl'):                                                  # perm: every clump winds around its own path
         a = np.linspace(0, 1, seg + 1); ph = r.uniform(0, 6.3, n)[:, None] + a * st.get('turns', 9.); T_ = nz(np.gradient(G, axis=1)); _, j = head.kd.query(G.reshape(-1, 3)); n_ = head.sn[j].reshape(n, seg + 1, 3); b_ = nz(np.cross(T_, n_)); am = (st['curl'] * r.uniform(.6, 1.2, n))[:, None] * np.minimum(a * 3, 1); G = G + b_ * (am * np.cos(ph))[..., None] + n_ * (am * (1 + np.sin(ph)))[..., None]
     d, j = head.kd.query(G.reshape(-1, 3)); nn = head.sn[j].reshape(n, seg + 1, 3); tg = np.gradient(G, axis=1); sd = nz(np.cross(tg, nn)); tilt = r.normal(0, .35, n)[:, None, None]; sd = nz(sd + nn * tilt)
-    ww = st['width'] * (.55 + .45 * tp) * r.uniform(.7, 1.2, n); t = np.linspace(0, 1, seg + 1); taper = (1 - .55 * t ** 2)[None, :, None]; A = G - sd * ww[:, None, None] * taper / 2; B = G + sd * ww[:, None, None] * taper / 2
-    V = np.stack([A, B], 2).reshape(-1, 3); Nn = nz(nn + sd * 0 + nz(tg) * .15); NV = np.stack([nz(Nn - sd * .45), nz(Nn + sd * .45)], 2).reshape(-1, 3); c4 = r.integers(0, 4, n) / 4
-    U = np.zeros((n, seg + 1, 2, 2)); U[:, :, 0, 0] = c4[:, None] + .004; U[:, :, 1, 0] = c4[:, None] + .246; U[..., 1] = 1 - t[None, :, None] * .98 - .01
+    ww = st['width'] * (.55 + .45 * tp) * r.uniform(.7, 1.2, n) * (.22 + .78 * smooth01(.001, st.get('fade', .012), m + r.normal(0, .002, n))); t = np.linspace(0, 1, seg + 1); taper = (1 - .55 * t ** 2)[None, :, None]; A = G - sd * ww[:, None, None] * taper / 2; B = G + sd * ww[:, None, None] * taper / 2
+    V = np.stack([A, B], 2).reshape(-1, 3); Nn = nz(nn + sd * 0 + nz(tg) * .15); NV = np.stack([nz(Nn - sd * .45), nz(Nn + sd * .45)], 2).reshape(-1, 3); cs = 128 / 800; c4 = r.integers(0, 6, n) * cs
+    U = np.zeros((n, seg + 1, 2, 2)); U[:, :, 0, 0] = c4[:, None] + .004; U[:, :, 1, 0] = c4[:, None] + cs - .004; U[..., 1] = 1 - t[None, :, None] * .98 - .01
     base = np.arange(n)[:, None] * 2 * (seg + 1) + np.arange(seg)[None] * 2; Q = np.stack([base, base + 1, base + 3, base + 2], -1).reshape(-1, 4); shade = np.repeat(r.uniform(.6, 1.1, n), 2 * (seg + 1)); 
-    return V, NV, U.reshape(-1, 2), Q, shade
+    U = U.reshape(-1, 2); ns = st.get('stray', 420)
+    if ns:                                                             # single hairs that left the comb, and baby hairs along the front line
+        i = r.choice(n, ns, p=(w0 := (.25 + (m < .012) * 2.2 * (az < 100))) / w0.sum()); g_ = G[i].copy(); a = np.linspace(0, 1, seg + 1)[None, :, None]; _, j = head.kd.query(g_.reshape(-1, 3)); nn = head.sn[j].reshape(ns, seg + 1, 3); g_ += nn * (r.uniform(.0005, .0065, (ns, 1, 1)) * a ** 1.4) + r.normal(0, .006, (ns, 1, 3)) * a ** 1.5; b_ = m[i] < .012; g_[b_] = g_[b_][:, :1] + (g_[b_] - g_[b_][:, :1]) * r.uniform(.25, .7, (b_.sum(), 1, 1)); tg = nz(np.gradient(g_, axis=1)); s_ = nz(np.cross(tg, nn)); w_ = r.uniform(.00016, .00034, ns)[:, None, None] * (1 - .6 * a); A = g_ - s_ * w_; B = g_ + s_ * w_; V2 = np.stack([A, B], 2).reshape(-1, 3); U2 = np.zeros((ns, seg + 1, 2, 2)); U2[:, :, 0, 0] = .972; U2[:, :, 1, 0] = .988; U2[..., 1] = 1 - a * .98 - .01; b2 = len(V) + np.arange(ns)[:, None] * 2 * (seg + 1) + np.arange(seg)[None] * 2; V = np.concatenate([V, V2]); NV = np.concatenate([NV, np.repeat(nn, 2, 1).reshape(-1, 3)]); U = np.concatenate([U, U2.reshape(-1, 2)]); Q = np.concatenate([Q, np.stack([b2, b2 + 1, b2 + 3, b2 + 2], -1).reshape(-1, 4)])
+    return V, NV, U, Q, shade
 def paint_scalp(src, out, head, b, line, color=(24, 19, 17), strength=.93, size=2048, tint=(1, 1, 1), soft=.012, lift=0., extra=None):
     """darkens the skin photo under the hair, with a soft, slightly noisy hairline (raster in uv space)"""
     from PIL import Image
@@ -65,5 +69,5 @@ def paint_scalp(src, out, head, b, line, color=(24, 19, 17), strength=.93, size=
             a = ((X - u[0, 0]) * (u[2, 1] - u[0, 1]) - (u[2, 0] - u[0, 0]) * (Y - u[0, 1])) / d; c = ((u[1, 0] - u[0, 0]) * (Y - u[0, 1]) - (X - u[0, 0]) * (u[1, 1] - u[0, 1])) / d; ok = (a > -.05) & (c > -.05) & (a + c < 1.05)
             K[Y[ok], X[ok]] = np.maximum(K[Y[ok], X[ok]], (v[0] * (1 - a - c) + v[1] * a + v[2] * c)[ok])
     r = np.random.default_rng(5); nse = np.asarray(Image.fromarray((r.random((size // 3, size // 3)) * 255).astype('u1')).resize((size, size), Image.BICUBIC)) / 255 - .5
-    k = (smooth01(-.005, soft, K + nse * .004) * strength)[:, :, None]; im = im * np.array(tint); im = im * .78 + im.mean(2, keepdims=True) * np.array([1.03, 1., .96]) * .22; im = im * (1 - k) + np.array(color) * k * (.8 + .5 * nse[:, :, None])
+    k = (smooth01(-.003, soft * 1.5, K + nse * .0008) ** 1.3 * strength)[:, :, None]; im = im * np.array(tint); im = im * .78 + im.mean(2, keepdims=True) * np.array([1.03, 1., .96]) * .22; im = im * (1 - k) + np.array(color) * k * (.8 + .5 * nse[:, :, None])
     Image.fromarray(np.clip(im, 0, 255).astype('u1')).save(out, quality=93)

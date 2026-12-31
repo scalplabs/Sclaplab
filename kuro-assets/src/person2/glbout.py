@@ -30,16 +30,18 @@ class Out:
         if al: im.convert('RGBA').save(f, 'PNG', optimize=True)
         else: im.convert('RGB').save(f, 'JPEG', quality=q)
         s.g['images'].append({'bufferView': s.view(f.getvalue()), 'mimeType': 'image/png' if al else 'image/jpeg'}); s.g['textures'].append({'source': len(s.g['images']) - 1, 'sampler': 0}); s.im[k] = len(s.g['textures']) - 1; return s.im[k]
-    def mat(s, name, tex=None, color=(1, 1, 1), rough=.6, alpha=None, normal=None, nscale=None, nstr=1., two=False, spec=None, size=None, sheen=None):
+    def mat(s, name, tex=None, color=(1, 1, 1), rough=.6, alpha=None, normal=None, nscale=None, nstr=1., two=False, spec=None, size=None, sheen=None, mr=None):
         m = {'name': name, 'pbrMetallicRoughness': {'baseColorFactor': [*map(float, color), 1.], 'metallicFactor': 0., 'roughnessFactor': rough}}
         if tex: m['pbrMetallicRoughness']['baseColorTexture'] = {'index': s.tex(tex, size=size)}
+        if mr: m['pbrMetallicRoughness']['metallicRoughnessTexture'] = {'index': s.tex(mr, 92)}
+        if sheen: m.setdefault('extensions', {})['KHR_materials_sheen'] = {'sheenColorFactor': [float(x) for x in sheen[0]], 'sheenRoughnessFactor': sheen[1]}; s.use('KHR_materials_sheen')
         if normal:
             m['normalTexture'] = {'index': s.tex(normal, 95), 'scale': nstr}
             if nscale: m['normalTexture']['extensions'] = {'KHR_texture_transform': {'scale': [nscale, nscale]}}; s.use('KHR_texture_transform')
         if alpha == 'mask': m['alphaMode'] = 'MASK'; m['alphaCutoff'] = .4
         elif alpha: m['alphaMode'] = 'BLEND'
         if two: m['doubleSided'] = True
-        if spec is not None: m['extensions'] = {'KHR_materials_specular': {'specularFactor': spec}}; s.use('KHR_materials_specular')
+        if spec is not None: m.setdefault('extensions', {})['KHR_materials_specular'] = {'specularFactor': spec}; s.use('KHR_materials_specular')
         s.g['materials'].append(m); return len(s.g['materials']) - 1
     def use(s, e): 
         if e not in s.g.setdefault('extensionsUsed', []): s.g['extensionsUsed'].append(e)
