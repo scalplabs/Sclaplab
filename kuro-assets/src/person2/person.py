@@ -36,7 +36,7 @@ LOCO = ('walk_real', 'jog_real', 'run_real', 'sprint_real', 'walk'); LOW = ('lie
 def style(c, st):
     """gives a clip the bearing of one person: stride, arm swing, turning of the trunk, posture, turned-out feet, tempo. In-place walks keep the sole on the floor and get their new speed"""
     st = st or {}; rig = c.rig; c.k_speed = 1.
-    if not st or c.name in LOW: return c
+    if not st or c.name in LOW or c.name.startswith('act_'): return c
     base = lambda n: n.split('.')[0]; loco = c.name in LOCO; run = 'run' in c.name or 'jog' in c.name or 'sprint' in c.name; mv = loco or c.name in ('walk_turn', 'run_turn', 'run_stop_real')
     feet = [np.array([rig.P[f'foot.{d}'][0], 0., rig.P[f'foot.{d}'][2] - .055]) for d in 'LR'] + [np.array([rig.P[f'toe.{d}'][0], 0., rig.P[f'toe.{d}'][2] + .055]) for d in 'LR']; fw = [rig.names.index(f'{b}.{d}') for b, d in (('foot', 'L'), ('foot', 'R'), ('toe', 'L'), ('toe', 'R'))]
     def soles(ts): return np.array([[(m := c.pose(t)[i])[:3, :3] @ p + m[:3, 3] for i, p in zip(fw, feet)] for t in ts])

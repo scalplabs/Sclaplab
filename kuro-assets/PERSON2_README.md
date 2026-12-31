@@ -14,3 +14,18 @@
 
 만드는 법: `src/person2/cast.py`에 사람을 적고 `build.py <이름> sim`, `build.py <이름> glb`.
 출처와 사용 조건: `third_party/makehuman_cc0/NOTICE.txt`, `third_party/cmu_mocap/NOTICE.txt`.
+
+## 상황별 동작 (`ka_person2_*_act.glb`, 공유 폴더 `people/`)
+
+| 파일 | 동작 |
+|---|---|
+| `suit_act` | `act_phone` (스마트폰 넘기기, 두 번 두드리기, 왼손으로 사진 확대) |
+| `ajeossi_act` | `act_warm_neck`, `act_warm_wrist`, `act_warm_arms`, `act_warm_side`, `act_warm_twist`, `act_warm_squat`, `act_warm_ankle` |
+| `security_guard_act` | `act_coffee` |
+| `science_teacher_act` | `act_count` |
+| `kid_boy_act` | `act_rps` |
+
+- 폰(`phone`)과 종이컵(`cup`)은 `hand.R` 뼈의 자식이라 손을 따라감. 다른 동작에서는 크기가 0.
+- 폰 화면은 GLB 안에서는 멈춘 그림. 영상에서는 `src/person2/act/props.py`의 `page()`로 프레임마다 그림을 바꿈.
+- `act_warm_arms`, `side`, `twist`, `squat`는 실제 사람 동작 기록(CMU 14_20, 14_06), 나머지는 기록된 서 있는 자세 위에 팔과 손가락을 따로 만듦.
+- 만드는 순서: `phone.py`/`warm.py`/`more.py` (동작) → `run.sh` (천 계산) → `cuff.py` (소매 정리) → `props.py` (소품) → `shots.py`, `compose.py` (영상).

@@ -123,7 +123,7 @@ def glb(who, only=None):
         add(nm, o.mesh(nm, v_, f_, np.zeros((len(v_), 2)), Wh, J, mi, C.normals(v_, f_), vuv=True))
     # shoes
     Fs, Us = C.quads(sh['sizes'], sh['fv'], sh['fuv'])
-    if (s['lab'][:, 2] > .5).any(): ok_ = sh['P'][:, 1][np.maximum(Fs, 0)].min(1) < s['P'][s['lab'][:, 2] > .5, 1].min() + .035; Fs, Us = Fs[ok_], Us[ok_]                # sock hidden in the trouser leg
+    if (s['lab'][:, 2] > .5).any(): ok_ = sh['P'][:, 1][np.maximum(Fs, 0)].min(1) < s['P'][s['lab'][:, 2] > .5, 1].min() + cfg.get('sock', .035); Fs, Us = Fs[ok_], Us[ok_]                # sock hidden in the trouser leg
     S, Fs1, UVs = C.subdivide(Fs, len(sh['P']), sh['uv'][np.maximum(Us, 0)]); Ps = S @ sh['P']; add('shoes', o.mesh('shoes', Ps, Fs1, UVs, S @ sh['W'], J, o.mat('shoes', TX + sh['mat']['diffuse'], cfg.get('shoe_tint', (1, 1, 1)), cfg.get('shoe_rough', .38)), C.normals(Ps, Fs1)))
     # cloth: folds of every clip as a few shared shapes
     rs = {a['name']: np.load(f"{WK}{who}_{a['name']}.npz") for a in G.g['animations'] if (not only or a['name'] in only) and os.path.exists(f"{WK}{who}_{a['name']}.npz")}; act = np.where(s['leash'] > 0)[0]
