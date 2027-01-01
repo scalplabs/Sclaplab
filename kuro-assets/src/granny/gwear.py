@@ -91,7 +91,18 @@ def blouse(rig, W):
     uvc[..., 0] += .64; piece = np.concatenate([np.full(len(x), k) for k, x in enumerate(ff)])
     Wc = near_weights(rig, W, P, tor & (part(rig, W, lambda n: n in ('head', 'jaw', 'eye', 'lid')) < .2) | (arm >= .35), F=F, it=10); sl = lab > 0; ix = rig.names.index; th_ = [ix('thigh.L'), ix('thigh.R')]; Wc[:, ix('hips')] += Wc[:, th_].sum(1); Wc[:, th_] = 0
     neckline = list(idx['f'][-1][np.abs(pan['f'][2]) <= nkx * 1.02]) ; nb = list(idx['b'][-1][np.abs(pan['b'][2]) <= nkx * 1.02]); neckl = neckline + [v for v in nb if v not in neckline]
-    return dict(P=P, F=F, UV=uvc / 2.1, W=Wc, lab=lab, hem=np.arange(M_), cuffs=cuffs, neck=np.array(neckl), yh=yh, yu=yu, M=M_, rows=rows, size=2.1, front=idx['f'], back=idx['b'], piece=piece, K=K, m=m)
+    SZ = 1.30                                                             # pack the pieces tightly: three times sharper print; sleeves get their true width so the flowers keep their shape
+    for k, x0 in ((2, .02), (3, .59), (4, .95)):
+        o = piece == k; u = uvc[o]
+        if k == 2: u += np.array([x0, .90]) - u.reshape(-1, 2).min(0)
+        else:
+            u -= u.reshape(-1, 2).min(0); f = F[o]; key = np.round(u[..., 1] * 1e4).astype(int); W_ = {}
+            for a in range(4):
+                b = (a + 1) % 4; q = key[:, a] == key[:, b]; l = np.linalg.norm(P[f[q, a]] - P[f[q, b]], axis=1)
+                for kk in np.unique(key[q, a]): W_.setdefault(kk, []).append(l[key[q, a] == kk].sum())
+            ks = np.array(sorted(W_)); wd = np.array([np.mean(W_[i]) for i in ks]); wd = gauss(wd, 2) if len(wd) > 9 else wd; wd = np.minimum(wd, .345); u[..., 0] = .175 + (u[..., 0] / .46 - .5) * np.interp(key, ks, wd); print('sleeve cloth width', wd[::10].round(3)); u += [x0, .90]
+        uvc[o] = u
+    return dict(P=P, F=F, UV=uvc / SZ, W=Wc, lab=lab, hem=np.arange(M_), cuffs=cuffs, neck=np.array(neckl), yh=yh, yu=yu, M=M_, rows=rows, size=SZ, front=idx['f'], back=idx['b'], piece=piece, K=K, m=m)
 def pants(rig, W):
     B = rig.B; arm = part(rig, W, lambda n: n in ('upper_arm', 'forearm', 'hand') or n.startswith('f_')); hip = rig.P['hips']; No, Ni = 44, 22; cy = hip[1] - .125; yw = hip[1] + .125; c = np.array([0, hip[2] - .002]); nt = 24; an = np.linspace(0, np.pi, No + 1); rings = []      # an: front centre -> side -> back centre
     for y in np.linspace(yw, cy, nt):
@@ -124,7 +135,10 @@ def collar(bl, n=84):
     L, a, c = ordered_loop(bl); P, N = bl['P'], C.normals(bl['P'], bl['F']); u = np.linspace(.045, 2 * np.pi - .045, n); X = np.stack([np.interp(u, np.r_[a[-1] - 2 * np.pi, a, a[0] + 2 * np.pi], np.r_[P[L[-1], k], P[L, k], P[L[0], k]]) for k in range(3)], 1); X = np.stack([gauss(X[:, k]) for k in range(3)], 1); out = nz((X - c) * [1, 0, 1]); kd = cKDTree(P); fr = np.minimum(u, 2 * np.pi - u); w = .050 + .012 * np.exp(-(fr / .5) ** 2); w = w * s01(-.02, .13, fr) ** .5; rows = [X - out * .0015 - [0, .003, 0]]; rows.append(X + out * .0005 + [0, .010, 0]); rows.append(X + out * .0035 + np.array([0, .0155, 0])); rows.append(X + out * .0075 + [0, .0125, 0]); nr = 9; tang = nz(np.gradient(X, axis=0))
     for k in range(1, nr + 1):
         t = k / nr; q = X + out * (.0075 + (w * t)[:, None]) + tang * (np.sign(u - np.pi) * np.exp(-(fr / .30) ** 2) * .014 * t)[:, None] * 1.; d, j = kd.query(q, k=8); wj = 1 / (d + .002); wj /= wj.sum(1, keepdims=True); pj = (P[j] * wj[..., None]).sum(1); nj = nz((N[j] * wj[..., None]).sum(1)); nj[:, 1] = np.maximum(nj[:, 1], .05); h = ((q - pj) * nj).sum(1, keepdims=True); q = q - nj * (h - (.0042 + .0035 * (1 - t) ** 2)); rows.append(q)
-    G = np.stack(rows); top = G.reshape(-1, 3); nr_ = len(rows); F = grid(nr_, n, False); F = orient(top, F, np.tile(out, (nr_, 1)) + [0, .5, 0]); m = len(top); Nn = C.normals(top, F); P2 = np.concatenate([top, top - Nn * .0014]); rim = [I for I in (np.arange(n) + (nr_ - 1) * n, np.arange(nr_) * n, np.arange(nr_) * n + n - 1)]; Fe = [np.stack([r[:-1], r[1:], r[1:] + m, r[:-1] + m], 1) for r in rim]; F2 = np.concatenate([F, F[:, ::-1] + m] + Fe + [f[:, ::-1] for f in Fe[:0]]); arc = np.cumsum(np.r_[0, np.linalg.norm(np.diff(X, axis=0), axis=1)]); hh = np.r_[0, .012, .018, .023, .023 + np.arange(1, nr + 1) / nr * .055]; uv = np.stack([np.tile(arc, nr_), np.repeat(hh, n)], 1) + [1.34, 1.22]; uv = np.concatenate([uv, uv]) / bl['size']; return P2, F2, uv[F2]
+    G = np.stack(rows)
+    for _ in range(10): G[3:, 1:-1] = .5 * G[3:, 1:-1] + .25 * (G[3:, :-2] + G[3:, 2:])
+    for _ in range(3): G[4:-1] = .5 * G[4:-1] + .25 * (G[3:-2] + G[5:])
+    top = G.reshape(-1, 3); nr_ = len(rows); F = grid(nr_, n, False); F = orient(top, F, np.tile(out, (nr_, 1)) + [0, .5, 0]); m = len(top); Nn = C.normals(top, F); P2 = np.concatenate([top, top - Nn * .0014]); rim = [I for I in (np.arange(n) + (nr_ - 1) * n, np.arange(nr_) * n, np.arange(nr_) * n + n - 1)]; Fe = [np.stack([r[:-1], r[1:], r[1:] + m, r[:-1] + m], 1) for r in rim]; F2 = np.concatenate([F, F[:, ::-1] + m] + Fe + [f[:, ::-1] for f in Fe[:0]]); arc = np.cumsum(np.r_[0, np.linalg.norm(np.diff(X, axis=0), axis=1)]); hh = np.r_[0, .012, .018, .023, .023 + np.arange(1, nr + 1) / nr * .055]; uv = np.stack([np.tile(arc, nr_), np.repeat(hh, n)], 1) + [.03, 1.195]; uv = np.concatenate([uv, uv]) / bl['size']; return P2, F2, uv[F2]
 def gauss(x, s=2.2):
     from scipy.ndimage import gaussian_filter1d
     return gaussian_filter1d(x, s, mode='nearest')
@@ -193,7 +207,7 @@ def strands(path, n=8, W_=1024, H=512):
                 ww = w * (1 - t ** 3) + .4; i0 = int(x[j]); xs = np.arange(max(i0 - 5, c * cw), min(i0 + 6, (c + 1) * cw)); a = np.clip(ww / 2 + .5 - np.abs(xs - x[j]), 0, 1); m = a >= im[j, xs, 3]; im[j, xs[m], :3] = col; im[j, xs[m], 3] = a[m]
     for c in range(n): a = im[:, c * cw:(c + 1) * cw]; z = a[..., 3] < .02; a[z, :3] = tint[c] * .8
     im[..., 3] = np.clip(im[..., 3] * 1.2, 0, 1) * 255; Image.fromarray(im.clip(0, 255).astype('u1'), 'RGBA').save(path)
-def perm(b, W, rig, n1=4700, n2=3200):
+def perm(b, W, rig, n1=6400, n2=2200):
     """n1 wound curls on top of n2 short wavy locks; returns ribbons and the shape they take under a hat"""
     eye = rig.P['eye.L']; hd = HR.Head(b, W, rig.names, eye); r = np.random.default_rng(12); strands(WK + 'strands.png'); I, w = hd.pick(r, 160000); P = (hd.V[hd.T[I]] * w[:, :, None]).sum(1); N = nz((hd.N[hd.T[I]] * w[:, :, None]).sum(1)); m, az = hd.margin(P, LINE); ear = np.abs(P[:, 0]) > np.percentile(np.abs(P[:, 0]), 99.); ok = (m + r.normal(0, .003, len(P)) > .002) & (N[:, 1] > -.6) & ~ear; P, N, m, az = P[ok], N[ok], m[ok], az[ok]; parts = []
     def ribbons(G, wd, nn, tc):
@@ -203,13 +217,13 @@ def perm(b, W, rig, n1=4700, n2=3200):
     from scipy.spatial import cKDTree as KD
     pr = np.random.default_rng(3).permutation(len(P)); sel = []; tr = None; kd = KD(P); free = np.ones(len(P), bool)
     for i in pr:
-        if free[i]: sel.append(i); free[kd.query_ball_point(P[i], .0068)] = False
+        if free[i]: sel.append(i); free[kd.query_ball_point(P[i], .0060)] = False
     i = np.array(sel); reps = int(np.ceil(n1 / len(i))); i = np.concatenate([i] * reps)[:n1] if reps > 1 else i[:n1]; n = len(i); p, nn, mm = P[i], N[i], m[i]; layer = np.arange(n) // max(len(sel), 1); edge = s01(.002, .032, mm)
-    t1 = nz(np.cross(nn, nz(r.normal(0, 1, (n, 3)) + [1.2, 0, 0]))); t2 = np.cross(nn, t1); rad = (.0052 + .0030 * r.random(n)) * (.55 + .45 * edge); lift = (.006 + .017 * edge * r.uniform(.55, 1.15, n)); turns = r.uniform(1.3, 2.1, n); sg = 16; u = np.linspace(0, 1, sg); ph0 = r.uniform(0, 6.28, n); ph = ph0[:, None] + u[None] * turns[:, None] * 2 * np.pi * r.choice([-1, 1], n)[:, None]; rise = s01(0, .30, u)[None]; R0 = rad[:, None] * s01(0, .35, u)[None] * (1 - .35 * u[None]); drift = (u[None] - .4) * r.uniform(-.010, .010, n)[:, None]
+    t1 = nz(np.cross(nn, nz(r.normal(0, 1, (n, 3)) + [1.2, 0, 0]))); t2 = np.cross(nn, t1); rad = (.0058 + .0026 * r.random(n)) * (.6 + .4 * edge); lift = (.006 + .017 * edge * r.uniform(.55, 1.15, n)); turns = r.uniform(1.5, 2.1, n); sg = 19; u = np.linspace(0, 1, sg); ph0 = r.uniform(0, 6.28, n); ph = ph0[:, None] + u[None] * turns[:, None] * 2 * np.pi * r.choice([-1, 1], n)[:, None]; rise = s01(0, .30, u)[None]; R0 = rad[:, None] * s01(0, .35, u)[None] * (1 - .35 * u[None]); drift = (u[None] - .4) * (r.choice([-1, 1], n) * r.uniform(.006, .012, n))[:, None]
     G = p[:, None] + nn[:, None] * ((lift[:, None] * rise + R0 * np.sin(ph)) )[..., None] + t1[:, None] * (R0 * np.cos(ph))[..., None] + t2[:, None] * drift[..., None]; G[..., 1] -= (.008 * u ** 2)[None] * edge[:, None]
-    parts.append(ribbons(G, r.uniform(.0036, .0062, n), nz(np.cross(np.gradient(G, axis=1), t2[:, None] + 0 * G) + nn[:, None] * .3), tint(0, n)))
+    parts.append(ribbons(G, r.uniform(.0024, .0038, n), nz(np.cross(np.gradient(G, axis=1), t2[:, None] + 0 * G) + nn[:, None] * .3), tint(0, n)))
     # short wavy locks below and at the edge
-    i = r.choice(len(P), n2, replace=False, p=(lambda q: q / q.sum())(1 + 2.5 * np.exp(-(m / .012) ** 2))); n = n2; p, nn, mm = P[i], N[i], m[i]; edge = s01(.0, .03, mm); d_ = nz(r.normal(0, 1, (n, 3)) + np.array([0, .25, 0]) - p * 0); d_ = nz(d_ - nn * (d_ * nn).sum(1, keepdims=True)); s_ = np.cross(nn, d_); L = .012 + .018 * edge; sg = 9; u = np.linspace(0, 1, sg); a = r.uniform(0, 6.28, n)[:, None] + u[None] * r.uniform(5, 9, n)[:, None]; am = .0032 * np.minimum(u * 3, 1)[None]; G = p[:, None] - nn[:, None] * .001 + d_[:, None] * (L[:, None] * u[None])[..., None] + s_[:, None] * (am * np.cos(a))[..., None] + nn[:, None] * (.0015 + .006 * edge[:, None] * np.sin(np.pi * u * .8)[None] + am * (1 + np.sin(a)) * .8)[..., None]; parts.append(ribbons(G, r.uniform(.004, .0075, n) * (.5 + .5 * edge), np.repeat(nn[:, None], sg, 1) + 0., tint(1, n)))
+    i = r.choice(len(P), n2, replace=False, p=(lambda q: q / q.sum())(1 + 2.5 * np.exp(-(m / .012) ** 2))); n = n2; p, nn, mm = P[i], N[i], m[i]; edge = s01(.0, .03, mm); d_ = nz(r.normal(0, 1, (n, 3)) + np.array([0, .25, 0]) - p * 0); d_ = nz(d_ - nn * (d_ * nn).sum(1, keepdims=True)); s_ = np.cross(nn, d_); L = .012 + .018 * edge; sg = 9; u = np.linspace(0, 1, sg); a = r.uniform(0, 6.28, n)[:, None] + u[None] * r.uniform(5, 9, n)[:, None]; am = .0032 * np.minimum(u * 3, 1)[None]; G = p[:, None] - nn[:, None] * .001 + d_[:, None] * (L[:, None] * u[None])[..., None] + s_[:, None] * (am * np.cos(a))[..., None] + nn[:, None] * (.0015 + .006 * edge[:, None] * np.sin(np.pi * u * .8)[None] + am * (1 + np.sin(a)) * .8)[..., None]; parts.append(ribbons(G, r.uniform(.0022, .0042, n) * (.5 + .5 * edge), np.repeat(nn[:, None], sg, 1) + 0., tint(1, n)))
     o = 0; V, Nn, U, Q = [], [], [], []
     for v, nq, uv, q in parts: V.append(v); Nn.append(nq); U.append(uv); Q.append(q + o); o += len(v)
     V, Nn, U, Q = (np.concatenate(x) for x in (V, Nn, U, Q)); d, j = hd.kd.query(V); sn = hd.sn[j]; h = ((V - hd.sp[j]) * sn).sum(1); mg, _ = hd.margin(hd.sp[j], LINE); new = np.minimum(h, .0015 + .22 * h); flat = -sn * np.maximum(h - new, 0)[:, None]; w = np.zeros((len(V), len(rig.names))); w[:, rig.names.index('head')] = 1

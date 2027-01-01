@@ -2,8 +2,8 @@
 from gwear import *
 from PIL import ImageDraw, ImageFilter
 def normal(h, mm, path, size=None):
-    gx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / (2 * mm); gy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / (2 * mm); N = np.dstack([-gx, gy, np.ones_like(h)]); N /= np.linalg.norm(N, axis=2, keepdims=True); Image.fromarray(((N * .5 + .5) * 255 + .5).clip(0, 255).astype('u1')).save(path, quality=93)
-def save(C_, path): Image.fromarray(C_.clip(0, 255).astype('u1')).save(path, quality=93)
+    gx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / (2 * mm); gy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / (2 * mm); N = np.dstack([-gx, gy, np.ones_like(h)]); N /= np.linalg.norm(N, axis=2, keepdims=True); im = Image.fromarray(((N * .5 + .5) * 255 + .5).clip(0, 255).astype('u1')); (im.resize((im.width // 2, im.height // 2), Image.LANCZOS) if im.width > 3000 else im).save(path, quality=90)
+def save(C_, path): Image.fromarray(C_.clip(0, 255).astype('u1')).save(path, quality=90)
 def petals(d, x, y, r, a, n, col, mid, k=.52, ss=1):
     for i in range(n): t = a + i * 2 * np.pi / n; cx, cy = x + np.cos(t) * r * .55, y + np.sin(t) * r * .55; q = np.arange(14) * 2 * np.pi / 14; ex, ey = np.cos(q) * r * .48, np.sin(q) * r * k * .72; d.polygon([(cx + u * np.cos(t) - v * np.sin(t), cy + u * np.sin(t) + v * np.cos(t)) for u, v in zip(ex, ey)], fill=col)
     d.ellipse([x - r * .2, y - r * .2, x + r * .2, y + r * .2], fill=mid)
@@ -35,13 +35,13 @@ def islands(g, S):
 def line(d, off, w): return np.exp(-((d - off) / w) ** 2)
 def dash(t, l=2.6, g=1.2): p = (t / (l + g)) % 1; return s01(0, .1, p) * s01(l / (l + g), l / (l + g) - .1, p)
 def blouse_tex(g, S):
-    m = g['size']; mm = m * 1000 / S; C0 = bloom(S, m, (172, 152, 200), [(1.55, 5, [(238, 232, 244), (226, 214, 238)], (222, 186, 96), (116, 128, 128)), (1.15, 6, [(126, 88, 160), (146, 108, 178)], (232, 214, 150), (132, 142, 146)), (.8, 5, [(214, 150, 186), (236, 232, 244)], (200, 160, 90), (120, 134, 130))], 4.6, 3, (1.25, .07, (206, 194, 224))); e, lab = islands(g, S); e = e * mm; y, x = np.mgrid[:S, :S].astype(np.float32) * mm; y = S * mm - y; h, w = weave(S, mm, 1.1, .05); h += crush(S, mm, 17., 5, .55); ins = lab > 0
+    m = g['size']; mm = m * 1000 / S; C0 = bloom(S, m, (172, 152, 200), [(1.02, 5, [(238, 232, 244), (226, 214, 238)], (222, 186, 96), (116, 128, 128)), (.78, 6, [(126, 88, 160), (146, 108, 178)], (232, 214, 150), (132, 142, 146)), (.55, 5, [(214, 150, 186), (236, 232, 244)], (200, 160, 90), (120, 134, 130))], 3.0, 3, (1.1, .07, (206, 194, 224))); e, lab = islands(g, S); e = e * mm; y, x = np.mgrid[:S, :S].astype(np.float32) * mm; y = S * mm - y; h, w = weave(S, mm, 1.1, .05); h += crush(S, mm, 17., 5, .55); ins = lab > 0
     h -= .5 * line(e, 0, 1.1) * ins - .16 * line(e, 3, 1.6) * ins; st = line(e, 6., .45) * dash(x + y) * ins; h += .18 * st - .12 * line(e, 6, 1.4) * ins; C0 *= (1 - .22 * line(e, 0, 1.6) * ins)[..., None]; cx = .64 * 1000      # placket on the front of the body pieces
     fr = np.isin(lab, (1, 2)) & (np.abs(x - cx) < 60)
     for o, s in ((16, 1), (-16, 1)): h += fr * (.28 * s01(-.8, .8, (x - cx + 16) ) * s01(.8, -.8, x - cx - 16) * (o > 0)); h += fr * (.15 * line(x - cx, o * .8, .45) * dash(y) - .10 * line(x - cx, o * .8, 1.3)); C0 *= (1 - .16 * fr * line(x - cx, o + np.sign(o) * .6, 1.2))[..., None]
     for px0 in (cx - 118, cx + 118):                                      # two patch pockets low on the front
         bx = np.maximum(np.abs(x - px0) - 52, np.abs(y - 105) - 58); f_ = lab == 1; h += f_ * .45 * s01(.8, -.8, bx); h += f_ * (.15 * line(bx, -4, .45) * dash(x + y) - .1 * line(bx, -4, 1.3)); C0 *= (1 - f_ * .22 * line(bx, .8, 1.3))[..., None]; hm = f_ * (bx < 0); h += hm * (.2 * line(y, 105 + 58 - 18, .5) * dash(x) - .12 * line(y, 145, 1.3))
-    for k, (v0) in ((4, .02), (5, .58)): sl = lab == k; v = y - (v0 * 1000); L = y[sl].max() if sl.any() else 0; c = L - y; el = sl * s01(30, 24, c) * s01(4, 8, c); h += el * .30 * np.abs(np.sin(c * .55)); C0 *= (1 - .12 * el * (np.sin(c * .55) ** 2))[..., None]
+    for k, (v0) in ((4, .90), (5, .90)): sl = lab == k; v = y - (v0 * 1000); L = y[sl].max() if sl.any() else 0; c = L - y; el = sl * s01(30, 24, c) * s01(4, 8, c); h += el * .30 * np.abs(np.sin(c * .55)); C0 *= (1 - .12 * el * (np.sin(c * .55) ** 2))[..., None]
     C0 *= (1 + .030 * G_(w, 1.) + .03 * D.noise(np.dstack([x, y, 0 * x]).astype(np.float32), ins, 60., 3))[..., None]; save(C0, WK + 'blouse_c.jpg'); normal(h, mm, WK + 'blouse_n.jpg')
 def pants_tex(g, S):
     m = g['size']; mm = m * 1000 / S; C0 = bloom(S, m, (27, 33, 66), [(1.0, 5, [(206, 126, 142), (222, 160, 170)], (236, 206, 120), (64, 104, 108)), (.85, 5, [(206, 206, 214), (176, 184, 206)], (220, 180, 90), (70, 108, 104)), (.62, 6, [(112, 134, 192), (150, 166, 210)], (226, 196, 120), (58, 92, 104))], 3.1, 7, (.95, .05, (86, 100, 146))); e, lab = islands(g, S); e = e * mm; y, x = np.mgrid[:S, :S].astype(np.float32) * mm; h, w = weave(S, mm, 1.0, .035); h += crush(S, mm, 21., 15, .50); ins = lab > 0; h -= .4 * line(e, 0, 1.1) * ins; C0 *= (1 - .3 * line(e, 0, 1.6) * ins)[..., None]; Y = S * mm - y; lo = (1.03 + .22 - (.828 - .125 - .091 - .03 )) * 1000
