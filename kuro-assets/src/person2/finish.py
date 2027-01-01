@@ -124,6 +124,13 @@ def glb(who, only=None):
         t_ = D.tearline(P1[hb], None, c_, Rb); tl += [t_] if t_ else []
     for k, a_ in acc_.items(): v_, f_ = np.concatenate(a_[0]), np.concatenate(a_[1]); add({'eye_white': 'eyes'}.get(k, k), o.mesh(k, v_, f_, np.concatenate(a_[2]), np.concatenate(a_[3]), J, mm_[k], C.normals(v_, f_), vuv=True))
     if tl: v_ = np.concatenate([a_ for a_, _ in tl]); f_ = np.concatenate([f_ + k * len(tl[0][0]) for k, (_, f_) in enumerate(tl)]); w_ = np.zeros((len(v_), len(J))); w_[:, rig.names.index('head')] = 1; m_ = o.mat('tear', None, (.75, .62, .58), .04, 'blend', spec=1., two=True); o.g['materials'][m_]['pbrMetallicRoughness']['baseColorFactor'][3] = .45; add('tear_line', o.mesh('tear_line', v_, f_, np.zeros((len(v_), 2)), w_, J, m_, C.normals(v_, f_), vuv=True))
+    tears = None
+    if cfg.get('teeth'):
+        pt = M.proxy(CAT['teeth'][0]['file'], V); Ft, Ut = C.quads(pt['sizes'], pt['fv'], pt['fuv']); Wt = np.maximum((W[pt['refs']] * pt['rw'][:, :, None]).sum(1), 0); Pt = X(pt['P']); jw_ = Wt[:, rig.names.index('jaw')]; up_ = Pt[:, 1] > np.median(Pt[:, 1]); Wt = np.zeros_like(Wt); Wt[up_, rig.names.index('head')] = 1; Wt[~up_, rig.names.index('jaw')] = 1; Pt = Pt + np.where(up_, 1, -1)[:, None] * np.array([0, .0012, 0]) - [0, 0, .0015]; add('teeth', o.mesh('teeth', Pt, Ft, pt['uv'][np.maximum(Ut, 0)], Wt, J, o.mat('teeth', TX + CAT['teeth'][0]['material']['diffuse'], (.86, .84, .80), .28, 'mask', spec=.6), C.normals(Pt, Ft)))
+    if cfg.get('tears'):
+        import tears as TE
+        lid_ = {d_: (lambda v_: v_[v_[:, 1] < np.percentile(v_[:, 1], 70)])(tl[q_][0]) for q_, d_ in enumerate('LR')}; hi_ = np.unique(F1[isH]); tears = TE.Tears(rig, P1[hi_], None, W1[hi_], n1[hi_], [(a_[hi_], b_[hi_]) for a_, b_ in mo], lid_); tv, tq, tn_, tw, tmo = tears.streaks(); mt_ = o.mat('tears', None, (.93, .96, 1.), .03, 'blend', spec=1., two=True); o.g['materials'][mt_]['pbrMetallicRoughness']['baseColorFactor'][3] = .30; ten = en + ['dry']; ts_ = add('tears_streaks', o.mesh('tears_streaks', tv, tq, np.zeros((len(tv), 2)), tw, J, mt_, tn_, tmo, ten, [0.] * len(en) + [1.], vuv=True)); bv, bq = TE.bead(); md_ = o.mesh('tears_bead', bv, bq, np.zeros((len(bv), 2)), np.ones((len(bv), 1)), np.array([0]), mt_, C.normals(bv, bq), vuv=True); at_ = o.g['meshes'][md_]['primitives'][0]['attributes']; at_.pop('JOINTS_0'); at_.pop('WEIGHTS_0'); tid = {}
+        for nm_ in [f'tears_bead{k_ + 1}' for k_ in range(6)] + [f'tears_drop{k_ + 1}' for k_ in range(12)]: o.g['nodes'].append({'name': nm_, 'mesh': md_, 'scale': [0., 0., 0.], 'translation': [0., 1., 0.]}); tid[nm_] = len(o.g['nodes']) - 1; root.append(tid[nm_])
     from scipy.spatial import cKDTree
     for kind, i_, nm, col in (('eyebrows', cfg['brow'], 'brow_hairs', cfg.get('browc', (.10, .075, .065))), ('eyelashes', cfg['lash'], 'lashes', (.02, .015, .015))):
         c = find(kind, i_); p = M.proxy(c['file'], V); Fp, Up = C.quads(p['sizes'], p['fv'], p['fuv']); Pp = p['P']
@@ -199,6 +206,11 @@ def glb(who, only=None):
         if cfg.get('shorts'):
             tf, wf = faces(cfg, n, w[0] if w is not None else None, c.T, w[1].reshape(len(w[0]), -1) if w is not None else None); w = None if wf.max() < 1e-4 else (tf, wf)
         if w is not None and np.abs(w[1]).max() > 1e-4: L += [(x, 'weights', w[0], w[1].reshape(len(w[0]), -1)) for x in (bn, brn, lan)]
+        if tears:
+            if n == 'act_kneel_cry':
+                dry_, fx_ = TE.act_tears(tears, c, w[0], w[1].reshape(len(w[0]), -1)); L.append((ts_, 'weights', w[0], np.c_[w[1].reshape(len(w[0]), -1), dry_])); q0_ = rig.P['hips'][2] * 0
+                for nm_, (p_, s_) in fx_.items(): L += [(tid[nm_], 'translation', w[0], p_), (tid[nm_], 'scale', w[0], np.repeat(s_[:, None], 3, 1))]
+            else: L += [(ts_, 'weights', np.array([0., c.T]), np.repeat([[0.] * len(en) + [1.]], 2, 0))] + [(i_, 'scale', np.array([0., c.T]), np.zeros((2, 3))) for i_ in tid.values()]
         L.append((gn, 'weights', rs[n]['t'], wt[n] / sc)); ex_ = dict(a.get('extras') or {}); ex_.update({k: ex_[k] * c.k * c.k_speed for k in ('speed_mps',) if k in ex_}); o.clip(n, L, ex_ or None)
     o.clip('_range', [(gn, 'weights', np.array([0., .1], 'f4'), np.concatenate([-np.ones((1, K), 'f4'), np.zeros((1, K), 'f4')]))])      # Blender takes the allowed range of every fold from the first key of each clip; without this it cuts off negative folds
     o.save(f'{WK}{who}.glb'); print('saved', os.path.getsize(f'{WK}{who}.glb') // 1024, 'KB', 'verts', len(P1), len(P))
