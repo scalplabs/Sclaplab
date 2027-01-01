@@ -27,7 +27,11 @@ def TLn(rig, p):
     d = 'L' if p[0] > 0 else 'R'; return nrm(rig.P['hand.' + d] - rig.P['forearm.' + d])
 def tailoring(cfg, g, rig, W):
     import tailor as TL
-    q = PARTS[g['name']]; ch, _ = charts(g); hip = rig.P['hips'][1]; neck = rig.P['neck'][1]; lo = cfg.get('longer')
+    q = PARTS[g['name']]; ch, _ = charts(g); hip = rig.P['hips'][1]
+    if cfg.get('shorts'):
+        import runner as RN
+        RN.shorts(g, ch, q['trs'], rig, *cfg['shorts']); dl = np.asarray(g['delete']); g['delete'] = dl[rig.B[dl, 1] > hip - .10]
+    hip = hip; neck = rig.P['neck'][1]; lo = cfg.get('longer')
     if lo: TL.lengthen(g, ch, q['skirt'] if q.get('skirt') else q['back'] + q['front'], hip + .14, rig.P['shin.L'][1] + lo[0], lo[1], rig.P['hips'])
     if lo and not q.get('skirt'):                                        # a long coat hangs on the thighs, not only on the hips
         from scipy.spatial import cKDTree
@@ -47,6 +51,7 @@ def tailoring(cfg, g, rig, W):
     if it: TL.sew(g, it, ref)
 def elbows(s, rig, r, P, n=14):
     """the sleeve runs in one soft curve over the elbow instead of a knob"""
+    if np.abs(s['P'][s['lab'][:, 1] > .5, 0]).max() < rig.P['forearm.L'][0] + .03: return r
     w = ((s['lab'][:, 1] > .5) * np.exp(-((np.abs(s['P'][:, 0]) - rig.P['forearm.L'][0]) / .065) ** 2))[:, None]; i = np.where(w[:, 0] > .02)[0]; A = s['Sm'][i]; wi = .6 * w[i]
     for f in range(len(r)):
         X = lbs(s['P'] + r[f], s['W'], P[f]); X0 = X.copy()

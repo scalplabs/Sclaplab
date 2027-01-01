@@ -7,6 +7,7 @@ PARTS = {                                                              # which c
  'male_casualsuit03': dict(back=[2], front=[3, 4], slv=[5, 6, 7, 8], trs=[9, 10], fixed=[0, 1], crease=1),
  'male_casualsuit05': dict(back=[2], front=[0, 1, 3, 9], slv=[6, 12], trs=[19, 20], fixed=[15, 16, 17, 18], patch=[4, 5, 7, 8, 10, 11, 13, 14]),
  'male_casualsuit02': dict(back=[2], front=[3], slv=[4, 5], trs=[0, 1], fixed=[], loose=1),
+ 'male_casualsuit06': dict(back=[0], front=[1], slv=[2, 3], trs=[4, 5], fixed=[], loose=1),
  'female_elegantsuit01': dict(back=[3], front=[4, 5], slv=[6, 7, 8, 9], trs=[], skirt=[0], fixed=[1, 2])}
 def suit(rig, g, b, W, sh, level=1, opt=None):
     """g: garment dict in bind pose. -> adds F, UVc, S-subdivided P, W, leash, gap, grow, cand"""
@@ -29,19 +30,22 @@ def suit(rig, g, b, W, sh, level=1, opt=None):
     s = np.abs(P[slv, 0]); sx = sho[0]; wr = rig.P['hand.L'][0]; L[slv] = .008 + .032 * smooth01(sx + .00, sx + .10, s) * (1 - .55 * smooth01(wr - .07, wr, s))
     e_ = np.exp(-((s - rig.P['forearm.L'][0] + .03) / .10) ** 2); L[slv] *= 1 - .30 * e_                                              # no bag behind the elbow
     L[trs] = np.where(y[trs] > hip + .06, 0, .004 + .030 * (1 - smooth01(hip - .12, hip + .06, y[trs])))
+    short = bool(trs.any() and P[trs, 1].min() > kn + .03)
     hem = np.abs(P[:, 0]) * slv; L[slv] = np.minimum(L[slv], .005 + .16 * np.maximum(rig.P['hand.L'][0] + .012 - np.abs(P[slv, 0]), 0)); lo = P[trs, 1].min() if trs.any() else 0; L[trs] = np.minimum(L[trs], .006 + .075 * np.maximum(y[trs] - lo - .03, 0))
+    if short: L[trs] = np.where(y[trs] > hip + .03, 0, .004 + .050 * smooth01(hip + .02, lo + .02, y[trs]))
     if skt.any(): top = y[skt].max(); L[skt] = .10 * smooth01(top - .10, top - .45, y[skt]) + .07 * smooth01(kn + .05, kn - .12, y[skt]); L[skt & (y > top - .10)] = 0
     if opt.get('long'): L[tor] = np.maximum(L[tor], .20 * (1 - smooth01(hip - .22, hip + .02, y[tor])))
     L[fixed] = 0
     grow = np.zeros(len(P)); grow[slv] = .012; grow[trs] = .003 * smooth01(kn - .16, kn - .02, y[trs]) * (1 - smooth01(hip - .15, hip - .05, y[trs])); grow[back & (y < neck - .1)] = .008
+    if short: grow[trs] = .03 * smooth01(hip - .02, lo + .03, y[trs])
     if opt.get('slack'): grow[slv] = opt['slack'] * 1.4; grow[tor] = opt['slack'] * (1 - .8 * smooth01(neck - .16, neck - .06, y[tor])); grow[trs] = np.maximum(grow[trs], opt['slack'] * .45)
     P = P.copy()                                                       # pressed crease down the front and back of each trouser leg
     for d in ('LR' if q_.get('crease') and opt.get('crease', 1) else ''):
         sg = 1 if d == 'L' else -1; a, k_, f = rig.P['thigh.' + d], rig.P['shin.' + d], rig.P['foot.' + d]; m = np.where(trs & (P[:, 0] * sg > .02) & (P[:, 1] < hip - .06))[0]; yy = P[m, 1]
         cx = np.where(yy > k_[1], np.interp(yy, [k_[1], a[1]], [k_[0], a[0]]), np.interp(yy, [f[1], k_[1]], [f[0], k_[0]])); cz = np.where(yy > k_[1], np.interp(yy, [k_[1], a[1]], [k_[2], a[2]]), np.interp(yy, [f[1], k_[1]], [f[2], k_[2]])) + .005
         dx, dz = P[m, 0] - cx, P[m, 2] - cz; r = np.hypot(dx, dz) + 1e-6; e = np.exp(-(dx / .016) ** 2) * smooth01(hip - .06, hip - .16, yy); P[m, 2] += np.sign(dz) * .009 * e; P[m, 0] -= dx * .10 * np.clip(np.abs(dz) / r, 0, 1)
-    if trs.any(): lo = P[trs, 1].min(); up_ = .016 * smooth01(kn, lo, P[:, 1]) * trs if False else .016 * np.clip((kn - P[:, 1]) / (kn - lo), 0, 1) * trs; P[:, 1] += up_          # hem just touches the shoe
-    for d in ('LR' if trs.any() else ''):                                # legs fall straight: the hem keeps the width of the leg above it, a little wider still
+    if trs.any() and not short: lo = P[trs, 1].min(); up_ = .016 * smooth01(kn, lo, P[:, 1]) * trs if False else .016 * np.clip((kn - P[:, 1]) / (kn - lo), 0, 1) * trs; P[:, 1] += up_          # hem just touches the shoe
+    for d in ('LR' if trs.any() and not short else ''):                                # legs fall straight: the hem keeps the width of the leg above it, a little wider still
         sg = 1 if d == 'L' else -1; k_, f = rig.P['shin.' + d], rig.P['foot.' + d]; m = np.where(trs & (P[:, 0] * sg > 0) & (P[:, 1] < kn + .03))[0]; yy = P[m, 1]; lo_ = yy.min(); cx = np.interp(yy, [f[1], k_[1]], [f[0], k_[0]]); cz = np.interp(yy, [f[1], k_[1]], [f[2], k_[2]]); ymid = (yy > lo_ + .055) & (yy < lo_ + .13); r = np.hypot(P[m, 0] - cx, P[m, 2] - cz); R0 = np.percentile(r[ymid], 60); bins = np.linspace(lo_, lo_ + .10, 9); prof = np.array([np.percentile(r[np.abs(yy - q) < .012], 60) if (np.abs(yy - q) < .012).sum() > 4 else R0 for q in bins]); t_ = np.clip((kn + .02 - yy) / (kn + .02 - lo_), 0, 1); fac = np.where(yy < lo_ + .10, np.maximum(R0 / np.interp(yy, bins, prof), 1.), 1.) * (1 + opt.get('flare', .12) * t_); P[m, 0] = cx + (P[m, 0] - cx) * fac; P[m, 2] = cz + (P[m, 2] - cz) * fac
     F, U = C.quads(g['sizes'], g['fv'], g['fuv']); UV = g['uv'][np.maximum(U, 0)]; n = len(P); X = [P, Wg, L[:, None], grow[:, None], ch[:, None].astype(float)]; seam = np.array([len(o) > 1 for o in on], float)
     if (~trs).any() and trs.any(): ok = ~((trs[F] | (F < 0)).all(1) & (y[F].min(1) > min(hip + .03, y[tor].min() + (.24 if opt.get('long') else .075)))); F, UV = F[ok], UV[ok]                # trouser top hidden by the jacket

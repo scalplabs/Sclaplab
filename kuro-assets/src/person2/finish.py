@@ -1,9 +1,22 @@
 """textures, hair, face expressions, cloth morph targets -> GLB"""
 from build import *
 from PIL import Image
+FONT = os.environ.get('P2_FONT', '/home/user/work/font/package/dist/public/static/Pretendard-ExtraBold.otf')
 FLOOR = ('idle', 'walk_real', 'jog_real', 'run_real', 'sprint_real', 'walk_turn', 'run_turn', 'run_stop_real', 'jump_real', 'pick_up', 'talk', 'wave', 'phone', 'think')      # clips whose soles are kept on, not in, the floor
 EXPR = {'smile': [('mouth-corner-puller', .75), ('eye-left-slit', .3), ('eye-right-slit', .3)], 'angry': [('eyebrows-left-down', .9), ('eyebrows-right-down', .9), ('mouth-compression', .5)],
         'sad': [('eyebrows-left-inner-up', .9), ('eyebrows-right-inner-up', .9), ('mouth-depression', .6)], 'surprised': [('eyebrows-left-up', .9), ('eyebrows-right-up', .9), ('mouth-open', .35), ('eye-left-opened-up', .6), ('eye-right-opened-up', .6)]}
+EXTRA = {'crying': [('eyebrows-left-inner-up', 1.), ('eyebrows-right-inner-up', 1.), ('eye-left-slit', .75), ('eye-right-slit', .75), ('mouth-depression-retraction', .8), ('mouth-open', .45), ('nose-compression', .5)],
+         'flinch': [('eye-left-closure', .8), ('eye-right-closure', .8), ('eyebrows-left-down', .5), ('eyebrows-right-down', .5), ('mouth-retraction', .7), ('nose-compression', .6)]}      # crew only: sobbing face, ducking away from something
+def faces(cfg, name, t, T, w):
+    """(times, n x 6) smile angry sad surprised crying flinch"""
+    tt = np.linspace(0, T, max(int(T * 24), 2) + 1); o = np.zeros((len(tt), 6))
+    if w is not None:
+        for k in range(4): o[:, k] = np.interp(tt, t, w[:, k])
+    s = HR.smooth01
+    if name == 'cry': a = o[:, 2].copy(); o[:, 4] = a * (.72 + .28 * np.sin(tt * 2 * np.pi * 1.7) * s(0, 1., tt)); o[:, 2] = a * .25
+    if name == 'shock': a = s(.02, .12, tt) * (1 - s(.30, .55, tt)); o[:, 5] = a; o[:, 3] *= 1 - a
+    for k, v in cfg.get('face_clips', {}).get(name, {}).items(): o[:, k] = np.maximum(o[:, k], v * s(0, .35, tt) * (1 - (0 if name == 'kneel' else 1) * s(T - .35, T, tt)))
+    return tt, o
 def weave(path, kind='twill', n=256):
     y, x = np.mgrid[:n, :n]; p = 16                                      # 16 threads per tile
     if kind == 'twill': u = ((x + y * 1.) * p / n) % 1; h = np.sin(np.pi * u) ** .6; v = ((x - y) * p * 2 / n) % 1; h = h * .75 + .25 * np.sin(np.pi * v)
@@ -32,12 +45,15 @@ def cloth_tex(src, out, cfg, g, ch, size=2048, joints=None):
         k = np.isin(own, pc)[:, :, None].astype(float); l = im.mean(2); m = max((l * k[:, :, 0]).sum() / k.sum(), 4.); mel = 1 + (n1 * .05 + n2 * .05) * cfg.get('melange', 1.)
         new = np.array(col, float) * ((1 - keep) + keep * np.clip(l / m, .2, 2.2))[:, :, None] * mel[:, :, None]; im = im * (1 - k) + new * k
     for i, c in enumerate(g.get('sw', [])): u, v = TL.swatch(i); x, y = int(u * size), int((1 - v) * size); im[max(y - 9, 0):y + 9, max(x - 9, 0):x + 9] = c
+    if cfg.get('prints'):
+        import runner as RN
+        im = RN.prints(g, own, im, cfg['prints'], FONT, joints['neck'][1])
     if joints is not None:
         import fabric as FB
         im = FB.bake(g, own, lm, cfg.get('fabric', {}), size, MMUV[g['name']], joints, out[:-4], im.astype(np.float32))
         for i, c in enumerate(g.get('sw', [])): u, v = TL.swatch(i); x, y = int(u * size), int((1 - v) * size); im[max(y - 9, 0):y + 9, max(x - 9, 0):x + 9] = c
     Image.fromarray(np.clip(im, 0, 255).astype('u1')).save(out, quality=93)
-MMUV = {'male_elegantsuit01': 1.92, 'male_casualsuit05': 2.21, 'male_casualsuit02': 1.65, 'female_elegantsuit01': 1.29}      # metres of cloth per texture width
+MMUV = {'male_elegantsuit01': 1.92, 'male_casualsuit05': 2.21, 'male_casualsuit02': 1.65, 'female_elegantsuit01': 1.29, 'male_casualsuit06': 1.75}      # metres of cloth per texture width
 def cloth_joints(rig, g, ch):
     q = PARTS[g['name']]; J = rig.P; P = g['P']; ed = {}; st = np.r_[0, np.cumsum(g['sizes'])]
     z = [(J['forearm.' + d], .11, 1.) for d in 'LR'] + [(J['shin.' + d], .13, .8) for d in 'LR'] + [(J['thigh.' + d] + [0, -.03, .06], .10, .8) for d in 'LR'] + [(J['upper_arm.' + d] + [0, -.10, 0], .09, .7) for d in 'LR'] + [(J['foot.' + d] + [0, .07, .02], .07, .6) for d in 'LR']
@@ -48,6 +64,7 @@ def cloth_joints(rig, g, ch):
     rim = np.array([k for k, c in ed.items() if c == 1]).reshape(-1, 2); rim = rim[(m[rim] & (np.abs(P[rim, 0]) < .12)).all(1)] if len(rim) else rim; u_ = np.linspace(0, 1, 16)[None, :, None]; rim = (P[rim[:, :1]] * (1 - u_) + P[rim[:, 1:]] * u_).reshape(-1, 3)
     return dict(zones=z, sho=J['upper_arm.L'][0] + .03, torso=tor, sleeve=q['slv'], neck=J['neck'], hips=J['hips'], hand=J['hand.L'], collar=rim if len(rim) else P[:1], holes=[(c, 1.) for c in cent])
 def glb(who, only=None):
+    import runner as RN
     cfg, V, fl, rig, G, W, b, g, sh, s = setup(who); o = Out(); N0 = G.N; eye = rig.P['eye.L']
     # nodes: same tree and names, new proportions
     names = [n['name'] for n in N0]; keep = [i for i, n in enumerate(N0) if 'mesh' not in n]; ni = {i: k for k, i in enumerate(keep)}; idle = Clip(rig, G, 'idle')
@@ -68,9 +85,9 @@ def glb(who, only=None):
     root = o.g['scenes'][0]['nodes']
     def add(name, mesh): o.g['nodes'].append({'name': name, 'mesh': mesh, 'skin': 0}); root.append(len(o.g['nodes']) - 1); return len(o.g['nodes']) - 1
     X = lambda v: (v - [0, fl, 0]) / 10
-    ex = {k: (M.morph({f'expression/units/asian/{t}': w for t, w in l}) - M.morph({})) * float(np.mean(cfg.get('scale', {}).get('head', 1.))) for k, l in EXPR.items()}; en = list(ex)
+    ex = {k: (M.morph({f'expression/units/asian/{t}': w for t, w in l}) - M.morph({})) * float(np.mean(cfg.get('scale', {}).get('head', 1.))) for k, l in {**EXPR, **(EXTRA if cfg.get('shorts') else {})}.items()}; en = list(ex)
     # skin
-    hd = HR.Head(b, W, rig.names, eye); hs = {**HR.MEN, **cfg['hair']} if cfg['hair'] is not None else None; sk = f'{WK}{who}_skin.jpg'
+    hd = HR.Head(b, W, rig.names, eye); hs = {**(RN.TAIL if cfg['hair'].get('tail') else HR.BOB if cfg['hair'].get('bob') else HR.MEN), **cfg['hair']} if cfg['hair'] is not None else None; sk = f'{WK}{who}_skin.jpg'
     if hs: HR.paint_scalp(TX + cfg['skin'] + '.jpg', sk, hd, b, hs['line'], tint=cfg.get('stint', (1, .96, .92)), soft=.018, color=hs.get('scalp', (24, 19, 17)))
     else: Image.open(TX + cfg['skin'] + '.jpg').convert('RGB').resize((2048, 2048)).save(sk, quality=93)
     im = np.asarray(Image.open(sk)).astype(float); B = b['P']; q_ = (np.abs(B[:, 0]) < .036) & (np.abs(B[:, 1] - eye[1] + .075) < .026) & (B[:, 2] > rig.P['jaw'][2] + .04); fq = b['fv'].reshape(-1, 4); from PIL import ImageDraw, ImageFilter; mk = Image.new('L', (2048, 2048), 0); dm = ImageDraw.Draw(mk)      # the photo's black line between the lips
@@ -84,13 +101,17 @@ def glb(who, only=None):
         if out_ > 0 and hi_ > .3: Pi -= nb__ * (.013 * HR.smooth01(rig.P['neck'][2] + .03, rig.P['neck'][2] - .01, Pi[:, 2]) + .006 * HR.smooth01(.05, .08, np.abs(Pi[:, 0])))[:, None]      # the back and the shoulders of the top stay well under the blouse
         dele |= (b['keep'] & (yb > lo_) & (ar < .3) & (yb > .15) & (yb < hi_ - .030)) if out_ > 0 and hi_ > .3 else False; add('slip', o.mesh('slip', Pi + nb__ * (out_ if out_ < 0 else (out_ + .0022 * HR.smooth01(hi_ - .07, hi_ - .01, yb))[:, None]), Fi, np.zeros((len(b['P']), 2)), W, J, o.mat('slip', None, col_, .85), nb__, vuv=True))
     if cfg.get('cull_shoulder'): uw = W[:, [i for i, n in enumerate(rig.names) if n.split('.')[0] in ('chest', 'shoulder', 'upper_arm', 'spine')]].sum(1); dele |= (uw > .6) & (np.abs(b['P'][:, 0]) > cfg['cull_shoulder']) & (b['P'][:, 1] < rig.P['neck'][1] + .02)
+    if cfg.get('shorts'): sm_ = np.isin(chs_ := charts(g)[0], PARTS[g['name']]['slv']); xh_ = np.abs(g['P'][sm_, 0]).max(); uw = W[:, [i for i, n in enumerate(rig.names) if n.split('.')[0] in ('chest', 'shoulder', 'upper_arm', 'spine')]].sum(1); dele |= (uw > .6) & (np.abs(b['P'][:, 0]) > .062) & (np.abs(b['P'][:, 0]) < xh_ - .095) & (b['P'][:, 1] < rig.P['neck'][1] + .02); dele &= ~((np.hypot(b['P'][:, 0], (b['P'][:, 2] - rig.P['neck'][2] - .01) * .9) < .100) & (b['P'][:, 1] > rig.P['neck'][1] - .055))
     if cfg.get('open_neck'): Bk = b['P']; nk = rig.P['neck']; dele &= ~((np.abs(Bk[:, 0]) < .055) & (Bk[:, 1] > nk[1] - .24) & (Bk[:, 2] > nk[2] + .02))      # skin in the open collar
+    if cfg.get('shorts'):                                              # skin under the collar stays a little below the shirt
+        hem_ = s['P'][s['lab'][:, 2] > .5, 1].min(); lg_ = W[:, [rig.names.index('thigh.L'), rig.names.index('thigh.R')]].sum(1); n_all = C.normals(b['P'], C.quads(b['sizes'], b['fv'])[0]); thin_ = (.009 * HR.smooth01(hem_ + .035, hem_ + .09, b['P'][:, 1]) * HR.smooth01(.2, .6, lg_))[:, None]
+        rim_ = cloth_joints(rig, g, charts(g)[0])['collar']; i_ = np.where((b['P'][:, 1] > rig.P['neck'][1] - .09) & (np.abs(b['P'][:, 0]) < .13) & b['keep'])[0]; cv_ = HR.smooth01(.002, .014, C.cKDTree(rim_).query(b['P'][i_])[0] - C.cKDTree(g['P']).query(b['P'][i_])[0]); Fn_, _ = C.quads(b['sizes'], b['fv'], b['fuv']); b['P'] = b['P'].copy(); b['P'][i_] -= C.normals(b['P'], Fn_[b['keep'][Fn_].all(1)])[i_] * (.012 * cv_)[:, None]; b['P'] -= n_all * thin_
     F, U = C.quads(b['sizes'], b['fv'], b['fuv']); ok = b['keep'][F].all(1) & ~dele[F].any(1); F, U = F[ok], U[ok]; S, F1, UV1 = C.subdivide(F, len(b['P']), b['uv'][U]); us = np.unique(F1); rm = np.full(S.shape[0], -1); rm[us] = np.arange(len(us)); S = S[us]; F1 = rm[F1]
     P1 = S @ b['P']; W1 = S @ W; n1 = C.normals(P1, F1); mo = []
     for k in en: d = S @ (ex[k] / 10); mo.append((d, C.normals(P1 + d, F1) - n1))
     import detail as D
     uc = UV1.mean(1); hr, hn_ = D.HEAD, (.352, .79, .418, .21); isH = (uc[:, 0] > hr[0]) & (1 - uc[:, 1] < hr[1] + hr[3]) & (1 - uc[:, 1] > hr[1]); isN = ~isH & (uc[:, 1] < 1 - hn_[1]) & (uc[:, 0] > hn_[0]) & (uc[:, 0] < hn_[0] + hn_[2]); dc = {**dict(age=.2, seed=sum(map(ord, who)) % 97), **cfg.get('skin_detail', {})}; bn = None
-    for nm, sel, rect, S_, hd_ in (('mh_body', isH, hr, 4096, True), ('mh_hands', isN, hn_, 2048, False), ('mh_skin', ~isH & ~isN, (0., 0., 1., 1.), 1536, False)):
+    for nm, sel, rect, S_, hd_ in (('mh_body', isH, hr, 4096, True), ('mh_hands', isN, hn_, 2048, False), ('mh_skin', ~isH & ~isN, (0., 0., 1., 1.), cfg.get('body_px', 1536), False)):
         if not sel.any(): continue
         px = f'{WK}{who}_{nm}'; D.cached_skin(sk, rect, S_ // (2 if os.environ.get('P2_FAST') else 1), px, hd_, dc); f_ = F1[sel]; u_ = (UV1[sel] - [rect[0], 1 - rect[1] - rect[3]]) / [rect[2], rect[3]]; us = np.unique(f_); rm = np.full(len(P1), -1); rm[us] = np.arange(len(us)); mb = o.mat('skin' if nm == 'mh_body' else 'skin_' + nm[3:], px + '_c.jpg', rough=1., spec=.6, normal=px + '_n.jpg', nstr=cfg.get('skin_nstr', 1.5), mr=px + '_r.jpg')
         q_ = add(nm, o.mesh(nm, P1[us], rm[f_], u_, W1[us], J, mb, n1[us], [(a_[us], b_[us]) for a_, b_ in mo] if hd_ else None, en if hd_ else None)); bn = q_ if hd_ else bn
@@ -110,8 +131,15 @@ def glb(who, only=None):
         r_ = add(nm, o.mesh(nm, X(Pp), Fp, p['uv'][Up], Wp, J, o.mat(nm, TX + c['material']['diffuse'], col, .6, 'blend', two=True, spec=.2), np_, mo, en))
         if kind == 'eyebrows': brn = r_
         else: lan = r_
+    tail = None
     if hs:
-        st = f'{WK}strand.png'; os.path.exists(st) and os.path.getmtime(st) > os.path.getmtime(HR.__file__) or HR.strand_texture(st); hv, hn, hu, hq, _ = HR.grow(hd, hs); Wh = np.zeros((len(hv), len(J))); Wh[:, rig.names.index('head')] = 1; add('hair', o.mesh('hair', hv, hq, hu, Wh, J, o.mat('hair', st, hs.get('color', (.035, .026, .022)), .58, 'mask', two=True, spec=.35), hn, vuv=True))
+        st = f'{WK}strand.png'; os.path.exists(st) and os.path.getmtime(st) > os.path.getmtime(HR.__file__) or HR.strand_texture(st); os.path.exists(st) or HR.strand_texture(st)
+        if hs.get('tail'):
+            hv, hn, hu, hq, arc = RN.grow(hd, hs); tail = RN.Tail(rig, hd, hs); ids, ib = tail.nodes(o, nid, 0); sk_ = o.g['skins'][0]; sk_['joints'] += ids; sk_['inverseBindMatrices'] = o.acc(np.concatenate([np.array(ibm).reshape(-1, 16).astype('f4'), ib]), 'MAT4'); Wh = tail.weights(arc, len(J)); JH = np.arange(len(J) + 3)
+            for v_, f_ in RN.band(hd, hs): w_ = np.zeros((len(v_), len(J))); w_[:, rig.names.index('head')] = 1; add('hair_tie', o.mesh('hair_tie', v_, f_, np.zeros((len(v_), 2)), w_, J, o.mat('hair_tie', None, (.02, .02, .025), .7), C.normals(v_, f_), vuv=True))
+        else:
+            hv, hn, hu, hq, _ = (HR.grow_bob if hs.get('bob') else HR.grow)(hd, hs); JH = J; Wh = np.zeros((len(hv), len(J))); kn_ = .45 * HR.smooth01(eye[1] - .04, eye[1] - .14, hv[:, 1]) if hs.get('bob') else 0.; Wh[:, rig.names.index('neck')] = kn_; Wh[:, rig.names.index('head')] = 1 - kn_
+        add('hair', o.mesh('hair', hv, hq, hu, Wh, JH, o.mat('hair', st, hs.get('color', (.035, .026, .022)), .66 if cfg.get('shorts') else .58, 'mask', two=True, spec=.2 if cfg.get('shorts') else .35), hn, vuv=True))
     import acc
     fit = acc.HeadFit(hd); parts = []; eR = rig.P['eye.R']
     if 'glasses' in cfg: parts += acc.glasses(fit, eye, eR, **cfg['glasses'])
@@ -127,9 +155,11 @@ def glb(who, only=None):
     S, Fs1, UVs = C.subdivide(Fs, len(sh['P']), sh['uv'][np.maximum(Us, 0)]); Ps = S @ sh['P']; add('shoes', o.mesh('shoes', Ps, Fs1, UVs, S @ sh['W'], J, o.mat('shoes', TX + sh['mat']['diffuse'], cfg.get('shoe_tint', (1, 1, 1)), cfg.get('shoe_rough', .38)), C.normals(Ps, Fs1)))
     # cloth: folds of every clip as a few shared shapes
     rs = {a['name']: np.load(f"{WK}{who}_{a['name']}.npz") for a in G.g['animations'] if (not only or a['name'] in only) and os.path.exists(f"{WK}{who}_{a['name']}.npz")}; act = np.where(s['leash'] > 0)[0]
+    if cfg.get('shorts'):
+        hm_ = RN.Hem(s, rig, len(b['P'])); rs = {n: dict(t=d['t'], r=hm_.fix(d['r'], [cl_.pose(t_) for t_ in d['t']])) for n, d in rs.items() for cl_ in [Clip(rig, G, n)]}
     A = np.concatenate([d['r'][::1 if len(d['r']) < 40 else 2 if len(d['r']) < 70 else 4][:, act] for d in rs.values()]).astype('f4'); fw = np.concatenate([np.full(len(d['r'][::1 if len(d['r']) < 40 else 2 if len(d['r']) < 70 else 4]), 4. if n in FLOOR else 1.) for n, d in rs.items()]); mean = np.average(A, axis=0, weights=fw); A -= mean
     Pa = s['P'][act]; lb = s['lab'][act]; hip = rig.P['hips'][1]; slv, trs = lb[:, 1].clip(0, 1), np.maximum(lb[:, 2], lb[:, 6]).clip(0, 1); sx = 1 / (1 + np.exp(-Pa[:, 0] / .012)); low = 1 / (1 + np.exp((Pa[:, 1] - hip - .16) / .035)); body_ = 1 - np.maximum(slv, trs)
-    reg = [r_ for r_ in (slv * sx, slv * (1 - sx), body_ * low, body_ * (1 - low), trs * sx, trs * (1 - sx)) if r_.max() > .5]; sm_ = sum(reg); reg = [r_ / np.maximum(sm_, 1e-6) for r_ in reg]; KR_ = cfg.get('shapes', 22); BS = []
+    reg = [r_ for r_ in (slv * sx, slv * (1 - sx), body_ * low, body_ * (1 - low), trs * sx, trs * (1 - sx)) if r_.max() > .5]; sm_ = sum(reg); reg = [r_ / np.maximum(sm_, 1e-6) for r_ in reg]; KR_ = cfg.get('shapes', 32 if cfg.get('shorts') else 22); BS = []
     for r_ in reg:                                                     # every part of the garment gets its own small set of folds; the parts overlap softly
         i = np.where(r_ > 1e-3)[0]; X = (A[:, i] * r_[i, None] * fw[:, None, None] ** .5).reshape(len(A), -1); k = min(KR_, len(A)); _, U_ = np.linalg.eigh(X @ X.T); U_ = U_[:, ::-1][:, :k]; Bk = U_.T @ X; Bk /= np.maximum(np.linalg.norm(Bk, axis=1, keepdims=True), 1e-9); BS.append((i, r_[i, None], Bk))
     def project(r): x = r - mean; return np.concatenate([(x[:, i] * w).reshape(len(x), -1) @ B.T for i, w, B in BS], 1)
@@ -161,7 +191,10 @@ def glb(who, only=None):
         c = Clip(rig, G, n); L = [(nid[b_], 'rotation', v[0], v[1]) for b_, v in c.rot.items()]
         lowest = lambda x: min(lbs(sh['P'], sh['W'], c.pose(x))[:, 1].min(), 0.)
         if c.tr: q = c.place(c.tr[1]); lf = np.array([-lowest(x) if n in FLOOR else 0. for x in c.tr[0]]); lf = np.where(lf < .06, lf, .06); q[:, 1] += np.convolve(np.pad(lf, 3, 'wrap' if n in ('walk_real', 'jog_real', 'run_real', 'sprint_real') else 'edge'), np.ones(7) / 7, 'valid'); q[:, 2] -= rig.P['hips'][2] - c.z0; L.append((nid['hips'], 'translation', c.tr[0], q))
+        if tail: ex0 = a.get('extras') or {}; tt_, qq_ = tail.clip(c, ex0.get('speed_mps', 0.) * c.k * c.k_speed, loops(c) and c.T < 3.5); L += [(tail.ids[i_], 'rotation', tt_, qq_[:, i_]) for i_ in range(3)]
         w = c.c.get(('mh_body', 'weights'))
+        if cfg.get('shorts'):
+            tf, wf = faces(cfg, n, w[0] if w is not None else None, c.T, w[1].reshape(len(w[0]), -1) if w is not None else None); w = None if wf.max() < 1e-4 else (tf, wf)
         if w is not None and np.abs(w[1]).max() > 1e-4: L += [(x, 'weights', w[0], w[1].reshape(len(w[0]), -1)) for x in (bn, brn, lan)]
         L.append((gn, 'weights', rs[n]['t'], wt[n] / sc)); ex_ = dict(a.get('extras') or {}); ex_.update({k: ex_[k] * c.k * c.k_speed for k in ('speed_mps',) if k in ex_}); o.clip(n, L, ex_ or None)
     o.clip('_range', [(gn, 'weights', np.array([0., .1], 'f4'), np.concatenate([-np.ones((1, K), 'f4'), np.zeros((1, K), 'f4')]))])      # Blender takes the allowed range of every fold from the first key of each clip; without this it cuts off negative folds

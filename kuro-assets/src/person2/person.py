@@ -47,6 +47,13 @@ def style(c, st):
     for d, s in (('L', 1), ('R', -1)):
         ex['upper_arm.' + d] = R.from_euler('z', s * st.get('elbows', 0), degrees=True); ex['thigh.' + d] = R.from_euler('y', s * st.get('toe_out', 0), degrees=True)
         if st.get('knees'): ex['thigh.' + d] = R.from_euler('x', -st['knees'], degrees=True) * ex['thigh.' + d]; ex['shin.' + d] = R.from_euler('x', 2 * st['knees'], degrees=True); ex['foot.' + d] = R.from_euler('x', -st['knees'], degrees=True)
+    if st.get('sway') and mv and 'hips' in c.rot:                      # the pelvis rolls and turns more, legs and chest keep their own line
+        th, vh = c.rot['hips'][:2]; H = R.from_quat(vh); m = H.mean(); H2 = m * R.from_rotvec((m.inv() * H).as_rotvec() * st['sway']); D = H2.inv() * H; c.rot['hips'] = (th, H2.as_quat()) + tuple(c.rot['hips'][2:])
+        for n in ('thigh.L', 'thigh.R', 'spine'):
+            if n not in c.rot: continue
+            tn, vn = c.rot[n][:2]; d_ = D[np.abs(np.asarray(tn)[:, None] - np.asarray(th)[None]).argmin(1)]; c.rot[n] = (tn, (d_ * R.from_quat(vn)).as_quat()) + tuple(c.rot[n][2:])
+    for d, s in (('L', 1), ('R', -1)):
+        if st.get('narrow'): ex['thigh.' + d] = R.from_euler('z', -s * st['narrow'], degrees=True) * ex['thigh.' + d]; ex['foot.' + d] = R.from_euler('z', s * st['narrow'], degrees=True)
     for n in rig.names:
         ts, v, i_ = c.rot.get(n, (np.array([0.]), np.array([c.dq[n]]), 'LINEAR')); q = R.from_quat(v)
         if mv and base(n) in amp and len(ts) > 2 and (loco or base(n) not in ('thigh', 'shin', 'foot')): m = q.mean(); q = m * R.from_rotvec((m.inv() * q).as_rotvec() * amp[base(n)])
