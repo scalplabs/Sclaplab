@@ -69,7 +69,7 @@ def paint_scalp(src, out, head, b, line, color=(24, 19, 17), strength=.93, size=
             a = ((X - u[0, 0]) * (u[2, 1] - u[0, 1]) - (u[2, 0] - u[0, 0]) * (Y - u[0, 1])) / d; c = ((u[1, 0] - u[0, 0]) * (Y - u[0, 1]) - (X - u[0, 0]) * (u[1, 1] - u[0, 1])) / d; ok = (a > -.05) & (c > -.05) & (a + c < 1.05)
             K[Y[ok], X[ok]] = np.maximum(K[Y[ok], X[ok]], (v[0] * (1 - a - c) + v[1] * a + v[2] * c)[ok])
     r = np.random.default_rng(5); nse = np.asarray(Image.fromarray((r.random((size // 3, size // 3)) * 255).astype('u1')).resize((size, size), Image.BICUBIC)) / 255 - .5
-    k = (smooth01(-.003, soft * 1.5, K + nse * .0008) ** 1.3 * strength)[:, :, None]; im = im * np.array(tint); im = im * .78 + im.mean(2, keepdims=True) * np.array([1.03, 1., .96]) * .22; im = im * (1 - k) + np.array(color) * k * (.8 + .5 * nse[:, :, None])
+    k = (smooth01(-.003, soft * 1.5, K + lift * .8 + nse * .0012) ** 1.3 * strength)[:, :, None]; im = im * np.array(tint); im = im * .78 + im.mean(2, keepdims=True) * np.array([1.03, 1., .96]) * .22; im = im * (1 - k) + np.array(color) * k * (.8 + .5 * nse[:, :, None])
     Image.fromarray(np.clip(im, 0, 255).astype('u1')).save(out, quality=93)
 def grow_bob(head, st, seed=3):
     """hair that falls to the jaw: every ribbon leaves the parting, follows the skull, then hangs under its own weight and turns in at the tip"""

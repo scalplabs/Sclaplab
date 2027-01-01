@@ -88,7 +88,7 @@ def glb(who, only=None):
     ex = {k: (M.morph({f'expression/units/asian/{t}': w for t, w in l}) - M.morph({})) * float(np.mean(cfg.get('scale', {}).get('head', 1.))) for k, l in {**EXPR, **(EXTRA if cfg.get('shorts') else {})}.items()}; en = list(ex)
     # skin
     hd = HR.Head(b, W, rig.names, eye); hs = {**(RN.TAIL if cfg['hair'].get('tail') else HR.BOB if cfg['hair'].get('bob') else HR.MEN), **cfg['hair']} if cfg['hair'] is not None else None; sk = f'{WK}{who}_skin.jpg'
-    if hs: HR.paint_scalp(TX + cfg['skin'] + '.jpg', sk, hd, b, hs['line'], tint=cfg.get('stint', (1, .96, .92)), soft=.018, color=hs.get('scalp', (24, 19, 17)))
+    if hs: HR.paint_scalp(TX + cfg['skin'] + '.jpg', sk, hd, b, hs['line'], tint=cfg.get('stint', (1, .96, .92)), soft=.022 if hs.get('tail') else .018, lift=.009 if hs.get('tail') else 0., color=hs.get('scalp', (24, 19, 17)))
     else: Image.open(TX + cfg['skin'] + '.jpg').convert('RGB').resize((2048, 2048)).save(sk, quality=93)
     im = np.asarray(Image.open(sk)).astype(float); B = b['P']; q_ = (np.abs(B[:, 0]) < .036) & (np.abs(B[:, 1] - eye[1] + .075) < .026) & (B[:, 2] > rig.P['jaw'][2] + .04); fq = b['fv'].reshape(-1, 4); from PIL import ImageDraw, ImageFilter; mk = Image.new('L', (2048, 2048), 0); dm = ImageDraw.Draw(mk)      # the photo's black line between the lips
     for f_ in np.where(q_[fq].all(1))[0]: dm.polygon([(u * 2048, (1 - v) * 2048) for u, v in b['uv'][b['fuv'].reshape(-1, 4)[f_]]], fill=255)
@@ -110,7 +110,7 @@ def glb(who, only=None):
     P1 = S @ b['P']; W1 = S @ W; n1 = C.normals(P1, F1); mo = []
     for k in en: d = S @ (ex[k] / 10); mo.append((d, C.normals(P1 + d, F1) - n1))
     import detail as D
-    uc = UV1.mean(1); hr, hn_ = D.HEAD, (.352, .79, .418, .21); isH = (uc[:, 0] > hr[0]) & (1 - uc[:, 1] < hr[1] + hr[3]) & (1 - uc[:, 1] > hr[1]); isN = ~isH & (uc[:, 1] < 1 - hn_[1]) & (uc[:, 0] > hn_[0]) & (uc[:, 0] < hn_[0] + hn_[2]); dc = {**dict(age=.2, seed=sum(map(ord, who)) % 97), **cfg.get('skin_detail', {})}; bn = None
+    uc = UV1.mean(1); hr, hn_ = D.HEAD, (.352, .79, .418, .21); isH = (uc[:, 0] > hr[0]) & (1 - uc[:, 1] < hr[1] + hr[3]) & (1 - uc[:, 1] > hr[1]); isN = ~isH & (uc[:, 1] < 1 - hn_[1]) & (uc[:, 0] > hn_[0]) & (uc[:, 0] < hn_[0] + hn_[2]); isN &= (W1[np.maximum(F1, 0)].mean(1)[:, [i for i, n in enumerate(rig.names) if n.startswith('f_') or n.split('.')[0] in ('hand', 'forearm', 'upper_arm')]].sum(1) > .3) | (not cfg.get('shorts')); dc = {**dict(age=.2, seed=sum(map(ord, who)) % 97), **cfg.get('skin_detail', {})}; bn = None
     for nm, sel, rect, S_, hd_ in (('mh_body', isH, hr, 4096, True), ('mh_hands', isN, hn_, 2048, False), ('mh_skin', ~isH & ~isN, (0., 0., 1., 1.), cfg.get('body_px', 1536), False)):
         if not sel.any(): continue
         px = f'{WK}{who}_{nm}'; D.cached_skin(sk, rect, S_ // (2 if os.environ.get('P2_FAST') else 1), px, hd_, dc); f_ = F1[sel]; u_ = (UV1[sel] - [rect[0], 1 - rect[1] - rect[3]]) / [rect[2], rect[3]]; us = np.unique(f_); rm = np.full(len(P1), -1); rm[us] = np.arange(len(us)); mb = o.mat('skin' if nm == 'mh_body' else 'skin_' + nm[3:], px + '_c.jpg', rough=1., spec=.6, normal=px + '_n.jpg', nstr=cfg.get('skin_nstr', 1.5), mr=px + '_r.jpg')
@@ -190,6 +190,8 @@ def glb(who, only=None):
         if n not in rs: continue
         c = Clip(rig, G, n); L = [(nid[b_], 'rotation', v[0], v[1]) for b_, v in c.rot.items()]
         lowest = lambda x: min(lbs(sh['P'], sh['W'], c.pose(x))[:, 1].min(), 0.)
+        if cfg.get('shorts') and n == 'kneel' and c.tr:                  # knees and toes rest on the floor
+            lg_i = np.where(W[:, [rig.names.index(k_) for k_ in ('shin.L', 'shin.R', 'thigh.L', 'thigh.R')]].sum(1) > .5)[0]; lw_ = np.array([min(lbs(b['P'][lg_i], W[lg_i], c.pose(x))[:, 1].min(), lbs(sh['P'], sh['W'], c.pose(x))[:, 1].min()) for x in c.tr[0]]); v_ = c.tr[1].copy(); v_[:, 1] -= np.convolve(np.pad(lw_, 2, 'edge'), np.ones(5) / 5, 'valid') / c.k; c.tr = (c.tr[0], v_) + tuple(c.tr[2:]); print('kneel lowered', lw_.min().round(3), lw_.max().round(3))
         if c.tr: q = c.place(c.tr[1]); lf = np.array([-lowest(x) if n in FLOOR else 0. for x in c.tr[0]]); lf = np.where(lf < .06, lf, .06); q[:, 1] += np.convolve(np.pad(lf, 3, 'wrap' if n in ('walk_real', 'jog_real', 'run_real', 'sprint_real') else 'edge'), np.ones(7) / 7, 'valid'); q[:, 2] -= rig.P['hips'][2] - c.z0; L.append((nid['hips'], 'translation', c.tr[0], q))
         if tail: ex0 = a.get('extras') or {}; tt_, qq_ = tail.clip(c, ex0.get('speed_mps', 0.) * c.k * c.k_speed, loops(c) and c.T < 3.5); L += [(tail.ids[i_], 'rotation', tt_, qq_[:, i_]) for i_ in range(3)]
         w = c.c.get(('mh_body', 'weights'))
