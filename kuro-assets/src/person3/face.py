@@ -24,7 +24,7 @@ def move(md,i,want,w=.05):
     return i
 def reface(V,who):
     """features of each person's own, moved directly on the scan: eyes, jaw, nose, lips, chin"""
-    sm=lambda a,b,x: (lambda t: t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1)); V=V.copy(); p=dict(w=dict(eye=.115,eyex=.05,lift=.0008,jaw=.105,cheek=.035,nose=.16,tip=.0016,bridge=.0008,lipy=.13,lipx=-.05,chin=.0045,ears=.003,brow=-.0012),m=dict(eye=-.03,eyex=.04,lift=-.0002,jaw=.015,cheek=.05,ears=.006,nose=-.05,tip=.0018,bridge=.0030,lipy=-.06,lipx=.05,chin=-.0035,brow=.0016))[who]
+    sm=lambda a,b,x: (lambda t: t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1)); V=V.copy(); p=dict(w=dict(eye=.115,eyex=.05,lift=.0008,jaw=.105,cheek=.035,nose=.16,tip=.0016,bridge=.0008,lipy=.13,lipx=-.05,chin=.0045,ears=.003,brow=-.0012),m=dict(eye=.075,eyex=.04,lift=.0002,jaw=.100,cheek=.060,ears=.006,nose=.03,tip=.0018,bridge=.0030,lipy=.05,lipx=-.01,chin=-.0010,brow=.0006))[who]
     L=lm(V); EX=GM.G['eye_exteriors']>.5
     for sg,idx in ((1,range(42,48)),(-1,range(36,42))):
         c=V[EX&(V[:,0]*sg>0)].mean(0); ball=(EX|(GM.G['eye_interiors']>.5))&(V[:,0]*sg>0); q=V-c; d=np.linalg.norm(q*[1,1.15,1],axis=1); w=1-sm(.017,.037,d); w[ball]=1; V+=q*(w*p['eye'])[:,None]; lid=(~ball)*np.exp(-((V-L[list(idx)].mean(0))/[.018,.012,.03]).__pow__(2).sum(1)); o=sg*(V[:,0]-c[0]); V[:,1]+=lid*sm(.004,.016,o)*p['lift']

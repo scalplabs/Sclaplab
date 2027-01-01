@@ -1,6 +1,8 @@
 # person3: people with a scan-based head, real skin layers, single hairs and sewn clothes
 
-Work in progress. Needs numpy, scipy, numba, pillow and, for pictures, bpy (Blender 5). Uses `../person2` for body, hands, shoes, motion and GLB writing.
+Models: `../../glb/ka_person3_woman.glb`, `../../glb/ka_person3_man.glb` (45 clips, same clip and bone names as `ka_person2_*`, metres, y up; `*_real` walks and runs stay in place, move the root at the clip's `speed_mps`). Face shapes: smile, angry, sad, surprised, crying, flinch, blink, jaw, pucker. `foldNN` shapes carry the cloth folds and are keyed in every clip. The GLB has hair strips; for every single hair, fluff and skin that lets light in use the .blend made by `film.py blend <w|m> out.blend`.
+
+Needs numpy, scipy, numba, pillow and, for pictures, bpy (Blender 5). Uses `../person2` for body, hands, shoes, motion and GLB writing.
 
 - `gnm.py`, `face.py`: head shape (sampled from the scan model, then `reface()` gives each person their own eyes, nose, jaw, ears), 9 expressions
 - `skin.py`: `bake(V, cfg, out, size)` paints colour, height and gloss: melanin, blood, pores, lines, beard, eyelid fold, brow tint. Age with `age`, `circles`, `freckle`, `moles`

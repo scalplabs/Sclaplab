@@ -79,7 +79,7 @@ def comb(sc,R0,N0,field,LEN,hm,n=14,rise=.35,jit=None):
     return np.stack(P,1)
 def man(V,seed=2,n=46000):
     """short sides, longer top parted on one side and lifted off the forehead"""
-    r=np.random.default_rng(seed); sc=Scalp(V,HLM); R0,N0,d0=sc.roots(1700,r); c,e=sc.c,sc.e; cr=c+[.010,.072,-.052]; pt=-.036
+    r=np.random.default_rng(seed); sc=Scalp(V,HLM,noise=.0060); R0,N0,d0=sc.roots(1700,r); c,e=sc.c,sc.e; cr=c+[.010,.072,-.052]; pt=-.036
     def parts(R): return sm(.040,.074,R[:,1]-e[1]),sm(-.02,.07,R[:,2]-c[2])
     def field(R):
         top,fr=parts(R); q=R-cr; out=nz(q*[1,0,1]); x=R[:,0]-pt; a=sm(-.005,.012,x); cu=np.stack([-q[:,2],0*x,q[:,0]],1); cu=nz(cu); swe=np.stack([.95*a-.70*(1-a),0*a,-.42*a*(1-sm(.02,.07,x))-.62*sm(.03,.075,x)-.55*(1-a)],1)
@@ -87,12 +87,12 @@ def man(V,seed=2,n=46000):
     def setup(R,N): top,fr=parts(R); return np.where(R[:,0]>pt,1,-1),nz(field(R)+N*.5),top,fr
     sd,D,top,fr=setup(R0,N0); dep=sc.depth(R0); LEN=(.004+.013*sm(.0,.055,dep))*(1-top)+top*(.038+.030*fr)*(1-.30*sm(.035,.068,np.abs(R0[:,0]))); LEN*=r.uniform(.9,1.1,len(R0)); az=np.arctan2(R0[:,0],R0[:,2]-c[2]); hm=(.0010+.0035*sm(0,.05,dep))*(1-top)+top*(.0095+.013*fr*sm(-.004,.02,np.abs(R0[:,0]-pt)))*(1-.5*sm(.030,.066,np.abs(R0[:,0])))*(1+.20*np.sin(az*9+1)+.16*np.sin(R0[:,2]*260)+r.normal(0,.13,len(R0))); off=hm
     cl_=r.normal(0,1,(150,3)); jt=.30*cl_[cKDTree(R0[r.choice(len(R0),150,replace=False)]).query(R0)[1]]+.12*r.normal(0,1,R0.shape); G=comb(sc,R0,N0,field,LEN,hm,jit=jt*top[:,None])
-    R,N,_=sc.roots(n,r,.013,-.003); sR=np.where(R[:,0]-pt+r.normal(0,.0015,n)>0,1,-1); tp=sm(.030,.068,R[:,1]-e[1]); P=fill(sc,G,R0,sd,R,N,sR,r,m=12,clump=11,cl=.55,frizz=.0011,wave=.0028,cut=(.55,1.08),fly=.018)
+    R,N,_=sc.roots(n,r,.013,-.003); sR=np.where(R[:,0]-pt+r.normal(0,.0015,n)>0,1,-1); tp=sm(.030,.068,R[:,1]-e[1]); P=fill(sc,G,R0,sd,R,N,sR,r,m=12,clump=12,cl=.62,frizz=.0006,wave=.0028,cut=(.60,1.06),fly=.005)
     b=Scalp(V,[(a,h-.003) for a,h in HLM],noise=.003); q,nq,dq=b.roots(2200,r,.006); k=(b.depth(q)<.006); q,nq=q[k],nq[k]; D2=setup(q,nq)[1]; l=r.uniform(.006,.020,len(q)); t=np.linspace(0,1,12)[None,:,None]; B=q[:,None]+D2[:,None]*t*l[:,None,None]+(np.array([0,-.3,0]))*(t**2)*l[:,None,None]; h,nn,_=sc.near(B); B+=nn*(.0006-h).clip(0)[...,None]
     return dict(P=P,baby=B,guides=G,scalp=sc,R0=R0,side=sd)
 # ---------------------------------------------------------------- brows, lashes
 def browline(V,sc,sg,fem):
-    L=sc.L; idx=(22,23,24,25,26) if sg>0 else (21,20,19,18,17); K=L[list(idx)].copy(); K[:,1]=K[:,1].mean()+(K[:,1]-K[:,1].mean())*(.50 if fem else .42)-(.0012 if fem else .0018); K[0]+=[sg*.0010 if fem else sg*.0004,.0006 if fem else .0018,0]; K[-1]+=[sg*.004,-.0026 if fem else -.0012,-.004]; return K
+    L=sc.L; idx=(22,23,24,25,26) if sg>0 else (21,20,19,18,17); K=L[list(idx)].copy(); K[:,1]=K[:,1].mean()+(K[:,1]-K[:,1].mean())*(.50 if fem else .42)-(.0012 if fem else .0018); K[0]+=[sg*.0010 if fem else sg*.0004,.0006 if fem else .0005,0]; K[-1]+=[sg*.004,-.0026 if fem else -.0012,-.004]; return K
 def brows(V,r,n=420,thick=1.,fem=True,lw=1.):
     sc=Scalp(V,HLW); L=sc.L; o=[]
     for sg,idx in ((1,(22,23,24,25,26)),(-1,(21,20,19,18,17))):
