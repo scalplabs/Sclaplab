@@ -14,6 +14,7 @@ def faces(cfg, name, t, T, w):
         for k in range(4): o[:, k] = np.interp(tt, t, w[:, k])
     s = HR.smooth01
     if name == 'cry': a = o[:, 2].copy(); o[:, 4] = a * (.72 + .28 * np.sin(tt * 2 * np.pi * 1.7) * s(0, 1., tt)); o[:, 2] = a * .25
+    if name == 'act_kneel_cry': o[:, 4] = o[:, 2] * .92; o[:, 2] *= .3
     if name == 'shock': a = s(.02, .12, tt) * (1 - s(.30, .55, tt)); o[:, 5] = a; o[:, 3] *= 1 - a
     for k, v in cfg.get('face_clips', {}).get(name, {}).items(): o[:, k] = np.maximum(o[:, k], v * s(0, .35, tt) * (1 - (0 if name == 'kneel' else 1) * s(T - .35, T, tt)))
     return tt, o
