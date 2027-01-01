@@ -29,3 +29,10 @@
 - 폰 화면은 GLB 안에서는 멈춘 그림. 영상에서는 `src/person2/act/props.py`의 `page()`로 프레임마다 그림을 바꿈.
 - `act_warm_arms`, `side`, `twist`, `squat`는 실제 사람 동작 기록(CMU 14_20, 14_06), 나머지는 기록된 서 있는 자세 위에 팔과 손가락을 따로 만듦.
 - 만드는 순서: `phone.py`/`warm.py`/`more.py` (동작) → `run.sh` (천 계산) → `cuff.py` (소매 정리) → `props.py` (소품) → `shots.py`, `compose.py` (영상).
+
+## Running crew (nine people)
+`glb/ka_person2_runner_leader_r4.glb` (use this one; r2 and r3 are older), `ka_person2_runner_m1_r2` to `_m3_r2`, `ka_person2_woman_r2`, `ka_person2_runner_w2_r2` to `_w5_r2`. 45 clips each, same names as the other person2 files.
+
+- Leader only: `act_point_shout` and `act_kneel_cry` (knees on the floor; use it instead of `kneel` and `cry`).
+- Tears: every part is called `tears_*` (`tears_streaks`, `tears_bead1-6`, `tears_drop1-12`). They show only in `act_kneel_cry`; hide those objects to switch them off.
+- In every other file a clip without face keys keeps the last face in Blender: set the face shape keys to 0 after `cry`, `shock` and the like. Leader r4, w4 and w5 and w3 write the calm face out.
