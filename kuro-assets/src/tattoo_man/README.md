@@ -31,3 +31,7 @@ python tfilm.py blend out.blend
 - 머리 형태: GNM Head (Apache 2.0, `../person3/licenses`)
 - 몸: MakeHuman 기본 메시와 타깃 (CC0)
 - 걷기, 달리기 등 움직임: CMU Motion Capture Database
+
+## 입, 눈꺼풀, 팔짱
+- `facefix.py`: 이를 한 줄로 잇고, 입안을 채우고, 눈꺼풀이 끝까지 닫히게 한다. `mouthview.py`로 가까이서 확인.
+- `arms.py`: 팔짱 낀 손 자세를 몸에 맞춰 풀어 `arms.npz`로 저장. 몸 비율을 바꾸면 다시 실행.

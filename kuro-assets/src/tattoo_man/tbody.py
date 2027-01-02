@@ -17,3 +17,7 @@ class Clip(_Clip3):
     def __init__(c,rig,G,name):
         super().__init__(rig,G,name); wr={n: rig.W[rig.par[n]] if rig.par[n] else R.identity() for n in rig.names}
         for n,e in POST.items(): ts,v,i_=c.rot.get(n,(np.array([0.,c.T]),np.repeat(np.array([c.dq[n]]),2,0),'LINEAR')); c.rot[n]=(ts,((wr[n].inv()*e*wr[n])*R.from_quat(v)).as_quat(),i_)
+        if name=='arms_crossed' and not os.environ.get('NOARMS') and os.path.exists(_h+'/arms.npz'):
+            q=np.load(_h+'/arms.npz'); ts=np.linspace(0,c.T,int(round(c.T*30))+1); brk=.006*np.sin(2*np.pi*ts/c.T)            # open hands, one on the other arm and one tucked under it (arms.py)
+            for n,m,f in zip(q['names'],q['mid'],q['fin']):
+                n=str(n); a=c.quat(n,0.); K=[x if x@a>=0 else -x for x in (a,m,f)]; d=.05 if n.endswith('.R') else 0.; u=sm(0,.50+d,ts)[:,None]; v=sm(.34+d,.98+d,ts)[:,None]; A=R.from_quat(K[0]); B=R.from_quat(K[1]); Z=R.from_quat(K[2]); ab=(A.inv()*B).as_rotvec(); x=A*R.from_rotvec(ab*u); bz=(x.inv()*Z).as_rotvec(); x=x*R.from_rotvec(bz*v); c.rot[n]=(ts,x.as_quat(),'LINEAR')

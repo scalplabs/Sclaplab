@@ -29,7 +29,7 @@ def inked(s): s.Uat=np.load(OUT+'Uat.npy'); return bodymat()
 def bodymat(**k):
     m=LK.skinmat(OUT+'tb',**k); [n for n in m.node_tree.nodes if n.type=='BUMP'][0].inputs['Distance'].default_value=.008; return m
 def darkhair():
-    m=LK.hairmat('hair_black',.99,.02,.27,.42,.04); h=[n for n in m.node_tree.nodes if n.type=='BSDF_HAIR_PRINCIPLED'][0]; h.inputs['IOR'].default_value=1.38; h.inputs['Melanin'].default_value=.990; return m
+    m=LK.hairmat('hair_black',.99,.02,.40,.62,.04); h=[n for n in m.node_tree.nodes if n.type=='BSDF_HAIR_PRINCIPLED'][0]; h.inputs['IOR'].default_value=1.32; h.inputs['Melanin'].default_value=.990; return m
 def plain():
     m,nt,b=LK.nodes('skin_body'); b.inputs['Base Color'].default_value=(.560,.342,.235,1); b.inputs['Roughness'].default_value=.5; b.subsurface_method='RANDOM_WALK_SKIN'; b.inputs['Subsurface Weight'].default_value=1; b.inputs['Subsurface Radius'].default_value=(1,.32,.16); b.inputs['Subsurface Scale'].default_value=.0045; return m
 def cams(txt,s,M_):
