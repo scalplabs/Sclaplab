@@ -1,1 +1,0 @@
-. ./env.sh; $PY thair.py 2>&1 | grep -v Dep && BAKE=$1 $PY view.py /home/user/work/t/v1.jpg 560x720 32 idle@0 "F.0,-1.25,.02,0,0,-.01,95;F-.85,-.95,.05,0,.03,-.01,95;F1.25,.05,.05,0,.06,0,95;F.3,1.3,.1,0,.08,0,95" 2>&1 | grep -v "render  \|^$\|Dep\|use_nodes"; echo done

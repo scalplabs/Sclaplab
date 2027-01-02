@@ -2,7 +2,7 @@
 from tpaint import *; from view import SKN; from skimg import srgb; from PIL import Image
 def neckline(c,P):
     """metres outside the collar line of the tattoo (positive = tattooed)"""
-    o=c.s.o; rg=c.s.rig.P; q=P-np.array([0,rg['neck'][1]-.066,rg['neck'][2]+.005]); r=np.sqrt((q[:,0]/1.12)**2+(q[:,1]*.92)**2+(q[:,2]/1.0)**2); az=np.arctan2(q[:,0],q[:,2]); return r-np.interp(np.abs(az),[0,1.2,1.9,3.15],[.0895,.090,.090,.086])-.0045*np.abs(np.sin(az*9))**.7,az
+    o=c.s.o; rg=c.s.rig.P; q=P-np.array([0,rg['neck'][1]-.066,rg['neck'][2]+.005]); yy=np.where(q[:,1]>0,q[:,1]*.10,q[:,1]*.92); r=np.sqrt((q[:,0]/1.12)**2+yy**2+(q[:,2]/1.0)**2); az=np.arctan2(q[:,0],q[:,2]); return r-np.interp(np.abs(az),[0,1.2,1.9,3.15],[.0895,.088,.080,.072])-.0045*np.abs(np.sin(az*9))**.7,az
 def tattoo(c,seed=4):
     s=c.s; rg=s.rig.P; r=np.random.default_rng(seed); ok=c.ok; d=c.d; N=d.main; P=d.P[:N]; t0=time.time()
     nl,az=neckline(c,c.PP); T=sm(-.0004,.0004,nl); mid=(rg['upper_arm.L'][1]); slv=np.ones(len(T),'f4')
@@ -38,11 +38,10 @@ def tattoo(c,seed=4):
     # ---- his left arm: peonies, leaves, blossoms on dark clouds
     for w,m,a,k in ((('U','L',.85,185),I1.peony(36,51),0,1.),(('U','L',.30,175),I1.kiku(34,52),0,1.),(('U','L',.12,45),I1.leaf(62,53),40,1.),(('U','L',.60,-45),I1.leaf(56,54),-60,1.),(('U','L',.80,55),I1.leaf(60,55),120,1.),(('U','L',.42,15),I1.peony(50,56),0,1.),(('U','L',.98,10),I1.kiku(33,57),0,1.),(('L','L',.52,90),I1.leaf(44,58),30,1.),(('L','L',.40,20),I1.peony(33,59),0,1.)): c.lay(m,w,a,k,sh=6)
     for w,R_,q in ((('L','L',.62,65),19,15),(('L','L',.72,5),20,16),(('L','L',.84,60),16,17),(('L','L',.70,-70),18,18),(('L','L',.60,170),19,19),(('U','L',.05,85),17,20)): c.lay(I1.sakura(R_,q),w,r.uniform(0,70),1.,sh=4)
-    wash=.13+.07*n1+.05*n2; K0=c.K[ok]; K0=np.clip(1-(1-K0)**1.22*(1-wash),0,.985); c.K[ok]=K0*T; c.R[ok]*=T
+    wash=.27+.08*n1+.05*n2; K0=c.K[ok]; K0=np.clip(1-(1-K0)**1.15*(1-wash),0,1)*.90; c.K[ok]=K0*T; c.R[ok]*=T
     # cloud-black rim under the collar line, red leaves on it
     rim=np.exp(-((nl-.006)/.006)**2)*T*(np.abs(c.PP[:,0])<.2); c.K[ok]=np.maximum(c.K[ok],.72*rim)
-    nv=neckline(c,P); 
-    for k,a in enumerate(np.r_[np.linspace(-1.5,1.5,13),np.linspace(1.9,4.38,7)]): j=np.argmin(np.abs(nv[0]+.0030+.005*np.sin(k*2.4))*12+np.abs(np.angle(np.exp(1j*(nv[1]-a))))*.05+(np.abs(P[:,0])>.19)*9); c.lay(I1.maple(r.uniform(8.0,11.5),k+70,.9),('V',j,np.array([0,1.,0])),r.uniform(0,360),1.,sh=.1,shade=0)
+    for k,(w) in enumerate((('F',.030,1.335),('F',.155,1.32),('F',-.165,1.30),('F',.10,1.17),('F',-.02,1.075),('B',.06,1.38),('B',-.07,1.17),('B',.02,1.10),('U','R',.30,60),('U','R',.78,80),('U','L',.55,60),('U','L',.20,10),('L','L',.30,40),('L','R',.30,30),('B',-.16,1.33),('B',.17,1.27))): c.lay(I1.redpetals(r.uniform(13.,18.),k+70),w,r.uniform(0,360),1.,sh=.1,shade=0)
     print('tattoo',round(time.time()-t0)); return T
 def skinlayer(c,cfg=SKN):
     """same layers as the face, so the neck has no border"""
@@ -54,14 +53,15 @@ def skinlayer(c,cfg=SKN):
             for k_ in (1,2): q=np.exp(-(((c.PP-s.rig.P[f'f_{f}{k_}.{sd}'])/.011)**2).sum(1)); blood+=.35*q; mel+=.16*q
     col=np.array(cfg['tone'],'f4')*np.exp(-aM*(mel-1)[:,None]*1.6-aB*(blood-1)[:,None]*1.9)
     f=np.full((1,len(P[0])),1/.00135,'f4'); z=SK.cells(P,ok,f,501,.95)[0]; h=-.16*np.exp(-(z[:,0]/(.17+.10*z[:,2]))**2)*(.35+.9*z[:,2])*.12*cfg['pores']; z=SK.cells(P,ok,np.full_like(f,1500.),601,.95)[0]; h+=.034*sm(0,.22,z[:,1]-z[:,0])*(.45+.55*sm(-.6,.6,n2))*1.8; del z; h+=.03*n2
-    hl=c.put(np.zeros(len(W),'f4')); gloss=.47+.05*n2+.03*n3+cfg['matte']; return col,h,gloss
+    hl=c.put(np.zeros(len(W),'f4')); gloss=.47+.065*sm(chin[1]-.05,chin[1]-.12,c.PP[:,1])+.05*n2+.03*n3+cfg['matte']; return col,h,gloss
 def spot2(c,where,old=Canvas.spot): return (where[1],where[2]) if where[0]=='V' else old(c,where) if where[0]!='S' else (flank(c,where),np.array([0,1.,0]))
 def flank(c,w): P=c.d.P[:c.d.main]; sg=1 if w[1]=='L' else -1; arm=c.d.W[:c.d.main][:,[i for i,n in enumerate(c.nm) if n.split('.')[0] in ('upper_arm','forearm','hand')]].sum(1); return (np.hypot(P[:,1]-w[2],P[:,2]-w[3])+(P[:,0]*sg<0)*1.+(arm>.5)*1.).argmin()
 Canvas.spot=spot2
-def save(c,col,h,gloss,T,pre):
+def save(c,col,h,gloss,T,pre,sh=1.):
     ok=c.ok; K=c.K; R_=c.R
-    if c.S>4096: K=cv2.GaussianBlur(K,(0,0),1.1); R_=cv2.GaussianBlur(R_,(0,0),1.1)
-    K=K[ok][:,None]*.97; R_=R_[ok][:,None]*.86; col=col*(1-K)+np.array([.021,.029,.040],'f4')*K; col=col*(1-R_)+np.array([.40,.050,.040],'f4')*R_
+    if c.S==4096: K=cv2.GaussianBlur(K,(0,0),.95)
+    if c.S>4096: K=cv2.GaussianBlur(K,(0,0),2.0); R_=cv2.GaussianBlur(R_,(0,0),2.0)
+    K=K[ok][:,None]*.97; R_=R_[ok][:,None]*.86; col=col*(1-K)+np.array([.040,.052,.066],'f4')*K; col=col*(1-R_)+np.array([.40,.050,.040],'f4')*R_; col=col*np.asarray(sh)[:,None]
     r=np.random.default_rng(1); S=c.S; full=lambda v: (lambda a: (a.__setitem__(ok,v),a)[1])(np.zeros((S,S)+v.shape[1:],'f4')); from scipy.ndimage import distance_transform_edt as edt; small=cv2.resize(ok.astype(np.uint8),(S//4,S//4),interpolation=cv2.INTER_NEAREST)
     def out(v):
         a=full(v); m=ok.astype('f4')
@@ -69,4 +69,4 @@ def save(c,col,h,gloss,T,pre):
         return a
     im=srgb(out(col))*255; cv2.imwrite(pre+'_col.png',(im+r.random((S,S,1),'f4')).clip(0,255).astype('u1')[...,::-1],[cv2.IMWRITE_PNG_COMPRESSION,2]); cv2.imwrite(pre+'_h.png',((out(h)+.5)*65535).clip(0,65535).astype('u2'),[cv2.IMWRITE_PNG_COMPRESSION,2]); cv2.imwrite(pre+'_r.png',(out(gloss)*255).clip(0,255).astype('u1'))
 if __name__=='__main__':
-    S=int(sys.argv[1]); t=time.time(); s=skin(); c=Canvas(s,S); T=tattoo(c); col,h,g=skinlayer(c); print('skin',round(time.time()-t)); save(c,col,h,g,T,OUT+'tb'); np.save(OUT+'Uat.npy',s.Uat); print('saved',round(time.time()-t))
+    S=int(sys.argv[1]); t=time.time(); s=skin(); c=Canvas(s,S); T=tattoo(c); col,h,g=skinlayer(c); print('skin',round(time.time()-t)); S_,_,_=C.subdivide(s.F[:s.nF[0]],s.nb); rl=c.put(np.r_[S_@s.relief[:s.nb],s.relief]); save(c,col,h,g,T,OUT+'tb',np.clip(1+rl*22,.80,1.13)); np.save(OUT+'Uat.npy',s.Uat); print('saved',round(time.time()-t))

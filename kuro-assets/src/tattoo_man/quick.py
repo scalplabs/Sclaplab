@@ -3,7 +3,7 @@ import bpy,sys,numpy as np; from mathutils import Vector
 Z=lambda P: np.stack([P[...,0],-P[...,2],P[...,1]],-1)
 def start(w=500,h=900,s=16):
     bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; sc.render.engine='CYCLES'; sc.cycles.samples=s; sc.cycles.use_denoising=True; W=bpy.data.worlds.new('w'); sc.world=W; W.use_nodes=True; W.node_tree.nodes['Background'].inputs[1].default_value=.45; W.node_tree.nodes['Background'].inputs[0].default_value=(.5,.53,.57,1)
-    for loc,e,size in (((-2.5,-2.6,2.7),215,1.5),((3.4,-2.2,1.7),34,2.4),((2.3,2.6,2.6),150,.9),((-2.2,2.8,2.3),90,.9)):
+    for loc,e,size in (((-2.5,-2.6,2.7),215,1.5),((3.4,-2.2,1.7),34,2.4),((2.3,2.6,2.6),80,1.1),((-2.2,2.8,2.3),55,1.1)):
         l=bpy.data.objects.new('a',bpy.data.lights.new('a','AREA')); sc.collection.objects.link(l); l.data.size=size; l.data.energy=e; l.location=loc; l.rotation_euler=(Vector((0,0,1.15))-Vector(loc)).to_track_quat('-Z','Y').to_euler()
     c=bpy.data.objects.new('c',bpy.data.cameras.new('c')); sc.collection.objects.link(c); sc.camera=c; sc.render.resolution_x=w; sc.render.resolution_y=h; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.35; return c
 def mesh(n,P,F,col=(.55,.36,.27),rough=.5,sub=0,loc=(0,0,0)):

@@ -108,6 +108,12 @@ def maple(R=9,seed=1,red=.85):
     p.append(np.array([0,-R*.16])); m.fill(np.array(p),.02,(.12,R*.08),red=red,line=.28,ink=.55)
     for k,a in enumerate(A): m.stroke(np.array([[0,0],[np.cos(a)*ln[k]*.75,np.sin(a)*ln[k]*.75]]),.25,.08,.45)
     m.stroke(curve([[0,-R*.1],[R*.06,-R*.5],[-R*.05,-R*.85]],n=6),.55,.4,red=red,cover=True); return m
+def redpetals(R=7,seed=1):
+    """a few loose red petals"""
+    m=Motif(R*3.2,seed=seed); r=m.r
+    for k in range(r.integers(2,5)):
+        a=r.uniform(0,6.28); L=R*r.uniform(.62,1.); p=petal_edge(r,a,L*r.uniform(.30,.42),L,.16,.25)+r.normal(0,R*.30,2); d=np.array([np.cos(a),np.sin(a)]); m.fill(p,.02,(.10,R*.08),[(-d,.30,.5,1)],.22,red=.85,ink=.45)
+    return m
 # ------------------------------------------------------------------ clouds, water, wind
 def spiral(c,R,a0,turns,sg=1,n=60,tight=.12): t=np.linspace(0,1,n); a=a0+sg*t*turns*2*np.pi; q=R*(1-t*(1-tight)); return np.asarray(c)+np.stack([np.cos(a)*q,np.sin(a)*q],1)
 def cloud(W=80,H=46,seed=1,tone=.10,dark=.80,n=6):

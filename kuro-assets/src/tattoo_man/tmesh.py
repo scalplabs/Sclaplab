@@ -46,6 +46,25 @@ def zipper(P,A,B):
         else: T.append((A[i%n],B[(j+1)%m],B[j%m])); j+=1
     return np.array(T)
 class Skin: pass
+def sculpt(s,Pw,uv,F,U,k=1.35):
+    """the relief that the sliders leave out: collar bones, parted abdomen, ribs, shoulder caps, both heads of the arm"""
+    rg=s.rig.P; P=s.P; n=s.nb; u_=uv[U].reshape(-1,2); f_=F.ravel(); at=lambda x,y: Pw[f_[np.hypot(u_[:,0]-x,u_[:,1]-y).argmin()]]; nip=at(.325,.698); nav=at(.380,.565); s.nip,s.nav=nip,nav; X=P[:n]; ax_=np.abs(X[:,0]); N=tnorm(P,np.r_[s.F[:,:3],s.F[s.F[:,3]>=0][:,[0,2,3]]])[:n]; W=s.W[:n]; nm=s.rig.names; w=lambda *q: W[:,[i for i,z in enumerate(nm) if z.split('.')[0] in q]].sum(1); arm=w('upper_arm','forearm','hand'); tr=1-sm(.2,.7,arm); fr=sm(.15,.55,N[:,2])*tr; bk=sm(.15,.55,-N[:,2])*tr; d=np.zeros(n); g=lambda a,b,c: np.exp(-((a-b)/c)**2); g4=lambda a,b,c: np.exp(-((a-b)/c)**4); y=X[:,1]; ny=nip[1]; nx=abs(nip[0]); vy=nav[1]
+    top=ny-.125; 
+    for c,h in ((top-.012,.024),(top-.066,.024),(vy+.032,.025),(vy-.045,.040)): d+=fr*.0052*g4(ax_,.037,.030)*g4(y,c,h)
+    rng_=sm(vy-.12,vy-.05,y)*(1-sm(top+.015,top+.035,y)); d-=fr*.0050*g(ax_,0,.0075)*rng_; d-=fr*.0042*g(ax_,.082+.10*(y-vy).clip(0),.013)*rng_; d-=fr*.0045*g(ax_,0,.010)*sm(top+.02,top+.05,y)*(1-sm(ny+.10,ny+.14,y))
+    d+=fr*.0060*g(ax_,nx+.005,.060)*g(y,ny+.035,.060); low=ny-.050-.018*((ax_-nx)/.07)+.035*((ax_-nx)/.07)**2; d-=fr*.0062*g(y,low,.011)*sm(.012,.035,ax_)*(1-sm(.145,.175,ax_))
+    for q in range(4): yy=ny-.055-.034*q; d+=tr*.0042*g(y-.35*(X[:,2]-.06),yy,.0125)*g(ax_,.150-.006*q,.030)*sm(-.02,.05,X[:,2])
+    for sd,sg in (('L',1),('R',-1)):                                       # collar bone: from the notch to the shoulder
+        a=np.array([sg*.020,ny+.146,0.]); i=np.argmin(np.hypot(X[:,0]-a[0],X[:,1]-a[1])+(N[:,2]<.1)); a=X[i]; b=rg['upper_arm.'+sd]+[-sg*.020,.040,.018]; b=X[np.argmin(np.linalg.norm(X-b,axis=1))]; t=np.linspace(0,1,24)[:,None]; c=a*(1-t)+b*t; c[:,1]+=.006*np.sin(np.pi*t[:,0]*2)*-1; dd,j=cKDTree(c).query(X); up=(X-c[j])[:,1]; f=np.interp(j/23.,[0,.08,.75,1],[.4,1,.8,.15]); d+=.0062*f*np.exp(-(dd/.0085)**2)-.0075*f*np.exp(-((up-.021)/.012)**2)*np.exp(-(np.abs(dd-.021)/.012)**2)*sm(.05,.3,N[:,1]+N[:,2])
+        A,B_,H_=rg['upper_arm.'+sd],rg['forearm.'+sd],rg['hand.'+sd]; L=np.linalg.norm(B_-A); v=(B_-A)/L; q=X-A; t=q@v/L; r=q-np.outer(t*L,v); r=nrm_(r); fw=nrm(np.array([0,0,1.])-v*v[2]); ou=np.cross(v,fw); ou=ou if ou[0]*sg>0 else -ou; cf,co=r@fw,r@ou; on=sm(.25,.6,w('upper_arm','forearm'))*(X[:,0]*sg>0)*(1-sm(1.0,1.08,t))
+        d+=on*(.0062*g(t,.60,.21)*sm(.25,.9,cf)+.0066*g(t,.48,.20)*sm(.2,.85,-cf+.25*co)-.0050*g(t,.58,.26)*g(cf,-.05,.20)*sm(.2,.7,co)-.0048*np.exp(-((t-.37-.10*np.abs(cf))/.050)**2)*sm(.1,.6,co)-.0030*g(t,.60,.25)*g(cf,.05,.22)*sm(.2,.7,-co)); d+=.0058*sm(.1,.7,co)*g(t,.10,.17)*(X[:,0]*sg>0)*sm(.2,.5,w('upper_arm','shoulder'))
+        d-=.0048*np.exp(-((ax_-abs(A[0])+.040)/.014)**2)*fr*sm(ny+.02,ny+.06,y)*(1-sm(ny+.13,ny+.16,y))
+        L2=np.linalg.norm(H_-B_); v=(H_-B_)/L2; q=X-B_; t=q@v/L2; r=nrm_(q-np.outer(t*L2,v)); fw=nrm(np.array([0,0,1.])-v*v[2]); ou=np.cross(v,fw); ou=ou if ou[0]*sg>0 else -ou; cf,co=r@fw,r@ou; on=sm(.3,.7,w('forearm'))*(X[:,0]*sg>0); d+=on*(.0050*g(t,.20,.17)*sm(.2,.9,co*.8+cf*.5)+.0036*g(t,.26,.18)*sm(.3,.9,-co)-.0034*g(t,.30,.22)*g(co-cf,-.1,.22)*sm(.1,.6,cf))
+    sh=rg['upper_arm.L'][1]; d-=bk*.0068*g(ax_,0,.012)*sm(vy-.02,vy+.06,y)*(1-sm(sh+.02,sh+.07,y)); d+=bk*.0052*g(ax_,.042,.022)*g(y,vy+.06,.115); d+=bk*.0050*g(ax_,.105,.035)*g(y,sh-.10,.050); d-=bk*.0045*g(ax_-.055,(sh-.13-y)*-.55,.014)*g(y,sh-.13,.06); d-=bk*.0040*g(y,sh-.185+.25*(ax_-.10),.013)*sm(.05,.09,ax_)*(1-sm(.15,.18,ax_))
+    A_=topo_smooth(s.F,len(P)); D=np.r_[d*k,np.zeros(len(P)-n)]*(1-sm(-.03,-.008,s.H(P))*(np.linalg.norm(P-s.o,axis=1)<.15))
+    for _ in range(2): D=.5*D+.5*(A_@D)
+    s.relief=D; s.P=P+D[:,None]*np.r_[N,np.zeros((len(P)-n,3))]
+
 def skin(cut=.13):
     V,fl,rig,G,W,b=make(); s=Skin(); s.rig,s.G,s.b,s.Wb,s.Vraw,s.fl=rig,G,b,W,V,fl; P0=b['P']; F,U=C.quads(b['sizes'],b['fv'],b['fuv']); k=b['keep'][F].all(1); F,U=F[k],U[k]; s.bodyF=F.copy()
     nk,hd=rig.P['neck'],rig.P['head']; ax=nrm(hd-nk); o=nk+(hd-nk)*.20; H=lambda P: (P-o)@ax
@@ -79,6 +98,7 @@ def skin(cut=.13):
     WW=np.r_[W1,Wg[ug]]; WW/=WW.sum(1,keepdims=True)
     for _ in range(10): WW=WW+np.minimum(ring*1.0,1)[:,None]*.6*(A@WW-WW)
     Wg[ug]=WW[nb_:]; s.P,s.F,s.W=P,FF,WW; s.nb=nb_; s.nF=(len(F1),len(Fh),len(T)); s.UVb=U1; s.g=g; s.Wg=Wg; s.ug=ug; s.gs=gs; s.H=H; s.o,s.ax=o,ax; s.lb,s.lg=lb,lg; s.neckt=t; s.off=off
+    sculpt(s,Pw=P0,uv=b['uv'],F=Fb,U=Ub)
     # a small matrix that subdivides the body once more is made by the painter
     return s
 def ear_trim_mask(F):
