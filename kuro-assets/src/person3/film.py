@@ -68,7 +68,9 @@ def play(obs,clip):
                 for tr in ad.nla_tracks: tr.mute=tr.name.split('.')[0]!=clip
 if __name__=='__main__':
     if sys.argv[1]=='blend':
-        B.reset(); rig,ob=load(sys.argv[2]); play(ob,'idle'); bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=sys.argv[3],compress=True); sys.exit()
+        B.reset(); rig,ob=load(sys.argv[2]); (bag(rig) if sys.argv[2]=='z' else None); play(ob,'idle')
+        if sys.argv[2]=='z': cam=B.portrait(1080,1350,64); LK.zlight(); cam.location=(1.6,-4.4,1.25); cam.data.lens=85; cam.rotation_euler=(Vector((0,0,.85))-cam.location).to_track_quat('-Z','Y').to_euler(); bpy.context.scene.camera=cam
+        bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=sys.argv[3],compress=True); sys.exit()
     who,out,cols,wh,smp,L=sys.argv[1:7]; cols=int(cols); w,h=map(int,wh.split('x')); B.reset(); rig,ob=load(who); sc=bpy.context.scene; BG=float(os.environ.get('BAG',0)); (bag(rig) if BG else None); cam=B.portrait(w,h,int(smp)); sc.cycles.transparent_max_bounces=16; (LK.zlight() if who=='z' else None); lt=[(l,l.location.copy()) for l in bpy.data.objects if l.type=='LIGHT']; L=[x for x in L.split(';') if x]; S=Image.new('RGB',(cols*(w+4),-(-len(L)//cols)*(h+4)),'white')
     for i,x in enumerate(L):
         ct,q=x.split('|'); clip,t=ct.split('@'); play(ob,clip); f=float(t)*sc.render.fps; sc.frame_set(int(f),subframe=f-int(f)); (armout(rig,BG) if BG>1 else None); c=rig.matrix_world@rig.pose.bones['hips'].head
