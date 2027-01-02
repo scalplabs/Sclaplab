@@ -70,7 +70,7 @@ def bake(V,cfg,out,S=4096):
     c2=cells(P,ok,np.full((S,S),1500.,'f4'),601,.95); relief=sm(.0,.22,c2[...,1]-c2[...,0]); c3=cells(P*np.array([1,.45,1],'f4'),ok,np.full((S,S),2100.,'f4'),641,.95); rel2=sm(.0,.25,c3[...,1]-c3[...,0])
     h=-.16*pore+(.034*relief+.022*rel2)*(.45+.55*sm(-.6,.6,n2))*(1-lip)*(1+.8*nk+.5*lids)+.006*noise(P,ok,3200,650)+.03*n2*(1-lip)
     # lip furrows run up and down
-    q=P*np.array([1,.10,.25],'f4'); lf=noise(q,ok,1150,660)*.6+noise(q,ok,2300,661)*.4; h+=lip*(-.14*np.abs(lf)**.8+.02*n3)
+    q=P*np.array([1,.10,.25],'f4'); lf=noise(q,ok,1150,660)*.6+noise(q,ok,2300,661)*.4; h+=lip*(-cfg.get('liplines',.14)*np.abs(lf)**.8+.02*n3); col=col*(1-cfg.get('lipdark',0.)*(lip*sm(.35,.0,np.abs(lf)))[...,None]*np.array([.7,1,1]))
     # forehead, outer eye corners
     def lines(c,a,dr,fr,amp,seed): w=noise(P,ok,70,seed)*.9+noise(P,ok,190,seed+1)*.3; ph=((P-np.asarray(c))@np.asarray(dr))*fr+w; return -amp*d3(c,a)*np.exp(-((ph-np.round(ph))/.085)**2)*sm(-.6,.5,noise(P,ok,60,seed+2))
     ag=cfg.get('age',.3); h+=lines(mid(19,24)+np.array([0,.030,0]),[.045,.020,.05],[0,1,0],95,.16*ag,801)
@@ -88,6 +88,7 @@ def bake(V,cfg,out,S=4096):
     bd=cfg.get('beard',0.); gloss=.47+.05*n2-.10*nose.clip(0,1)-.045*rg('forehead_region').clip(0,1)+.05*cheek.clip(0,1)+.22*pore*.4+.03*n3; gloss=gloss*(1-lip)+(.33+.06*n3+.10*np.abs(lf))*lip; gloss=gloss+cfg.get('matte',0)
     if bd:
         zone=(d3(chin+np.array([0,.008,0]),[.040,.026,.05])+.9*d3(mid(33,51),[.026,.008,.03])+.8*sum(d3(mid(a,b)+np.array([0,.0,.0]),[.022,.026,.05]) for a,b in ((5,6),(10,11)))+.5*d3(chin-np.array([0,.03,.03]),[.05,.02,.05])).clip(0,1)*(1-sm(.02,.3,lipm)); c=cells(P,ok,np.full((S,S),1050.,'f4'),901,.95); st=sm(.34,.16,c[...,0])*zone*(c[...,2]>.25); col=col*(1-(bd*(.13*zone+.75*st))[...,None]*np.array([1.,.93,.84])); h+=.03*st*bd
+    if cfg.get('makeup'): cfg['makeup'](P,ok,col,h,gloss,V,L,lip)
     hl=cfg.get('scalp')                                                # darker skin under the hair
     if hl is not None: k=M.put(hl).clip(0,1); k=sm(.15,.9,k+.25*n2+.2*n3); col=col*(1-k[...,None])+(col*.35+np.array([.012,.009,.008])*.6)*k[...,None]
     from skimg import srgb

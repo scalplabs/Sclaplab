@@ -91,8 +91,9 @@ def man(V,seed=2,n=46000):
     b=Scalp(V,[(a,h-.003) for a,h in HLM],noise=.003); q,nq,dq=b.roots(2200,r,.006); k=(b.depth(q)<.006); q,nq=q[k],nq[k]; D2=setup(q,nq)[1]; l=r.uniform(.006,.020,len(q)); t=np.linspace(0,1,12)[None,:,None]; B=q[:,None]+D2[:,None]*t*l[:,None,None]+(np.array([0,-.3,0]))*(t**2)*l[:,None,None]; h,nn,_=sc.near(B); B+=nn*(.0006-h).clip(0)[...,None]
     return dict(P=P,baby=B,guides=G,scalp=sc,R0=R0,side=sd)
 # ---------------------------------------------------------------- brows, lashes
+SOFT=False
 def browline(V,sc,sg,fem):
-    L=sc.L; idx=(22,23,24,25,26) if sg>0 else (21,20,19,18,17); K=L[list(idx)].copy(); K[:,1]=K[:,1].mean()+(K[:,1]-K[:,1].mean())*(.50 if fem else .42)-(.0012 if fem else .0018); K[0]+=[sg*.0010 if fem else sg*.0004,.0006 if fem else .0005,0]; K[-1]+=[sg*.004,-.0026 if fem else -.0012,-.004]; return K
+    L=sc.L; idx=(22,23,24,25,26) if sg>0 else (21,20,19,18,17); K=L[list(idx)].copy(); K[:,1]=K[:,1].mean()+(K[:,1]-K[:,1].mean())*(.50 if fem else .42)-(.0012 if fem else .0018); K[:,1]=K[:,1]+((K[:,1].mean()-K[:,1])*.55+.0034 if SOFT else 0); K[0]+=[sg*.0010 if fem else sg*.0004,.0006 if fem else .0005,0]; K[-1]+=[sg*.004,-.0026 if fem else -.0012,-.004]; return K
 def brows(V,r,n=420,thick=1.,fem=True,lw=1.):
     sc=Scalp(V,HLW); L=sc.L; o=[]
     for sg,idx in ((1,(22,23,24,25,26)),(-1,(21,20,19,18,17))):

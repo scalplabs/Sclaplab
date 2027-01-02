@@ -1,0 +1,36 @@
+"""hand pictures painted from the shape itself: nails, creases over every joint, tendons, veins, fine skin lattice"""
+import numpy as np, uvr, skin as SK; from skin import noise,cells,sm; from PIL import Image; from skimg import srgb
+FG=('thumb','index','middle','ring','pinky')
+def paint(P,F,UV,N,rig,out,base,S=4096):
+    """P,N: points and normals (rest), F quads, UV (m,4,2) 0..1 with v up. base: linear colour picture (S0,S0,3) in the same layout"""
+    T=np.r_[F[:,[0,1,2]],F[:,[0,2,3]]]; U=np.r_[UV[:,[0,1,2]],UV[:,[0,2,3]]].copy(); U[...,1]=1-U[...,1]; I,B=uvr.rast(U.astype('f8'),T,S); ok=I>=0; Tt=T[np.maximum(I,0)]; put=lambda v:(np.asarray(v,'f4')[Tt]*(B if np.ndim(v)==1 else B[...,None])).sum(2)*(ok if np.ndim(v)==1 else ok[...,None]); X=put(P); Nn=put(N); Nn/=np.maximum(np.linalg.norm(Nn,axis=-1,keepdims=True),1e-6)
+    d=np.linalg.norm(np.diff(X,axis=1),axis=2)[ok[:,1:]&ok[:,:-1]]; pxm=float(np.median(d)); print('hand: mm a pixel',round(pxm*1000,3),'filled',round(float(ok.mean()),2))
+    OK,S0=ok,S; idx=np.flatnonzero(ok); R_=512; C_=-(-len(idx)//R_); pad=np.r_[idx,np.full(R_*C_-len(idx),idx[-1])]; X=X.reshape(-1,3)[pad].reshape(R_,C_,3).astype('f4'); Nn=Nn.reshape(-1,3)[pad].reshape(R_,C_,3).astype('f4'); ok=np.ones((R_,C_),bool); SH=(R_,C_)
+    fb=lambda f,s,o=3: sum(noise(X.astype('f4'),ok,f*2**k,s+k*5)*.55**k for k in range(o))/1.6
+    n1,n2,n3=fb(60,1),fb(230,11),fb(900,21); h=np.zeros(SH,'f4'); blood=.10*n1+.10*n2+.07*n3; mel=.07*n2+.05*n3; nail=np.zeros(SH,'f4'); tipw=np.zeros(SH,'f4'); lun=tipw.copy(); dors=tipw.copy(); cut=tipw.copy()
+    c=cells(X.astype('f4'),ok,np.full(SH,950.,'f4'),31,.95); lat=sm(0,.22,c[...,1]-c[...,0]); c=cells((X*np.array([1,1,.6])).astype('f4'),ok,np.full(SH,1900.,'f4'),41,.95); lat2=sm(0,.25,c[...,1]-c[...,0]); h+=.045*lat+.022*lat2+.010*n3
+    for sd,sg in (('L',1),('R',-1)):
+        side=(X[...,0]*sg>0)&ok; W=rig.P['hand.'+sd]; Js={f:[rig.P[f'f_{f}{k}.{sd}'] for k in (1,2,3)] for f in FG}; nz=lambda v: v/max(np.linalg.norm(v),1e-9)
+        ac=nz(np.mean([Js[f][0] for f in FG[1:]],0)-W); lr=nz(Js['index'][0]-Js['pinky'][0]); dv=nz(np.cross(ac,lr)); curl=np.mean([nz(Js[f][2]-Js[f][1])-nz(Js[f][1]-Js[f][0]) for f in FG[1:]],0); dv=dv if dv@curl<0 else -dv          # back of the hand
+        bk=sm(.05,.55,(Nn*dv).sum(-1))*side; near=lambda q,r:(np.linalg.norm(X-q,axis=-1)<r)&side
+        for fi,f in enumerate(FG):
+            a,b,c_=Js[f]; a1,a2=nz(b-a),nz(c_-b); pv=P[(np.abs(P-c_)<.045).all(1)&(P[:,0]*sg>0)]; al=(pv-c_)@a2; rl=np.linalg.norm(pv-c_-al[:,None]*a2,axis=1); Lt=al[rl<.011].max(); bend=a2-a1; df=-nz(bend-(bend@a2)*a2) if np.linalg.norm(bend)>.03 and f!='thumb' else dv; 
+            if f=='thumb': df=nz(dv*.55+lr*.0+np.cross(a2,nz(Js['index'][0]-c_))*0+nz((c_-Js['index'][0])-((c_-Js['index'][0])@a2)*a2)*.0+dv*.45)
+            df=nz(df-(df@a2)*a2); la=np.cross(a2,df); m=near(c_+a2*Lt*.4,.030)&(np.abs((X-c_)@la)<.0105)&(np.linalg.norm(np.cross(X-c_,a2),axis=-1)<.0115)
+            s_=(X-c_)@a2; l_=(X-c_)@la; nd=(Nn*df).sum(-1); wn=.0052 if f!='pinky' else .0043; wn=.0062 if f=='thumb' else wn; s0,s1=.42*Lt,1.0*Lt; cy=(s0+s1)/2; hy=(s1-s0)/2; e=(np.abs((s_-cy)/hy)**2.6+np.abs(l_/wn)**2.8)**(1/2.7); k=m&(nd>.15); q=np.where(k,1-sm(.93,1.02,e),0); nail=np.maximum(nail,q); cut=np.maximum(cut,np.where(k,np.exp(-((e-1.03)/.07)**2)*(s_<s0+.75*(s1-s0)),0)); lun=np.maximum(lun,np.where(k,q*(1-sm(.9,1.05,np.hypot((s_-s0-.0002)/.0024,l_/(wn*.62)))),0)); tipw=np.maximum(tipw,np.where(k,q*sm(s1-.0016,s1-.0008,s_+.10*l_**2/wn),0))
+            blood+=np.where(m,.55*sm(.35*Lt,1.0*Lt,s_)*(1-q),0)
+            for j,(o,ax,amp,wd) in enumerate(((b,nz(a1+a2),1.,.0062),(c_,a2,.75,.0042))):
+                mm=near(o,.016)&(np.linalg.norm(np.cross(X-o,ax),axis=-1)<.0125); s=(X-o)@ax; dd=nz(df-(df@ax)*ax); up=sm(.0,.5,(Nn*dd).sum(-1)); dn=sm(.1,.6,-(Nn*dd).sum(-1)); lt=(X-o)@np.cross(ax,dd); w=noise(X.astype('f4'),ok,420,51+fi*7+j)*.00045+noise(X.astype('f4'),ok,1300,57+fi*7+j)*.00015
+                ph=(s+w+np.sign(s)*lt**2*14.)/.00125; ln=np.exp(-((ph-np.round(ph))/.16)**2)*np.exp(-(s/wd*1.15)**2)*np.exp(-(lt/.0068)**2); h-=np.where(mm,.20*amp*ln*up,0); h+=np.where(mm,.10*amp*up*np.exp(-(s/wd)**2)*n3*.6,0); blood+=np.where(mm,.42*amp*up*np.exp(-(s/(wd*1.15))**2)*(1+.4*n2),0); mel+=np.where(mm,.10*amp*up*np.exp(-(s/wd)**2),0)
+                for of in ((-.0011,.0013) if j==0 else (0.,)): h-=np.where(mm,.34*dn*np.exp(-((s+w*1.3-of)/.00030)**2),0); blood+=np.where(mm,.30*dn*np.exp(-((s+w-of)/.0006)**2),0)
+            if f!='thumb':                                            # tendon and knuckle
+                v=a-W; L=np.linalg.norm(v); v=v/L; t=((X-W)@v)/L; l2=np.linalg.norm(np.cross(X-W-t[...,None]*v*L*0,v),axis=-1); lt=(X-W)@nz(np.cross(v,dv)); r_=.0019+.0005*t; rdg=np.exp(-(lt/r_)**2)*sm(.18,.45,t)*(1-sm(.88,1.02,t))*bk; h+=.42*rdg; hol=np.exp(-((np.abs(lt)-.0052)/.0026)**2)*sm(.45,.8,t)*(1-sm(.95,1.08,t))*bk; h-=.16*hol; kn=np.where(side,np.exp(-((X-a-dv*.006)**2).sum(-1)/.0068**2),0)*bk; blood+=.55*kn*(1+.3*n2); ph=((X-a)@v+noise(X.astype('f4'),ok,300,91)*.0007)/.0016; h-=.06*kn*np.exp(-((ph-np.round(ph))/.18)**2)
+        vn=np.abs(noise((X+.0025*np.stack([n1,n2,n1],-1)).astype('f4'),ok,58.,77)+.25*noise(X.astype('f4'),ok,130.,78)); rg=bk*np.where(side,sm(.085,.055,np.linalg.norm(X-(W+ac*.045),axis=-1)),0); ve=np.exp(-(vn/.075)**2)*rg*sm(-.3,.3,n1+.2); h+=.11*ve; dors=np.maximum(dors,ve)
+        pm=side*sm(.1,.6,-(Nn*dv).sum(-1)); blood+=.28*pm*(1+n1); mel-=.10*pm
+        for o,dr,cv in ((W+ac*.062,nz(ac*.9+lr*.45),22.),(W+ac*.050,nz(ac*.95+lr*.2),16.),(W+ac*.035+lr*.018,nz(ac*.2+lr*1.),-30.)): s=(X-o)@dr; lt=(X-o)@np.cross(dr,dv); h-=.30*pm*np.exp(-((s+cv*lt**2+.0006*n1)/.00040)**2)*np.exp(-(lt/.034)**2)
+    sk=(1-nail); im=Image.fromarray((srgb(base)*255).clip(0,255).astype('u1')).resize((S,S),Image.BICUBIC); col=np.asarray(im).reshape(-1,3)[pad].reshape(R_,C_,3).astype('f4')/255; col=np.where(col<=.04045,col/12.92,((col+.055)/1.055)**2.4); md=np.median(col[ok],0); col=md*(col/md)**.35                       # quiet the old picture, keep its tone
+    col=col*np.exp(-np.array([.20,1.05,.88])*.40*blood[...,None]-np.array([.55,1.,1.7])*.45*mel[...,None]); col=col*(1-.07*dors[...,None]*np.array([1.,.45,.25]))
+    nc=md*np.array([1.10,.80,.80]); nc=nc*(1-lun[...,None]*.22)+np.array([.80,.72,.68])*lun[...,None]*.22; nc=nc*(1-tipw[...,None]*.75)+np.array([.82,.78,.71])*tipw[...,None]*.75; col=col*sk[...,None]+nc*nail[...,None]; col=col*(1-.20*cut[...,None]*np.array([.5,1.1,1.1]))
+    h=h*sk+nail*(.16+.012*noise((X*np.array([1,.2,.2])).astype('f4'),ok,1500,99)); h-=.22*cut; ro=(.50+.05*n2+.05*n3-.03*dors)*sk+.20*nail+.0; ro=np.clip(ro,0,1)
+    def back(a): z=np.zeros((S0*S0,)+a.shape[2:],'f4'); z[pad]=a.reshape((-1,)+a.shape[2:]); return uvr.fillout(z.reshape((S0,S0)+a.shape[2:]),OK)
+    col,h,ro=(back(a) for a in (col,h,ro)); gy,gx=np.gradient(h/(pxm*1000)); nn=np.stack([-gx,gy,np.ones_like(h)],-1); nn/=np.linalg.norm(nn,axis=-1,keepdims=True); Image.fromarray((srgb(col)*255).clip(0,255).astype('u1')).save(out+'_c2.jpg',quality=94); Image.fromarray(((nn*.5+.5)*255).astype('u1')).save(out+'_n2.jpg',quality=92); z=np.dstack([np.ones_like(ro),ro,0*ro]); Image.fromarray((z*255).astype('u1')).resize((S//2,S//2)).save(out+'_r2.jpg',quality=92)

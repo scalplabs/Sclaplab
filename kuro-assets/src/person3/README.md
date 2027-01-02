@@ -11,4 +11,6 @@ Needs numpy, scipy, numba, pillow and, for pictures, bpy (Blender 5). Uses `../p
 - `weave.py`: knit, denim, wool pictures on the flat pieces
 - `p3.py <w|m>`: builds the GLB. `film.py`: the same person in Blender with every hair. Output folder: `P3_OUT`
 
+- `mz.py`, `mzd.py`, `hand.py`, `bag.py`: the third person, `../../glb/ka_person3_mz.glb`, key `z`: an invented woman in her mid twenties with see-through bangs, curled low pony tail, peach make-up, short wool jacket, box-pleated skirt over opaque shorts, tights and boots. `hand.py` paints nails, creases and tendons. Her bag is its own file, `../../glb/ka_prop_mz_shoulder_bag.glb`: parent it to the chest at the left shoulder joint
+
 Licences: `gnm_head_v3.npz`, `identity_decoder_model.npz`, `expression_decoder_model.npz`, `head_sparse_68.txt` come from Google GNM (https://github.com/google/gnm), Apache License 2.0, repacked as plain arrays; text in `licenses/GNM_LICENSE.txt`. Body, hands and shoes: MakeHuman, CC0. Motion: CMU motion capture database.

@@ -1,5 +1,5 @@
 """clothes cut from flat pieces, sewn round the body and hung by a cloth solver"""
-import sys,os; _h=__import__('os').path.dirname(__import__('os').path.abspath(__file__)); sys.path[:0]=[_h+'/../person2',_h]; os.environ.setdefault('P2_WORK','/home/user/work/p12/')
+import sys,os; _h=__import__('os').path.dirname(__import__('os').path.abspath(__file__)); sys.path[:0]=[_h+'/../person2',_h]; os.environ.setdefault('P2_WORK','./out/p2/')
 import numpy as np, numba as nb
 from build import *                                                     # Rig2, Clip, lbs, inv_lbs, blend, body
 from scipy.spatial import cKDTree, Delaunay
@@ -84,11 +84,15 @@ class Sim:
         from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import dijkstra
         n=len(s.x); M_=coo_matrix((s.L,(s.E[:,0],s.E[:,1])),(n,n)).tocsr(); d,_,src=dijkstra(M_,directed=False,indices=A,min_only=True,return_predecessors=True); s.anc=np.where(np.isfinite(d)&(d>0),src,-1).astype('i8'); s.ald=d*slack
     def near(s,X,N,kd):
+        if isinstance(kd,list):
+            I=np.zeros((len(s.x),5),'i8'); Wq=np.zeros((len(s.x),5)); Q=np.zeros_like(s.x); M=np.zeros_like(s.x); x=s.x
+            for c,p,k in kd: s.x=x[c]; i,w,q,n=s.near(X[p],N[p],k); I[c]=p[i]; Wq[c]=w; Q[c]=q; M[c]=n
+            s.x=x; return I,Wq,Q,M
         d,i=kd.query(s.x,k=5,workers=4); w=1/(d**2+1e-7); w/=w.sum(1,keepdims=True); n=(N[i]*w[...,None]).sum(1); ln=np.linalg.norm(n,axis=1,keepdims=True); bad=ln[:,0]<.5; n=n/np.maximum(ln,1e-9); n[bad]=N[i[bad,0]]; q=(X[i]*w[...,None]).sum(1); q[bad]=X[i[bad,0]]; return i,w,q,n
     def step(s,X0,X1,T,dt,sub,damp=.985,tgt=None):
         """body moves from X0 to X1 in dt"""
         h=dt/sub; vb=(X1-X0)/dt; tgt=s.x if tgt is None else tgt
         for k in range(sub):
             X=X0+(X1-X0)*((k+1)/sub)
-            if k%2==0: kd=cKDTree(X)
+            if k%2==0: kd=[(c,p,cKDTree(X[p])) for c,p in s.split] if getattr(s,'split',None) else cKDTree(X)
             N=tnorm(X,T); i,w,q,n=s.near(X,N,kd); bv=(vb[i]*w[...,None]).sum(1); xpbd(s.x,s.v,s.w,s.E,s.L,s.ke,s.Bd,s.Bl,s.kB,s.it,h,s.g,damp,i[:,0],q,n,bv,s.gap,s.fr,tgt,s.leash,s.sq,s.anc,s.ald)

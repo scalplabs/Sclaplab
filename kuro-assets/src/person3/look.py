@@ -15,16 +15,24 @@ def obj(name,V,F,UV=None,mat=None,sub=0,par=None):
 def skinmat(pre,sss=1.,scale=.0045,bump=1.):
     m,nt,b=nodes('skin'); L=nt.links; c=tex(nt,pre+'_col.png'); L.new(c.outputs[0],b.inputs['Base Color']); h=tex(nt,pre+'_h.png',False); bp=nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=bump; bp.inputs['Distance'].default_value=.001; L.new(h.outputs[0],bp.inputs['Height']); L.new(bp.outputs[0],b.inputs['Normal']); r=tex(nt,pre+'_r.png',False); L.new(r.outputs[0],b.inputs['Roughness'])
     b.subsurface_method='RANDOM_WALK_SKIN'; b.inputs['Subsurface Weight'].default_value=sss; b.inputs['Subsurface Radius'].default_value=(1,.32,.16); b.inputs['Subsurface Scale'].default_value=scale; b.inputs['Specular IOR Level'].default_value=.40; b.inputs['Coat Weight'].default_value=.04; b.inputs['Coat Roughness'].default_value=.28; return m
-def strands(name,P,mat,r0=.00004,r1=.000012,shape=.0):
-    hc=bpy.data.hair_curves.new(name); n,m=P.shape[:2]; hc.add_curves([m]*n); hc.attributes['position'].data.foreach_set('vector',Z(P).astype('f4').ravel()); a=hc.attributes.get('radius') or hc.attributes.new('radius','FLOAT','POINT'); t=np.linspace(0,1,m); a.data.foreach_set('value',np.tile(r0+(r1-r0)*t**1.5,n).astype('f4')); o=bpy.data.objects.new(name,hc); bpy.context.scene.collection.objects.link(o); hc.materials.append(mat); return o
+def strands(name,P,mat,r0=.00004,r1=.000012,shape=.0,var=0.):
+    hc=bpy.data.hair_curves.new(name); n,m=P.shape[:2]; hc.add_curves([m]*n); hc.attributes['position'].data.foreach_set('vector',Z(P).astype('f4').ravel()); a=hc.attributes.get('radius') or hc.attributes.new('radius','FLOAT','POINT'); t=np.linspace(0,1,m); a.data.foreach_set('value',(np.tile(r0+(r1-r0)*t**1.5,n)*np.repeat(np.exp(np.random.default_rng(3).normal(0,var,n)) if var else np.ones(n),m)).astype('f4')); o=bpy.data.objects.new(name,hc); bpy.context.scene.collection.objects.link(o); hc.materials.append(mat); return o
+IOR=1.55; MIX=0.; GAIN=1.; DIF=(.0125,.0074,.0052,1)
+def mixin(nt,h,o):
+    if not MIX: nt.links.new(h.outputs[0],o.inputs[0]); return
+    N=nt.nodes.new; L=nt.links.new; hi=N('ShaderNodeHairInfo'); d=N('ShaderNodeBsdfDiffuse'); hs=N('ShaderNodeHueSaturation'); hs.inputs['Color'].default_value=DIF; mr=N('ShaderNodeMapRange'); mr.inputs['To Min'].default_value=.38; mr.inputs['To Max'].default_value=2.0; L(hi.outputs['Random'],mr.inputs['Value']); L(mr.outputs['Result'],hs.inputs['Value']); L(hs.outputs[0],d.inputs[0])
+    a=N('ShaderNodeBsdfHair'); a.component='Reflection'; a.inputs['Color'].default_value=(.085,.064,.052,1); a.inputs['RoughnessU'].default_value=.22; a.inputs['RoughnessV'].default_value=.75; a.inputs['Offset'].default_value=-.07; t=N('ShaderNodeBsdfHair'); t.component='Transmission'; t.inputs['Color'].default_value=(.045,.017,.0075,1); t.inputs['RoughnessU'].default_value=.35; t.inputs['RoughnessV'].default_value=.8; 
+    ge=N('ShaderNodeNewGeometry'); dt=N('ShaderNodeVectorMath'); dt.operation='DOT_PRODUCT'; L(ge.outputs['Tangent'],dt.inputs[0]); L(ge.outputs['Incoming'],dt.inputs[1]); ab=N('ShaderNodeMath'); ab.operation='ABSOLUTE'; L(dt.outputs['Value'],ab.inputs[0]); fm=N('ShaderNodeMapRange'); fm.inputs['From Min'].default_value=.55; fm.inputs['From Max'].default_value=.95; fm.inputs['To Min'].default_value=1.; fm.inputs['To Max'].default_value=.0; L(ab.outputs[0],fm.inputs['Value'])
+    for q_ in (a,t): z_=N('ShaderNodeVectorMath'); z_.operation='SCALE'; z_.inputs[0].default_value=tuple(v_*GAIN for v_ in tuple(q_.inputs['Color'].default_value)[:3]); L(fm.outputs['Result'],z_.inputs['Scale']); L(z_.outputs[0],q_.inputs['Color'])
+    s1=N('ShaderNodeAddShader'); s2=N('ShaderNodeAddShader'); L(d.outputs[0],s1.inputs[0]); L(a.outputs[0],s1.inputs[1]); L(s1.outputs[0],s2.inputs[0]); L(t.outputs[0],s2.inputs[1]); L(s2.outputs[0],o.inputs[0])
 def hairmat(name,melanin=.93,red=.35,rough=.28,rad=.35,rnd=.25,coat=.0,tint=None):
-    m=bpy.data.materials.new(name); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); h=nt.nodes.new('ShaderNodeBsdfHairPrincipled'); h.model='CHIANG'; h.parametrization='MELANIN'; o=nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(h.outputs[0],o.inputs[0])
-    for k,v in {'Melanin':melanin,'Melanin Redness':red,'Roughness':rough,'Radial Roughness':rad,'Random Color':rnd,'Random Roughness':.2,'Coat':coat}.items():
+    m=bpy.data.materials.new(name); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); h=nt.nodes.new('ShaderNodeBsdfHairPrincipled'); h.model='CHIANG'; h.parametrization='MELANIN'; o=nt.nodes.new('ShaderNodeOutputMaterial'); mixin(nt,h,o)
+    for k,v in {'Melanin':melanin,'Melanin Redness':red,'Roughness':rough,'Radial Roughness':rad,'Random Color':rnd,'Random Roughness':.2,'Coat':coat,'IOR':IOR}.items():
         if k in h.inputs: h.inputs[k].default_value=v
-    i=nt.nodes.new('ShaderNodeHairInfo'); nt.links.new(i.outputs['Random'],h.inputs['Random']); return m
-def eyetex(path,seed=1,S=1024,iris=(.020,.0095,.005)):
+    i=nt.nodes.new('ShaderNodeHairInfo'); (0 if MIX else nt.links.new(i.outputs['Random'],h.inputs['Random'])); return m
+def eyetex(path,seed=1,S=1024,iris=(.020,.0095,.005),R=.50):
     """straight view on the eyeball, iris in the middle. picture width = 2 eye radii"""
-    from PIL import Image; from skimg import srgb; r=np.random.default_rng(seed); y,x=(np.mgrid[:S,:S]+.5)/S*2-1; y=-y; rho=np.hypot(x,y); a=np.arctan2(y,x); R=.50
+    from PIL import Image; from skimg import srgb; r=np.random.default_rng(seed); y,x=(np.mgrid[:S,:S]+.5)/S*2-1; y=-y; rho=np.hypot(x,y); a=np.arctan2(y,x)
     from scipy.ndimage import gaussian_filter as gf; ns=lambda s: (lambda q: q/q.std())(gf(r.normal(0,1,(S,S)),s)); A=720; 
     def fib(f,sd): q=np.random.default_rng(sd).normal(0,1,(40,f)); q=gf(q,(3,.7),mode='wrap'); q/=q.std(); return q[(np.clip(rho/R,0,1)*39).astype(int),((a+np.pi)/(2*np.pi)*f).astype(int)%f]
     w=rho/R; fb=.55*fib(300,1)+.45*fib(130,2)+.4*fib(60,3); col=np.array(iris)[None,None]*np.exp(.42*fb)[...,None]*(1+1.1*np.exp(-((w-.52)/.13)**2))[...,None]*np.array([1.12,1,.86]); col*=(1-.88*HS.sm(.80,1.0,w))[...,None]
@@ -59,3 +67,10 @@ def head(V,pre,who,hair=True,seed=1):
         H=(HS.woman if fem else HS.man)(V); hm=hairmat('hair',.975 if fem else 1.0,.35 if fem else .15,.27,.30,.18 if fem else .06); strands('hair',H['P'],hm,.00005 if fem else .000045,.000020)
         if H['baby'] is not None: strands('baby',H['baby'],hm,.000022,.000006)
         return H
+def zlight():
+    """big soft window in front and above, so the jaw throws a shade on the neck; weak fill; two thin rims"""
+    import bpy
+    for o in [o for o in bpy.data.objects if o.type=='LIGHT']: bpy.data.objects.remove(o)
+    sc=bpy.context.scene; n=sc.world.node_tree.nodes['Background']; n.inputs[1].default_value=.30
+    for loc,size,e,col in (((-1.15,-3.0,3.3),1.5,235,(1,.965,.925)),((3.2,-2.6,1.5),2.2,24,(.90,.95,1)),((2.3,2.6,2.6),.9,52,(.95,.98,1)),((-2.2,2.8,2.3),.9,24,(1,.97,.93))):
+        l=bpy.data.objects.new('a',bpy.data.lights.new('a','AREA')); sc.collection.objects.link(l); l.data.size=size; l.data.energy=e; l.data.color=col; l.location=loc; l.rotation_euler=(Vector((0,0,1.15))-Vector(loc)).to_track_quat('-Z','Y').to_euler()
