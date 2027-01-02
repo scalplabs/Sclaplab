@@ -1,7 +1,7 @@
 """the man in Blender with every hair. tfilm.py still out.jpg cols WxH samples 'clip@t|camera;..' | blend out.blend | vid shot first last"""
 import sys,os,math,time; _h=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[_h+'/../person2',_h+'/../person3',_h]
 import bpy,bmesh,numpy as np; from mathutils import Vector; import blmesh as B, look as LK; from film import follow,hairmod,play,glass; from PIL import Image
-D=os.environ['P3_OUT']; from view import darkhair
+D=os.environ['P3_OUT']; from view import darkhair,bodymat
 NAME='ka_person3_man_tattoo'
 def pin(rig,ob,e):
     """the hair rides on the head bone: the offset is solved in a pose known from the numbers, whatever rest pose the importer picked"""
@@ -10,7 +10,7 @@ def load(sub=1,hairs=1.,big=True):
     old=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=D+NAME+'.glb'); new=[o for o in bpy.data.objects if o not in old]; rig=[o for o in new if o.type=='ARMATURE'][0]; by={o.name.split('.')[0]:o for o in new if o.type=='MESH'}; pre=D+'t'
     def put(n,m): by[n].data.materials.clear(); by[n].data.materials.append(m)
     bo=by['mh_body']; mats=[m.name.split('.')[0] for m in bo.data.materials]; 
-    for i,n in enumerate(mats): bo.data.materials[i]=LK.skinmat(pre if n=='skin' else D+'tb',scale=.0042)
+    for i,n in enumerate(mats): bo.data.materials[i]=LK.skinmat(pre,scale=.0042) if n=='skin' else bodymat(scale=.0042)
     bm=bmesh.new(); bm.from_mesh(bo.data); bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=.00002); bm.to_mesh(bo.data); bm.free(); bo.data.shade_smooth()
     at=bo.data.attributes.get('custom_normal'); 
     if at: bo.data.attributes.remove(at)
@@ -24,7 +24,7 @@ def load(sub=1,hairs=1.,big=True):
     f=np.load(D+'tattoo_film.npz'); emp=follow(rig,['head'],[f['head'].tolist()]); pin(rig,new,emp[0]); hm=darkhair(); bpy.data.objects.remove(by['hair']); P=f['hair']; st=int(round(1/hairs)); P=P[::st]; k=st**.5; h=LK.strands('hair_strands',P,hm,.000048*k,.000034*k); hairmod(h,emp,np.ones((P.shape[0]*P.shape[1],1))); q=f['baby']; h2=LK.strands('hair_fine',q,hm,.000028,.00001); hairmod(h2,emp,np.ones((q.shape[0]*q.shape[1],1)))
     return rig,[o for o in bpy.data.objects if o not in old]
 def scene(w,h,s):
-    cam=B.portrait(w,h,s); sc=bpy.context.scene; sc.cycles.transparent_max_bounces=16; sc.cycles_curves.shape='RIBBONS'; sc.cycles_curves.subdivisions=2; return cam,sc
+    cam=B.portrait(w,h,s); sc=bpy.context.scene; [(setattr(o.data,'energy',62.),setattr(o.data,'size',1.7)) for o in bpy.data.objects if o.type=='LIGHT' and o.data.energy>140 and o.data.energy<160]; sc.cycles.transparent_max_bounces=16; sc.cycles_curves.shape='RIBBONS'; sc.cycles_curves.subdivisions=2; return cam,sc
 if __name__=='__main__':
     md=sys.argv[1]
     if md=='blend': B.reset(); rig,ob=load(); play(ob,'idle'); cam,sc=scene(1080,1350,96); cam.location=(-1.5,-3.0,1.5); cam.rotation_euler=(Vector((0,0,1.25))-cam.location).to_track_quat('-Z','Y').to_euler(); cam.data.lens=70; bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=sys.argv[2],compress=True); sys.exit()

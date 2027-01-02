@@ -1,5 +1,5 @@
 """python compose.py S : paints skin and tattoo of torso, arms and hands -> tb_col.png, tb_h.png, tb_r.png"""
-from tpaint import *; from view import SKN; from skimg import srgb; from PIL import Image
+from tpaint import *; import anatomy as AN; from view import SKN; from skimg import srgb; from PIL import Image
 def neckline(c,P):
     """metres outside the collar line of the tattoo (positive = tattooed)"""
     o=c.s.o; rg=c.s.rig.P; q=P-np.array([0,rg['neck'][1]-.066,rg['neck'][2]+.005]); yy=np.where(q[:,1]>0,q[:,1]*.10,q[:,1]*.92); r=np.sqrt((q[:,0]/1.12)**2+yy**2+(q[:,2]/1.0)**2); az=np.arctan2(q[:,0],q[:,2]); return r-np.interp(np.abs(az),[0,1.2,1.9,3.15],[.0895,.086,.074,.054])-.9*(q[:,1]-.012).clip(0)*sm(1.7,2.5,np.abs(az))-.0045*np.abs(np.sin(az*9))**.7,az
@@ -20,7 +20,7 @@ def tattoo(c,seed=4):
         if len(pick)>330: break
     up=lambda i: np.array([0,1.,0]) if abs(P[i,0])<rg['upper_arm.L'][0]+.02 else -nrm(rg['hand.L' if P[i,0]>0 else 'hand.R']-rg['upper_arm.L' if P[i,0]>0 else 'upper_arm.R'])
     for n,i in enumerate(pick):
-        low=P[i,1]<1.14 and abs(P[i,0])<.24; z=r.random(); m=W_[n%3] if (low and z<.6) or z<.14 else lib[n%6] if z<.80 else B_[n%3] if z<.92 else Fl[n%2]; c.lay(m,('V',i,up(i)),r.normal(0,16),r.uniform(.75,1.2),shade=.95,sh=4,flip=r.random()<.5,lift=.20)
+        low=P[i,1]<rg['hips'][1]+.14 and abs(P[i,0])<.24; z=r.random(); m=W_[n%3] if (low and z<.6) or z<.14 else lib[n%6] if z<.80 else B_[n%3] if z<.92 else Fl[n%2]; c.lay(m,('V',i,up(i)),r.normal(0,16),r.uniform(.75,1.2),shade=.95,sh=4,flip=r.random()<.5,lift=.20)
     print('ground',len(pick),round(time.time()-t0)); 
     # ---- back
     A=I2.dragon([[-150,-185],[-60,-205],[70,-190],[125,-120],[60,-60],[-60,-60],[-128,0],[-95,85],[0,110],[95,75],[105,10],[40,-5]],30,(-5,20,2.6),34,400,460,13,1,-1,[((120,110),.5,30,1),((-150,-60),3.5,28,-1),((140,-60),-.3,28,1)],10.,(-95,-22,15)); c.lay(A,('B',0,1.25),0,1.,sh=7)
@@ -55,20 +55,28 @@ def skinlayer(c,cfg=SKN):
             for k_ in (1,2): q=np.exp(-(((c.PP-s.rig.P[f'f_{f}{k_}.{sd}'])/.011)**2).sum(1)); blood+=.35*q; mel+=.16*q
     col=np.array(cfg['tone'],'f4')*np.exp(-aM*(mel-1)[:,None]*1.6-aB*(blood-1)[:,None]*1.9)
     f=np.full((1,len(P[0])),1/.00135,'f4'); z=SK.cells(P,ok,f,501,.95)[0]; h=-.16*np.exp(-(z[:,0]/(.17+.10*z[:,2]))**2)*(.35+.9*z[:,2])*.12*cfg['pores']; z=SK.cells(P,ok,np.full_like(f,1500.),601,.95)[0]; h+=.034*sm(0,.22,z[:,1]-z[:,0])*(.45+.55*sm(-.6,.6,n2))*1.8; del z; h+=.03*n2
-    hl=c.put(np.zeros(len(W),'f4')); gloss=.47+.15*sm(chin[1]-.05,chin[1]-.12,c.PP[:,1])+.05*n2+.03*n3+cfg['matte']; return col,h,gloss
-def spot2(c,where,old=Canvas.spot): return (where[1],where[2]) if where[0]=='V' else old(c,where) if where[0]!='S' else (flank(c,where),np.array([0,1.,0]))
+    ah,av,nail,red=AN.relief(c); h=h*(1-nail)+ah; col=col*np.exp(-aB*(.30*red)[:,None]*1.9-aM*(.30*red)[:,None]*1.6)*(1-av[:,None]*np.array([.11,.045,.02]))
+    for I_,m_ in c.areola: col[I_]=col[I_]*(1-m_[:,None]*np.array([.33,.50,.50]))
+    I_,m_=c.navel; col[I_]*=1-.55*m_[:,None]*np.array([.7,1.,1.]); col=col*(1-nail[:,None])+np.array([.50,.285,.215])*nail[:,None]; c.skinmask=1-nail; gloss=.47+.09*sm(chin[1]-.05,chin[1]-.12,c.PP[:,1])+.05*n2+.03*n3+cfg['matte']; return col,h,gloss*(1-nail)+.30*nail
+_OH,_OS=.998,1.432
+def moved(c,w):
+    """the drawing was laid out on an earlier, larger body: same place between hip and shoulder"""
+    rg=c.s.rig.P; h,s_=rg['hips'][1],rg['upper_arm.L'][1]; f=lambda y: h+(y-_OH)*(s_-h)/(_OS-_OH)
+    return (w[0],w[1]*.955,f(w[2])) if w[0] in ('F','B') else (w[0],w[1],f(w[2]),w[3]) if w[0]=='S' else w
+def spot2(c,where,old=Canvas.spot):
+    where=moved(c,where); return (where[1],where[2]) if where[0]=='V' else old(c,where) if where[0]!='S' else (flank(c,where),np.array([0,1.,0]))
 def flank(c,w): P=c.d.P[:c.d.main]; sg=1 if w[1]=='L' else -1; arm=c.d.W[:c.d.main][:,[i for i,n in enumerate(c.nm) if n.split('.')[0] in ('upper_arm','forearm','hand')]].sum(1); return (np.hypot(P[:,1]-w[2],P[:,2]-w[3])+(P[:,0]*sg<0)*1.+(arm>.5)*1.).argmin()
 Canvas.spot=spot2
 def save(c,col,h,gloss,T,pre,sh=1.):
     ok=c.ok; K=c.K; R_=c.R
     if c.S==4096: K=cv2.GaussianBlur(K,(0,0),.55)
     if c.S>4096: K=cv2.GaussianBlur(K,(0,0),1.1); R_=cv2.GaussianBlur(R_,(0,0),1.1)
-    K=K[ok][:,None]; R_=R_[ok][:,None]*.90; gw=c.grey[:,None]*(1-R_); col=col*(1-gw)+np.array([.145,.168,.185],'f4')*gw; col=col*(1-K)+np.array([.013,.020,.029],'f4')*K; col=col*(1-R_)+np.array([.40,.050,.040],'f4')*R_; col=col*np.asarray(sh)[:,None]
+    K=K[ok][:,None]; R_=R_[ok][:,None]*.90; gw=c.grey[:,None]*(1-R_); col=col*(1-gw)+np.array([.145,.168,.185],'f4')*gw; col=col*(1-K)+np.array([.021,.031,.043],'f4')*K; col=col*(1-R_)+np.array([.40,.050,.040],'f4')*R_; col=col*np.asarray(sh)[:,None]
     r=np.random.default_rng(1); S=c.S; full=lambda v: (lambda a: (a.__setitem__(ok,v),a)[1])(np.zeros((S,S)+v.shape[1:],'f4')); from scipy.ndimage import distance_transform_edt as edt; small=cv2.resize(ok.astype(np.uint8),(S//4,S//4),interpolation=cv2.INTER_NEAREST)
     def out(v):
         a=full(v); m=ok.astype('f4')
         for k in (3,9,31,91): w=cv2.blur(m,(k,k)); b=cv2.blur(a,(k,k))/np.maximum(w,1e-6)[...,None] if a.ndim==3 else cv2.blur(a,(k,k))/np.maximum(w,1e-6); g=(m<.5)&(w>1e-4); a[g]=b[g]; m=np.maximum(m,(w>1e-4)*1.)
         return a
-    im=srgb(out(col))*255; cv2.imwrite(pre+'_col.png',(im+r.random((S,S,1),'f4')).clip(0,255).astype('u1')[...,::-1],[cv2.IMWRITE_PNG_COMPRESSION,2]); cv2.imwrite(pre+'_h.png',((out(h)+.5)*65535).clip(0,65535).astype('u2'),[cv2.IMWRITE_PNG_COMPRESSION,2]); cv2.imwrite(pre+'_r.png',(out(gloss)*255).clip(0,255).astype('u1'))
+    im=srgb(out(col))*255; cv2.imwrite(pre+'_col.png',(im+r.random((S,S,1),'f4')).clip(0,255).astype('u1')[...,::-1],[cv2.IMWRITE_PNG_COMPRESSION,2]); cv2.imwrite(pre+'_h.png',((out(h)/AN.HR+.5)*65535).clip(0,65535).astype('u2'),[cv2.IMWRITE_PNG_COMPRESSION,2]); cv2.imwrite(pre+'_r.png',(out(gloss)*255).clip(0,255).astype('u1'))
 if __name__=='__main__':
-    S=int(sys.argv[1]); t=time.time(); s=skin(); c=Canvas(s,S); T=tattoo(c); col,h,g=skinlayer(c); print('skin',round(time.time()-t)); S_,_,_=C.subdivide(s.F[:s.nF[0]],s.nb); rl=c.put(np.r_[S_@s.relief[:s.nb],s.relief]); save(c,col,h,g,T,OUT+'tb',np.clip(1+rl*22,.80,1.13)); np.save(OUT+'Uat.npy',s.Uat); print('saved',round(time.time()-t))
+    S=int(sys.argv[1]); t=time.time(); s=skin(); c=Canvas(s,S); T=tattoo(c) if not os.environ.get('NOINK') else 0*c.PP[:,0]; c.grey=getattr(c,'grey',T); col,h,g=skinlayer(c); print('skin',round(time.time()-t)); S_,_,_=C.subdivide(s.F[:s.nF[0]],s.nb); rl=c.put(np.r_[S_@s.relief[:s.nb],s.relief]); save(c,col,h,g,T,OUT+'tb',np.clip(1+rl*34,.62,1.28)); np.save(OUT+'Uat.npy',s.Uat); print('saved',round(time.time()-t))

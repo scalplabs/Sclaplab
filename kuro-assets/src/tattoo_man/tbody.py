@@ -1,16 +1,16 @@
 """broad, thick build of a man in his twenties who lifts; the joints stay on the KURO bones"""
 import sys,os; _h=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[_h+'/../person2',_h+'/../person3',_h]
 import dress as DR; from dress import *
-MIX={'torso/torso-muscle-dorsi-incr':.30,'torso/torso-muscle-pectoral-incr':.85,'torso/torso-vshape-incr':.05,'torso/torso-scale-depth-incr':.20,'stomach/stomach-tone-incr':.35,'neck/neck-scale-vert-incr':.08,'neck/neck-scale-horiz-incr':.35,'neck/neck-scale-depth-incr':.25,'hip/hip-scale-horiz-decr':.15}
-for s_ in 'lr': MIX.update({f'armslegs/{s_}-upperarm-shoulder-muscle-incr':.20,f'armslegs/{s_}-upperarm-muscle-incr':.35,f'armslegs/{s_}-upperarm-fat-incr':.10,f'armslegs/{s_}-lowerarm-muscle-incr':.45,f'armslegs/{s_}-lowerarm-fat-incr':.15,f'armslegs/{s_}-hand-scale-incr':.25})
-CFG=dict(macro=dict(height=.62,muscle=.93,weight=.68,race=(('asian',1.),)),mix=MIX,scale=dict(sh=(.021,.021),arm=1.0,waist=-.05),shoes='shoes05',gait=dict(legs=.99,arms=.90,trunk=1.05,rate=.97,toe_out=7,elbows=2,leg=1,lean=(-1,0,1)))
+MIX={'torso/torso-muscle-dorsi-incr':.15,'torso/torso-muscle-pectoral-incr':.35,'torso/torso-vshape-incr':.30,'stomach/stomach-tone-incr':.35,'neck/neck-scale-horiz-incr':.10,'neck/neck-scale-vert-incr':.10,'buttocks/buttocks-volume-decr':.25}
+for s_ in 'lr': MIX.update({f'armslegs/{s_}-upperarm-shoulder-muscle-incr':.15,f'armslegs/{s_}-upperarm-scale-vert-incr':.80,f'armslegs/{s_}-hand-scale-decr':.20,f'armslegs/{s_}-lowerarm-muscle-incr':.12,f'armslegs/{s_}-lowerarm-scale-horiz-incr':.32,f'armslegs/{s_}-lowerarm-scale-depth-incr':.30,f'armslegs/{s_}-upperarm-muscle-decr':.38,f'armslegs/{s_}-upperarm-fat-decr':.25})
+CFG=dict(macro=dict(height=.585,muscle=.80,weight=.62,race=(('asian',1.),)),mix=MIX,scale=dict(sh=(.020,.007),arm=1.115,waist=.0),shoes='shoes05',gait=dict(legs=.99,arms=.90,trunk=1.05,rate=.97,toe_out=7,elbows=2,leg=1,lean=(-1,0,1)))
 _B=DR._B
 def make(cf=CFG):
     fm=_B.face_mix; _B.face_mix=lambda f: dict(cf['mix'])
     try: return body(dict(cf,scale=cf['scale']))
     finally: _B.face_mix=fm
 _E=lambda *a: R.from_euler('xyz',a,degrees=True)
-POST={'spine':_E(-2,0,0),'chest':_E(-4,0,0),'neck':_E(-3,0,0),'head':_E(8,0,0),'shoulder.L':_E(0,-5,-3),'shoulder.R':_E(0,5,3),'upper_arm.L':_E(0,0,6),'upper_arm.R':_E(0,0,-6)}
+POST={'spine':_E(0,0,0),'chest':_E(-1,0,0),'neck':_E(-1,0,0),'head':_E(4,0,0),'shoulder.L':_E(0,-4,-1),'shoulder.R':_E(0,4,1),'upper_arm.L':_E(3,0,0),'upper_arm.R':_E(3,0,0)}
 _Clip3=DR.Clip
 class Clip(_Clip3):
     """chest open, shoulders down, arms clear of the broad back"""

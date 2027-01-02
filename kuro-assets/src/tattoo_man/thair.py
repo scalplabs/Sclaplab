@@ -29,12 +29,12 @@ def crop(V,seed=4,n=98000):
     # locks: neighbours share length, height and direction
     K=r.choice(len(R0),170,replace=False); lk=cKDTree(R0[K]*[1,1,.8]).query(R0*[1,1,.8])[1]; lr=r.normal(0,1,(170,5)).clip(-1.6,1.6); q=lr[lk]
     side=.0026+.0130*sm(.002,.050,dep)+.010*sm(.05,.09,dep); LEN=side*(1-top)+top*(.046-.013*sm(.02,.07,R0[:,2]-c[2]))*(1+.13*q[:,0]); LEN*=1+top*sm(.02,.07,R0[:,2]-c[2])*(.12+.34*q[:,2]).clip(-.42,.55); LEN*=r.uniform(.93,1.07,len(R0)); hm=(.0008+.0032*sm(0,.06,dep))*(1-top)+top*(.0150+.0030*fr)*(1+.20*q[:,1]); hm*=1-.62*top*sm(.030,.066,np.abs(R0[:,0]))
-    jt=((.20+.22*sm(.02,.07,R0[:,2]-c[2]))[:,None]*q[:,2:5]*[1,.3,.5]+.05*r.normal(0,1,R0.shape))*top[:,None]; G=comb(sc,R0,N0,field,LEN,hm,n=16,jit=jt)
+    jt=((.20+.22*sm(.02,.07,R0[:,2]-c[2]))[:,None]*q[:,2:5]*[1,.3,.5]+.05*r.normal(0,1,R0.shape))*top[:,None]+(.16*q[:,2:5]*[1,.25,.6])*(1-top)[:,None]; G=comb(sc,R0,N0,field,LEN,hm,n=16,jit=jt)
     # the front edge is uneven: some locks shorter, some turned aside
     # fringe: leaves the head at the hairline and falls a little over the forehead, ends turned to his left
     t=np.linspace(0,1,16)[None,:,None]; f=top*sm(.030,.066,R0[:,2]-c[2]); up=f[:,None,None]*(np.array([.15,.60,.35])*np.sin(np.pi*np.clip(t,0,1)*.85)*.0100+np.array([.55,-.55,.30])*(t**2.0)*.0095*(1+.9*q[:,3])[:,None,None].clip(.1,2.4))*(1+.35*q[:,1])[:,None,None]; G=G+up
     R,N,dR=sc.roots(int(n*1.12),r,.016,-.005); nb_=sm(95,118,np.degrees(np.abs(np.arctan2(R[:,0],R[:,2]-c[2])))); k=r.random(len(R))<1-nb_*(1-sm(-.006,.036,dR)); R,N,dR=R[k][:n],N[k][:n],dR[k][:n]; tp,_f=parts(R); k=tp+r.normal(0,.20,len(R))>.45; o=np.ones(len(R0),int); f_=lambda i,**q_: fill(sc,G,R0,o,R[i],N[i],np.ones(i.sum(),int),r,m=14,**q_)
-    P=np.concatenate([f_(k,clump=34,cl=.86,frizz=.0004,wave=.0016,cut=(.72,1.05),fly=.004),f_(~k,clump=7,cl=.22,frizz=.0002,wave=.0004,cut=(.62,1.04),fly=.0,lift=.0003)]); tp=np.r_[tp[k],tp[~k]]; Fz=fringe(sc,np.random.default_rng(seed+7),420); P=np.concatenate([P,Fz]); tp=np.r_[tp,np.ones(len(Fz))]
+    P=np.concatenate([f_(k,clump=34,cl=.86,frizz=.0004,wave=.0016,cut=(.72,1.05),fly=.004),f_(~k,clump=26,cl=.58,frizz=.0004,wave=.0013,cut=(.58,1.08),fly=.0,lift=.0003)]); tp=np.r_[tp[k],tp[~k]]; Fz=fringe(sc,np.random.default_rng(seed+7),420); P=np.concatenate([P,Fz]); tp=np.r_[tp,np.ones(len(Fz))]
     b=Scalp(V,[(a,h-.003) for a,h in LINE],noise=.003); q_,nq,_=b.roots(1500,r,.006); k=(b.depth(q_)<.006); q_,nq=q_[k],nq[k]; D2=setup(q_,nq)[0]; l=r.uniform(.003,.009,len(q_)); t=np.linspace(0,1,14)[None,:,None]; B=q_[:,None]+D2[:,None]*t*l[:,None,None]+np.array([0,-.3,0])*(t**2)*l[:,None,None]; h,nn,_=sc.near(B); B+=nn*(.0009-h).clip(0)[...,None]
     return dict(P=P,baby=B,guides=G,scalp=sc,R0=R0,top=tp)
 

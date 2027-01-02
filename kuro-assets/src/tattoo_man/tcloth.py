@@ -1,6 +1,6 @@
 """satin trousers with a gathered waist. python tcloth.py rest | sim [clips]"""
 from tbody import *; import pickle,time; from person import garment
-O=dict(rise=.098,waist=.24,hip=.24,crotch=.092,knee=.58,hemw=.47,len=-.035); BAND=.036
+O=dict(rise=.098,waist=.24,hip=.24,crotch=.092,knee=.58,hemw=.50,len=-.078); BAND=.036
 class Dress:
     def __init__(s):
         from tmesh import skin
