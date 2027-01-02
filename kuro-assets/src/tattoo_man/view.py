@@ -23,7 +23,7 @@ def build(clip='idle',t=0.,bodymat=None,hair=True):
     extra=(GM.G['skin']>.5)&~(GM.G['skin_exterior']>.5); F2=GM.QF[(GM.G['skin']>.5)[GM.QF].all(1)&extra[GM.QF].any(1)]; k2=(GM.G['skin']>.5)[GM.QF].all(1)&extra[GM.QF].any(1); im,_n,b=LK.nodes('inner'); b.inputs['Base Color'].default_value=(.13,.035,.03,1); e_=(GM.G['eye_sockets']>.5)[F2].any(1); LK.obj('rim',g,F2[e_],GM.QUV[k2][e_],sk,1); LK.obj('inner',g,F2[~e_],GM.QUV[k2][~e_],im,1)
     LK.eyes(g,pre); LK.tearline(g); LK.mouth(g); rg=s.g; hb=darkhair(); LK.strands('brows',strandpose(s,HS.brows(rg,r,620,1.5,False,1.1),M_),hb,.000030,.000008); LK.strands('lashes',strandpose(s,HS.lashes(rg,r,False),M_),hb,.00004,.00001)
     if hair:
-        H=np.load(OUT+'hair.npz'); hm=darkhair(); LK.strands('hair',strandpose(s,H['P'],M_),hm,.000048,.000034); LK.strands('baby',strandpose(s,H['baby'],M_),hm,.000028,.00001)
+        H=np.load(OUT+'hair.npz'); hm=darkhair(); LK.strands('hair',strandpose(s,H['P'],M_),hm,.000042,.000016); LK.strands('baby',strandpose(s,H['baby'],M_),hm,.000028,.00001)
     return s,M_
 def inked(s): s.Uat=np.load(OUT+'Uat.npy'); return bodymat()
 def bodymat(**k):

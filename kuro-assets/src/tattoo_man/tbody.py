@@ -10,7 +10,7 @@ def make(cf=CFG):
     try: return body(dict(cf,scale=cf['scale']))
     finally: _B.face_mix=fm
 _E=lambda *a: R.from_euler('xyz',a,degrees=True)
-POST={'spine':_E(0,0,0),'chest':_E(-1,0,0),'neck':_E(-1,0,0),'head':_E(4,0,0),'shoulder.L':_E(0,-4,-1),'shoulder.R':_E(0,4,1),'upper_arm.L':_E(3,0,0),'upper_arm.R':_E(3,0,0)}
+POST={'spine':_E(0,0,0),'chest':_E(-1,0,0),'neck':_E(-1,0,0),'head':_E(4,0,0),'shoulder.L':_E(0,-5,1.5),'shoulder.R':_E(0,5,-1.5),'upper_arm.L':_E(3,0,0),'upper_arm.R':_E(3,0,0)}
 _Clip3=DR.Clip
 class Clip(_Clip3):
     """chest open, shoulders down, arms clear of the broad back"""
