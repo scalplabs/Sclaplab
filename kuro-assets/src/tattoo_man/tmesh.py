@@ -1,0 +1,93 @@
+"""one closed skin: scan head zipped onto the muscular body at the middle of the neck"""
+from tbody import *; from tbody import _h; import gnm as GM, face as FC, skin as SK, hairs as HS
+FACE=dict(eye=.13,eyex=.03,lift=.0011,jaw=.125,cheek=.045,nose=.12,tip=.0022,bridge=.0026,lipy=.16,lipx=-.02,chin=-.0005,ears=-.002,brow=.0004)
+WISH=dict(jaw=-.8,jawlow=-1.1,cheek=-.7,eye=1.5,eyew=1.0,iod=.0,nosew=-1.0,nosep=.9,nosel=.1,lip=.8,mouthw=.1,phil=-.7,height=.3,chin=.2,browh=.4)
+def reface(V,p):
+    """FC.reface with this person's numbers"""
+    import inspect; src=inspect.getsource(FC.reface); a=src.index('p=dict(w='); b=src.index('[who]')+5; ns=dict(FC.__dict__); exec(src[:a]+'p=who'+src[b:],ns); return ns['reface'](V,p)
+def identity():
+    f=_h+'/face.npy'
+    if os.path.exists(f): return np.load(f)
+    md=FC.model(0.); r=np.random.default_rng(11); i=GM.sample(0.,(0,1,0,0),r,10,.9)[8]; i=FC.move(md,i,WISH); np.save(f,i); return i
+def topo_smooth(F,n):
+    from scipy.sparse import coo_matrix,diags
+    e=[]
+    for a,b in ((0,1),(1,2),(2,3),(3,0)): m=(F[:,a]>=0)&(F[:,b]>=0); e.append(F[m][:,[a,b]])
+    t=F[F[:,3]<0]; e.append(t[:,[2,0]]); e=np.concatenate(e); e=np.r_[e,e[:,::-1]]; A=coo_matrix((np.ones(len(e)),(e[:,0],e[:,1])),(n,n)).tocsr(); A.data[:]=1; d=np.asarray(A.sum(1)).ravel().clip(1); return diags(1/d)@A
+def edges_open(F):
+    """boundary loops (vertex lists)"""
+    E=np.concatenate([F[:,[0,1]],F[:,[1,2]],F[:,[2,3]],F[:,[3,0]]]) if (F[:,3]>=0).all() else np.concatenate([F[:,[i,j]][(F[:,i]>=0)&(F[:,j]>=0)] for i,j in ((0,1),(1,2),(2,3),(3,0))]+[F[F[:,3]<0][:,[2,0]]]); k=np.sort(E,1); u,ix,c=np.unique(k,axis=0,return_index=True,return_counts=True); B=E[ix[c==1]]; nx={}
+    for a,b in B: nx.setdefault(a,[]).append(b)
+    o=[]
+    while nx:
+        st=next(iter(nx)); l=[st]; c=nx[st].pop()
+        if not nx[st]: del nx[st]
+        while c!=st and c in nx:
+            l.append(c); d=nx[c].pop()
+            if not nx[c]: del nx[c]
+            c=d
+        o.append(np.array(l))
+    return sorted(o,key=len,reverse=True)
+def ear_trim(F,n):
+    """drops the teeth of a cut edge: faces hanging on by one edge"""
+    for _ in range(4):
+        E=np.concatenate([F[:,[i,(i+1)%4]] for i in range(4)]); k=np.sort(E,1); u,inv,c=np.unique(k,axis=0,return_inverse=True,return_counts=True); op=(c[inv.ravel()]==1).reshape(4,-1).sum(0); bad=op>=2
+        if not bad.any(): break
+        F=F[~bad]
+    return F
+def zipper(P,A,B):
+    """triangles between two loops that run the same way"""
+    c=P[np.r_[A,B]].mean(0); ang=lambda L: np.unwrap(np.arctan2(P[L,0]-c[0],P[L,2]-c[2])); a,b=ang(A),ang(B)
+    if a[-1]<a[0]: A=A[::-1]; a=ang(A)
+    if b[-1]<b[0]: B=B[::-1]; b=ang(B)
+    i0=np.argmin(np.abs((b-a[0]+np.pi)%(2*np.pi)-np.pi)); B=np.roll(B,-i0); b=np.unwrap(np.arctan2(P[B,0]-c[0],P[B,2]-c[2])); b+=np.round((a[0]-b[0])/(2*np.pi))*2*np.pi; a=np.r_[a,a[0]+2*np.pi]; b=np.r_[b,b[0]+2*np.pi]; i=j=0; T=[]; n,m=len(A),len(B)
+    while i<n or j<m:
+        if j>=m or (i<n and a[i+1]<=b[j+1]): T.append((A[i%n],A[(i+1)%n],B[j%m])); i+=1
+        else: T.append((A[i%n],B[(j+1)%m],B[j%m])); j+=1
+    return np.array(T)
+class Skin: pass
+def skin(cut=.13):
+    V,fl,rig,G,W,b=make(); s=Skin(); s.rig,s.G,s.b,s.Wb,s.Vraw,s.fl=rig,G,b,W,V,fl; P0=b['P']; F,U=C.quads(b['sizes'],b['fv'],b['fuv']); k=b['keep'][F].all(1); F,U=F[k],U[k]; s.bodyF=F.copy()
+    nk,hd=rig.P['neck'],rig.P['head']; ax=nrm(hd-nk); o=nk+(hd-nk)*.20; H=lambda P: (P-o)@ax
+    # ---- head
+    idn=identity(); g=GM.shape(idn); g=reface(g,FACE); lo=np.r_[np.zeros(200),np.ones(183)]; hi=1-lo; e_=GM.express
+    g=g+np.tensordot(e_('smile_wide')*lo*.20-e_('corners_down')*lo*.34+e_('mouth_left')*lo*.04+e_('happy')*hi*.10+e_('surprise')*hi*.05,GM.BE,1); L=FC.lm(g); e=L[36:48].mean(0); me=(rig.P['eye.L']+rig.P['eye.R'])/2; Pw=b['P']; bk=b['keep']&(np.abs(H(P0))<.03)&(np.linalg.norm(P0-o,axis=1)<.14); c_b=(P0[bk].max(0)+P0[bk].min(0))/2
+    off=me-e; gk=(GM.G['skin_exterior']>.5)&(np.abs(H(g+off))<.03); c_g=((g+off)[gk].max(0)+(g+off)[gk].min(0))/2; dz=np.clip(c_b[2]-c_g[2],-.02,.02)*.6; off=off+[0,.004,dz-.006]; g=g+off; s.hoff=off; s.idn=idn; print('head moved',np.round(off,3),'dz',round(dz,3))
+    mo_=off+e-me
+    for n in ('jaw','lid.L','lid.R','eye.L','eye.R'): rig.P[n]=rig.P[n]+mo_
+    ex=GM.G['eye_exteriors']>.5
+    for sd,sg in (('L',1),('R',-1)): c=g[ex&(g[:,0]*sg>0)].mean(0); rig.P['eye.'+sd]=c; rig.P['lid.'+sd]=c.copy()
+    rig.off={n:(rig.W[p].inv().apply(rig.P[n]-rig.P[p]) if p else rig.P[n]) for n,p in rig.par.items()}
+    # neck of the scan flows into the neck of the body
+    bs_F=np.concatenate([F[:,[0,1,2]],F[:,[0,2,3]]]); N=tnorm(P0,bs_F); nb=np.where(b['keep']&(H(P0)>-.08)&(H(P0)<.11)&(W[:,[rig.names.index(x) for x in ('neck','chest','shoulder.L','shoulder.R')]].sum(1)>.35))[0]; kd=cKDTree(P0[nb]); d,j=kd.query(g,k=8); w=1/(d**2+2e-5); w/=w.sum(1,keepdims=True); q=(P0[nb[j]]*w[...,None]).sum(1); n=nrm_(( N[nb[j]]*w[...,None]).sum(1)); h=((g-q)*n).sum(1); hg=H(g); sk=GM.G['skin']>.5; chin=L[8]+off; t=(1-sm(.008,.058,hg))*sk*(g[:,1]<chin[1]+.01); g=g-n*(h*t)[:,None]
+    As=topo_smooth(GM.QF,len(g)); wz=(sk*np.exp(-((hg-.045)/.020)**2)*(g[:,1]<chin[1]+.045)*sm(.030,.055,np.abs(g[:,0])))[:,None]
+    for _ in range(25): g=g+wz*.6*(As@g-g)
+    # ---- cut
+    Fg=GM.QF; kg=(GM.G['skin_exterior']>.5)[Fg].all(1); gs=ear_trim(Fg[kg&(hg[Fg]>.004).all(1)],len(g)); 
+    hands=[i for i,x in enumerate(rig.names) if x.startswith(('hand','f_'))]
+    hb=H(P0); near=np.linalg.norm(P0-o,axis=1)<.35; kb=~((hb>-.006)&near&(np.abs(P0[:,0])<.13))&~(P0[:,1]>hd[1]-.02); low=rig.P['hips'][1]-cut; kb&=(P0[:,1]>low)|(np.abs(P0[:,0])>.30); q_=kb[F].all(1); Fb=F[q_]; Ub=U[q_]; tr=ear_trim_mask(Fb); Fb,Ub=Fb[tr],Ub[tr]
+    S_,F1,U1=C.subdivide(Fb,len(P0),b['uv'][Ub]); P1=S_@P0; W1=S_@W; u=np.unique(F1); mp=np.full(len(P1),-1); mp[u]=np.arange(len(u)); P1,W1,F1=P1[u],W1[u],mp[F1]; nb_=len(P1)
+    ug=np.unique(gs); mg=np.full(len(g),-1); mg[ug]=np.arange(len(ug))+nb_; P=np.r_[P1,g[ug]]; Fh=mg[gs]
+    lb=[l for l in edges_open(F1) if np.abs(H(P[l])).mean()<.05][0]; lg=[l for l in edges_open(Fh) if np.abs(H(P[l])).mean()<.05][0]; T=zipper(P,lg,lb); T=np.c_[T,np.full(len(T),-1)]
+    # outward winding
+    f=np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]]); cc_=P[T[:,:3]].mean(1)-o; cc_-=(cc_@ax)[:,None]*ax; fl_=(f*cc_).sum()<0; T=T[:,[0,2,1,3]] if fl_ else T; FF=np.r_[F1,Fh,T]; A=topo_smooth(FF,len(P)); ring=np.exp(-(np.maximum(np.abs(H(P))-.004,0)/.012)**2)*(np.linalg.norm(P-o,axis=1)<.13)
+    for _ in range(14): P=P+ring[:,None]*.6*(A@P-P)
+    g=g.copy(); g[ug]=P[nb_:]
+    # ---- weights: body below, scan model above
+    nm=rig.names; ix=nm.index; gh=GM.Z['skinning_weights'][1:].sum(0); Wg=skinw(g,P0[b['keep']],W[b['keep']]); fc=[i for i,x in enumerate(nm) if x.split('.')[0] in ('jaw','lid','eye','head')]; hw=Wg[:,fc].sum(1); Wg[:,fc]=0; up=sm(.02,.075,hg); hm=hw*(1-up)+gh*up; Wg=Wg*((1-hm)/np.maximum(Wg.sum(1),1e-6))[:,None]; Wg[:,ix('head')]=hm; hard=(GM.G['teeth']+GM.G['gums']+GM.G['tongue']+GM.G['mouth_sock']+GM.G['eye_sockets'])>.5; Wg[hard]=0; Wg[hard,ix('head')]=1
+    for sd,x in (('L','left_eye'),('R','right_eye')): k=GM.G[x]>.5; Wg[k]=0; Wg[k,ix('eye.'+sd)]=1
+    WW=np.r_[W1,Wg[ug]]; WW/=WW.sum(1,keepdims=True)
+    for _ in range(10): WW=WW+np.minimum(ring*1.0,1)[:,None]*.6*(A@WW-WW)
+    Wg[ug]=WW[nb_:]; s.P,s.F,s.W=P,FF,WW; s.nb=nb_; s.nF=(len(F1),len(Fh),len(T)); s.UVb=U1; s.g=g; s.Wg=Wg; s.ug=ug; s.gs=gs; s.H=H; s.o,s.ax=o,ax; s.lb,s.lg=lb,lg; s.neckt=t; s.off=off
+    # a small matrix that subdivides the body once more is made by the painter
+    return s
+def ear_trim_mask(F):
+    keep=np.ones(len(F),bool)
+    for _ in range(4):
+        i=np.where(keep)[0]; f=F[i]; E=np.concatenate([f[:,[a,(a+1)%4]] for a in range(4)]); k=np.sort(E,1); u,inv,c=np.unique(k,axis=0,return_inverse=True,return_counts=True); op=(c[inv.ravel()]==1).reshape(4,-1).sum(0); bad=op>=3
+        if not bad.any(): break
+        keep[i[bad]]=False
+    return keep
+nrm_=lambda v: v/np.maximum(np.linalg.norm(v,axis=-1,keepdims=True),1e-9)
+if __name__=='__main__':
+    import quick as Q,pickle; s=skin(); print(len(s.P),s.nF,'loops',len(s.lb),len(s.lg),[len(l) for l in edges_open(s.F)]); I=Clip(s.rig,s.G,'idle').pose(0.); X=lbs(s.P,s.W,I); c=Q.start(560,620); Q.mesh('b',X,s.F,sub=1); Q.mesh('e',lbs(s.g,s.Wg,I),GM.QF[(GM.G['eye_exteriors']>.5)[GM.QF].all(1)],(.05,.04,.03),.1); Q.shots(c,[((0,-3,1.5),(0,0,1.42),100),((-1.8,-2.4,1.5),(0,0,1.42),100),((0,3,1.5),(0,0,1.42),100),((-.9,-1.5,1.6),(0,0,1.58),110),((0,-1.7,1.66),(0,0,1.66),120),((1.7,-.2,1.6),(0,0,1.58),110)],'/home/user/work/t/m1.jpg',3)

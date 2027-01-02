@@ -1,0 +1,5 @@
+"""fast look at the painted body: python tview.py out.jpg WxH samples clip@t 'x,y,z,tx,ty,tz,lens;..'"""
+from tmesh import *; import quick as Q,bpy; OUT=os.environ['P3_OUT']
+out,wh,sp,ct,cm=sys.argv[1:6]; w,h=map(int,wh.split('x')); cam=Q.start(w,h,int(sp)); s=skin(); cl,t=ct.split('@'); X=lbs(s.P,s.W,Clip(s.rig,s.G,cl).pose(float(t))); U=np.load(OUT+'Uat.npy'); U[s.nF[0]:-s.nF[2]]=0
+o=Q.mesh('b',X,s.F); me=o.data; l=me.uv_layers.new(name='UVMap'); l.data.foreach_set('uv',U[s.F>=0].astype('f4').ravel()); m=me.materials[0]; nt=m.node_tree; i=nt.nodes.new('ShaderNodeTexImage'); i.image=bpy.data.images.load(OUT+'tb_col.png'); nt.links.new(i.outputs[0],nt.nodes['Principled BSDF'].inputs['Base Color']); m2=m.copy(); m2.node_tree.links.remove(m2.node_tree.nodes['Principled BSDF'].inputs['Base Color'].links[0]); me.materials.append(m2); mi=np.zeros(len(s.F),int); mi[s.nF[0]:-s.nF[2]]=1; me.polygons.foreach_set('material_index',mi)
+V=[[float(x) for x in q.split(',')] for q in cm.split(';')]; Q.shots(cam,[(v[:3],v[3:6],v[6]) for v in V],out)
