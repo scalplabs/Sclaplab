@@ -3,7 +3,7 @@ from tmesh import *; import look as LK, thair as TH, quick as Q, bpy, pickle
 SKN=dict(blood=1.5,mel=1.45,tone=(.415,.232,.146),lip=(.38,.135,.115),seed=9,age=.02,circles=.03,pores=1.35,moles=.010,beard=.34,freckle=.05,fem=0,browtint=.13,matte=.02,crease=.55,liner=.25,vessels=.5)
 OUT=os.environ['P3_OUT']
 def scalpdark(M_,sd,pre):
-    from PIL import Image; k=np.clip(M_.put(sd),0,1)**1.3; a=np.asarray(Image.open(pre+'_col.png')).astype('f4'); Image.fromarray((a*(1-.84*k)[...,None]).astype('u1')).save(pre+'_col.png')
+    from PIL import Image; k=np.clip(M_.put(sd),0,1)**1.3; a=np.asarray(Image.open(pre+'_col.png')).astype('f4'); Image.fromarray((a*(1-.94*k)[...,None]).astype('u1')).save(pre+'_col.png')
 def finer(M_,pre):
     """second pass over the face picture: deeper lip furrows, fine lines under the eyes and at the mouth corners, skin that is not one colour"""
     from PIL import Image; G=GM.G; P=M_.P if hasattr(M_,'P') else None; ok=M_.ok; lip=sm(.55,.9,M_.put(SK.smooth_v(((G['upper_lip']+G['lower_lip'])>.5).astype('f8'),3)))
