@@ -18,7 +18,7 @@ def load(sub=1,hairs=1.,big=True):
     m,nt,b=LK.nodes('tear'); b.inputs['Transmission Weight'].default_value=1; b.inputs['Roughness'].default_value=.02; b.inputs['IOR'].default_value=1.33; put('tear_line',m)
     for n,c,r in (('inner',(.13,.035,.03,1),.4),('teeth',(.72,.66,.56,1),.18),('gums',(.42,.13,.12,1),.25),('tongue',(.42,.15,.13,1),.4)): m,nt,b=LK.nodes(n); b.inputs['Base Color'].default_value=c; b.inputs['Roughness'].default_value=r; b.inputs['Subsurface Weight'].default_value=.4; b.inputs['Subsurface Scale'].default_value=.002; put(n,m)
     m,nt,b=LK.nodes('gold'); b.inputs['Base Color'].default_value=(.94,.60,.22,1); b.inputs['Metallic'].default_value=1; b.inputs['Roughness'].default_value=.17; put('necklace',m)
-    for m in by['outfit_pants'].data.materials: b=m.node_tree.nodes['Principled BSDF']; b.inputs['Sheen Weight'].default_value=.03; b.inputs['Anisotropic'].default_value=.35
+    for m in by['outfit_pants'].data.materials: b=m.node_tree.nodes['Principled BSDF']; b.inputs['Sheen Weight'].default_value=.06
     for n in ('mh_body','cornea','eyes'):
         if sub: s=by[n].modifiers.new('smooth','SUBSURF'); s.levels=0; s.render_levels=sub
     f=np.load(D+'tattoo_film.npz'); emp=follow(rig,['head'],[f['head'].tolist()]); pin(rig,new,emp[0]); hm=darkhair(); bpy.data.objects.remove(by['hair']); P=f['hair']; st=int(round(1/hairs)); P=P[::st]; k=st**.5; h=LK.strands('hair_strands',P,hm,.000048*k,.000034*k); hairmod(h,emp,np.ones((P.shape[0]*P.shape[1],1))); q=f['baby']; h2=LK.strands('hair_fine',q,hm,.000028,.00001); hairmod(h2,emp,np.ones((q.shape[0]*q.shape[1],1)))

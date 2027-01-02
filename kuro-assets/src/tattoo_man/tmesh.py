@@ -45,6 +45,7 @@ def zipper(P,A,B):
         if j>=m or (i<n and a[i+1]<=b[j+1]): T.append((A[i%n],A[(i+1)%n],B[j%m])); i+=1
         else: T.append((A[i%n],B[(j+1)%m],B[j%m])); j+=1
     return np.array(T)
+HEAD=1.08; TRAP=.011
 class Skin: pass
 def sculpt(s,Pw,uv,F,U,k=1.35):
     """the relief that the sliders leave out: collar bones, parted abdomen, ribs, shoulder caps, both heads of the arm"""
@@ -57,10 +58,11 @@ def sculpt(s,Pw,uv,F,U,k=1.35):
     for sd,sg in (('L',1),('R',-1)):                                       # collar bone: from the notch to the shoulder
         a=np.array([sg*.020,ny+.146,0.]); i=np.argmin(np.hypot(X[:,0]-a[0],X[:,1]-a[1])+(N[:,2]<.1)); a=X[i]; b=rg['upper_arm.'+sd]+[-sg*.020,.040,.018]; b=X[np.argmin(np.linalg.norm(X-b,axis=1))]; t=np.linspace(0,1,24)[:,None]; c=a*(1-t)+b*t; c[:,1]+=.006*np.sin(np.pi*t[:,0]*2)*-1; dd,j=cKDTree(c).query(X); up=(X-c[j])[:,1]; f=np.interp(j/23.,[0,.08,.75,1],[.4,1,.8,.15]); d+=.0062*f*np.exp(-(dd/.0085)**2)-.0075*f*np.exp(-((up-.021)/.012)**2)*np.exp(-(np.abs(dd-.021)/.012)**2)*sm(.05,.3,N[:,1]+N[:,2])
         A,B_,H_=rg['upper_arm.'+sd],rg['forearm.'+sd],rg['hand.'+sd]; L=np.linalg.norm(B_-A); v=(B_-A)/L; q=X-A; t=q@v/L; r=q-np.outer(t*L,v); r=nrm_(r); fw=nrm(np.array([0,0,1.])-v*v[2]); ou=np.cross(v,fw); ou=ou if ou[0]*sg>0 else -ou; cf,co=r@fw,r@ou; on=sm(.25,.6,w('upper_arm','forearm'))*(X[:,0]*sg>0)*(1-sm(1.0,1.08,t))
-        d+=on*(.0062*g(t,.60,.21)*sm(.25,.9,cf)+.0066*g(t,.48,.20)*sm(.2,.85,-cf+.25*co)-.0050*g(t,.58,.26)*g(cf,-.05,.20)*sm(.2,.7,co)-.0048*np.exp(-((t-.37-.10*np.abs(cf))/.050)**2)*sm(.1,.6,co)-.0030*g(t,.60,.25)*g(cf,.05,.22)*sm(.2,.7,-co)); d+=.0058*sm(.1,.7,co)*g(t,.10,.17)*(X[:,0]*sg>0)*sm(.2,.5,w('upper_arm','shoulder'))
+        d+=on*(.0062*g(t,.60,.21)*sm(.25,.9,cf)+.0066*g(t,.48,.20)*sm(.2,.85,-cf+.25*co)-.0050*g(t,.58,.26)*g(cf,-.05,.20)*sm(.2,.7,co)-.0048*np.exp(-((t-.37-.10*np.abs(cf))/.050)**2)*sm(.1,.6,co)-.0030*g(t,.60,.25)*g(cf,.05,.22)*sm(.2,.7,-co)); d+=.0016*sm(.1,.7,co)*g(t,.10,.17)*(X[:,0]*sg>0)*sm(.2,.5,w('upper_arm','shoulder'))
         d-=.0048*np.exp(-((ax_-abs(A[0])+.040)/.014)**2)*fr*sm(ny+.02,ny+.06,y)*(1-sm(ny+.13,ny+.16,y))
         L2=np.linalg.norm(H_-B_); v=(H_-B_)/L2; q=X-B_; t=q@v/L2; r=nrm_(q-np.outer(t*L2,v)); fw=nrm(np.array([0,0,1.])-v*v[2]); ou=np.cross(v,fw); ou=ou if ou[0]*sg>0 else -ou; cf,co=r@fw,r@ou; on=sm(.3,.7,w('forearm'))*(X[:,0]*sg>0); d+=on*(.0050*g(t,.20,.17)*sm(.2,.9,co*.8+cf*.5)+.0036*g(t,.26,.18)*sm(.3,.9,-co)-.0034*g(t,.30,.22)*g(co-cf,-.1,.22)*sm(.1,.6,cf))
     sh=rg['upper_arm.L'][1]; d-=bk*.0068*g(ax_,0,.012)*sm(vy-.02,vy+.06,y)*(1-sm(sh+.02,sh+.07,y)); d+=bk*.0052*g(ax_,.042,.022)*g(y,vy+.06,.115); d+=bk*.0050*g(ax_,.105,.035)*g(y,sh-.10,.050); d-=bk*.0045*g(ax_-.055,(sh-.13-y)*-.55,.014)*g(y,sh-.13,.06); d-=bk*.0040*g(y,sh-.185+.25*(ax_-.10),.013)*sm(.05,.09,ax_)*(1-sm(.15,.18,ax_))
+    sh_=rg['upper_arm.L'][1]; up_=sm(.25,.75,N[:,1]); d-=TRAP*up_*g(ax_,.088,.050)*sm(sh_+.005,sh_+.045,y)*(1-sm(.3,.8,w('upper_arm')))
     A_=topo_smooth(s.F,len(P)); D=np.r_[d*k,np.zeros(len(P)-n)]*(1-sm(-.03,-.008,s.H(P))*(np.linalg.norm(P-s.o,axis=1)<.15))
     for _ in range(2): D=.5*D+.5*(A_@D)
     s.relief=D; s.P=P+D[:,None]*np.r_[N,np.zeros((len(P)-n,3))]
@@ -70,9 +72,9 @@ def skin(cut=.13):
     nk,hd=rig.P['neck'],rig.P['head']; ax=nrm(hd-nk); o=nk+(hd-nk)*.20; H=lambda P: (P-o)@ax
     # ---- head
     idn=identity(); g=GM.shape(idn); g=reface(g,FACE); lo=np.r_[np.zeros(200),np.ones(183)]; hi=1-lo; e_=GM.express
-    g=g+np.tensordot(e_('smile_wide')*lo*.20-e_('corners_down')*lo*.34+e_('mouth_left')*lo*.04+e_('happy')*hi*.10+e_('surprise')*hi*.05,GM.BE,1); L=FC.lm(g); e=L[36:48].mean(0); me=(rig.P['eye.L']+rig.P['eye.R'])/2; Pw=b['P']; bk=b['keep']&(np.abs(H(P0))<.03)&(np.linalg.norm(P0-o,axis=1)<.14); c_b=(P0[bk].max(0)+P0[bk].min(0))/2
+    g=g+np.tensordot(e_('smile_wide')*lo*.20-e_('corners_down')*lo*.34+e_('mouth_left')*lo*.04+e_('happy')*hi*.10+e_('surprise')*hi*.05,GM.BE,1); g=g*HEAD; L=FC.lm(g); e=L[36:48].mean(0); me=(rig.P['eye.L']+rig.P['eye.R'])/2; Pw=b['P']; bk=b['keep']&(np.abs(H(P0))<.03)&(np.linalg.norm(P0-o,axis=1)<.14); c_b=(P0[bk].max(0)+P0[bk].min(0))/2
     off=me-e; gk=(GM.G['skin_exterior']>.5)&(np.abs(H(g+off))<.03); c_g=((g+off)[gk].max(0)+(g+off)[gk].min(0))/2; dz=np.clip(c_b[2]-c_g[2],-.02,.02)*.6; off=off+[0,.004,dz-.006]; g=g+off; s.hoff=off; s.idn=idn; print('head moved',np.round(off,3),'dz',round(dz,3))
-    mo_=off+e-me
+    mo_=off+e-me; rig.P['jaw']=me+(rig.P['jaw']-me)*HEAD
     for n in ('jaw','lid.L','lid.R','eye.L','eye.R'): rig.P[n]=rig.P[n]+mo_
     ex=GM.G['eye_exteriors']>.5
     for sd,sg in (('L',1),('R',-1)): c=g[ex&(g[:,0]*sg>0)].mean(0); rig.P['eye.'+sd]=c; rig.P['lid.'+sd]=c.copy()

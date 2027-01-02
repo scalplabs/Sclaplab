@@ -5,7 +5,7 @@ OUT=os.environ['P3_OUT']
 def scalpdark(M_,sd,pre):
     from PIL import Image; k=np.clip(M_.put(sd),0,1)**1.3; a=np.asarray(Image.open(pre+'_col.png')).astype('f4'); Image.fromarray((a*(1-.84*k)[...,None]).astype('u1')).save(pre+'_col.png')
 def headtex(s,S=4096):
-    pre=OUT+'t'; cfg=dict(SKN); sc=HS.Scalp(s.g,TH.LINE,noise=0); sd=HS.sm(-.001,.012,sc.depth(s.g)); sd[GM.G['ears']>.5]=0; cfg['scalp']=sd
+    pre=OUT+'t'; cfg=dict(SKN); sc=HS.Scalp(s.g,TH.LINE,noise=0); dp_=sc.depth(s.g); az_=np.degrees(np.abs(np.arctan2(s.g[:,0],s.g[:,2]-sc.c[2]))); nb_=HS.sm(95,118,az_); sd=HS.sm(-.001,.012,dp_)*(1-nb_)+HS.sm(-.002,.034,dp_)*nb_; sd[GM.G['ears']>.5]=0; cfg['scalp']=sd
     if not os.path.exists(pre+'_col.png') or os.environ.get('BAKE'): scalpdark(SK.bake(s.g.astype('f4'),cfg,pre,S),sd,pre)
     return pre
 def strandpose(s,P,M_): h=M_[s.rig.names.index('head')]; return P@h[:3,:3].T+h[:3,3]
